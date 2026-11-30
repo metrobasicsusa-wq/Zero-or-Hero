@@ -610,4 +610,5 @@ if __name__ == "__main__":
         bank_path = Path(sys.argv[2]) if len(sys.argv) > 2 else DIR / "bank.json"
         answers = Path(sys.argv[3]) if len(sys.argv) > 3 else DIR / "answers"
         day = sys.argv[4] if len(sys.argv) > 4 else END
-        print(score(bank_path, answers, DIR / f"{day}.md", day))
+        name = sys.argv[5] if len(sys.argv) > 5 else f"{day}.md"
+        print(score(bank_path, answers, DIR / name, day))
