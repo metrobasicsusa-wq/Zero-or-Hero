@@ -367,15 +367,69 @@ def report(data, models: list[str]) -> str:
     return "\n".join(L)
 
 
+def spread(data, model: str) -> str:
+    """The repeat runs side by side: each run's three periods, then the spread, next to the controls."""
+    rep = sorted((DIR / "repeats").glob(f"{model}-r*.json"), key=lambda p: int(p.stem.rsplit("-r", 1)[1]))
+    runs = {p.stem: json.loads(p.read_text()) for p in rep}
+    periods = [("全程", None), ("知识截止以前", "end"), ("干净的 5 个月", bp.CLEAN_FROM)]
+
+    def seg(cv, p):
+        cv = [tuple(x) for x in cv]
+        if p is None:
+            return bp.stats(cv)
+        if p == "end":
+            return bp.stats([(d, v) for d, v in cv if d < bp.CLEAN_FROM])
+        return bp.stats(cv, p)
+
+    L = [f"# {model} 同样的题跑 {len(runs)} 遍（$500，期权版规矩，估算价）", "",
+         "规矩：`research/blackbox/portfolio-500-options/README.md`（改动记录 11-30「跑 10 遍看分布」）。每一遍都是 23 个全新的聊天；"
+         "编号的打乱顺序每遍不同。只是演算，不下单。", "",
+         "## 每一遍", "", "| 遍 | 全程 | 知识截止以前 | 干净的 5 个月 | 最大回撤 | 买过的期权 | 期权赚亏 | 拿得最多的几只 |", "|---|---|---|---|---|---|---|---|"]
+    from collections import Counter
+    vals = {p: [] for p, _ in periods}
+    for name, r in runs.items():
+        st = [seg(r["curve"], p) for _, p in periods]
+        for (p, _), x in zip(periods, st):
+            vals[p].append(x["ret"])
+        op = option_pnl(r)
+        top = Counter(s for row in r["rows"] for s in row["stocks"]).most_common(4)
+        L.append(f"| {name.rsplit('-r', 1)[1]} | ${st[0]['end']:,.0f}（{st[0]['ret'] * 100:+.0f}%） | {st[1]['ret'] * 100:+.0f}% | "
+                 f"{st[2]['ret'] * 100:+.0f}% | {st[0]['mdd'] * 100:.0f}% | {op['calls']} 看涨 / {op['puts']} 看跌 | {op['pnl']:+,.0f} | "
+                 f"{'、'.join(s for s, _ in top)} |")
+    L += ["", "## 分布和对照", "", "| | " + " | ".join(p for p, _ in periods) + " |", "|---|" + "---|" * len(periods)]
+
+    def q(v, f):
+        v = sorted(v)
+        return v[min(int(f * len(v)), len(v) - 1)]
+    for label, f in (("最差", 0.0), ("中位数", 0.5), ("最好", 1.0)):
+        L.append(f"| {model} {len(runs)} 遍：{label} | " + " | ".join(f"{q(vals[p], f) * 100:+.0f}%" for p, _ in periods) + " |")
+    ctl = {"一直拿 SPY": run(spy_hold, data, prompts=False), "动量前 5（正股）": run(momentum, data, prompts=False),
+           "动量加期权": run(momentum_calls, data, prompts=False)}
+    for name, r in ctl.items():
+        L.append(f"| {name} | " + " | ".join(f"{seg(r['curve'], p)['ret'] * 100:+.0f}%" for _, p in periods) + " |")
+    rnd = [bp.run(bp.random_five(k), data, prompts=False) for k in range(200)]
+    for label, f in (("随机挑 5 只 200 次：中位数", 0.5), ("随机挑 5 只 200 次：90 分位", 0.9)):
+        L.append(f"| {label} | " + " | ".join(f"{q([seg(r['curve'], p)['ret'] for r in rnd], f) * 100:+.0f}%" for _, p in periods) + " |")
+    L += ["", "说明：池子按 2026 年 11 月的成交额选；2026-07 以前作答者可能认得出行情，只有最后一段算干净（约 5 次决定）。期权价是估的。", ""]
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     data = bb.load()
     DIR.mkdir(parents=True, exist_ok=True)
     if cmd == "run":
         model = sys.argv[2]
-        res = run(subject(model), data, seed=model, log=DIR / f"{model}.partial.json")
-        (DIR / f"{model}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
-        print(model, round(res["final"], 2))
+        tag = f"{model}-{sys.argv[3]}" if len(sys.argv) > 3 else model       # repeat runs: r1..r10
+        out = DIR / "repeats" if len(sys.argv) > 3 else DIR
+        out.mkdir(parents=True, exist_ok=True)
+        res = run(subject(model), data, seed=tag, log=out / f"{tag}.partial.json")
+        (out / f"{tag}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+        print(tag, round(res["final"], 2))
+    elif cmd == "spread":
+        text = spread(data, sys.argv[2] if len(sys.argv) > 2 else "claude-fable-5-2")
+        (DIR / "repeats" / "report.md").write_text(text)
+        print(text)
     elif cmd == "report":
         text = report(data, ["claude-fable-5-2", "claude-opus-5-5"])
         (DIR / "report.md").write_text(text)
