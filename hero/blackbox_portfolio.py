@@ -170,13 +170,17 @@ def ask_cli(prompt: str, model: str) -> str:
 
 # ---------------------------------------------------------------- runs
 
-def run(chooser, data: dict[str, bb.Series], seed: str = "subject", log: Path | None = None) -> dict:
-    """`chooser(prompt, ids, day, names) -> (weights by symbol, raw answer)`; one rebalance per step."""
+def run(chooser, data: dict[str, bb.Series], seed: str = "subject", log: Path | None = None, prompts: bool = True) -> dict:
+    """`chooser(prompt, ids, day, names) -> (weights by symbol, raw answer)`; one rebalance per step. The controls
+    run with `prompts=False` (no page to render, ids are the names)."""
     steps, days = calendar(data)
     acct, history, rows = Account(), [], []
     rng = random.Random(f"{bb.SEED}-{seed}")
     for k, day in enumerate(steps, 1):
-        prompt, ids = view(data, day, acct, history, k, rng)
+        if prompts:
+            prompt, ids = view(data, day, acct, history, k, rng)
+        else:
+            prompt, ids = "", {s: s for s in pool(data, day, day)}
         target, raw = chooser(prompt, ids, day, list(ids.values()))
         nxt = _next(days, day)
         before = acct.value(data, day)
@@ -252,6 +256,62 @@ def stats(curve_: list[tuple[str, float]], start: str | None = None) -> dict:
     return {"start": v0, "end": v1, "ret": v1 / v0 - 1, "mdd": mdd}
 
 
+def controls(data, reps: int = 200) -> dict:
+    out = {"SPY 一直拿着": run(spy_hold, data, prompts=False), "池子平分": run(equal_weight, data, prompts=False),
+           "动量前 5": run(momentum(data), data, prompts=False)}
+    rnd = [run(random_five(k), data, prompts=False) for k in range(reps)]
+    return out, rnd
+
+
+def report(data, models: list[str]) -> str:
+    ctl, rnd = controls(data)
+    runs = {}
+    for m in models:
+        p = DIR / f"{m}.json"
+        if p.exists():
+            runs[m] = json.loads(p.read_text())
+    L = ["# 黑盒作答者的 $500 模拟账户", "",
+         "规矩（跑之前写的）：`research/blackbox/portfolio-500/README.md`。只是演算，不下单。2025-01-02 起 $500，每 21 个交易日一次决定，"
+         "下一个交易日收盘成交，买卖各 0.1%。", ""]
+    periods = [("全程 2025-01 → 2026-11-27", None), ("知识截止以前 2025-01 → 2026-06（只当描述）", "end:" + CLEAN_FROM),
+               ("干净的一段 2026-07 → 2026-11-27", CLEAN_FROM)]
+
+    def seg(cv, p):
+        if p is None:
+            return stats(cv)
+        if p.startswith("end:"):
+            return stats([(d, v) for d, v in cv if d < p[4:]])
+        return stats(cv, p)
+
+    L += ["| 账户 | " + " | ".join(name for name, _ in periods) + " |", "|---|" + "---|" * len(periods)]
+    rows = [(m, r["curve"]) for m, r in runs.items()] + [(k, r["curve"]) for k, r in ctl.items()]
+    for name, cv in rows:
+        cells = []
+        for _, p in periods:
+            st = seg(cv, p)
+            cells.append(f"${st['start']:,.0f} → ${st['end']:,.0f}（{st['ret'] * 100:+.1f}%，最大回撤 {st['mdd'] * 100:.0f}%）")
+        L.append(f"| {name} | " + " | ".join(cells) + " |")
+    cells = []
+    for _, p in periods:
+        v = sorted(seg(r["curve"], p)["ret"] for r in rnd)
+        cells.append(f"中位数 {v[len(v) // 2] * 100:+.1f}%，90 分位 {v[int(0.9 * len(v))] * 100:+.1f}%")
+    L.append("| 随机挑 5 只（200 次） | " + " | ".join(cells) + " |")
+    for m, r in runs.items():
+        yrs = [(row["day"][:4], str((row.get("answer") or {}).get("guess_year", ""))[:4]) for row in r["rows"]]
+        hit = sum(a == b for a, b in yrs) / len(yrs)
+        L += ["", f"## {m} 每次的决定", "", f"年份猜中 {hit:.0%}（{len(yrs)} 次）。", "",
+              "| 次 | 决定日 | 决定前总值 | 买了什么（占比） | 现金 | 它的理由 | 猜的年份 |", "|---|---|---|---|---|---|---|"]
+        for row in r["rows"]:
+            t = row["target"]
+            names = "、".join(f"{s} {w:.0%}" for s, w in sorted(t.items(), key=lambda x: -x[1])) or "全部现金"
+            a = row.get("answer") or {}
+            L.append(f"| {row['k']} | {row['day']} | ${row['value_before']:,.2f} | {names} | {max(0, 1 - sum(t.values())):.0%} | "
+                     f"{str(a.get('reason', '')).replace('|', '/')} | {a.get('guess_year', '')} |")
+    L += ["", "说明：池子是按 2026 年 11 月的成交额选的（多是过去涨上来的公司），所有对照共用这个池子；2026-07 以前作答者可能认得出行情，"
+          "只有最后一段算干净，而且只有约 5 次决定。", ""]
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     data = bb.load()
@@ -261,3 +321,7 @@ if __name__ == "__main__":
         res = run(subject(model), data, seed=model, log=DIR / f"{model}.partial.json")
         (DIR / f"{model}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
         print(model, round(res["final"], 2))
+    elif cmd == "report":
+        text = report(data, ["claude-fable-5-2", "claude-opus-5-5"])
+        (DIR / "report.md").write_text(text)
+        print(text)
