@@ -96,9 +96,17 @@ def auction_rows(raw: dict[str, list[dict]], primaries: dict[str, str]) -> dict[
 
 
 def merge_auctions(old: dict, new: dict) -> dict:
-    out = {s: dict(v) for s, v in old.items()}
+    """New days added, a stored day updated field by field: a field the new fetch came back without (None) keeps the
+    stored value (11-29: the 11-27 evening run re-fetched 11-23 without its opening prints and wiped 22 stored opens,
+    SPY's 724.43 among them)."""
+    out = {s: {d: dict(x) if isinstance(x, dict) else x for d, x in v.items()} for s, v in old.items()}
     for s, days in new.items():
-        out.setdefault(s, {}).update(days)
+        have = out.setdefault(s, {})
+        for d, x in days.items():
+            if isinstance(x, dict) and isinstance(have.get(d), dict):
+                have[d] = {**have[d], **{k: v for k, v in x.items() if v is not None}}
+            else:
+                have[d] = x
     return {s: dict(sorted(v.items())) for s, v in sorted(out.items())}
 
 

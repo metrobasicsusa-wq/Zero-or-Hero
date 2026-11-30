@@ -62,6 +62,11 @@ class TestAuctions(unittest.TestCase):
         self.assertIsNone(rows["SPY"]["2026-11-23"]["close"])
         merged = br.merge_auctions({"SPY": {"2026-11-19": {"open": 1}}}, rows)
         self.assertEqual(list(merged["SPY"]), ["2026-11-19", "2026-11-20", "2026-11-23"])
+        # a later fetch without the opening prints keeps the stored open (11-29: one run wiped 22 opens)
+        stored = {"SPY": {"2026-11-23": {"open": 724.43, "open_x": "P", "open_c": "Q", "close": None}}}
+        refetch = {"SPY": {"2026-11-23": {"open": None, "open_x": None, "open_c": None, "close": 722.29}}}
+        kept = br.merge_auctions(stored, refetch)["SPY"]["2026-11-23"]
+        self.assertEqual((kept["open"], kept["open_x"], kept["close"]), (724.43, "P", 722.29))
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "auctions.json"
             p.write_text(json.dumps(merged))
