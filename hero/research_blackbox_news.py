@@ -41,9 +41,32 @@ def fetch_days(a: Alpaca, names: list[str], days: list[str]) -> dict:
     return out
 
 
+DESK_NEWS = ROOT / "research" / "blackbox" / "desk" / "news-all.json"
+DESK_FROM, DESK_TO = "2026-05-15", "2026-11-28"
+
+
+def fetch_all(a: Alpaca, names: list[str], start: str, end: str) -> dict:
+    """Every headline for the pool between start and end (the investor's desk filters by date itself)."""
+    seen, items = set(), []
+    for i in range(0, len(names), BATCH):
+        for n in a.news_range(names[i:i + BATCH], start + "T00:00:00Z", end + "T23:59:59Z"):
+            if n.get("id") in seen:
+                continue
+            seen.add(n.get("id"))
+            syms = [s for s in (n.get("symbols") or []) if s in names]
+            if syms:
+                items.append({"t": str(n.get("created_at", ""))[:19], "s": syms, "h": str(n.get("headline", ""))[:220]})
+    items.sort(key=lambda x: x["t"])
+    print("desk news:", len(items), "headlines", start, "->", end)
+    return {"from": start, "to": end, "items": items}
+
+
 def main() -> None:
     a = Alpaca()
     names = pool()
+    if not DESK_NEWS.exists():
+        DESK_NEWS.parent.mkdir(parents=True, exist_ok=True)
+        DESK_NEWS.write_text(json.dumps(fetch_all(a, names, DESK_FROM, DESK_TO), ensure_ascii=False, separators=(",", ":")))
     if not OUT.exists():
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps(fetch_days(a, names, DAYS), ensure_ascii=False, indent=0))
