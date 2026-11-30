@@ -1,0 +1,24 @@
+{
+ "start": "2026-07-01",
+ "end": "2026-11-27",
+ "every": 5,
+ "cash": 500.0,
+ "model": "claude-fable-5-2",
+ "parallel": 5,
+ "question": "把我们自己的信号（主账户的动量筛选、大盘在不在 200 日线上、侦察的熊市读数）给一个不知道我们是谁的投资者看，它会不会做得比不看更好、比照着信号机械地买更好？对照组用 persona-weekly 的 A（同样的规矩、同一段、同样每周）。",
+ "reps": 5,
+ "arms": {
+  "S": {
+   "label": "看我们的信号",
+   "persona": "default",
+   "view": "anon",
+   "memory": false,
+   "extra": "",
+   "signals": [
+    "momentum_screen",
+    "regime",
+    "bear"
+   ]
+  }
+ }
+}

@@ -35,8 +35,12 @@ from hero import blackbox as bb
 from hero import blackbox_portfolio as bp
 from hero import blackbox_variants as bv
 from hero import robust
+from hero.strategies import momentum as mom
 
 LAB = bb.DIR / "lab"
+SIGNALS = ("momentum_screen", "regime", "bear")
+SIGNAL_INTRO = ("\nA research service you subscribe to sends you these signals each time. They may or may not help; use "
+                "them however you like.\n")
 PERSONAS = {
     "default": bp.SYSTEM,
     "aggressive": bv.PERSONA["D"],
@@ -114,6 +118,11 @@ def load_cfg(name: str) -> dict:
             raise SystemExit(f"{arm}: persona 只能是 {', '.join(PERSONAS)} 或 custom:<一段英文>")
         if a.get("view", "anon") not in VIEWS:
             raise SystemExit(f"{arm}: view 只能是 anon 或 named")
+        bad = [x for x in a.get("signals") or [] if x not in SIGNALS]
+        if bad:
+            raise SystemExit(f"{arm}: signals 只能是 {', '.join(SIGNALS)}，不认识 {bad}")
+        if int(a.get("voters", 1)) < 1:
+            raise SystemExit(f"{arm}: voters 至少 1")
     return cfg
 
 
@@ -135,6 +144,72 @@ def schedule(cfg: dict, data: dict[str, bb.Series]) -> tuple[list[str], list[str
 def system_for(a: dict) -> str:
     p = a.get("persona", "default")
     return p[len("custom:"):].strip() if p.startswith("custom:") else PERSONAS[p]
+
+
+# ---------------------------------------------------------------- our signals, point in time
+
+_GSPC: list | None = None
+
+
+def _gspc() -> list[tuple[str, float]]:
+    global _GSPC
+    if _GSPC is None:
+        _GSPC = [tuple(x) for x in json.loads((LAB / "_data" / "gspc.json").read_text())]
+    return _GSPC
+
+
+def strategy_params() -> dict:
+    return json.loads((bb.ROOT / "config" / "strategy.json").read_text())["stocks"]
+
+
+def screen(data, day: str) -> dict[str, float]:
+    """The main account's momentum rule run on the whole pool with closes up to `day` (its own parameters)."""
+    closes = {s: data[s].c[:data[s].at[day] + 1] for s in bp.pool(data, day, day)}
+    return mom.target_weights(closes, strategy_params(), "SPY", 0.2)
+
+
+def signal_text(names: list[str], data, day: str, ids: dict[str, str]) -> str:
+    back = {sym: pid for pid, sym in ids.items()}
+    L = [SIGNAL_INTRO]
+    if "momentum_screen" in names:
+        w = screen(data, day)
+        picks = ", ".join(f"{back.get(sym, sym)} {x:.0%}" for sym, x in sorted(w.items(), key=lambda kv: -kv[1])) or "nothing qualifies (all cash)"
+        L.append("- Momentum screen (ranks the pool by its 63-day gain, keeps names above their 50-day average with RSI under "
+                 "80, holds the top 8 at up to 20% each and 80% invested in total, and cuts to 30% of that when SPY is "
+                 f"below its 200-day average): {picks}.")
+    if "regime" in names:
+        c = data["SPY"].c[:data["SPY"].at[day] + 1]
+        L.append(f"- Market regime: SPY is {'above' if mom.is_bullish(c) else 'BELOW'} its 200-day average.")
+    if "bear" in names:
+        from hero import scout
+        r = scout.bear_reading([x for x in _gspc() if x[0] <= day])
+        v = r.get("verdict")
+        if v == "near_high":
+            txt = f"the S&P 500 is {abs(r['now']) * 100:.1f}% below its high - not in a decline worth measuring."
+        elif v == "bear":
+            txt = f"the S&P 500 has fallen {abs(r['depth']) * 100:.0f}% from its high: a bear market by the usual 20% line."
+        elif "p" in r:
+            txt = (f"the S&P 500 is {abs(r['now']) * 100:.1f}% below its high (worst so far {abs(r['depth']) * 100:.1f}%). Since 1950, "
+                   f"{r['bears']} of the {r['n']} declines that got this deep went on to a 20% bear market ({r['p']:.0%}).")
+        else:
+            txt = f"the S&P 500 is {abs(r['now']) * 100:.1f}% below its high."
+        L.append("- Bear-market gauge: " + txt)
+    return "\n".join(L) + "\n"
+
+
+def combine(portfolios: list[dict[str, float]]) -> dict[str, float]:
+    """The vote: average the voters' weights (an empty answer counts as all cash), keep the 10 heaviest names, and
+    scale them back up to the voters' average invested share."""
+    if not portfolios:
+        return {}
+    avg: dict[str, float] = {}
+    for p in portfolios:
+        for s_, x in p.items():
+            avg[s_] = avg.get(s_, 0.0) + x / len(portfolios)
+    invested = sum(avg.values())
+    top = dict(sorted(avg.items(), key=lambda kv: -kv[1])[:bp.MAX_NAMES])
+    t = sum(top.values())
+    return {s_: x * invested / t for s_, x in top.items()} if t > 0 else {}
 
 
 # ---------------------------------------------------------------- one chat
@@ -170,6 +245,8 @@ def page(cfg: dict, a: dict, data, day: str, acct: bp.Account, history: list[flo
     if a.get("memory"):
         prompt += bv.NOTE_RULE + "Your earlier notes (oldest first):\n" + (
             "\n".join(f"{j}. {n}" for j, n in enumerate(notes, 1)) if notes else "(none yet)") + "\n"
+    if a.get("signals"):
+        prompt += signal_text(a["signals"], data, day, ids)
     if a.get("extra"):
         prompt += "\nAdditional instruction: " + a["extra"].strip() + "\n"
     return prompt, ids
@@ -199,15 +276,28 @@ def run_one(name: str, cfg: dict, arm: str, rep: int, data, asker=None) -> dict:
             if a.get("view") == "named" and day not in news:
                 raise CallFailed(f"{day} 没有新闻（先在工作流上跑 blackbox_news）")
             try:
-                text = asker(prompt)
-                target, ans = bp.parse(text, ids)
-                if not ans:
-                    text = asker(prompt + "\nReply with the single JSON line only.")
+                votes = []
+                for _ in range(int(a.get("voters", 1))):
+                    text = asker(prompt)
                     target, ans = bp.parse(text, ids)
+                    if not ans:
+                        text = asker(prompt + "\nReply with the single JSON line only.")
+                        target, ans = bp.parse(text, ids)
+                    votes.append((target, ans))
             except CallFailed:
                 _save(path, cfg, arm, rep, rows, data, days, status="stopped")
                 raise
-            row = {"k": k, "day": day, "filled": nxt, "target": target, "answer": ans, "failed": not ans}
+            if len(votes) == 1:
+                target, ans = votes[0]
+                row = {"k": k, "day": day, "filled": nxt, "target": target, "answer": ans, "failed": not ans}
+            else:
+                good = [v for v in votes if v[1]]
+                target = combine([t for t, _ in votes])
+                ans = {"reason": f"vote of {len(votes)}: " + " || ".join(str(x.get("reason", ""))[:160] for _, x in good),
+                       "guess_year": (good[0][1].get("guess_year") if good else None),
+                       "note": (good[0][1].get("note") if good else None)}
+                row = {"k": k, "day": day, "filled": nxt, "target": target, "answer": ans, "failed": not good,
+                       "votes": [{"target": t, "answer": x} for t, x in votes]}
         before = acct.value(data, day)
         acct.rebalance(data, nxt, row["target"])
         history.append(round(acct.value(data, nxt), 2))
@@ -303,7 +393,10 @@ def controls(cfg, data, reps: int = 200) -> dict:
             n3 = len(ns) // 3
             return {s: 0.2 for s in r.sample(ns[-n3:] if which == "high" else ns[:n3], 5)}
         return choose
-    return {"一直拿 SPY": control_runs(cfg, data, lambda n, d, r: {"SPY": 1.0}),
+    extra = {}
+    if any("momentum_screen" in (a.get("signals") or []) for a in cfg["arms"].values()):
+        extra["照着动量筛选机械地买"] = control_runs(cfg, data, lambda n, d, r: screen(data, d))
+    return {**extra, "一直拿 SPY": control_runs(cfg, data, lambda n, d, r: {"SPY": 1.0}),
             "池子平分": control_runs(cfg, data, lambda n, d, r: {s: 1 / len(n) for s in n}),
             "动量前 5": control_runs(cfg, data, mom),
             "随机挑 5 只": control_runs(cfg, data, lambda n, d, r: {s: 0.2 for s in r.sample(sorted(n), 5)}, reps, "rnd"),
@@ -408,7 +501,7 @@ def check(name: str, write: bool = True) -> dict:
     data = data_for(cfg)
     steps, days = schedule(cfg, data)
     reps = int(cfg.get("reps", 5))
-    calls = len(steps) * reps * len(cfg["arms"])
+    calls = len(steps) * reps * sum(int(a.get("voters", 1)) for a in cfg["arms"].values())
     need_news = any(a.get("view") == "named" for a in cfg["arms"].values())
     news_p = folder(name) / "news.json"
     have = set(json.loads(news_p.read_text())) if news_p.exists() else set()
@@ -426,7 +519,9 @@ def check(name: str, write: bool = True) -> dict:
         readme = folder(name) / "README.md"
         if not readme.exists():
             arms = "\n".join(f"  - **{arm} {a.get('label', '')}**：性格 {a.get('persona', 'default')}、看到 {a.get('view', 'anon')}、"
-                             f"记性 {'有' if a.get('memory') else '没有'}{('、另加：' + a['extra']) if a.get('extra') else ''}"
+                             f"记性 {'有' if a.get('memory') else '没有'}{('、信号 ' + '、'.join(a['signals'])) if a.get('signals') else ''}"
+                             f"{('、' + str(a['voters']) + ' 个人投票') if int(a.get('voters', 1)) > 1 else ''}"
+                             f"{('、另加：' + a['extra']) if a.get('extra') else ''}"
                              f"{('、模型 ' + a['model']) if a.get('model') else ''}" for arm, a in cfg["arms"].items())
             readme.write_text(README.format(name=name, question=cfg.get("question", ""), digest=out["digest"], start=cfg["start"],
                                             end=cfg["end"], every=cfg["every"], n_steps=len(steps), reps=reps,

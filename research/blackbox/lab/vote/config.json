@@ -1,0 +1,20 @@
+{
+ "start": "2026-07-01",
+ "end": "2026-11-27",
+ "every": 5,
+ "cash": 500.0,
+ "model": "claude-fable-5-2",
+ "parallel": 5,
+ "question": "同一道题问 5 个互不相通的作答者，按平均仓位取最重的 10 只（多人投票），会不会比一个人的结果更稳、更好？对照组用 persona-weekly 的 A（一个人、同样的规矩、同一段、同样每周）。",
+ "reps": 3,
+ "arms": {
+  "V": {
+   "label": "5 人投票",
+   "persona": "default",
+   "view": "anon",
+   "memory": false,
+   "extra": "",
+   "voters": 5
+  }
+ }
+}
