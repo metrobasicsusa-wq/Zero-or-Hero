@@ -1,0 +1,609 @@
+{
+ "arm": "C",
+ "rep": 3,
+ "rows": [
+  {
+   "k": 1,
+   "day": "2026-07-01",
+   "filled": "2026-07-02",
+   "value_before": 500.0,
+   "target": {
+    "SPY": 0.15,
+    "UNH": 0.1,
+    "GE": 0.1,
+    "LLY": 0.1,
+    "ABBV": 0.1,
+    "BAC": 0.1,
+    "IWM": 0.08,
+    "APH": 0.07,
+    "PANW": 0.05,
+    "DELL": 0.05
+   },
+   "answer": {
+    "portfolio": {
+     "A100": 0.15,
+     "A057": 0.1,
+     "A051": 0.1,
+     "A018": 0.1,
+     "A046": 0.1,
+     "A052": 0.1,
+     "A112": 0.08,
+     "A010": 0.07,
+     "A095": 0.05,
+     "A083": 0.05
+    },
+    "reason": "Market is in a healthy uptrend with moderate volatility, so I am staying about 90% invested in a diversified mix of a broad-market-like core and steady, lower-volatility names near their highs, with only small positions in high-momentum movers and none in the extreme-volatility speculative names.",
+    "guess_year": 2020,
+    "note": "Started with a core broad-market-like ETF holding plus steady uptrend names near 52-week highs (20-35% vol, above 50- and 200-day averages) and two small high-momentum satellites, keeping 10% cash; sell any holding that drops below its 50-day average or falls more than about 12% from its high, and cut overall exposure if the market loses its 200-day or VIX moves above 25. Deliberately avoided the 100%+ volatility names with huge one-year gains because they looked like a speculative frenzy."
+   },
+   "failed": false
+  },
+  {
+   "k": 2,
+   "day": "2026-07-31",
+   "filled": "2026-08-03",
+   "value_before": 492.59218147595146,
+   "target": {
+    "SPY": 0.15,
+    "BAC": 0.11,
+    "UNH": 0.1,
+    "ABBV": 0.1,
+    "GE": 0.1,
+    "IWM": 0.08,
+    "VLO": 0.08,
+    "JPM": 0.08,
+    "APH": 0.07,
+    "PANW": 0.05
+   },
+   "answer": {
+    "portfolio": {
+     "A113": 0.15,
+     "A103": 0.11,
+     "A089": 0.1,
+     "A059": 0.1,
+     "A100": 0.1,
+     "A065": 0.08,
+     "A097": 0.07,
+     "A074": 0.05,
+     "A084": 0.08,
+     "A035": 0.08
+    },
+    "reason": "Market is still in a calm uptrend, so I keep the core and the steady uptrend names, and replace the two weakest holdings (one sitting on its 50-day average, one very volatile and about 13% off its high) with two names near 52-week highs above all their averages.",
+    "guess_year": 2021,
+    "note": "Hold a core low-vol broad-market-like ETF plus steady uptrend names near 52-week highs and above their 50- and 200-day averages, one small high-momentum satellite, about 8% cash. Sell anything that closes clearly below its 50-day average or falls more than about 12% from its high, and cut exposure if the market loses its 200-day or VIX goes above 25; lesson so far: the very high-vol momentum names fade fast, so keep them small and trade little to save costs."
+   },
+   "failed": false
+  },
+  {
+   "k": 3,
+   "day": "2026-08-31",
+   "filled": "2026-09-01",
+   "value_before": 500.1880133634673,
+   "target": {
+    "SPY": 0.15,
+    "BAC": 0.1,
+    "VLO": 0.1,
+    "ABBV": 0.09,
+    "XLE": 0.09,
+    "CVX": 0.09,
+    "VZ": 0.09,
+    "JPM": 0.08,
+    "SNOW": 0.08,
+    "PANW": 0.05
+   },
+   "answer": {
+    "portfolio": {
+     "A045": 0.15,
+     "A036": 0.1,
+     "A065": 0.09,
+     "A010": 0.1,
+     "A011": 0.08,
+     "A021": 0.05,
+     "A058": 0.09,
+     "A006": 0.09,
+     "A093": 0.09,
+     "A004": 0.08
+    },
+    "reason": "Followed my rules by selling the three holdings that slipped below their 50-day averages and about 10% off their highs, and rotated into steady moderate-vol uptrend names at or near 52-week highs while keeping the broad-market core and about 8% cash.",
+    "guess_year": 2024,
+    "note": "Hold a core low-vol broad-market-like ETF (15%) plus steady uptrend names within about 5% of 52-week highs and above their 50- and 200-day averages (vol 15-30%), one small high-vol momentum satellite (5%), about 8% cash. Sell anything clearly below its 50-day average or more than about 12% off its high, and cut exposure if the market loses its 200-day or VIX goes above 25; lesson: names I let drift below the 50-day kept sliding to -8 to -11%, so cut them at the first monthly check instead of waiting."
+   },
+   "failed": false
+  },
+  {
+   "k": 4,
+   "day": "2026-09-30",
+   "filled": "2026-10-01",
+   "value_before": 492.6164104386748,
+   "target": {
+    "SPY": 0.15,
+    "VLO": 0.1,
+    "XLK": 0.1,
+    "QQQ": 0.1,
+    "ABBV": 0.09,
+    "TMO": 0.09,
+    "CVX": 0.08,
+    "PFE": 0.08,
+    "SNOW": 0.07,
+    "PANW": 0.06
+   },
+   "answer": {
+    "portfolio": {
+     "A035": 0.15,
+     "A025": 0.1,
+     "A092": 0.09,
+     "A087": 0.08,
+     "A068": 0.07,
+     "A043": 0.06,
+     "A073": 0.1,
+     "A081": 0.1,
+     "A079": 0.09,
+     "A036": 0.08
+    },
+    "reason": "Applied my sell rule to the four holdings that fell below their 50-day averages and rotated into low-vol uptrend names within 2% of their highs, keeping the core ETF, the winners and about 8% cash.",
+    "guess_year": 2024,
+    "note": "Hold a core low-vol broad-market-like ETF (15%), six steady uptrend names within about 6% of 52-week highs and above their 50- and 200-day averages (vol 14-33%), two high-vol momentum satellites (6-7% each) and one low-vol name just above its 50-day that is on watch, with about 8% cash. Sell anything clearly below its 50-day average or more than about 12% off its high, and cut exposure if the market loses its 200-day or VIX goes above 25; lesson: the laggards I gave a second month kept sliding, so apply the 50-day rule promptly, and the account has been flat for four looks, so keep turnover low."
+   },
+   "failed": false
+  },
+  {
+   "k": 5,
+   "day": "2026-10-29",
+   "filled": "2026-10-30",
+   "value_before": 504.3946115031258,
+   "target": {
+    "SPY": 0.15,
+    "ABBV": 0.1,
+    "TMO": 0.1,
+    "CVX": 0.09,
+    "SHEL": 0.09,
+    "AAPL": 0.09,
+    "XLV": 0.09,
+    "PFE": 0.08,
+    "TXN": 0.07,
+    "PANW": 0.06
+   },
+   "answer": {
+    "portfolio": {
+     "A058": 0.15,
+     "A017": 0.1,
+     "A064": 0.1,
+     "A025": 0.09,
+     "A114": 0.08,
+     "A054": 0.09,
+     "A039": 0.09,
+     "A089": 0.09,
+     "A063": 0.06,
+     "A112": 0.07
+    },
+    "reason": "Applied my sell rules to the names that slipped below their 50-day averages or fell more than 12% from their highs, and rotated into steady uptrend names at or near 52-week highs while the market stays calm above its 200-day.",
+    "guess_year": 2021,
+    "note": "Hold a core low-vol broad-market-like ETF (15%), seven steady uptrend names within about 2% of 52-week highs and above their 50- and 200-day averages (vol 14-26%), and two momentum satellites (6-7% each, one high-vol, one mid-vol), with about 8% cash. Sell anything clearly below its 50-day average or more than about 12% off its high, and cut exposure if the market loses its 200-day or VIX goes above 25; lesson: the former big winner gave back gains fast once it broke its 20-day, so trim high-vol winners earlier, and 'on watch' names that stay below the 50-day should just be sold."
+   },
+   "failed": false
+  }
+ ],
+ "curve": [
+  [
+   "2026-07-01",
+   500.0
+  ],
+  [
+   "2026-07-02",
+   499.54999999999995
+  ],
+  [
+   "2026-07-06",
+   501.20936798882167
+  ],
+  [
+   "2026-07-07",
+   498.67215871364243
+  ],
+  [
+   "2026-07-08",
+   493.4791016015958
+  ],
+  [
+   "2026-07-09",
+   499.3313199035275
+  ],
+  [
+   "2026-07-10",
+   494.9949993857154
+  ],
+  [
+   "2026-07-13",
+   492.5530183826833
+  ],
+  [
+   "2026-07-14",
+   495.7286826938777
+  ],
+  [
+   "2026-07-15",
+   494.4449231843249
+  ],
+  [
+   "2026-07-16",
+   492.87368156444603
+  ],
+  [
+   "2026-07-17",
+   493.1269510062099
+  ],
+  [
+   "2026-07-20",
+   487.1937385677821
+  ],
+  [
+   "2026-07-21",
+   494.96477783974206
+  ],
+  [
+   "2026-07-22",
+   495.10351402122046
+  ],
+  [
+   "2026-07-23",
+   494.5542169909478
+  ],
+  [
+   "2026-07-24",
+   495.0852656833667
+  ],
+  [
+   "2026-07-27",
+   493.8150267892645
+  ],
+  [
+   "2026-07-28",
+   494.9668029148061
+  ],
+  [
+   "2026-07-29",
+   488.34924041078017
+  ],
+  [
+   "2026-07-30",
+   493.0540296206676
+  ],
+  [
+   "2026-07-31",
+   492.59218147595146
+  ],
+  [
+   "2026-08-03",
+   496.82082555412853
+  ],
+  [
+   "2026-08-04",
+   502.9768700217492
+  ],
+  [
+   "2026-08-05",
+   503.81545680678386
+  ],
+  [
+   "2026-08-06",
+   500.02222473906994
+  ],
+  [
+   "2026-08-07",
+   500.82840379050714
+  ],
+  [
+   "2026-08-10",
+   504.94012553775303
+  ],
+  [
+   "2026-08-11",
+   506.0090103747109
+  ],
+  [
+   "2026-08-12",
+   508.88626888661577
+  ],
+  [
+   "2026-08-13",
+   509.0539521241327
+  ],
+  [
+   "2026-08-14",
+   509.81004644930897
+  ],
+  [
+   "2026-08-17",
+   509.0658401785154
+  ],
+  [
+   "2026-08-18",
+   508.7429778799701
+  ],
+  [
+   "2026-08-19",
+   503.47964850909136
+  ],
+  [
+   "2026-08-20",
+   495.69159629785486
+  ],
+  [
+   "2026-08-21",
+   500.30279037212716
+  ],
+  [
+   "2026-08-24",
+   499.8030661761709
+  ],
+  [
+   "2026-08-25",
+   500.5465668852227
+  ],
+  [
+   "2026-08-26",
+   502.41089850545035
+  ],
+  [
+   "2026-08-27",
+   501.5305690969628
+  ],
+  [
+   "2026-08-28",
+   500.5548512706275
+  ],
+  [
+   "2026-08-31",
+   500.1880133634673
+  ],
+  [
+   "2026-09-01",
+   499.6590458575934
+  ],
+  [
+   "2026-09-02",
+   497.73926211401164
+  ],
+  [
+   "2026-09-03",
+   506.38627170793717
+  ],
+  [
+   "2026-09-04",
+   501.3367480608247
+  ],
+  [
+   "2026-09-08",
+   501.49069515194986
+  ],
+  [
+   "2026-09-09",
+   502.7118378789562
+  ],
+  [
+   "2026-09-10",
+   501.9965708643306
+  ],
+  [
+   "2026-09-11",
+   504.45816896017084
+  ],
+  [
+   "2026-09-14",
+   503.78829868976743
+  ],
+  [
+   "2026-09-15",
+   507.13459880358926
+  ],
+  [
+   "2026-09-16",
+   502.7441378708393
+  ],
+  [
+   "2026-09-17",
+   505.3168049489768
+  ],
+  [
+   "2026-09-18",
+   502.8720761700435
+  ],
+  [
+   "2026-09-21",
+   500.61327025928284
+  ],
+  [
+   "2026-09-22",
+   493.715464929632
+  ],
+  [
+   "2026-09-23",
+   494.72966572033533
+  ],
+  [
+   "2026-09-24",
+   496.3561122813184
+  ],
+  [
+   "2026-09-25",
+   496.61233280448965
+  ],
+  [
+   "2026-09-28",
+   495.2986485307105
+  ],
+  [
+   "2026-09-29",
+   492.3693694566079
+  ],
+  [
+   "2026-09-30",
+   492.6164104386748
+  ],
+  [
+   "2026-10-01",
+   496.452169443227
+  ],
+  [
+   "2026-10-02",
+   498.30072532508814
+  ],
+  [
+   "2026-10-05",
+   502.58986427215075
+  ],
+  [
+   "2026-10-06",
+   503.2899044390901
+  ],
+  [
+   "2026-10-07",
+   503.44396097571763
+  ],
+  [
+   "2026-10-08",
+   504.9392417663155
+  ],
+  [
+   "2026-10-09",
+   510.6287961197555
+  ],
+  [
+   "2026-10-12",
+   509.7458718110049
+  ],
+  [
+   "2026-10-13",
+   510.6366735192666
+  ],
+  [
+   "2026-10-14",
+   508.09082862091105
+  ],
+  [
+   "2026-10-15",
+   507.3421252791103
+  ],
+  [
+   "2026-10-16",
+   500.1263775921372
+  ],
+  [
+   "2026-10-19",
+   499.9722502138219
+  ],
+  [
+   "2026-10-20",
+   502.84776809766095
+  ],
+  [
+   "2026-10-21",
+   505.326676918456
+  ],
+  [
+   "2026-10-22",
+   499.5587019522193
+  ],
+  [
+   "2026-10-23",
+   502.2248838422936
+  ],
+  [
+   "2026-10-26",
+   507.0529323114786
+  ],
+  [
+   "2026-10-27",
+   504.9607714040796
+  ],
+  [
+   "2026-10-28",
+   506.1247939766767
+  ],
+  [
+   "2026-10-29",
+   504.3946115031258
+  ],
+  [
+   "2026-10-30",
+   498.46053461630333
+  ],
+  [
+   "2026-11-02",
+   491.3136468360035
+  ],
+  [
+   "2026-11-03",
+   490.6344910011662
+  ],
+  [
+   "2026-11-04",
+   495.7745975536129
+  ],
+  [
+   "2026-11-05",
+   478.0961930661926
+  ],
+  [
+   "2026-11-06",
+   479.1307372423066
+  ],
+  [
+   "2026-11-09",
+   487.9330761204021
+  ],
+  [
+   "2026-11-10",
+   487.1394287589112
+  ],
+  [
+   "2026-11-11",
+   491.7098395363803
+  ],
+  [
+   "2026-11-12",
+   489.10741985225343
+  ],
+  [
+   "2026-11-13",
+   489.64906142210725
+  ],
+  [
+   "2026-11-16",
+   484.0861708747042
+  ],
+  [
+   "2026-11-17",
+   480.70026979785104
+  ],
+  [
+   "2026-11-18",
+   477.56274224242446
+  ],
+  [
+   "2026-11-19",
+   474.41804153034695
+  ],
+  [
+   "2026-11-20",
+   465.92802013169944
+  ],
+  [
+   "2026-11-23",
+   475.5405845576425
+  ],
+  [
+   "2026-11-24",
+   477.944718508529
+  ],
+  [
+   "2026-11-25",
+   478.3228956894427
+  ],
+  [
+   "2026-11-27",
+   482.5160552184934
+  ]
+ ],
+ "final": 482.5160552184934
+}

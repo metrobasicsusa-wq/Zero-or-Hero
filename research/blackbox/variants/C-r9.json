@@ -1,0 +1,609 @@
+{
+ "arm": "C",
+ "rep": 9,
+ "rows": [
+  {
+   "k": 1,
+   "day": "2026-07-01",
+   "filled": "2026-07-02",
+   "value_before": 500.0,
+   "target": {
+    "SPY": 0.2,
+    "DIA": 0.1,
+    "GE": 0.1,
+    "UNH": 0.1,
+    "ABBV": 0.08,
+    "BAC": 0.08,
+    "IWM": 0.08,
+    "LLY": 0.07,
+    "APH": 0.06,
+    "VLO": 0.06
+   },
+   "answer": {
+    "portfolio": {
+     "A116": 0.2,
+     "A110": 0.1,
+     "A087": 0.1,
+     "A106": 0.1,
+     "A067": 0.08,
+     "A009": 0.08,
+     "A097": 0.08,
+     "A051": 0.07,
+     "A003": 0.06,
+     "A012": 0.06
+    },
+    "reason": "Market is in an uptrend with moderate volatility, so I hold a broad-market core plus steady, lower-volatility names near their highs and above all their moving averages, while avoiding the extreme-volatility speculative runners that are reversing sharply.",
+    "guess_year": 2021,
+    "note": "Started with a broad index-like core (about 30% in low-vol index-type holdings) plus eight steady trend leaders near 52-week highs with 20-35% vol, and kept 7% cash; deliberately skipped the 100%+ vol names up several hundred percent in a year that were dropping 7-17% in a day. Sell any holding that falls below its 50-day average or drops more than 15% from its high, and cut overall exposure if the broad market loses its 200-day average or VIX climbs past the mid-20s."
+   },
+   "failed": false
+  },
+  {
+   "k": 2,
+   "day": "2026-07-31",
+   "filled": "2026-08-03",
+   "value_before": 498.63887934837857,
+   "target": {
+    "SPY": 0.2,
+    "DIA": 0.1,
+    "UNH": 0.1,
+    "GE": 0.1,
+    "BAC": 0.08,
+    "IWM": 0.08,
+    "ABBV": 0.08,
+    "VLO": 0.07,
+    "LLY": 0.07,
+    "APH": 0.06
+   },
+   "answer": {
+    "portfolio": {
+     "A024": 0.2,
+     "A004": 0.1,
+     "A111": 0.1,
+     "A061": 0.1,
+     "A007": 0.08,
+     "A037": 0.08,
+     "A077": 0.08,
+     "A042": 0.07,
+     "A028": 0.07,
+     "A083": 0.06
+    },
+    "reason": "Market is calm and above its 200-day average, and every holding is still at or near its 50-day average and within 10% of its high, so I hold everything and avoid trading costs.",
+    "note": "Held all ten unchanged: about 30% in low-vol index-like core plus eight steady trend leaders within 10% of their highs, 7% cash. Two are borderline (one low-vol core-type name slightly below its 50-day, one 30%-vol leader sitting right on it) - sell either next time if clearly below the 50-day, sell anything more than 15% off its high, and cut exposure if the index loses its 200-day; still avoiding the 80%+ vol names that are 30-50% off their highs.",
+    "guess_year": 2025
+   },
+   "failed": false
+  },
+  {
+   "k": 3,
+   "day": "2026-08-31",
+   "filled": "2026-09-01",
+   "value_before": 502.2215490523949,
+   "target": {
+    "SPY": 0.2,
+    "DIA": 0.1,
+    "VLO": 0.09,
+    "XLE": 0.09,
+    "PFE": 0.09,
+    "ABBV": 0.08,
+    "BAC": 0.08,
+    "CVX": 0.08,
+    "VZ": 0.08,
+    "TMO": 0.07
+   },
+   "answer": {
+    "portfolio": {
+     "A028": 0.2,
+     "A022": 0.1,
+     "A046": 0.09,
+     "A007": 0.08,
+     "A065": 0.08,
+     "A003": 0.09,
+     "A101": 0.09,
+     "A094": 0.08,
+     "A048": 0.08,
+     "A112": 0.07
+    },
+    "reason": "Kept the index-like core and the three leaders still above their 50-day averages, sold the five holdings that slipped below their 50-day, and replaced them with moderate-vol names at or near 52-week highs in a calm uptrend.",
+    "guess_year": 2021,
+    "note": "Hold about 30% in a low-vol index-like core plus eight trend leaders within about 5% of their highs with 16-32% vol, and 4% cash; this time I sold five names that fell below their 50-day average (two were down 8-11%), which taught me to apply the 50-day rule promptly rather than wait a month on borderline cases. Sell anything below its 50-day or more than 15% off its high, cut exposure if the index loses its 200-day, and keep avoiding the 80%+ vol names up several hundred percent."
+   },
+   "failed": false
+  },
+  {
+   "k": 4,
+   "day": "2026-09-30",
+   "filled": "2026-10-01",
+   "value_before": 497.26780953683453,
+   "target": {
+    "SPY": 0.2,
+    "VLO": 0.1,
+    "PFE": 0.09,
+    "TMO": 0.09,
+    "ABBV": 0.08,
+    "CVX": 0.08,
+    "XLK": 0.08,
+    "QQQ": 0.08,
+    "NVDA": 0.07,
+    "MSFT": 0.07
+   },
+   "answer": {
+    "portfolio": {
+     "A016": 0.2,
+     "A107": 0.1,
+     "A054": 0.09,
+     "A082": 0.09,
+     "A106": 0.08,
+     "A036": 0.08,
+     "A032": 0.08,
+     "A069": 0.08,
+     "A095": 0.07,
+     "A043": 0.07
+    },
+    "reason": "Kept the index core and the leaders still above their 50-day average, sold four holdings that slipped below it, and replaced them with low-to-moderate-vol names within 5% of their highs.",
+    "note": "Hold 20% in an index-like core plus nine trend leaders within about 6% of their highs (14-33% vol, all above 20/50/200-day averages) and 6% cash; this time I sold four names below their 50-day, including a low-vol core-type holding and one only fractionally below. Sell anything below its 50-day or more than 15% off its high, cut exposure if the index loses its 200-day, and keep avoiding the 60%+ vol rockets; the account has been flat for four looks, so keep turnover costs in mind.",
+    "guess_year": 2024
+   },
+   "failed": false
+  },
+  {
+   "k": 5,
+   "day": "2026-10-29",
+   "filled": "2026-10-30",
+   "value_before": 508.17461413104877,
+   "target": {
+    "SPY": 0.2,
+    "TMO": 0.1,
+    "PFE": 0.09,
+    "ABBV": 0.09,
+    "CVX": 0.09,
+    "SHEL": 0.08,
+    "XOM": 0.08,
+    "XLV": 0.08,
+    "MSFT": 0.07,
+    "XLE": 0.07
+   },
+   "answer": {
+    "portfolio": {
+     "A091": 0.2,
+     "A033": 0.1,
+     "A062": 0.09,
+     "A100": 0.09,
+     "A038": 0.09,
+     "A052": 0.07,
+     "A042": 0.08,
+     "A089": 0.08,
+     "A098": 0.08,
+     "A069": 0.07
+    },
+    "reason": "Applied my 50-day rule by selling four holdings that slipped below it (one also more than 15% off its high) and replaced them with low-vol trend leaders at or near 52-week highs, keeping the index core and 5% cash.",
+    "guess_year": 2021,
+    "note": "Hold 20% in a low-vol index-like core plus nine trend leaders within about 2.5% of their highs (18-26% vol, all above their 50- and 200-day averages) and 5% cash; this time I sold four names below their 50-day, including a high-vol big winner that was also 16% off its high but still left me a good gain. Sell anything below its 50-day or more than 15% off its high, cut exposure if the index loses its 200-day, and keep avoiding the 60%+ vol names - they are falling 20-30% in a month while the steady leaders keep grinding up."
+   },
+   "failed": false
+  }
+ ],
+ "curve": [
+  [
+   "2026-07-01",
+   500.0
+  ],
+  [
+   "2026-07-02",
+   499.5349999999999
+  ],
+  [
+   "2026-07-06",
+   500.26647912804486
+  ],
+  [
+   "2026-07-07",
+   497.9404599331738
+  ],
+  [
+   "2026-07-08",
+   494.84308602244465
+  ],
+  [
+   "2026-07-09",
+   498.23984738812567
+  ],
+  [
+   "2026-07-10",
+   496.4034104868816
+  ],
+  [
+   "2026-07-13",
+   495.72632285387436
+  ],
+  [
+   "2026-07-14",
+   496.3149471465967
+  ],
+  [
+   "2026-07-15",
+   496.81473933806586
+  ],
+  [
+   "2026-07-16",
+   496.78820749866605
+  ],
+  [
+   "2026-07-17",
+   496.7957428402202
+  ],
+  [
+   "2026-07-20",
+   493.20339218820084
+  ],
+  [
+   "2026-07-21",
+   499.88553615850503
+  ],
+  [
+   "2026-07-22",
+   497.86129693738604
+  ],
+  [
+   "2026-07-23",
+   496.36194623931056
+  ],
+  [
+   "2026-07-24",
+   496.88863110854993
+  ],
+  [
+   "2026-07-27",
+   497.4354559722494
+  ],
+  [
+   "2026-07-28",
+   500.14523271845576
+  ],
+  [
+   "2026-07-29",
+   494.30067493914447
+  ],
+  [
+   "2026-07-30",
+   498.6025837811268
+  ],
+  [
+   "2026-07-31",
+   498.63887934837857
+  ],
+  [
+   "2026-08-03",
+   501.2168066280501
+  ],
+  [
+   "2026-08-04",
+   506.31430834101053
+  ],
+  [
+   "2026-08-05",
+   508.9920374293357
+  ],
+  [
+   "2026-08-06",
+   506.1395067097836
+  ],
+  [
+   "2026-08-07",
+   506.58429421653443
+  ],
+  [
+   "2026-08-10",
+   509.85258844167805
+  ],
+  [
+   "2026-08-11",
+   509.7396544101701
+  ],
+  [
+   "2026-08-12",
+   511.9420362790808
+  ],
+  [
+   "2026-08-13",
+   511.60559319380263
+  ],
+  [
+   "2026-08-14",
+   512.1786017693447
+  ],
+  [
+   "2026-08-17",
+   511.88600052544746
+  ],
+  [
+   "2026-08-18",
+   512.3243489787634
+  ],
+  [
+   "2026-08-19",
+   510.7649180579983
+  ],
+  [
+   "2026-08-20",
+   502.9702504069288
+  ],
+  [
+   "2026-08-21",
+   507.6248257127767
+  ],
+  [
+   "2026-08-24",
+   506.82771969114236
+  ],
+  [
+   "2026-08-25",
+   508.0686547558177
+  ],
+  [
+   "2026-08-26",
+   508.50043754805
+  ],
+  [
+   "2026-08-27",
+   505.0425165606528
+  ],
+  [
+   "2026-08-28",
+   504.2151812165151
+  ],
+  [
+   "2026-08-31",
+   502.2215490523949
+  ],
+  [
+   "2026-09-01",
+   502.4217183921554
+  ],
+  [
+   "2026-09-02",
+   505.8394843186698
+  ],
+  [
+   "2026-09-03",
+   508.2447877976488
+  ],
+  [
+   "2026-09-04",
+   504.8645463047489
+  ],
+  [
+   "2026-09-08",
+   503.1326033444015
+  ],
+  [
+   "2026-09-09",
+   504.30645407875636
+  ],
+  [
+   "2026-09-10",
+   502.87295080355415
+  ],
+  [
+   "2026-09-11",
+   506.6491357555476
+  ],
+  [
+   "2026-09-14",
+   503.7405849360244
+  ],
+  [
+   "2026-09-15",
+   508.5204268319851
+  ],
+  [
+   "2026-09-16",
+   503.5521652761065
+  ],
+  [
+   "2026-09-17",
+   506.5937774935443
+  ],
+  [
+   "2026-09-18",
+   505.3175210220391
+  ],
+  [
+   "2026-09-21",
+   503.0633395536759
+  ],
+  [
+   "2026-09-22",
+   498.41133647825893
+  ],
+  [
+   "2026-09-23",
+   498.8632676937497
+  ],
+  [
+   "2026-09-24",
+   501.4891340537494
+  ],
+  [
+   "2026-09-25",
+   502.7556918651996
+  ],
+  [
+   "2026-09-28",
+   501.8400873914111
+  ],
+  [
+   "2026-09-29",
+   499.2446087373205
+  ],
+  [
+   "2026-09-30",
+   497.26780953683453
+  ],
+  [
+   "2026-10-01",
+   498.5493386790314
+  ],
+  [
+   "2026-10-02",
+   500.63385543014994
+  ],
+  [
+   "2026-10-05",
+   506.0521554340112
+  ],
+  [
+   "2026-10-06",
+   506.4408707274813
+  ],
+  [
+   "2026-10-07",
+   507.753685248381
+  ],
+  [
+   "2026-10-08",
+   507.32651907512536
+  ],
+  [
+   "2026-10-09",
+   509.6270892483106
+  ],
+  [
+   "2026-10-12",
+   510.815214980259
+  ],
+  [
+   "2026-10-13",
+   513.1379996447221
+  ],
+  [
+   "2026-10-14",
+   512.992930280132
+  ],
+  [
+   "2026-10-15",
+   512.5341714816324
+  ],
+  [
+   "2026-10-16",
+   509.3705425809124
+  ],
+  [
+   "2026-10-19",
+   508.6178736563861
+  ],
+  [
+   "2026-10-20",
+   511.4831849157832
+  ],
+  [
+   "2026-10-21",
+   513.9429997313308
+  ],
+  [
+   "2026-10-22",
+   506.56965676188594
+  ],
+  [
+   "2026-10-23",
+   505.9319325028683
+  ],
+  [
+   "2026-10-26",
+   510.22424910235515
+  ],
+  [
+   "2026-10-27",
+   507.0961807061801
+  ],
+  [
+   "2026-10-28",
+   508.043706461548
+  ],
+  [
+   "2026-10-29",
+   508.17461413104877
+  ],
+  [
+   "2026-10-30",
+   504.28245594499873
+  ],
+  [
+   "2026-11-02",
+   495.07299763844304
+  ],
+  [
+   "2026-11-03",
+   494.36630882551486
+  ],
+  [
+   "2026-11-04",
+   496.88800046716847
+  ],
+  [
+   "2026-11-05",
+   482.27393641359555
+  ],
+  [
+   "2026-11-06",
+   483.5415922264919
+  ],
+  [
+   "2026-11-09",
+   489.1170862883643
+  ],
+  [
+   "2026-11-10",
+   487.6595989559628
+  ],
+  [
+   "2026-11-11",
+   490.1341607695397
+  ],
+  [
+   "2026-11-12",
+   489.3146619288804
+  ],
+  [
+   "2026-11-13",
+   491.1282301097944
+  ],
+  [
+   "2026-11-16",
+   485.57060404127407
+  ],
+  [
+   "2026-11-17",
+   481.5486921877011
+  ],
+  [
+   "2026-11-18",
+   474.04755143495305
+  ],
+  [
+   "2026-11-19",
+   468.6957770267337
+  ],
+  [
+   "2026-11-20",
+   463.2816546174542
+  ],
+  [
+   "2026-11-23",
+   468.65318020198447
+  ],
+  [
+   "2026-11-24",
+   474.82572455028765
+  ],
+  [
+   "2026-11-25",
+   473.1679220953529
+  ],
+  [
+   "2026-11-27",
+   476.17917114599015
+  ]
+ ],
+ "final": 476.17917114599015
+}
