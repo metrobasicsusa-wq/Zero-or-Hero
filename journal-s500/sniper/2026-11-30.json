@@ -1,0 +1,101 @@
+{
+ "date": "2026-11-30",
+ "preselected": true,
+ "preselected_at": "2026-11-30T08:38-05:00",
+ "sniper": {
+  "symbol": "TSLA",
+  "direction": "call",
+  "order": "first",
+  "catalyst": "《华尔街日报》周末报道特斯拉接近和 SpaceX 全股票合并，最早年底、或者 2027 年初（CNBC、Investing.com 盘前，11-30）。它自己的大消息，不是板块。盘前约 +3.2%（$412.6 对周五收盘 $400），约平时单日波动（3.3%）的 1.0 倍，还在 20 日高点 $414.23 下面一点——没被跳空吃掉。",
+  "catalyst_type": "company news",
+  "confidence": 0.3,
+  "premarket_vs_normal": 1.0,
+  "wrong_if": "10:00 前 TSLA 回到自己开盘价下方；或者特斯拉 / SpaceX 否认在谈、说条件还很远。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "TSLA",
+   "direction": "call",
+   "confidence": 0.3,
+   "order": "first",
+   "premarket_vs_normal": 1.0,
+   "why": "报道说接近和 SpaceX 全股票合并，盘前 +3.2%（约平时 1.0 倍），贴着 20 日高点 $414.23，消息分量大、还没吃掉。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 前回到开盘价下方，或公司否认。"
+  },
+  {
+   "rank": 2,
+   "symbol": "MCHP",
+   "direction": "call",
+   "confidence": 0.2,
+   "order": "first",
+   "premarket_vs_normal": 0.8,
+   "why": "宣布分拆数据中心业务，盘前 +3.5%（约平时 4.3% 的 0.8 倍），离 20 日高点 $80.54 很远；但今天芯片和内存整体在涨，分不清多少是板块。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 前回到开盘价下方，或者跑输半导体基金。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "SMMT",
+   "direction": "call",
+   "gap": "+70%",
+   "reason": "跳空已吃掉",
+   "why_not": "药的消息，盘前已经 +70%。"
+  },
+  {
+   "symbol": "KNTK",
+   "direction": "put",
+   "gap": "−7%",
+   "reason": "并购套利",
+   "why_not": "Targa 提议约 $133 亿收购，价格跟着报价和比例走，不是方向题。"
+  },
+  {
+   "symbol": "TRGP",
+   "direction": "put",
+   "gap": "+1.6%",
+   "reason": "消息方向不清",
+   "why_not": "收购方，盘前反而小涨，看不出市场怎么读。"
+  },
+  {
+   "symbol": "SNDK",
+   "direction": "call",
+   "gap": "+7%",
+   "reason": "跳空已吃掉",
+   "why_not": "内存整体在涨（韩国 SK 海力士 +11%），板块的消息。"
+  },
+  {
+   "symbol": "WDC",
+   "direction": "call",
+   "gap": "+6%",
+   "reason": "跳空已吃掉",
+   "why_not": "同上。"
+  },
+  {
+   "symbol": "MRVL",
+   "direction": "call",
+   "gap": "+3.5%",
+   "reason": "财报临近",
+   "why_not": "明天盘后财报。"
+  },
+  {
+   "symbol": "LOGI",
+   "direction": "put",
+   "gap": "−2.9%",
+   "reason": "分析师评级",
+   "why_not": "只是摩根大通降到减持。"
+  },
+  {
+   "symbol": "GS",
+   "direction": "call",
+   "gap": "+1%",
+   "reason": "分析师评级",
+   "why_not": "只是瑞银上调。"
+  }
+ ],
+ "earnings_reaction_excluded": [],
+ "claude_b_pick": "08:35 未知",
+ "notes": "周一 08:35 的开盘前最终判断写的预选。今天没有记下的财报反应日股票（周一盘前 CHA、HMR、BOSC 不在名单里）。盘前标普期货约 +0.4%、纳指 +0.7%（08:26）。特斯拉是大型股，claude-b 可能也选它：09:01 例程读到它选了 TSLA 就换成第 2 名。盘前价来自 Yahoo 1 分钟线（13:36 UTC），已对过不是上周的数。",
+ "generated_at": "2026-11-30T08:38-05:00"
+}
