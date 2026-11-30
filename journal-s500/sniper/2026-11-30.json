@@ -6,9 +6,9 @@
   "symbol": "TSLA",
   "direction": "call",
   "order": "first",
-  "catalyst": "《华尔街日报》周末报道特斯拉接近和 SpaceX 全股票合并，最早年底、或者 2027 年初（CNBC、Investing.com 盘前，11-30）。它自己的大消息，不是板块。盘前约 +3.2%（$412.6 对周五收盘 $400），约平时单日波动（3.3%）的 1.0 倍，还在 20 日高点 $414.23 下面一点——没被跳空吃掉。",
+  "catalyst": "《华尔街日报》周末报道特斯拉接近和 SpaceX 全股票合并，最早年底、或者 2027 年初（CNBC、Investing.com 盘前，11-30）。它自己的大消息，不是板块。盘前约 +3.2%（$412.6 对周五收盘 $400），约平时单日波动（3.3%）的 1.0 倍，还在 20 日高点 $414.23 下面一点——没被跳空吃掉。 09:0x 补：特斯拉和 SpaceX 合并的传闻从 2026 年 1 月就有，Musk 曾称「假新闻」；今天这条是「接近、给了时间」的进一步消息，不是第一次报。盘前最高 $418.25 一度过了 20 日高点，09:02 回到 $413 左右。",
   "catalyst_type": "company news",
-  "confidence": 0.3,
+  "confidence": 0.25,
   "premarket_vs_normal": 1.0,
   "wrong_if": "10:00 前 TSLA 回到自己开盘价下方；或者特斯拉 / SpaceX 否认在谈、说条件还很远。"
  },
@@ -17,10 +17,10 @@
    "rank": 1,
    "symbol": "TSLA",
    "direction": "call",
-   "confidence": 0.3,
+   "confidence": 0.25,
    "order": "first",
    "premarket_vs_normal": 1.0,
-   "why": "报道说接近和 SpaceX 全股票合并，盘前 +3.2%（约平时 1.0 倍），贴着 20 日高点 $414.23，消息分量大、还没吃掉。",
+   "why": "报道说接近和 SpaceX 全股票合并，盘前 +3.2%（约平时 1.0 倍），贴着 20 日高点 $414.23，消息分量大、还没吃掉。 合并传闻今年 1 月就有，这次是进一步的消息；盘前一度过 20 日高点，跳空只有平时 1 倍，不够「3 倍」那条加分，不拿过夜。",
    "catalyst_type": "company news",
    "wrong_if": "10:00 前回到开盘价下方，或公司否认。"
   },
@@ -34,6 +34,17 @@
    "why": "宣布分拆数据中心业务，盘前 +3.5%（约平时 4.3% 的 0.8 倍），离 20 日高点 $80.54 很远；但今天芯片和内存整体在涨，分不清多少是板块。",
    "catalyst_type": "company news",
    "wrong_if": "10:00 前回到开盘价下方，或者跑输半导体基金。"
+  },
+  {
+   "rank": 3,
+   "symbol": "SNDK",
+   "direction": "call",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 0.9,
+   "why": "公司发了很强的长期指引（Benzinga 标题，扫描），盘前 +5.3%；但内存整体在涨（美光 +4.4%、DRAM 基金 +6%），分不清多少是它自己的。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 前回到开盘价下方，或者跑输美光。"
   }
  ],
  "skipped": [
@@ -57,13 +68,6 @@
    "gap": "+1.6%",
    "reason": "消息方向不清",
    "why_not": "收购方，盘前反而小涨，看不出市场怎么读。"
-  },
-  {
-   "symbol": "SNDK",
-   "direction": "call",
-   "gap": "+7%",
-   "reason": "跳空已吃掉",
-   "why_not": "内存整体在涨（韩国 SK 海力士 +11%），板块的消息。"
   },
   {
    "symbol": "WDC",
@@ -92,10 +96,60 @@
    "gap": "+1%",
    "reason": "分析师评级",
    "why_not": "只是瑞银上调。"
+  },
+  {
+   "symbol": "GS",
+   "direction": "call",
+   "gap": "+1.6%",
+   "reason": "claude-b 已选",
+   "why_not": "claude-b 今天选了它（瑞银上调到买入）。"
+  },
+  {
+   "symbol": "BE",
+   "direction": "call",
+   "gap": "+2.9%",
+   "reason": "分析师评级",
+   "why_not": "摩根士丹利列入强烈买入名单。"
+  },
+  {
+   "symbol": "AVGO",
+   "direction": "call",
+   "gap": "+2.0%",
+   "reason": "分析师评级",
+   "why_not": "摩根士丹利列入强烈买入名单，芯片板块在涨。"
+  },
+  {
+   "symbol": "NVDA",
+   "direction": "put",
+   "gap": "−2.4%",
+   "reason": "消息太弱",
+   "why_not": "黄仁勋要去参议院银行委员会作证、和海盗船合作，分量都小。"
+  },
+  {
+   "symbol": "SPCX",
+   "direction": "put",
+   "gap": "−2.2%",
+   "reason": "消息方向不清",
+   "why_not": "和特斯拉合并的另一边，换股比例不知道；另有一条否认星链给伊朗军方用。"
+  },
+  {
+   "symbol": "T",
+   "direction": "put",
+   "gap": "−2.0%",
+   "reason": "分析师评级",
+   "why_not": "Arete 降到卖出。"
+  },
+  {
+   "symbol": "ANT",
+   "direction": "call",
+   "gap": "+5.4%",
+   "reason": "消息太弱",
+   "why_not": "在谈租韩国数据中心、澳洲数据中心审批延迟，一好一坏。"
   }
  ],
  "earnings_reaction_excluded": [],
- "claude_b_pick": "08:35 未知",
- "notes": "周一 08:35 的开盘前最终判断写的预选。今天没有记下的财报反应日股票（周一盘前 CHA、HMR、BOSC 不在名单里）。盘前标普期货约 +0.4%、纳指 +0.7%（08:26）。特斯拉是大型股，claude-b 可能也选它：09:01 例程读到它选了 TSLA 就换成第 2 名。盘前价来自 Yahoo 1 分钟线（13:36 UTC），已对过不是上周的数。",
- "generated_at": "2026-11-30T08:38-05:00"
+ "claude_b_pick": "GS call（瑞银上调到买入，信心 0.2，08:30 写）",
+ "notes": "周一 08:35 的开盘前最终判断写的预选。今天没有记下的财报反应日股票（周一盘前 CHA、HMR、BOSC 不在名单里）。盘前标普期货约 +0.4%、纳指 +0.7%（08:26）。特斯拉是大型股，claude-b 可能也选它：09:01 例程读到它选了 TSLA 就换成第 2 名。盘前价来自 Yahoo 1 分钟线（13:36 UTC），已对过不是上周的数。 09:0x 确认预选：claude-b 选的是高盛，不撞车；盘前扫描（09:02）里没有比它更强的非财报自己的消息，闪迪的强指引和内存板块分不开，放第 3。今天没有财报反应日的股票（11-27 的预测文件 0 家，data/earnings.json 里没有 11-27 盘后或 11-30 盘前的）。没写 overnight / expiry：跳空只有平时 1 倍，按当天到期、15:30 卖。",
+ "generated_at": "2026-11-30T09:02-05:00",
+ "confirmed_at": "2026-11-30T09:02-05:00"
 }
