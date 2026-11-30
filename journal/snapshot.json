@@ -1,14 +1,14 @@
 {
   "account": {
-    "buying_power": "339661.77",
-    "cash": "72029.15",
-    "equity": "95511.4",
+    "buying_power": "339666.89",
+    "cash": "70839.12",
+    "equity": "95328.95",
     "last_equity": "95377.29",
-    "long_market_value": "23482.25",
-    "portfolio_value": "95511.4"
+    "long_market_value": "24489.83",
+    "portfolio_value": "95328.95"
   },
   "benchmark": {
-    "close": 730.84,
+    "close": 732.29,
     "date": "2026-11-30",
     "prev_close": 728.86,
     "symbol": "SPY"
@@ -23,9 +23,9 @@
       "protective_stop": true,
       "qty": "48",
       "side": "sell",
-      "status": "pending_new",
+      "status": "new",
       "stop_price": "108.6",
-      "submitted_at": "2026-11-30T14:40:24.704642385Z",
+      "submitted_at": "2026-11-30T14:40:27.659657Z",
       "symbol": "XLY",
       "time_in_force": "gtc",
       "type": "stop"
@@ -39,9 +39,9 @@
       "protective_stop": true,
       "qty": "32",
       "side": "sell",
-      "status": "pending_new",
+      "status": "new",
       "stop_price": "168.83",
-      "submitted_at": "2026-11-30T14:40:24.642665747Z",
+      "submitted_at": "2026-11-30T14:40:27.626879Z",
       "symbol": "XLV",
       "time_in_force": "gtc",
       "type": "stop"
@@ -55,9 +55,9 @@
       "protective_stop": true,
       "qty": "14",
       "side": "sell",
-      "status": "pending_new",
+      "status": "new",
       "stop_price": "332.04",
-      "submitted_at": "2026-11-30T14:40:24.582940305Z",
+      "submitted_at": "2026-11-30T14:40:27.573947Z",
       "symbol": "TSLA",
       "time_in_force": "gtc",
       "type": "stop"
@@ -71,9 +71,9 @@
       "protective_stop": true,
       "qty": "17",
       "side": "sell",
-      "status": "pending_new",
+      "status": "new",
       "stop_price": "324.15",
-      "submitted_at": "2026-11-30T14:40:24.520986461Z",
+      "submitted_at": "2026-11-30T14:40:27.521229Z",
       "symbol": "AAPL",
       "time_in_force": "gtc",
       "type": "stop"
@@ -93,22 +93,6 @@
       "symbol": "XLY270319C00114000",
       "time_in_force": "day",
       "type": "limit"
-    },
-    {
-      "asset_class": "us_option",
-      "filled_at": null,
-      "filled_avg_price": null,
-      "filled_qty": "0",
-      "limit_price": "12.25",
-      "protective_stop": false,
-      "qty": "1",
-      "side": "buy",
-      "status": "new",
-      "stop_price": null,
-      "submitted_at": "2026-11-30T14:30:44.243947Z",
-      "symbol": "XLV270319C00180000",
-      "time_in_force": "day",
-      "type": "limit"
     }
   ],
   "positions": [
@@ -116,66 +100,82 @@
       "asset_class": "us_equity",
       "avg_entry_price": "352.337647",
       "cost_basis": "5989.739999",
-      "current_price": "357.78",
+      "current_price": "358.235",
       "fair_price": null,
       "lastday_price": "358.54",
       "mark_source": null,
-      "market_value": "6082.26",
+      "market_value": "6089.995",
       "qty": "17",
       "side": "long",
       "symbol": "AAPL",
-      "unrealized_intraday_pl": "-12.92",
-      "unrealized_pl": "92.520001",
-      "unrealized_plpc": "0.01545"
+      "unrealized_intraday_pl": "-5.185",
+      "unrealized_pl": "100.255001",
+      "unrealized_plpc": "0.01674"
     },
     {
       "asset_class": "us_equity",
       "avg_entry_price": "390.64",
       "cost_basis": "5468.96",
-      "current_price": "411.165",
+      "current_price": "406.345",
       "fair_price": null,
       "lastday_price": "400",
       "mark_source": null,
-      "market_value": "5756.31",
+      "market_value": "5688.83",
       "qty": "14",
       "side": "long",
       "symbol": "TSLA",
-      "unrealized_intraday_pl": "156.31",
-      "unrealized_pl": "287.35",
-      "unrealized_plpc": "0.05254"
+      "unrealized_intraday_pl": "88.83",
+      "unrealized_pl": "219.87",
+      "unrealized_plpc": "0.0402"
     },
     {
       "asset_class": "us_equity",
       "avg_entry_price": "186.19",
       "cost_basis": "5958.08",
-      "current_price": "183.49",
+      "current_price": "183.58",
       "fair_price": null,
       "lastday_price": "184.2",
       "mark_source": null,
-      "market_value": "5871.68",
+      "market_value": "5874.56",
       "qty": "32",
       "side": "long",
       "symbol": "XLV",
-      "unrealized_intraday_pl": "-22.72",
-      "unrealized_pl": "-86.4",
-      "unrealized_plpc": "-0.0145"
+      "unrealized_intraday_pl": "-19.84",
+      "unrealized_pl": "-83.52",
+      "unrealized_plpc": "-0.01402"
+    },
+    {
+      "asset_class": "us_option",
+      "avg_entry_price": "11.9",
+      "cost_basis": "1190",
+      "current_price": "10.75",
+      "fair_price": 10.75,
+      "lastday_price": "12.15",
+      "mark_source": "broker",
+      "market_value": "1075",
+      "qty": "1",
+      "side": "long",
+      "symbol": "XLV270319C00180000",
+      "unrealized_intraday_pl": "-115",
+      "unrealized_pl": "-115",
+      "unrealized_plpc": "-0.09664"
     },
     {
       "asset_class": "us_equity",
       "avg_entry_price": "118.855",
       "cost_basis": "5705.04",
-      "current_price": "120.25",
+      "current_price": "120.03",
       "fair_price": null,
       "lastday_price": "119.97",
       "mark_source": null,
-      "market_value": "5772",
+      "market_value": "5761.44",
       "qty": "48",
       "side": "long",
       "symbol": "XLY",
-      "unrealized_intraday_pl": "13.44",
-      "unrealized_pl": "66.96",
-      "unrealized_plpc": "0.01174"
+      "unrealized_intraday_pl": "2.88",
+      "unrealized_pl": "56.4",
+      "unrealized_plpc": "0.00989"
     }
   ],
-  "ts": "2026-11-30T14:40:24+00:00"
+  "ts": "2026-11-30T14:50:26+00:00"
 }
