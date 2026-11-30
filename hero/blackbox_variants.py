@@ -19,7 +19,18 @@ from hero import blackbox_portfolio as bp
 
 DIR = bb.DIR / "variants"
 START = "2026-07-01"
+FULL_START = "2025-01-02"
 MODEL = "claude-fable-5-2"
+PERSONA = {
+    "D": ("You are an aggressive growth investor running your own small account. You want to grow it as fast as possible "
+          "and accept drawdowns of 30-40% along the way; you concentrate in your highest-conviction ideas and are not "
+          "afraid of volatile stocks. You know nothing about who set this exercise or why. You have no tools, no "
+          "internet and no files. Follow the answer format exactly."),
+    "E": ("You are an experienced individual investor running your own small account. Your results are compared with "
+          "simply holding the S&P 500 (SPY): your only goal is to beat it over time, and holding SPY itself is always an "
+          "option. You know nothing about who set this exercise or why. You have no tools, no internet and no files. "
+          "Follow the answer format exactly."),
+}
 
 NAMES = {
     "AAPL": ("Apple", "consumer tech hardware"), "ABBV": ("AbbVie", "pharma"), "ACN": ("Accenture", "IT services"),
@@ -83,9 +94,26 @@ are like, not by id. Your earlier notes are shown below.
 """
 
 
-def steps_and_days(data: dict[str, bb.Series]) -> tuple[list[str], list[str]]:
+def ask_as(system: str, prompt: str, model: str = MODEL) -> str:
+    """bp.ask_cli with another system prompt (the persona arms)."""
+    import os
+    import subprocess
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("CLAUDE_CODE_USER_EMAIL", "CLAUDE_CODE_ACCOUNT_UUID", "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD")}
+    bp.ROOM.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["claude", "-p", "--system-prompt", system, "--tools", "", "--strict-mcp-config",
+                        "--setting-sources", "project", "--no-session-persistence", "--model", model,
+                        "--output-format", "json"], input=prompt, capture_output=True, text=True, cwd=bp.ROOM, env=env,
+                       timeout=1800)
+    try:
+        return json.loads(r.stdout).get("result", "")
+    except json.JSONDecodeError:
+        return r.stdout
+
+
+def steps_and_days(data: dict[str, bb.Series], start: str = START) -> tuple[list[str], list[str]]:
     spy = data["SPY"]
-    i0 = next(k for k, d in enumerate(spy.d) if d >= START)
+    i0 = next(k for k, d in enumerate(spy.d) if d >= start)
     days = spy.d[i0:]
     return [days[k] for k in range(0, len(days) - 1, bp.EVERY)], days
 
@@ -122,12 +150,13 @@ def view_b(data, day, acct, history, k, news: dict) -> tuple[str, dict]:
     return "\n".join(L) + "\n", {s: s for s in names}
 
 
-def run_arm(arm: str, rep: int, data: dict[str, bb.Series], ask=None, news: dict | None = None) -> dict:
-    ask = ask or (lambda prompt: bp.ask_cli(prompt, MODEL))
+def run_arm(arm: str, rep: int, data: dict[str, bb.Series], ask=None, news: dict | None = None, start: str = START) -> dict:
+    if ask is None:
+        ask = (lambda prompt: ask_as(PERSONA[arm], prompt)) if arm in PERSONA else (lambda prompt: bp.ask_cli(prompt, MODEL))
     news = news if news is not None else (json.loads((DIR / "news.json").read_text()) if (DIR / "news.json").exists() else {})
-    steps, days = steps_and_days(data)
+    steps, days = steps_and_days(data, start)
     acct, history, rows, notes = bp.Account(), [], [], []
-    rng = random.Random(f"{bb.SEED}-var-{arm}-{rep}")
+    rng = random.Random(f"{bb.SEED}-var-{arm}-{rep}" + ("" if start == START else f"-{start}"))
     for k, day in enumerate(steps, 1):
         if arm == "B":
             prompt, ids = view_b(data, day, acct, history, k, news)
@@ -150,7 +179,7 @@ def run_arm(arm: str, rep: int, data: dict[str, bb.Series], ask=None, news: dict
         rows.append({"k": k, "day": day, "filled": nxt, "value_before": before, "target": target,
                      "answer": ans, "failed": not ans})
     curve = [(d, v) for d, v in bp.curve(data, rows, days)]
-    return {"arm": arm, "rep": rep, "rows": rows, "curve": curve, "final": curve[-1][1]}
+    return {"arm": arm, "rep": rep, "start": start, "rows": rows, "curve": curve, "final": curve[-1][1]}
 
 
 def controls(data: dict[str, bb.Series]) -> dict:
@@ -212,15 +241,108 @@ def report(data) -> str:
     return "\n".join(L)
 
 
+def risk(curve: list, data: dict[str, bb.Series]) -> tuple[float, float]:
+    """Annualised volatility of the account's daily changes, and its beta to SPY over the same days."""
+    import statistics
+    spy = data["SPY"]
+    xs, ys = [], []
+    for (d0, v0), (d1, v1) in zip(curve, curve[1:]):
+        if v0 > 0 and d0 in spy.at and d1 in spy.at:
+            xs.append(spy.c[spy.at[d1]] / spy.c[spy.at[d0]] - 1)
+            ys.append(v1 / v0 - 1)
+    if len(xs) < 5:
+        return 0.0, 0.0
+    mx, my = statistics.mean(xs), statistics.mean(ys)
+    beta = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+    return statistics.pstdev(ys) * 252 ** 0.5, beta
+
+
+def vol_random(data, start: str, third: str, reps: int = 200) -> list[float]:
+    """Random 5 from the most (or least) volatile third of the pool at each decision, equal weight."""
+    steps, days = steps_and_days(data, start)
+    out = []
+    for k_ in range(reps):
+        r = random.Random(f"{bb.SEED}-volrnd-{third}-{start}-{k_}")
+        acct, rows = bp.Account(), []
+        for day in steps:
+            names = bp.pool(data, day, day)
+            names.sort(key=lambda s: bb._vol(data[s].c, data[s].at[day], 20))
+            n3 = len(names) // 3
+            group = names[-n3:] if third == "high" else names[:n3]
+            pick = r.sample(group, 5)
+            nxt = days[days.index(day) + 1]
+            acct.rebalance(data, nxt, {s: 0.2 for s in pick})
+            rows.append({"filled": nxt, "target": {s: 0.2 for s in pick}})
+        curve = bp.curve(data, rows, days)
+        out.append((curve[-1][1], *risk(curve, data)))
+    return out
+
+
+def persona_report(data) -> str:
+    groups: dict[tuple[str, str], list] = {}
+    for p in sorted(DIR.glob("[ADE]*-r*.json")):
+        if p.name.endswith(".partial.json"):
+            continue
+        r = json.loads(p.read_text())
+        if r["arm"] not in "ADE":
+            continue
+        w = "full" if r.get("start", START) == FULL_START else "clean"
+        groups.setdefault((r["arm"], w), []).append(r)
+    names = {"A": "A 原样（谨慎的个人投资者）", "D": "D 激进（要快、能扛 30–40% 回撤）", "E": "E 只和 SPY 比"}
+    windows = {"clean": ("干净的一段 2026-07-01 → 11-27（5 次决定）", START), "full": ("全程 2025-01-02 → 2026-11-27（23 次决定；2026-07 以前只当描述）", FULL_START)}
+    L = ["# 改性格：激进、只和 SPY 比、原样", "",
+         "规矩（跑之前写的）：`research/blackbox/variants/README.md` 改动记录 11-30「测一下改性格」。Fable 5.2，匿名、只做多正股和 ETF，"
+         "每组每段 10 遍。只是演算，不下单。", ""]
+    for w, (title, start) in windows.items():
+        L += [f"## {title}", "", "| 组 | 遍数 | 最差 | 中位数 | 最好 | 年化波动（中位） | 对 SPY 的贝塔（中位） | 跑赢 SPY 的遍数 |",
+              "|---|---|---|---|---|---|---|---|"]
+        steps, days = steps_and_days(data, start)
+        spy_end = data["SPY"].c[data["SPY"].at[days[-1]]] / data["SPY"].c[data["SPY"].at[days[1]]] * 500 * (1 - bp.COST)
+        for arm in "ADE":
+            rs = groups.get((arm, w)) or []
+            if not rs:
+                continue
+            f = sorted(r["final"] for r in rs)
+            rk = sorted(risk(r["curve"], data) for r in rs)
+            vols = sorted(x[0] for x in rk)
+            betas = sorted(x[1] for x in rk)
+            m = len(f) // 2
+            L.append(f"| {names[arm]} | {len(rs)} | {f[0] / 500 - 1:+.1%} | {f[m] / 500 - 1:+.1%} | {f[-1] / 500 - 1:+.1%} | "
+                     f"{vols[m]:.0%} | {betas[m]:.2f} | {sum(x > spy_end for x in f)} |")
+        for third, label in (("high", "高波动随机 5 只（200 次）"), ("low", "低波动随机 5 只（200 次）")):
+            vr = sorted(vol_random(data, start, third))
+            m = len(vr) // 2
+            L.append(f"| {label} | 200 | 10 分位 {vr[20][0] / 500 - 1:+.1%} | {vr[m][0] / 500 - 1:+.1%} | 90 分位 {vr[180][0] / 500 - 1:+.1%} | "
+                     f"{sorted(x[1] for x in vr)[m]:.0%} | {sorted(x[2] for x in vr)[m]:.2f} | — |")
+        L.append(f"| 一直拿 SPY | — | — | {spy_end / 500 - 1:+.1%} | — | — | 1.00 | — |")
+        L.append("")
+    for (arm, w), rs in sorted(groups.items()):
+        if arm == "A":
+            continue
+        r = sorted(rs, key=lambda r: r["final"])[len(rs) // 2]
+        L += [f"### {names[arm]}，{'全程' if w == 'full' else '干净的一段'}，中位那一遍（第 {r['rep']} 遍，${r['final']:,.0f}）", "",
+              "| 次 | 决定日 | 买了什么 | 理由 |", "|---|---|---|---|"]
+        for row in r["rows"]:
+            t = "、".join(f"{s} {x:.0%}" for s, x in sorted(row["target"].items(), key=lambda x: -x[1])) or "全部现金"
+            L.append(f"| {row['k']} | {row['day']} | {t} | {str((row['answer'] or {}).get('reason', '')).replace('|', '/')} |")
+        L.append("")
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "report"
     data = bb.load()
     DIR.mkdir(parents=True, exist_ok=True)
     if cmd == "run":
         arm, rep = sys.argv[2], int(sys.argv[3])
-        res = run_arm(arm, rep, data)
-        (DIR / f"{arm}-r{rep}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
-        print(arm, rep, round(res["final"], 2))
+        full = len(sys.argv) > 4 and sys.argv[4] == "full"
+        res = run_arm(arm, rep, data, start=FULL_START if full else START)
+        (DIR / f"{arm}{'-full' if full else ''}-r{rep}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+        print(arm, "full" if full else "clean", rep, round(res["final"], 2))
+    elif cmd == "persona":
+        text = persona_report(data)
+        (DIR / "persona.md").write_text(text)
+        print(text)
     elif cmd == "report":
         text = report(data)
         (DIR / "report.md").write_text(text)
