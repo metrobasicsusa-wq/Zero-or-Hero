@@ -1,6 +1,6 @@
 {
  "source": "alphavantage+alpaca-news",
- "fetched_at": "2026-11-30T09:01:17-05:00",
+ "fetched_at": "2026-11-30T09:10:20-05:00",
  "fetched_on": "2026-11-30",
  "symbols": [
   "AAPL",
@@ -126,12 +126,30 @@
   "XLY",
   "XOM"
  ],
- "series": {},
- "errors": {
-  "us2y": "alpha vantage TREASURY_YIELD: We have detected your API key as *** and our standard API rate limit is 25 requests per day. Please subscribe to any of the premium plans at https://www.alphavantage.co/p",
-  "us10y": "alpha vantage TREASURY_YIELD: We have detected your API key as *** and our standard API rate limit is 25 requests per day. Please subscribe to any of the premium plans at https://www.alphavantage.co/p",
-  "wti": "alpha vantage WTI: We have detected your API key as *** and our standard API rate limit is 25 requests per day. Please subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to "
+ "series": {
+  "us2y": {
+   "unit": "%",
+   "date": "2026-11-25",
+   "latest": 4.61,
+   "chg_1d": -0.02,
+   "chg_20d": -0.09
+  },
+  "us10y": {
+   "unit": "%",
+   "date": "2026-11-25",
+   "latest": 4.85,
+   "chg_1d": -0.06,
+   "chg_20d": -0.14
+  },
+  "wti": {
+   "unit": "$",
+   "date": "2026-11-24",
+   "latest": 82.24,
+   "chg_1d": 0.82,
+   "chg_20d": -21.13
+  }
  },
+ "errors": {},
  "gauges": {
   "putcall": {
    "date": "2026-11-27",
@@ -829,7 +847,7 @@
   }
  },
  "news_window": "since 2026-11-29T09:01-05:00 (Alpaca/Benzinga, 58 articles, word-list score)",
- "attempts": 1,
+ "attempts": 2,
  "news_attempts": 1,
  "gauge_attempts": 1
 }
