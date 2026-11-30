@@ -435,8 +435,9 @@ def _mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-def card_table(rows: list[dict]) -> tuple[list[dict], dict]:
-    """Mean Brier per (question, ETF/stock, subset) for everyone, and the pass verdict per (question, ETF/stock)."""
+def card_table(rows: list[dict], clean_only: bool = False) -> tuple[list[dict], dict]:
+    """Mean Brier per (question, ETF/stock, subset) for everyone, and the pass verdict per (question, ETF/stock).
+    `clean_only`: the historical cards were voided by the peeking check, so only the clean subset decides."""
     mid = halves([r["day"] for r in rows if r["set"] == "hist"])
     subsets = {"历史前一半": lambda r: r["set"] == "hist" and r["day"] < mid,
                "历史后一半": lambda r: r["set"] == "hist" and r["day"] >= mid,
@@ -451,10 +452,11 @@ def card_table(rows: list[dict]) -> tuple[list[dict], dict]:
                     continue
                 m = {k: _mean(r[k] for r in sel) for k in WHO}
                 ratio = m["subject"] / m["base"] if m["base"] else None
-                out.append({"q": q, "etf": etf, "subset": name, "n": len(sel), **m, "ratio": ratio})
-                if name != "全部":
+                flat = m["subject"] / m["flat"] if m["flat"] else None
+                out.append({"q": q, "etf": etf, "subset": name, "n": len(sel), **m, "ratio": ratio, "vs_flat": flat})
+                if name == "干净" or (name != "全部" and not clean_only):
                     ok.append(ratio is not None and ratio <= PASS)
-            verdict[(q, etf)] = bool(ok) and len(ok) == 3 and all(ok)
+            verdict[(q, etf)] = bool(ok) and len(ok) == (1 if clean_only else 3) and all(ok)
     return out, verdict
 
 
@@ -469,7 +471,7 @@ def leak(cards: list[dict], answers: dict[str, dict]) -> dict:
             "void": (_mean(yr) or 0.0) > 0.25 or (_mean(tk) or 0.0) > 0.10}
 
 
-def pick_results(blocks: list[dict], answers: dict[str, dict], reps: int = 1000) -> dict:
+def pick_results(blocks: list[dict], answers: dict[str, dict], reps: int = 1000, clean_only: bool | None = None) -> dict:
     """Excess of the subject's and the momentum rule's 5 picks over the pool average, per day and horizon; and the
     random-5 distribution of the mean excess for each subset."""
     rng = random.Random(f"{SEED}-random")
@@ -522,10 +524,15 @@ def pick_results(blocks: list[dict], answers: dict[str, dict], reps: int = 1000)
                           "hit": _mean(p["subject"] > 0 for p in sel), "etf_share": _mean(p["etf_share"] for p in sel),
                           "pass": passed})
             if name != "全部" and not (h == 63 and name == "干净"):
-                ok.append(passed)
-        verdict[h] = bool(ok) and all(ok)
+                ok.append((name, passed))
+        verdict[h] = ok
     hist_year = [p["year_ok"] for p in per if p["set"] == "hist" and p["h"] == 5]
-    return {"per": per, "table": table, "verdict": verdict, "year": _mean(hist_year) or 0.0}
+    year = _mean(hist_year) or 0.0
+    void = year > 0.25 if clean_only is None else clean_only
+    for h in (5, 63):
+        use = [v for name, v in verdict[h] if name == "干净" or not void]
+        verdict[h] = None if not use else all(use)                      # None: nothing left to judge on
+    return {"per": per, "table": table, "verdict": verdict, "year": year, "void": void}
 
 
 def _f(x, pct=False, nd=3):
@@ -538,8 +545,8 @@ def report(bank: dict, card_answers: dict[str, dict], pick_answers: dict[str, di
     from hero import robust
     cards = bank["cards"]
     rows = card_scores(cards, card_answers)
-    table, verdict = card_table(rows)
     lk = leak(cards, card_answers)
+    table, verdict = card_table(rows, clean_only=lk["void"])
     pk = pick_results(bank["picks"], pick_answers)
     L = [f"# 黑盒测试结果 {today}", "",
          "事先写死的题目、样本和及格线在 `research/blackbox/README.md`（看结果之前提交）。只记录和研究，不下单、不改规则。", ""]
@@ -548,14 +555,15 @@ def report(bank: dict, card_answers: dict[str, dict], pick_answers: dict[str, di
         for etf in (True, False):
             L.append(f"- {QNAME[q]}（{'ETF' if etf else '个股'}）：{'**过线**' if verdict[(q, etf)] else '没过线'}")
     for h in (5, 63):
-        L.append(f"- 挑股拿 {h} 天：{'**过线**' if pk['verdict'][h] else '没过线'}")
+        v = pk["verdict"][h]
+        L.append(f"- 挑股拿 {h} 天：{'**过线**' if v else '没过线' if v is False else '不判（历史作废后只剩互相重叠的干净日子，事先定了只报不判）'}")
     L += ["", f"防偷看：历史卡 {lk['n']} 张里年份猜中 {lk['year']:.0%}（差一年以内 {lk['year_pm1']:.0%}）、代码猜中 {lk['ticker']:.0%}；"
           f"挑股历史日子年份猜中 {pk['year']:.0%}。" + ("**超过事先的线，历史卡作废，只看干净样本。**" if lk["void"] or pk["year"] > 0.25 else "没超过事先的线（年份 25%、代码 10%）。"), ""]
-    L += ["## 打分卡（平均 Brier，越低越准；「比值」= 作答者 ÷ 底数，≤0.95 才算过）", "",
-          "| 问题 | 类别 | 样本 | 张数 | 作答者 | 底数 | 200 日线 | 动量 | 一律 | 比值 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    L += ["## 打分卡（平均 Brier，越低越准；「比底数」= 作答者 ÷ 底数，≤0.95 才算过；「比一律」= 作答者 ÷ 一律 50% / 各 1/3）", "",
+          "| 问题 | 类别 | 样本 | 张数 | 作答者 | 底数 | 200 日线 | 动量 | 一律 | 比底数 | 比一律 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in table:
         L.append(f"| {QNAME[r['q']]} | {'ETF' if r['etf'] else '个股'} | {r['subset']} | {r['n']} | {_f(r['subject'])} | {_f(r['base'])} | "
-                 f"{_f(r['m200'])} | {_f(r['mom'])} | {_f(r['flat'])} | {_f(r['ratio'], nd=2)} |")
+                 f"{_f(r['m200'])} | {_f(r['mom'])} | {_f(r['flat'])} | {_f(r['ratio'], nd=2)} | {_f(r['vs_flat'], nd=2)} |")
     L += ["", "## 挑股（超额 = 挑中 5 只的平均涨跌 − 池子平均）", "",
           "| 拿几天 | 样本 | 日子 | 作答者超额 | 动量超额 | 随机 90 分位 | 作答者在随机里的分位 | 超额为正的日子 | 挑中 ETF 的比例 | 这一组过没过 |",
           "|---|---|---|---|---|---|---|---|---|---|"]
