@@ -1,0 +1,33 @@
+{
+ "question": "改性格（激进、只和 SPY 比）是本事还是多扛了风险？每周决定一次，干净的一段。",
+ "start": "2026-07-01",
+ "end": "2026-11-27",
+ "every": 5,
+ "cash": 500.0,
+ "model": "claude-fable-5-2",
+ "reps": 5,
+ "parallel": 5,
+ "arms": {
+  "A": {
+   "label": "原样",
+   "persona": "default",
+   "view": "anon",
+   "memory": false,
+   "extra": ""
+  },
+  "D": {
+   "label": "激进",
+   "persona": "aggressive",
+   "view": "anon",
+   "memory": false,
+   "extra": ""
+  },
+  "E": {
+   "label": "只和 SPY 比",
+   "persona": "beat_spy",
+   "view": "anon",
+   "memory": false,
+   "extra": ""
+  }
+ }
+}
