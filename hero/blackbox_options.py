@@ -369,7 +369,8 @@ def report(data, models: list[str]) -> str:
 
 def spread(data, model: str) -> str:
     """The repeat runs side by side: each run's three periods, then the spread, next to the controls."""
-    rep = sorted((DIR / "repeats").glob(f"{model}-r*.json"), key=lambda p: int(p.stem.rsplit("-r", 1)[1]))
+    rep = sorted((p for p in (DIR / "repeats").glob(f"{model}-r*.json") if not p.name.endswith(".partial.json")),
+                 key=lambda p: int(p.stem.rsplit("-r", 1)[1]))
     runs = {p.stem: json.loads(p.read_text()) for p in rep}
     periods = [("全程", None), ("知识截止以前", "end"), ("干净的 5 个月", bp.CLEAN_FROM)]
 
