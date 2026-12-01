@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-01",
+ "sniper": {
+  "symbol": "COHR",
+  "direction": "call",
+  "catalyst": "英伟达盘前宣布 5000 亿美元的美国 AI 基建 / 制造扩张，Coherent 和 Amkor 被点名参与（Benzinga 标题，research/premarket/2026-12-01.md；CNBC 盘前异动 https://www.cnbc.com/2026/12/01/stocks-moving-the-most-today-live-updates.html）。龙头的计划点名到光模块这一家，盘前只 +3.7%（约它近 20 天单日波动 9.1% 的 0.4 倍），还没被跳空吃掉；盘前价 $251.62 高过 20 日收盘高点 $242.64。",
+  "catalyst_type": "peer plan hits a group",
+  "confidence": 0.3,
+  "wrong_if": "10:00 前回到开盘价下方，或英伟达开盘后跌回自己的开盘价下方（龙头的消息不守）。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "COHR",
+   "direction": "call",
+   "confidence": 0.3,
+   "why": "英伟达 5000 亿美国 AI 基建点名 Coherent 参与；突破 20 日收盘高点；跳空约平时波动 0.4 倍（没到 3 倍，不拿过夜）",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 前回到开盘价下方，或英伟达跌回自己的开盘价下方"
+  },
+  {
+   "rank": 2,
+   "symbol": "NVDA",
+   "direction": "call",
+   "confidence": 0.25,
+   "why": "自己的消息：美国制造扩张 5000 亿、和 SpaceX 的太空计算平台、新的开源模型；Semafor 说特朗普入股的话要当真（CNBC、Investing.com 盘前异动）。盘前 +3.9%，约平时波动 0.5 倍；没突破 20 日高（$206.69）；周四参议院听证还在前面",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 前回到开盘价下方"
+  },
+  {
+   "rank": 3,
+   "symbol": "HOOD",
+   "direction": "call",
+   "confidence": 0.2,
+   "why": "华尔街日报（引消息人士）说 1 月起推出股票和 ETF 周末交易；加密股同时涨。盘前约 +7%，约平时波动 1.5 倍，可能已吃掉一大半；没突破 20 日高（$87.41）",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 前回到开盘价下方，或 COIN 转跌"
+  },
+  {
+   "rank": 4,
+   "symbol": "BE",
+   "direction": "call",
+   "confidence": 0.15,
+   "why": "SpaceX 用它的固体氧化物燃料电池给德州 AI 超算供电；但这是连续第 2 天追（减分），盘前 +5.9%–6.5%；没突破 20 日高（$214.01）",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 前回到开盘价下方"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "MSTR",
+   "direction": "call",
+   "gap": "+7.6%",
+   "reason": "其他",
+   "why_not": "加密整体反弹带的，没有它自己的消息；多账本已经拿着它的看涨"
+  },
+  {
+   "symbol": "IREN",
+   "direction": "call",
+   "gap": "+4.2%",
+   "reason": "消息太弱",
+   "why_not": "没有新闻，跟着加密和 AI 链；多账本已拿着它的看涨"
+  },
+  {
+   "symbol": "MRVL",
+   "direction": "call",
+   "gap": "+4.0%",
+   "reason": "财报临近",
+   "why_not": "今晚盘后发财报"
+  },
+  {
+   "symbol": "TSM",
+   "direction": "call",
+   "gap": "+2.3%",
+   "reason": "其他",
+   "why_not": "同样被点名加入英伟达的计划，但大型股、弹性小于 Coherent"
+  },
+  {
+   "symbol": "SMCI",
+   "direction": "call",
+   "gap": "+3.3%",
+   "reason": "消息太弱",
+   "why_not": "产品线扩充的新闻稿"
+  },
+  {
+   "symbol": "NBIS",
+   "direction": "call",
+   "gap": "+3.4%",
+   "reason": "消息太弱",
+   "why_not": "合作伙伴网络扩大的新闻稿"
+  },
+  {
+   "symbol": "CAT",
+   "direction": "call",
+   "gap": "+2.2%",
+   "reason": "消息太弱",
+   "why_not": "采用英伟达的 AI 模型，对卡特彼勒分量小"
+  },
+  {
+   "symbol": "INTC",
+   "direction": "call",
+   "gap": "+2.0%",
+   "reason": "消息太弱",
+   "why_not": "HPE 的新系统用它的处理器"
+  },
+  {
+   "symbol": "AMKR",
+   "direction": "call",
+   "gap": "没查到",
+   "reason": "其他",
+   "why_not": "和 Coherent 一起被点名，但盘前价没查到，来不及核对期权"
+  },
+  {
+   "symbol": "WULF",
+   "direction": "call",
+   "gap": "+3.9%",
+   "reason": "消息太弱",
+   "why_not": "没有新闻，跟着加密"
+  },
+  {
+   "symbol": "JEM",
+   "direction": "call",
+   "gap": "+113.8%",
+   "reason": "其他",
+   "why_not": "小市值、波动暂停，没有一周内期权"
+  },
+  {
+   "symbol": "META",
+   "direction": "call",
+   "gap": "+0.4%",
+   "reason": "claude-b 已选",
+   "why_not": "claude-b 今天选它（丰业银行上调评级）"
+  },
+  {
+   "symbol": "RBRK",
+   "direction": "put",
+   "gap": "约 −17% 到 −20%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报，下一季指引低于预期"
+  },
+  {
+   "symbol": "CPRT",
+   "direction": "put",
+   "gap": "约 −4.5%",
+   "reason": "财报反应日",
+   "why_not": "今早盘前财报"
+  }
+ ],
+ "claude_b_pick": "META call（丰业银行上调到跑赢行业，信心 0.2）",
+ "notes": [
+  "08:35 没写预选（当时看到的几只消息都已在跳空里）；09:01 的扫描多出英伟达 5000 亿美国 AI 基建点名 Coherent、Amkor，换成二线受益股。",
+  "今天的财报反应日（不选）：RBRK、NNE（昨晚盘后），CPRT、VSTS（今早盘前）；今晚盘后 MRVL、CRDO 发财报，也不碰。",
+  "10:00 ISM 制造业，大盘高开约 0.5%（SPY）/ 0.9%（QQQ）。没有一只满足「突破 20 日高 + 跳空 ≥3 倍平时波动」，不写 overnight / expiry，按最近到期买。"
+ ],
+ "generated_at": "2026-12-01T09:04-05:00"
+}
