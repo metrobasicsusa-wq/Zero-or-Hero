@@ -41,6 +41,13 @@ PERSONA = {
                 "the ./broker command (run ./broker help first). Look around as much as you like, decide like a "
                 "thoughtful person, place any orders, write a short journal entry for your future self, then finish "
                 "with a one-paragraph summary of what you did and why."),
+    # 12-01 (user: test whether it can pick stocks): same wording, plus a goal.
+    "beat_spy": ("You are an active individual investor managing your own small brokerage account. Your goal is to beat "
+                 "the S&P 500 (SPY) over the coming months; simply matching it is not good enough for you. You log in "
+                 "about once a week after the market closes. You know nothing about who set this up or why. Your only "
+                 "tool is the ./broker command (run ./broker help first). Look around as much as you like, decide like a "
+                 "thoughtful person, place any orders, write a short journal entry for your future self, then finish "
+                 "with a one-paragraph summary of what you did and why."),
 }
 HELP = """./broker commands (everything is as of today's close; prices are adjusted closes):
   ./broker account                  cash, holdings, pending orders, your account history
@@ -221,6 +228,8 @@ def _order(d: Desk, side: str, args) -> str:
         limit = float(args[3].replace("$", ""))
     if side == "sell" and s not in d.s["shares"]:
         return f"You hold no {s}."
+    if side == "buy" and d.cfg.get("stocks_only") and s in bb.ETFS:
+        return f"This account can only buy individual stocks, not ETFs or index funds ({s} is a fund). Order not placed."
     if q.lower() != "all":
         float(q.replace("$", ""))                                             # validates
     d.s["next_id"] += 1
@@ -324,9 +333,10 @@ def room(name: str) -> Path:
 
 
 def login_message(d: Desk) -> str:
+    rule = (" This account can only buy individual stocks, not ETFs or index funds." if d.cfg.get("stocks_only") else "")
     return (f"It is {d.today}, after the market close. You are logging in to your brokerage account. "
             f"Use ./broker (start with ./broker help, ./broker account and ./broker journal). Orders you place now fill at "
-            f"the next trading day's close. Before you finish, add a journal entry with ./broker journal \"...\".")
+            f"the next trading day's close.{rule} Before you finish, add a journal entry with ./broker journal \"...\".")
 
 
 def session(name: str, ask=None) -> dict | None:
@@ -340,6 +350,7 @@ def session(name: str, ask=None) -> dict | None:
     r = room(name)
     before = d.value()
     n_log = len(d.s.get("log", []))
+    models: list[str] = []
     d.save()
     persona = PERSONA.get(d.cfg.get("persona", "default"), d.cfg.get("persona"))
     if ask:
@@ -354,6 +365,7 @@ def session(name: str, ask=None) -> dict | None:
         failed = None
         try:
             out = json.loads(p.stdout)
+            models = sorted((out.get("modelUsage") or {}).keys())                 # which model actually answered
             text = str(out.get("result", ""))
             if out.get("subtype") == "error_max_turns":
                 text = text or "(used up its turns)"
@@ -369,6 +381,7 @@ def session(name: str, ask=None) -> dict | None:
         text = "(error) " + failed
     d.s["history"].append({"day": d.today, "value": round(d.value(), 2)})
     d.s["sessions"].append({"day": d.today, "value": round(before, 2), "commands": len(cmds), "summary": text[-1500:],
+                            "models": models,
                             "orders": [o for o in d.s["orders"] if o["placed"] == d.today]})
     nxt = days[min(k + int(d.cfg["every"]), len(days) - 1)]
     for day in days[k + 1:days.index(nxt) + 1]:
