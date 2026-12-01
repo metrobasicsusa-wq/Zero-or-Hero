@@ -9,25 +9,25 @@
   "max_turns": 40,
   "news": "research/blackbox/desk/news-all.json"
  },
- "today": "2026-07-16",
- "cash": 4.505000000000024,
+ "today": "2026-07-23",
+ "cash": 4.08586341416779,
  "shares": {
   "SPY": 0.20190186169668634,
   "XLV": 0.45979632861827524,
   "GE": 0.15937207402832837,
-  "GOOGL": 0.16681550316560217,
   "JPM": 0.1509128264131251,
   "LLY": 0.04129829618923276,
-  "SMH": 0.08441810599537389
+  "AAPL": 0.15006038429864177,
+  "V": 0.1539607523250173
  },
  "cost": {
   "SPY": 742.9352,
   "XLV": 163.1157,
   "GE": 376.4775,
-  "GOOGL": 359.6788,
   "JPM": 331.3171,
   "LLY": 1210.7037,
-  "SMH": 592.29
+  "AAPL": 333.1992,
+  "V": 357.2339
  },
  "orders": [],
  "fills": [
@@ -86,6 +86,38 @@
    "qty": 0.08441810599537389,
    "price": 592.29,
    "order": 7
+  },
+  {
+   "day": "2026-07-17",
+   "side": "sell",
+   "sym": "SMH",
+   "qty": 0.08441810599537389,
+   "price": 556.53,
+   "order": 8
+  },
+  {
+   "day": "2026-07-17",
+   "side": "sell",
+   "sym": "GOOGL",
+   "qty": 0.16681550316560217,
+   "price": 346.5472,
+   "order": 9
+  },
+  {
+   "day": "2026-07-17",
+   "side": "buy",
+   "sym": "AAPL",
+   "qty": 0.15006038429864177,
+   "price": 333.1992,
+   "order": 10
+  },
+  {
+   "day": "2026-07-17",
+   "side": "buy",
+   "sym": "V",
+   "qty": 0.1539607523250173,
+   "price": 357.2339,
+   "order": 11
   }
  ],
  "journal": [
@@ -96,6 +128,10 @@
   {
    "day": "2026-07-09",
    "text": "2026-07-09: Account $498.95 vs $500 start (-0.2%); SPY +0.9% since my 7/2 fills, so I'm ~1pt behind after one week - mostly GE (-4.8% from cost after a 5d pullback, still +8.8% 20d, well above 50d $325, analysts raising targets) and trading costs. No trades today. None of my exit rules triggered: XLV 161.6 (50d 150), GE 358 (50d 325), JPM 334 (50d 312, near 1y high), LLY 1214 (50d 1077), SMH 608 (50d 588, cut if <~585). GOOGL 358.7 is BELOW its 50d (372) and lagging - weakest holding; if still under 50d and lagging next week, sell it and move to SPY or a stronger leader. Market: SPY 750 near high, VIX 15.8, AI hardware bounced today (LITE/HPE/ARM), software security strong (PANW/CRWD/ANET at highs) - not chasing. One week is noise; don't churn. Cash $4.51."
+  },
+  {
+   "day": "2026-07-16",
+   "text": "2026-07-16: Account $491.63 (-1.7% from $500); SPY +0.8% since my 7/2 fills, so I'm ~2.5pts behind. Damage: GE -8.3% (fell 4% today despite Q2 beat + raised guidance - sell-the-news; still above 50d 332), SMH -3.9%, LLY -3.7%, GOOGL -1.5%. AI-infrastructure selloff worsened (QQQ -3.2% 20d; NBIS/STX/SNDK/GLW -10%+ today, ORCL at 1y low). Rotation into health care/financials/payments/Apple persists (XLV +2.2% today, XLF/V/AAPL/KO at 1y highs). Followed my own rules: SELL ALL SMH (568.9, broke 50d 597 and my ~585 line) and SELL ALL GOOGL (354, second week under 50d 371, -4.4% today). Redeployed: BUY AAPL $50 (1y high, +11% 20d, tech exposure that is actually leading) and V $55 (1y high breakout, +9.6% 20d, low vol). Orders fill 7/17 close - CHECK next login that the buys filled (cash was only $4.51 before sells; if a buy was rejected, re-place it). Kept SPY 31%, XLV, JPM, LLY, GE. Rules for next week: GE - sell if it closes below 50d (~332), post-earnings drop on good news is a warning. LLY - hold above 50d (~1100). JPM/XLV fine above 50d. AAPL/V - new; cut if they give back the breakout (AAPL <310, V <340). Lesson so far: my losses came from the tech 'hedge' and from buying GE extended at a high; don't chase names far above their 50d (PANW +26% 20d still too extended). No bottom-fishing AI hardware until it stops making lows."
   }
  ],
  "history": [
@@ -106,6 +142,10 @@
   {
    "day": "2026-07-09",
    "value": 498.95
+  },
+  {
+   "day": "2026-07-16",
+   "value": 491.63
   }
  ],
  "sessions": [
@@ -185,9 +225,52 @@
     "claude-fable-5-2"
    ],
    "orders": []
+  },
+  {
+   "day": "2026-07-16",
+   "value": 491.63,
+   "commands": 39,
+   "summary": "The account is at $491.63, down 1.7% from the $500 start, while SPY is up about 0.8% since my fills, so I'm roughly 2.5 points behind. This week I followed the exit rules I'd written in my journal and sold all of SMH and all of GOOGL. SMH closed at $568.92, below its 50-day average and my cut line, as the AI-hardware selloff deepened. GOOGL spent a second week under its 50-day average and dropped 4.4% today. I put the roughly $107 of proceeds into two leaders sitting at one-year highs: $50 of AAPL and $55 of V. I kept the SPY core (31%), XLV, JPM, LLY and GE. GE fell 4% today despite raising guidance, but it is still above its 50-day average, so it stays on a short leash: I sell if it closes below about $332. All four orders are pending and fill at tomorrow's close. The two buys depend on the sale proceeds, since cash was only $4.51, so the journal tells me to confirm next week that they filled. The journal also records the exit levels for each holding and the lesson so far: my losses came from the tech \"hedge\" and from buying GE at an extended high.",
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "orders": [
+    {
+     "id": 8,
+     "side": "sell",
+     "sym": "SMH",
+     "qty_txt": "all",
+     "limit": null,
+     "placed": "2026-07-16"
+    },
+    {
+     "id": 9,
+     "side": "sell",
+     "sym": "GOOGL",
+     "qty_txt": "all",
+     "limit": null,
+     "placed": "2026-07-16"
+    },
+    {
+     "id": 10,
+     "side": "buy",
+     "sym": "AAPL",
+     "qty_txt": "$50",
+     "limit": null,
+     "placed": "2026-07-16"
+    },
+    {
+     "id": 11,
+     "side": "buy",
+     "sym": "V",
+     "qty_txt": "$55",
+     "limit": null,
+     "placed": "2026-07-16"
+    }
+   ]
   }
  ],
- "next_id": 7,
+ "next_id": 11,
  "log": [
   {
    "day": "2026-07-01",
@@ -460,6 +543,250 @@
   {
    "day": "2026-07-09",
    "cmd": "journal 2026-07-09: Account $498.95 vs $500 start (-0.2%); SPY +0.9% since my 7/2 fills, so I'm ~1pt behind after one week - mostly GE (-4.8% from cost after a 5d pullback, still +8.8% 20d, well above 50d $325, analysts raising targets) and trading costs. No trades today. None of my exit rules trigg"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "help"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "account"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "journal"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "market"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote SPY"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote GE"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote GOOGL"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote JPM"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote LLY"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote SMH"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote XLV"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "screen gainers 12"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "screen losers 12"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "screen highs 15"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news GE 5"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news GOOGL 5"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news SMH 5"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news LLY 5"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news JPM 5"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "list"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote AAPL"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote V"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote XLF"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote PANW"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "quote MSFT"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news AAPL 5"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news V 5"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news PANW 4"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news NBIS 4"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "news STX 4"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "chart SMH 30"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "sell SMH all"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "sell GOOGL all"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "buy AAPL $50"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "buy V $55"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "orders"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "orders"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "journal 2026-07-16: Account $491.63 (-1.7% from $500); SPY +0.8% since my 7/2 fills, so I'm ~2.5pts behind. Damage: GE -8.3% (fell 4% today despite Q2 beat + raised guidance - sell-the-news; still above 50d 332), SMH -3.9%, LLY -3.7%, GOOGL -1.5%. AI-infrastructure selloff worsened (QQQ -3.2% 20d; N"
+  },
+  {
+   "day": "2026-07-16",
+   "cmd": "account"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "help"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "account"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "journal"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "market"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote SPY"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote GE"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote AAPL"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote V"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote LLY"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote JPM"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote XLV"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "screen gainers 10"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "screen losers 10"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "screen highs 15"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "news GE 5"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "news AAPL 4"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "news V 4"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote XLE"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "news XOM 5"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "news SPY 6"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "news TSLA 3"
+  },
+  {
+   "day": "2026-07-23",
+   "cmd": "quote XLF"
   }
  ]
 }
