@@ -351,15 +351,22 @@ def session(name: str, ask=None) -> dict | None:
                             "--strict-mcp-config", "--setting-sources", "project", "--no-session-persistence",
                             "--model", d.cfg["model"], "--max-turns", str(d.cfg.get("max_turns", 40)), "--output-format", "json"],
                            input=login_message(d), capture_output=True, text=True, cwd=r, env=env, timeout=3600)
+        failed = None
         try:
             out = json.loads(p.stdout)
             text = str(out.get("result", ""))
-            if out.get("is_error") and not text:
-                text = "(error) " + p.stdout[-200:]
+            if out.get("subtype") == "error_max_turns":
+                text = text or "(used up its turns)"
+            elif out.get("is_error"):
+                failed = text or p.stdout[-300:]
         except json.JSONDecodeError:
-            text = "(error) " + (p.stdout or p.stderr)[-300:]
+            failed = (p.stdout or p.stderr)[-300:]
     d = Desk(path)                                                            # the broker wrote to the state meanwhile
     cmds = d.s.get("log", [])[n_log:]
+    if not ask and failed:
+        if not cmds:                     # nothing happened (quota, network): leave the clock where it is and stop
+            raise SessionFailed(failed)
+        text = "(error) " + failed
     d.s["history"].append({"day": d.today, "value": round(d.value(), 2)})
     d.s["sessions"].append({"day": d.today, "value": round(before, 2), "commands": len(cmds), "summary": text[-1500:],
                             "orders": [o for o in d.s["orders"] if o["placed"] == d.today]})
@@ -372,10 +379,18 @@ def session(name: str, ask=None) -> dict | None:
     return d.s["sessions"][-1]
 
 
+class SessionFailed(RuntimeError):
+    """The chat never got going (quota, network); the account is left as it was so the same check-in runs again."""
+
+
 def run(name: str, n: int | None = None, ask=None) -> list[dict]:
     out = []
     while n is None or len(out) < n:
-        s = session(name, ask)
+        try:
+            s = session(name, ask)
+        except SessionFailed as e:
+            print("stopped:", str(e)[:200], flush=True)
+            break
         if s is None:
             break
         out.append(s)
