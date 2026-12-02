@@ -1,6 +1,6 @@
 {
  "account": "main",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "levels": {
   "options_trading_level": 3,
   "options_approved_level": 3,
@@ -1269,11 +1269,67 @@
    "description": "ORF fee for proceed of 2 contracts on 2026-11-30 by <account>",
    "status": "executed",
    "key": "fb29141e66cf9418"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-01",
+   "net_amount": "-0.01",
+   "description": "CAT fee for proceed of 14 trades on 2026-12-01 by <account>",
+   "status": "executed",
+   "key": "2e4d1871e0f0f015"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-01",
+   "net_amount": "-0.01",
+   "description": "OPT TAF fee for proceed of 1 contracts (1 trades) on 2026-12-01 by <account>",
+   "status": "executed",
+   "key": "6cd5a6bdd00fcdce"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-01",
+   "net_amount": "-0.03",
+   "description": "OCC Clearing Fee",
+   "status": "executed",
+   "key": "72e54f874ccfcdb4"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-01",
+   "net_amount": "-0.08",
+   "description": "OCC Clearing Fee",
+   "status": "executed",
+   "key": "96dd321e8e85176f"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-01",
+   "net_amount": "-0.02",
+   "description": "OPT REG fee for proceed of $830 on 2026-12-01 by <account>",
+   "status": "executed",
+   "key": "dcf1698a37754017"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-01",
+   "net_amount": "-0.03",
+   "description": "OCC Clearing Fee",
+   "status": "executed",
+   "key": "e3c3325b4f45550c"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-01",
+   "net_amount": "-0.08",
+   "description": "ORF fee for proceed of 5 contracts on 2026-12-01 by <account>",
+   "status": "executed",
+   "key": "eecbdeb206a87ac3"
   }
  ],
  "activity_counts": {
-  "FEE": 15,
-  "FILL": 44
+  "FEE": 16,
+  "FILL": 49
  },
  "history": [
   {
@@ -2805,11 +2861,58 @@
    "equity": 94889.79,
    "pl": -487.5,
    "pl_pct": -0.0051
+  },
+  {
+   "day": "2026-12-01",
+   "equity": 95034.98,
+   "pl": 145.19,
+   "pl_pct": 0.0015
   }
  ],
  "quotes": {
-  "rows": [],
-  "note": "收盘后不查报价新旧"
+  "at": "2026-12-02 12:00 ET",
+  "rows": [
+   {
+    "symbol": "XLF270331C00055000",
+    "snap_bid": 3.81,
+    "snap_ask": 4.17,
+    "snap_quote_age": 0.0,
+    "snap_trade_age": 1450.4,
+    "bid": 3.81,
+    "ask": 4.17,
+    "quote_age": 0.0,
+    "trade": 3.78,
+    "trade_age": 1450.4,
+    "same_quote": true
+   },
+   {
+    "symbol": "XLV270319C00175000",
+    "snap_bid": 12.93,
+    "snap_ask": 15.01,
+    "snap_quote_age": 0.1,
+    "snap_trade_age": 23.9,
+    "bid": 12.93,
+    "ask": 15.01,
+    "quote_age": 0.1,
+    "trade": 14.53,
+    "trade_age": 23.9,
+    "same_quote": true
+   },
+   {
+    "symbol": "XLY270319C00114000",
+    "snap_bid": 10.89,
+    "snap_ask": 12.29,
+    "snap_quote_age": 0.1,
+    "snap_trade_age": 17050.9,
+    "bid": 10.89,
+    "ask": 12.29,
+    "quote_age": 0.1,
+    "trade": 7.2,
+    "trade_age": 17050.9,
+    "same_quote": true
+   }
+  ],
+  "opra": "refused (403)"
  },
  "errors": {}
 }
