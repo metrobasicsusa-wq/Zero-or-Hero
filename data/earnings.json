@@ -1,7 +1,7 @@
 {
  "source": "alphavantage EARNINGS_CALENDAR horizon=3month",
- "fetched_at": "2026-12-01T09:00:53-05:00",
- "fetched_on": "2026-12-01",
+ "fetched_at": "2026-12-02T09:00:30-05:00",
+ "fetched_on": "2026-12-02",
  "horizon_days": 90,
  "symbols": [
   "AAPL",
@@ -128,26 +128,6 @@
   "XOM"
  ],
  "reports": {
-  "CRDO": [
-   {
-    "date": "2026-12-01",
-    "time": "post-market",
-    "estimate": "1.03",
-    "fiscal_end": "2026-10-31",
-    "checked": "nasdaq",
-    "confirmed": true
-   }
-  ],
-  "MRVL": [
-   {
-    "date": "2026-12-01",
-    "time": "post-market",
-    "estimate": "0.79",
-    "fiscal_end": "2026-10-31",
-    "checked": "nasdaq",
-    "confirmed": true
-   }
-  ],
   "CRM": [
    {
     "date": "2026-12-02",
@@ -238,14 +218,6 @@
     "confirmed": true
    }
   ],
-  "JPM": [
-   {
-    "date": "2027-01-12",
-    "time": "unknown",
-    "estimate": "5.94",
-    "fiscal_end": "2026-12-31"
-   }
-  ],
   "UNH": [
    {
     "date": "2027-01-12",
@@ -259,6 +231,14 @@
     "date": "2027-01-13",
     "time": "unknown",
     "estimate": "1.88",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "JPM": [
+   {
+    "date": "2027-01-14",
+    "time": "pre-market",
+    "estimate": "5.94",
     "fiscal_end": "2026-12-31"
    }
   ],
@@ -352,14 +332,14 @@
   ]
  },
  "cross_check": {
-  "nasdaq_days": 16,
+  "nasdaq_days": 15,
   "moved": [],
   "time_filled": [],
   "disputed": [],
   "yahoo": {
-   "asked": 11,
-   "answered": 11,
-   "confirmed": 11,
+   "asked": 9,
+   "answered": 9,
+   "confirmed": 9,
    "conflicts": []
   }
  }
