@@ -1,0 +1,126 @@
+{
+ "date": "2026-12-02",
+ "sniper": {
+  "symbol": "NVDA",
+  "direction": "put",
+  "catalyst": "黄仁勋（众议院闭门问询后）承认有芯片被转运到中国，议员当面批评；周四还有参议院银行委员会公开听证（Newsquawk 开盘要闻、Blockonomi 盘前异动）。盘前约 −1% 到 −2.7%，只有它近 20 天单日波动（8.5%）的零点几倍，没跌破 20 日低点；是它自己的监管消息，不是财报（财报 11-17）。",
+  "catalyst_type": "legal-regulatory",
+  "confidence": 0.3,
+  "wrong_if": "10:00 时英伟达回到自己开盘价上方，或芯片 ETF（SMH）回到它的开盘价上方（整条链被买回）。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "NVDA",
+   "direction": "put",
+   "confidence": 0.3,
+   "why": "黄仁勋承认芯片被转运到中国、议员批评，周四参议院公开听证；盘前约 −1% 到 −2.7%，跳空约平时波动的 0.1–0.3 倍，没破 20 日低点",
+   "catalyst_type": "legal-regulatory",
+   "wrong_if": "10:00 回到开盘价上方，或 SMH 回到开盘价上方"
+  },
+  {
+   "rank": 2,
+   "symbol": "RKT",
+   "direction": "call",
+   "confidence": 0.2,
+   "why": "Rocket Companies 将加入标普 500（Benzinga 标题）；盘前 +6.5%，中盘股跳空超过 6% 常已吃掉，没核对 20 日高点",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 前回到开盘价下方"
+  },
+  {
+   "rank": 3,
+   "symbol": "BRK.B",
+   "direction": "put",
+   "confidence": 0.15,
+   "why": "两个来源（Newsquawk、Blockonomi）说巴菲特 96 岁去世；盘前约 −1%。接班早已安排好、市场早有预期，分量不确定",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 在开盘价上方，或消息被更正"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "SNDK",
+   "direction": "put",
+   "gap": "−4.9%",
+   "reason": "其他",
+   "why_not": "新闻是加入标普 100（利好），跌的是芯片整体，不是它自己的消息"
+  },
+  {
+   "symbol": "COHR",
+   "direction": "put",
+   "gap": "−3.9%",
+   "reason": "其他",
+   "why_not": "昨天的狙击（连续第 2 天追减分），今天没有自己的消息，跟着 Marvell / Credo 的财报跌"
+  },
+  {
+   "symbol": "AMD",
+   "direction": "put",
+   "gap": "−2.2%",
+   "reason": "消息太弱",
+   "why_not": "和 HPE 扩大合作的新闻稿是利好，跌的是芯片整体"
+  },
+  {
+   "symbol": "BE",
+   "direction": "put",
+   "gap": "−2.8%",
+   "reason": "分析师评级",
+   "why_not": "只有 Jefferies 调目标价"
+  },
+  {
+   "symbol": "AMGN",
+   "direction": "call",
+   "gap": "+1.5%",
+   "reason": "claude-b 已选",
+   "why_not": "claude-b 今天选它（富国银行上调评级）"
+  },
+  {
+   "symbol": "MRVL",
+   "direction": "put",
+   "gap": "−6.2% 到 −8%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报"
+  },
+  {
+   "symbol": "CRDO",
+   "direction": "put",
+   "gap": "−9.3% 到 −12%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报"
+  },
+  {
+   "symbol": "MDB",
+   "direction": "put",
+   "gap": "约 −12%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报"
+  },
+  {
+   "symbol": "OKTA",
+   "direction": "put",
+   "gap": "约 −8.6%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报"
+  },
+  {
+   "symbol": "GTLB",
+   "direction": "call",
+   "gap": "约 +26% 到 +30%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报"
+  },
+  {
+   "symbol": "JEM",
+   "direction": "call",
+   "gap": "+52%",
+   "reason": "其他",
+   "why_not": "小市值，没有一周内期权"
+  }
+ ],
+ "claude_b_pick": "AMGN call（富国银行上调评级，影子）",
+ "notes": [
+  "08:35 没写预选（当时看到的只有财报反应和一条单一来源的消息）；09:02 起两个来源都写了黄仁勋承认芯片被转运到中国、巴菲特去世，换成英伟达看跌。",
+  "今天的财报反应日（不选）：MRVL、CRDO、OKTA、MDB、NTAP、GTLB、TCOM、BOX、HQY、ASAN、NCNO（昨晚盘后），M、SIG、CBRL、BNS、BMO、DCI（今早盘前）；今晚盘后 CRM、SNOW 也不碰。",
+  "没有一只满足「突破 20 日高低 + 跳空 ≥3 倍平时波动」，不写 overnight / expiry，按最近到期买。"
+ ],
+ "generated_at": "2026-12-02T09:02-05:00"
+}
