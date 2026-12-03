@@ -3133,7 +3133,7 @@
      "exit_day": "2026-12-03",
      "exit_at": "15:30",
      "trail": false,
-     "best_bid": 1.56,
+     "best_bid": 2.0,
      "expiry_out": null,
      "take_x": 3,
      "take": 2.13,
@@ -4933,32 +4933,11 @@
   },
   "spy0dte-near-1000": {
    "start": 1000.0,
-   "cash": 120.0,
+   "cash": 1456.0,
    "round": 11,
    "heroes": 3,
    "zeros": 7,
    "open": [
-    {
-     "tid": "20261203-738dd3",
-     "kind": "zdte",
-     "sym": "SPY261203C00737000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 4,
-     "cost": 1.1,
-     "paid": 440.0,
-     "opened": "2026-12-03 09:40",
-     "why": "SPY 开盘 $733.13、现在 $734.50，顺势买当天到期看涨 737（离现价 0.3%），3 倍止盈，15:30 平仓",
-     "expiry": "2026-12-03",
-     "exit_day": "2026-12-03",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 2.98,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 3.3,
-     "take_cid": "sl-spy0dte-near-1000-20261203-738dd3-t0405"
-    },
     {
      "tid": "20261203-738dd3r",
      "kind": "zdte",
@@ -4974,7 +4953,7 @@
      "exit_day": "2026-12-03",
      "exit_at": "15:30",
      "trail": true,
-     "best_bid": 2.98,
+     "best_bid": 3.75,
      "expiry_out": null
     }
    ],
@@ -6724,6 +6703,33 @@
      "how": "2026-12-02 15:30 到时卖出",
      "closed": "2026-12-02 15:30",
      "ret": -0.991
+    },
+    {
+     "tid": "20261203-738dd3",
+     "kind": "zdte",
+     "sym": "SPY261203C00737000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 4,
+     "cost": 1.1,
+     "paid": 440.0,
+     "opened": "2026-12-03 09:40",
+     "why": "SPY 开盘 $733.13、现在 $734.50，顺势买当天到期看涨 737（离现价 0.3%），3 倍止盈，15:30 平仓",
+     "expiry": "2026-12-03",
+     "exit_day": "2026-12-03",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 2.98,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 3.3,
+     "take_cid": "sl-spy0dte-near-1000-20261203-738dd3-t0405",
+     "state": "closed",
+     "exit_price": 3.34,
+     "proceeds": 1336.0,
+     "how": "3 倍止盈（券商挂单成交）",
+     "closed": "2026-12-03 12:50",
+     "ret": 2.036
     }
    ],
    "slots": {
@@ -6748,7 +6754,7 @@
     "2026-12-02": "2026-12-02T09:40-05:00",
     "2026-12-03": "2026-12-03T09:40-05:00"
    },
-   "best": 1000.0,
+   "best": 1456.0,
    "created": null,
    "rounds": [
     {
@@ -7964,7 +7970,7 @@
      "exit_day": "2026-12-03",
      "exit_at": "15:50",
      "trail": false,
-     "best_bid": 9.95,
+     "best_bid": 10.18,
      "expiry_out": null,
      "take_x": 2,
      "take": 11.2,
@@ -10563,7 +10569,7 @@
      "opened": "2026-12-01 15:50",
      "why": "TQQQ $53.23 在 20 日均线 $52.90 上方，买入拿着",
      "exit_at": "15:50",
-     "best_bid": 54.17
+     "best_bid": 54.39
     }
    ],
    "closed": [
