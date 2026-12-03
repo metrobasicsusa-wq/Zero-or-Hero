@@ -1,0 +1,159 @@
+{
+ "date": "2026-12-03",
+ "sniper": {
+  "symbol": "MSTR",
+  "direction": "put",
+  "catalyst": "美国国家安全局、CISA 和白宫国家网络总监办公室联合声明：AI 进展可能威胁现有加密，亚马逊、苹果、谷歌、微软等联名呼吁换后量子加密；比特币隔夜从约 59,500 跌到 52,800（−11%）。MSTR 的资产几乎全是比特币，盘前 −15.4%（CNBC 盘前异动、CNBC 比特币报道、我们的盘前扫描）。",
+  "catalyst_type": "sector move",
+  "confidence": 0.3,
+  "wrong_if": "10:00 时 MSTR 回到自己开盘价上方，或比特币 10:00 前收回一半跌幅（回到约 56,200）。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "MSTR",
+   "direction": "put",
+   "confidence": 0.3,
+   "why": "比特币因后量子加密警告隔夜 −11%，MSTR 盘前 −15.4%，约平时单日波动（4.9%）的 3.1 倍；离 20 日低点 70.37 不到 1%、还没跌破",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 回到开盘价上方，或比特币收回一半跌幅（约 56,200）"
+  },
+  {
+   "rank": 2,
+   "symbol": "PANW",
+   "direction": "call",
+   "confidence": 0.25,
+   "why": "同一份加密警告带起网络安全股；盘前 +9.4%，约平时波动的 2.7 倍，已突破 20 日高点 411.85；大盘股，但跳空不小",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 前回到开盘价下方"
+  },
+  {
+   "rank": 3,
+   "symbol": "IBM",
+   "direction": "call",
+   "confidence": 0.2,
+   "why": "后量子加密标准的作者之一、量子计算龙头；盘前 +5.1%，约平时波动的 2.9 倍，已突破 20 日高点 258.59",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 前回到开盘价下方"
+  },
+  {
+   "rank": 4,
+   "symbol": "COIN",
+   "direction": "put",
+   "confidence": 0.15,
+   "why": "比特币大跌直接压交易量和托管资产；盘前 −10.7%，约平时波动的 2.8 倍，没跌破 20 日低点 94.88",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 回到开盘价上方"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "CRWD",
+   "direction": "call",
+   "gap": "+8.1%",
+   "reason": "跳空已吃掉",
+   "why_not": "同一条板块消息，2.4 倍、破 20 日高，但另有 CEO 和董事卖股的标题；板块里排在 PANW 后面"
+  },
+  {
+   "symbol": "NET",
+   "direction": "call",
+   "gap": "+8.6%",
+   "reason": "跳空已吃掉",
+   "why_not": "联名呼吁的公司之一，1.9 倍；高波动股跳空近 9%"
+  },
+  {
+   "symbol": "ZS",
+   "direction": "call",
+   "gap": "+8.3%",
+   "reason": "跳空已吃掉",
+   "why_not": "同一条板块消息，2.3 倍"
+  },
+  {
+   "symbol": "FTNT",
+   "direction": "call",
+   "gap": "+7.0%",
+   "reason": "跳空已吃掉",
+   "why_not": "同一条板块消息，2.7 倍，和 PANW 重复"
+  },
+  {
+   "symbol": "OKTA",
+   "direction": "call",
+   "gap": "+7.0%",
+   "reason": "其他",
+   "why_not": "财报后第 2 天，身份安全和加密关系远"
+  },
+  {
+   "symbol": "IBIT",
+   "direction": "put",
+   "gap": "−11.8%",
+   "reason": "其他",
+   "why_not": "4.4 倍、破 20 日低，但它是基金，狙击只选个股；用 MSTR 代表"
+  },
+  {
+   "symbol": "HOOD",
+   "direction": "put",
+   "gap": "−7.2%",
+   "reason": "消息太弱",
+   "why_not": "加密只是一部分收入"
+  },
+  {
+   "symbol": "LAES",
+   "direction": "call",
+   "gap": "+36% 到 +84%",
+   "reason": "跳空已吃掉",
+   "why_not": "后量子芯片小盘股，跳空太大、期权稀"
+  },
+  {
+   "symbol": "ARQQ",
+   "direction": "call",
+   "gap": "+81%",
+   "reason": "没有一周内期权",
+   "why_not": "小市值，跳空已吃掉"
+  },
+  {
+   "symbol": "IONQ",
+   "direction": "call",
+   "gap": "+6.9%",
+   "reason": "消息太弱",
+   "why_not": "只有平时波动的 1.0 倍，量子股跟涨"
+  },
+  {
+   "symbol": "CSCO",
+   "direction": "call",
+   "gap": "+4.4%",
+   "reason": "消息太弱",
+   "why_not": "又一轮裁员加板块跟涨"
+  },
+  {
+   "symbol": "NVDA",
+   "direction": "put",
+   "gap": "−2.8%",
+   "reason": "其他",
+   "why_not": "昨天的狙击（连续第 2 天追减分），参议院听证是已知日程"
+  },
+  {
+   "symbol": "MU",
+   "direction": "call",
+   "gap": "+2.1%",
+   "reason": "分析师评级",
+   "why_not": "只有高盛上调评级"
+  },
+  {
+   "symbol": "CRM",
+   "direction": "put",
+   "gap": "−9.3%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报"
+  }
+ ],
+ "claude_b_pick": "09:04 还没公布（它的仓库最后一次提交是 12-02 21:40 UTC）",
+ "notes": [
+  "08:35 没写预选：板块一起动、跳空都超过 6%。09:01 照常选：每天都下第 1 名。",
+  "跳空对 12-02 收盘重算过：第一次取的 Yahoo 分钟线把 12-01 当成昨收，数字偏大。",
+  "第 1 名离「突破 20 日低 + 跳空 ≥3 倍」差一点（3.1 倍但还在 20 日低点上方 0.9%），按字段规则不写 overnight / expiry，按最近到期买。",
+  "多账本另有一张 MSTR 12-11 80 看涨（别的账本），和这张看跌方向相反，各记各的。",
+  "警告原文也说眼下 AI 不构成立即、广泛的威胁，消息分量有被市场收回的风险，所以信心 0.3。",
+  "今天的财报反应日（不选）：SNOW、CRM、AI、NTSK、PHR、DSGX、CSIQ、BBW、BLBD、AOUT、PVH、SAIC（昨晚盘后）；FIVE、DG、KR、RY、CM、TD、HRL、AEO、BF.A、BF.B、DOO、CAL、REX、GCO、VSXY（今早盘前，按 research/earnings-forecast/2026-12-02.json 的 reaction_day）。"
+ ],
+ "generated_at": "2026-12-03T09:04-05:00"
+}
