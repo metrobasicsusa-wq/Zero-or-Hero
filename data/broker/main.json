@@ -1,6 +1,6 @@
 {
  "account": "main",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "levels": {
   "options_trading_level": 3,
   "options_approved_level": 3,
@@ -1325,11 +1325,27 @@
    "description": "ORF fee for proceed of 5 contracts on 2026-12-01 by <account>",
    "status": "executed",
    "key": "eecbdeb206a87ac3"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-02",
+   "net_amount": "-0.01",
+   "description": "CAT fee for proceed of 5 trades on 2026-12-02 by <account>",
+   "status": "executed",
+   "key": "8ca51fba977a9bbe"
+  },
+  {
+   "activity_type": "FEE",
+   "date": "2026-12-02",
+   "net_amount": "-0.32",
+   "description": "REG fee for proceed of $15220.16 on 2026-12-02 by <account>",
+   "status": "executed",
+   "key": "91e888e84b4e69dc"
   }
  ],
  "activity_counts": {
-  "FEE": 16,
-  "FILL": 49
+  "FEE": 18,
+  "FILL": 58
  },
  "history": [
   {
@@ -2867,52 +2883,17 @@
    "equity": 95034.98,
    "pl": 145.19,
    "pl_pct": 0.0015
+  },
+  {
+   "day": "2026-12-02",
+   "equity": 95552.29,
+   "pl": 517.31,
+   "pl_pct": 0.0054
   }
  ],
  "quotes": {
-  "at": "2026-12-02 12:00 ET",
-  "rows": [
-   {
-    "symbol": "XLF270331C00055000",
-    "snap_bid": 3.81,
-    "snap_ask": 4.17,
-    "snap_quote_age": 0.0,
-    "snap_trade_age": 1450.4,
-    "bid": 3.81,
-    "ask": 4.17,
-    "quote_age": 0.0,
-    "trade": 3.78,
-    "trade_age": 1450.4,
-    "same_quote": true
-   },
-   {
-    "symbol": "XLV270319C00175000",
-    "snap_bid": 12.93,
-    "snap_ask": 15.01,
-    "snap_quote_age": 0.1,
-    "snap_trade_age": 23.9,
-    "bid": 12.93,
-    "ask": 15.01,
-    "quote_age": 0.1,
-    "trade": 14.53,
-    "trade_age": 23.9,
-    "same_quote": true
-   },
-   {
-    "symbol": "XLY270319C00114000",
-    "snap_bid": 10.89,
-    "snap_ask": 12.29,
-    "snap_quote_age": 0.1,
-    "snap_trade_age": 17050.9,
-    "bid": 10.89,
-    "ask": 12.29,
-    "quote_age": 0.1,
-    "trade": 7.2,
-    "trade_age": 17050.9,
-    "same_quote": true
-   }
-  ],
-  "opra": "refused (403)"
+  "rows": [],
+  "note": "收盘后不查报价新旧"
  },
  "errors": {}
 }
