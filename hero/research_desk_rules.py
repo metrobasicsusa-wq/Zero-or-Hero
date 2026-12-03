@@ -89,7 +89,7 @@ def run(data, decide, days: list[str]) -> tuple[float, dict]:
     for day in days:
         w = decide(day)
         nxt = cal[cal.index(day) + 1]
-        px = {s: data[s].c[data[s].at[nxt]] for s in set(shares) | set(w)}
+        px = {s: data[s].c[data[s].index_on_or_before(nxt)] for s in set(shares) | set(w)}
         total = cash + sum(shares[s] * px[s] for s in shares)
         cur = {s: shares.get(s, 0.0) * px[s] for s in px}
         tgt = {s: w.get(s, 0.0) * total for s in px}
