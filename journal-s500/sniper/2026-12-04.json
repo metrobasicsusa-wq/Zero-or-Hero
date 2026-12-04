@@ -40,6 +40,13 @@
  ],
  "skipped": [
   {
+   "symbol": "NVDA",
+   "direction": "put",
+   "gap": "−4.7%",
+   "reason": "其他",
+   "why_not": "沃伦参议员启动对黄仁勋的刑事移送程序（Benzinga 标题），是它自己的消息，但属于诉讼类（减分），整条链又一起在跌，读穿不如甲骨文直接；12-02 狙击过"
+  },
+  {
    "symbol": "CRWV",
    "direction": "put",
    "gap": "−7.3%",
@@ -80,15 +87,31 @@
    "gap": "+11.1%",
    "reason": "财报反应日",
    "why_not": "昨晚盘后财报"
+  },
+  {
+   "symbol": "LITE",
+   "direction": "put",
+   "gap": "−6.0%",
+   "reason": "消息太弱",
+   "why_not": "跟着 AI 链跌，没有自己的消息"
+  },
+  {
+   "symbol": "INTC",
+   "direction": "put",
+   "gap": "−6.0%",
+   "reason": "消息太弱",
+   "why_not": "跟着芯片跌，没有自己的消息"
   }
  ],
- "claude_b_pick": "08:35 未知",
+ "claude_b_pick": "今天没有狙击（它 12-04 的 bias 文件里 sniper 为 null）",
  "notes": [
   "前因：华尔街日报周四晚报道 OpenAI 第四季度收入比目标低约 20%；纳指期货一度 −2.6%，08:36 QQQ 盘前 −1.5%、SPY −0.4%。甲骨文的财报日期还没确认（可能在下周），期权可能已经偏贵。",
   "今天的财报反应日（不选，按 research/earnings-forecast/2026-12-03.json 的 reaction_day）：ULTA、VEEV、S、DOCU、PATH、COO、IOT、GWRE、TTAN、AGX、WLTH、PD、IDT、CHPT、SWBI、ZUMZ、KNOP。",
-  "没有一只满足「突破 20 日高低 + 跳空 ≥3 倍平时波动」，不写 overnight / expiry，按最近到期买。"
+  "没有一只满足「突破 20 日高低 + 跳空 ≥3 倍平时波动」，不写 overnight / expiry，按最近到期买。",
+  "09:02 确认预选：盘前扫描里甲骨文有自己的标题（「市场担心 OpenAI 表现，甲骨文股价下跌」），Yahoo 09:01 盘前 −6.4%（约平时波动 1.7 倍，离 20 日低点 99.34 约 1.5%），IEX 读数 −4.9%。没有比它更强的非财报消息，不换人。08:30 非农的结果没查到。"
  ],
  "preselected": true,
  "preselected_at": "2026-12-04T08:37-05:00",
- "generated_at": "2026-12-04T08:37-05:00"
+ "generated_at": "2026-12-04T08:37-05:00",
+ "confirmed_at": "2026-12-04T09:02-05:00"
 }
