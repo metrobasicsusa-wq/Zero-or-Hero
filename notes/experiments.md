@@ -5,7 +5,7 @@
 ## 怎么做
 
 - 时间：每晚 21:55 ET 的例程（用户要 22:00，定时避开整点），当晚做完。
-- 谁做：实验交给 Fable（Agent 工具，model: fable）写代码、跑、写报告；我先写题目和读法，事后重跑核对、补结果、提交。
+- 谁做：开 Fable 子对话（Agent 工具，model: fable，effort: high；用户 12-04「开个子对话去做」「用 high」）写代码、跑、写报告；我先写题目和读法，事后重跑核对、补结果、提交。
 - 先在下面「记录」里写一行：问题、事先写死的读法（什么结果算「成立」）。再跑。跑完补结果，不回头改读法。
 - 用已有的数据和工具优先（`research/blackbox/prices.json`、`data/daybook/spy.json`、`research/earnings-forecast/reasons.jsonl`、真实期权价的研究模块）；有成交的过一遍 `hero/robust.py`。
 - 题目优先：用户关心的方向（三个月、看环境、不用价差；每日档案那条线用到期远的期权）、交易台和机械规则、财报之后。
