@@ -3113,51 +3113,11 @@
   },
   "spy0dte-near-500": {
    "start": 500.0,
-   "cash": 80.0,
+   "cash": 775.0,
    "round": 12,
    "heroes": 0,
    "zeros": 11,
-   "open": [
-    {
-     "tid": "20261204-826b53",
-     "kind": "zdte",
-     "sym": "SPY261204P00729000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 1.2,
-     "paid": 120.0,
-     "opened": "2026-12-04 10:00",
-     "why": "SPY 开盘 $734.21、现在 $732.16，顺势买当天到期看跌 729（离现价 0.4%），3 倍止盈，15:30 平仓",
-     "expiry": "2026-12-04",
-     "exit_day": "2026-12-04",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 2.08,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 3.6,
-     "take_cid": "sl-spy0dte-near-500-20261204-826b53-tb3b4"
-    },
-    {
-     "tid": "20261204-826b53r",
-     "kind": "zdte",
-     "sym": "SPY261204P00729000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 2,
-     "cost": 1.2,
-     "paid": 240.0,
-     "opened": "2026-12-04 10:00",
-     "why": "SPY 开盘 $734.21、现在 $732.16，顺势买当天到期看跌 729（离现价 0.4%），3 倍止盈，15:30 平仓",
-     "expiry": "2026-12-04",
-     "exit_day": "2026-12-04",
-     "exit_at": "15:30",
-     "trail": true,
-     "best_bid": 2.08,
-     "expiry_out": null
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "271d9ed519",
@@ -4859,6 +4819,60 @@
      "how": "2026-12-03 15:30 到时卖出",
      "closed": "2026-12-03 15:30",
      "ret": -0.479
+    },
+    {
+     "tid": "20261204-826b53",
+     "kind": "zdte",
+     "sym": "SPY261204P00729000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 1.2,
+     "paid": 120.0,
+     "opened": "2026-12-04 10:00",
+     "why": "SPY 开盘 $734.21、现在 $732.16，顺势买当天到期看跌 729（离现价 0.4%），3 倍止盈，15:30 平仓",
+     "expiry": "2026-12-04",
+     "exit_day": "2026-12-04",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 2.22,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 3.6,
+     "sell_cid": "sl-spy0dte-near-500-20261204-826b53-x4921",
+     "sell_why": "2026-12-04 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 2.31,
+     "proceeds": 231.0,
+     "how": "2026-12-04 15:30 到时卖出",
+     "closed": "2026-12-04 15:30",
+     "ret": 0.925
+    },
+    {
+     "tid": "20261204-826b53r",
+     "kind": "zdte",
+     "sym": "SPY261204P00729000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 2,
+     "cost": 1.2,
+     "paid": 240.0,
+     "opened": "2026-12-04 10:00",
+     "why": "SPY 开盘 $734.21、现在 $732.16，顺势买当天到期看跌 729（离现价 0.4%），3 倍止盈，15:30 平仓",
+     "expiry": "2026-12-04",
+     "exit_day": "2026-12-04",
+     "exit_at": "15:30",
+     "trail": true,
+     "best_bid": 2.22,
+     "expiry_out": null,
+     "sell_cid": "sl-spy0dte-near-500-20261204-826b53r-x5638",
+     "sell_why": "2026-12-04 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 2.32,
+     "proceeds": 464.0,
+     "how": "2026-12-04 15:30 到时卖出",
+     "closed": "2026-12-04 15:30",
+     "ret": 0.933
     }
    ],
    "slots": {
@@ -4883,7 +4897,7 @@
     "2026-12-03": "2026-12-03T10:00-05:00",
     "2026-12-04": "2026-12-04T10:00-05:00"
    },
-   "best": 500.0,
+   "best": 775.0,
    "created": null,
    "rounds": [
     {
@@ -9340,7 +9354,8 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 189.0,
-     "take_cid": "sl-net-1000-2026W46-2e6fc5-tbb45"
+     "sell_cid": "sl-net-1000-2026W46-2e6fc5-x71b0",
+     "sell_why": "2026-12-04 15:30 到时卖出"
     }
    ],
    "closed": [],
@@ -12771,30 +12786,11 @@
   },
   "breakgap-1000": {
    "start": 1000.0,
-   "cash": 115.0,
+   "cash": 128.0,
    "round": 1,
    "heroes": 0,
    "zeros": 0,
-   "open": [
-    {
-     "tid": "20261203-d7d582",
-     "kind": "breakgap",
-     "sym": "CRWD261204C00275000",
-     "asset": "option",
-     "und": "CRWD",
-     "qty": 1,
-     "cost": 5.05,
-     "paid": 505.0,
-     "opened": "2026-12-03 09:40",
-     "why": "突破大跳空：CRWD 高开 +9.0%（平时一天波动的 2.7 倍），高于 20 日最高 256.45，开盘后继续涨；买看涨 275（2026-12-04 到期），拿到 12-04 15:30 卖；一半 $310.00 买不起一张，押上账本买 1 张",
-     "expiry": "2026-12-04",
-     "exit_day": "2026-12-04",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 6.89,
-     "expiry_out": null
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261023-4492fb",
@@ -12951,6 +12947,32 @@
      "how": "2026-11-25 15:50 到时卖出",
      "closed": "2026-11-25 15:50",
      "ret": -0.847
+    },
+    {
+     "tid": "20261203-d7d582",
+     "kind": "breakgap",
+     "sym": "CRWD261204C00275000",
+     "asset": "option",
+     "und": "CRWD",
+     "qty": 1,
+     "cost": 5.05,
+     "paid": 505.0,
+     "opened": "2026-12-03 09:40",
+     "why": "突破大跳空：CRWD 高开 +9.0%（平时一天波动的 2.7 倍），高于 20 日最高 256.45，开盘后继续涨；买看涨 275（2026-12-04 到期），拿到 12-04 15:30 卖；一半 $310.00 买不起一张，押上账本买 1 张",
+     "expiry": "2026-12-04",
+     "exit_day": "2026-12-04",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 6.89,
+     "expiry_out": null,
+     "sell_cid": "sl-breakgap-1000-20261203-d7d582-x66ed",
+     "sell_why": "2026-12-04 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 0.13,
+     "proceeds": 13.0,
+     "how": "2026-12-04 15:30 到时卖出",
+     "closed": "2026-12-04 15:30",
+     "ret": -0.974
     }
    ],
    "slots": {
