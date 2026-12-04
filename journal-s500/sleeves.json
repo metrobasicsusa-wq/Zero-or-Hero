@@ -3133,7 +3133,7 @@
      "exit_day": "2026-12-04",
      "exit_at": "15:30",
      "trail": false,
-     "best_bid": 1.89,
+     "best_bid": 2.08,
      "expiry_out": null,
      "take_x": 3,
      "take": 3.6,
@@ -3154,7 +3154,7 @@
      "exit_day": "2026-12-04",
      "exit_at": "15:30",
      "trail": true,
-     "best_bid": 1.89,
+     "best_bid": 2.08,
      "expiry_out": null
     }
    ],
@@ -4979,33 +4979,11 @@
   },
   "spy0dte-near-1000": {
    "start": 1000.0,
-   "cash": 1584.0,
+   "cash": 4461.0,
    "round": 11,
    "heroes": 3,
    "zeros": 7,
-   "open": [
-    {
-     "tid": "20261204-aaeef4",
-     "kind": "zdte",
-     "sym": "SPY261204P00731000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 7,
-     "cost": 1.36,
-     "paid": 952.0,
-     "opened": "2026-12-04 09:40",
-     "why": "SPY 开盘 $734.21、现在 $733.81，顺势买当天到期看跌 731（离现价 0.4%），3 倍止盈，15:30 平仓",
-     "expiry": "2026-12-04",
-     "exit_day": "2026-12-04",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 3.3,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 4.1,
-     "take_cid": "sl-spy0dte-near-1000-20261204-aaeef4-t592a"
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "a4cab2ccb2",
@@ -6831,6 +6809,33 @@
      "how": "翻倍后从最高 $3.19 回撤 40%",
      "closed": "2026-12-04 11:20",
      "ret": 0.382
+    },
+    {
+     "tid": "20261204-aaeef4",
+     "kind": "zdte",
+     "sym": "SPY261204P00731000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 7,
+     "cost": 1.36,
+     "paid": 952.0,
+     "opened": "2026-12-04 09:40",
+     "why": "SPY 开盘 $734.21、现在 $733.81，顺势买当天到期看跌 731（离现价 0.4%），3 倍止盈，15:30 平仓",
+     "expiry": "2026-12-04",
+     "exit_day": "2026-12-04",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 3.3,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 4.1,
+     "take_cid": "sl-spy0dte-near-1000-20261204-aaeef4-t592a",
+     "state": "closed",
+     "exit_price": 4.11,
+     "proceeds": 2877.0,
+     "how": "3 倍止盈（券商挂单成交）",
+     "closed": "2026-12-04 15:10",
+     "ret": 2.022
     }
    ],
    "slots": {
@@ -6855,7 +6860,7 @@
     "2026-12-03": "2026-12-03T09:40-05:00",
     "2026-12-04": "2026-12-04T09:40-05:00"
    },
-   "best": 2120.0,
+   "best": 4461.0,
    "created": null,
    "rounds": [
     {
