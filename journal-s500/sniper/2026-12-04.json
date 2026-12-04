@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-04",
+ "sniper": {
+  "symbol": "ORCL",
+  "direction": "put",
+  "catalyst": "华尔街日报（周四晚）：OpenAI 11 月底年化收入约 $500 亿，比内部第四季度目标低约 20%。甲骨文是 OpenAI 最大的算力合同方（几千亿美元的合同撑着它的积压订单），是这条消息最直接的读穿；盘前 −5.3%，约平时单日波动（3.8%）的 1.4 倍，离 20 日低点 99.34 还有约 2.6%。同一条消息下 CoreWeave −7%、Nebius −6%、Arm −8%、AMD −4.5%（CNBC、Investing.com、我们的盘前报价）。",
+  "catalyst_type": "peer plan hits a group",
+  "confidence": 0.3,
+  "order": "second",
+  "wrong_if": "10:00 时甲骨文回到自己开盘价上方，或报道被 OpenAI / 华尔街日报更正。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "ORCL",
+   "direction": "put",
+   "confidence": 0.3,
+   "why": "OpenAI 收入比目标低约 20%（华尔街日报），甲骨文是它最大的算力合同方；盘前 −5.3%，约平时波动的 1.4 倍，没破 20 日低点",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 回到开盘价上方，或报道被更正"
+  },
+  {
+   "rank": 2,
+   "symbol": "MSFT",
+   "direction": "put",
+   "confidence": 0.2,
+   "why": "OpenAI 的大股东和最大的云客户；盘前 −2.4%，约平时波动的 1.6 倍，已跌破 20 日低点 465.51",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 回到开盘价上方"
+  },
+  {
+   "rank": 3,
+   "symbol": "AMD",
+   "direction": "put",
+   "confidence": 0.15,
+   "why": "和 OpenAI 签了大额供货协议；盘前 −4.5%，只有平时波动的 0.7 倍",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 回到开盘价上方"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "CRWV",
+   "direction": "put",
+   "gap": "−7.3%",
+   "reason": "跳空已吃掉",
+   "why_not": "和 OpenAI 有约 $224 亿合同，最直接之一，但高波动股跳空超过 6%"
+  },
+  {
+   "symbol": "ARM",
+   "direction": "put",
+   "gap": "−8.1%",
+   "reason": "跳空已吃掉",
+   "why_not": "软银（OpenAI 大股东）控股，读穿是间接的，跳空已 8%"
+  },
+  {
+   "symbol": "NBIS",
+   "direction": "put",
+   "gap": "−6.1%",
+   "reason": "跳空已吃掉",
+   "why_not": "新云同组，跳空超过 6%"
+  },
+  {
+   "symbol": "NVDA",
+   "direction": "put",
+   "gap": "−4.4%",
+   "reason": "其他",
+   "why_not": "12-02 狙击过，参议院听证已过；整条链一起跌，不是它自己的消息"
+  },
+  {
+   "symbol": "IREN",
+   "direction": "put",
+   "gap": "−4.2%",
+   "reason": "其他",
+   "why_not": "多账本拿着 IREN 看涨，避免在同一只上押反向；只有平时波动的 0.5 倍"
+  },
+  {
+   "symbol": "S",
+   "direction": "call",
+   "gap": "+11.1%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报"
+  }
+ ],
+ "claude_b_pick": "08:35 未知",
+ "notes": [
+  "前因：华尔街日报周四晚报道 OpenAI 第四季度收入比目标低约 20%；纳指期货一度 −2.6%，08:36 QQQ 盘前 −1.5%、SPY −0.4%。甲骨文的财报日期还没确认（可能在下周），期权可能已经偏贵。",
+  "今天的财报反应日（不选，按 research/earnings-forecast/2026-12-03.json 的 reaction_day）：ULTA、VEEV、S、DOCU、PATH、COO、IOT、GWRE、TTAN、AGX、WLTH、PD、IDT、CHPT、SWBI、ZUMZ、KNOP。",
+  "没有一只满足「突破 20 日高低 + 跳空 ≥3 倍平时波动」，不写 overnight / expiry，按最近到期买。"
+ ],
+ "preselected": true,
+ "preselected_at": "2026-12-04T08:37-05:00",
+ "generated_at": "2026-12-04T08:37-05:00"
+}
