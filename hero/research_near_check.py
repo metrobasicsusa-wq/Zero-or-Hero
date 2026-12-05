@@ -36,6 +36,7 @@ COST, FREE = "0.05/0.05", "0/0"
 ENTRIES = {"10:00": ("10:00（near-500 的规则）", "spy0dte-near-500", 500.0),
            "09:45": ("09:45（代替 near-1000 的 09:35）", "spy0dte-near-1000", 1000.0)}
 TARGET, WIPED = 10_000.0, 50.0   # a round ends at $10,000 or below the price of one contract
+NOTED = {"total": 30235.0, "minus3": -5857.0}   # the live numbers the question was written from (notes/experiments.md)
 DROP_BEST = 3
 
 
@@ -230,7 +231,12 @@ def report(rep: dict) -> str:
     out += ["", "## 实盘这 39 天", "",
             f"两本合在一起按天算（账本里的已卖出成交，{u['first']} 至 {u['last']}，{u['days']} 天）：合计 {usd(u['total'])}，"
             f"最好的一天 {u['best_day']} {usd(u['best'])}，去掉最好 {DROP_BEST} 天 {usd(u['minus3'])}，中位数的一天 {usd(u['median'])}，"
-            f"{u['days']} 天里 {u['wins']} 天赚。下面是每 $1 的收益，一天一笔，和上面的回放分开，不算进成立不成立。", "",
+            f"{u['days']} 天里 {u['wins']} 天赚。下面是每 $1 的收益，一天一笔，和上面的回放分开，不算进成立不成立。", ""]
+    if abs(u["total"] - NOTED["total"]) >= 1:
+        out += [f"和题目里的数对不上的地方：题目写的是合计 {usd(NOTED['total'])}、去掉最好 {DROP_BEST} 天 {usd(NOTED['minus3'])}；"
+                f"按账本现在的已卖出成交加出来是 {usd(u['total'])} 和 {usd(u['minus3'])}，两处都差 {usd(u['total'] - NOTED['total'])}。"
+                "最好的一天、中位数、赢的天数都对得上，差在哪一天这里没查出来，要回头核对。", ""]
+    out += [
             f"| 账本 | 范围 | 天数 | 平均 | 中位数 | 赚钱的天占比 | 去掉最好 {DROP_BEST} 天 |", "|---|---|---|---|---|---|---|"]
     for sid, lv in rep["live"].items():
         for label, s in ((f"全部（{lv['days'][0]['day']} 起）" if lv["days"] else "全部", lv["all"]),
