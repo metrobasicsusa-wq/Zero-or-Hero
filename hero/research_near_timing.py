@@ -82,7 +82,7 @@ def vix_series(refetch: bool) -> tuple[dict[str, float], str]:
     if not refetch and OUT_JSON.exists():
         old = json.loads(OUT_JSON.read_text())
         if old.get("vix"):
-            return old["vix"], old.get("vix_source", "yahoo") if old.get("vix_source", "").startswith("yahoo") else "yahoo"
+            return old["vix"], "yahoo"
     try:
         v = fetch_vix()
         if len(v) > 600:
@@ -121,7 +121,8 @@ def run(refetch: bool = False) -> dict:
     book = db.Book(cards)
     at = {c["day"]: i for i, c in enumerate(cards)}
     vix, vix_source = vix_series(refetch)
-    vdays = sorted(vix)
+    off = sorted(d for d in vix if d not in at)        # Yahoo rows on days SPY did not trade (holidays): not used
+    vdays = sorted(d for d in vix if d in at)
     days = sorted(set(res[MAIN]) | set(res[ALT]))
     no_card = [d for d in days if d not in at]
     checks.append(f"回放日在每日档案里找不到卡片的：{len(no_card)}" + (f"（{no_card[:5]}）" if no_card else ""))
@@ -157,8 +158,9 @@ def run(refetch: bool = False) -> dict:
     kept = Counter(per_day[d]["s1_kept"] for d in res[MAIN] if d in per_day)
     checks.append("档案读数用了几条条件（10:00 的日子）：" + "、".join(f"{k} 条 {n} 天" for k, n in sorted(kept.items(), reverse=True)))
     if vix_source == "yahoo":
-        checks.append(f"VIX：Yahoo 日线 {len(vix)} 个收盘（{vdays[0]} 至 {vdays[-1]}）；回放日前面没有 VIX 的：{len(no_vix)} 天；"
-                      f"「前一个 VIX 日」不等于档案里前一个交易日的：{len(stale)} 天"
+        checks.append(f"VIX：Yahoo 日线 {len(vix)} 个收盘（{min(vix)} 至 {max(vix)}）；其中 {len(off)} 个落在 SPY 不开市的日子"
+                      + (f"（{'、'.join(off)}，假日）" if off else "") + "，没有用，只用交易日的收盘；"
+                      f"回放日前面没有 VIX 的：{len(no_vix)} 天；「前一个 VIX 日」不等于档案里前一个交易日的：{len(stale)} 天"
                       + (f"（{'、'.join(f'{d} 用了 {v}、档案前一天是 {p}' for d, v, p in stale[:5])}）" if stale else ""))
     else:
         checks.append("VIX 没取到：S2 改用卡片里的 rv20（前 20 天已实现波动，年化）")
@@ -291,8 +293,8 @@ def report(rep: dict) -> str:
             "- 多重比较：一次看了三个信号、每个三组，有一组碰巧好看的机会不小；这页即使有信号成立也只是线索，没有换标的、换时段再验。",
             "- 分位点是用整段日子（2024-02 到 2026-11）的信号值切的，下注那天并不知道整段的分位在哪；信号本身是当时知道的，"
             "但「高」的门槛带一点事后信息。",
-            "- S1 档案读数只有几十个不同的值（按标签分桶算出来的），分位点上有并列，三组的天数不是正好三分之一。"
-            "档案的日线来自 Yahoo，卡片是现在建的，和当天早上实际读到的数可能差一点。",
+            "- S1 档案读数是按标签分桶、往底数收缩算出来的，相似日不够时会放宽条件（见下面数据核对里用了几条条件的天数），"
+            "放宽以后的读数更靠近底数、分不太开。档案的日线来自 Yahoo，卡片是现在建的，和当天早上实际读到的数可能差一点。",
             ("- VIX 来自 Yahoo 日线（一次请求，存进同名 json 的 `vix`，重跑默认不再联网）；没有和别的来源核对。"
              if rep["vix_source"] == "yahoo" else "- VIX 没取到，S2 用的是 rv20，不是题目写的信号。"),
             "- 三个信号彼此相关（VIX 高的日子缺口也大、档案读数也高），不是三次独立的检验。",
