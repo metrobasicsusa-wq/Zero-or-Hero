@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-07",
+ "preselected": true,
+ "preselected_at": "2026-12-07T08:37-05:00",
+ "sniper": {
+  "symbol": "TSLA",
+  "direction": "put",
+  "order": "first",
+  "catalyst": "特斯拉向监管机构申报：两家公司的特别委员会在估值和条款上谈不拢，和 SpaceX 的合并谈判终止（InvestingLive、ZeroHedge、Blockonomi，12-07 盘前）。它自己的消息，不是板块；上周一（11-30）的预选就是这条合并传闻的看涨。盘前约 −8.5%（$375.6 对周五收盘 $410.65），约平时单日波动（20 日平均 2.9%）的 3.0 倍，离 20 日低点 $345.82 还远——没被跳空吃掉。同时整个 AI 和芯片盘前在跌（SMH −3.4%），分不清多少是大盘。",
+  "catalyst_type": "company news",
+  "confidence": 0.3,
+  "premarket_vs_normal": 3.0,
+  "wrong_if": "10:00 时特斯拉回到自己开盘价上方；或者公司 / SpaceX 说还在谈、只是暂停。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "TSLA",
+   "direction": "put",
+   "confidence": 0.3,
+   "order": "first",
+   "premarket_vs_normal": 3.0,
+   "why": "和 SpaceX 的合并谈判终止，公司自己申报；盘前 −8.5%（约平时 3.0 倍，贴着「3 倍」那条线、按不利的一边不算过线，不拿过夜），离 20 日低点 $345.82 还远。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价上方，或公司说还在谈。"
+  },
+  {
+   "rank": 2,
+   "symbol": "NVDA",
+   "direction": "put",
+   "confidence": 0.2,
+   "order": "first",
+   "premarket_vs_normal": 1.1,
+   "why": "CBS：司法部在查 Megaspeed 一位前高管是否当了外国代理人，接着周五盘后公司确认 10-Q 迟交、内控有重大缺陷；盘前 −5.4%（约平时 1.1 倍），离 20 日低点 $125.53 约 4%。但它是消息链还在发酵的那只，11-12 的研究说等链看得见再追空是亏的，排第 2。",
+   "catalyst_type": "investigation",
+   "wrong_if": "10:00 回到开盘价上方，或 12-09 前提前交了 10-Q。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "MU",
+   "direction": "put",
+   "gap": "-5.8%",
+   "reason": "板块",
+   "why_not": "芯片整体在跌，没有它自己的消息。"
+  },
+  {
+   "symbol": "AMD",
+   "direction": "put",
+   "gap": "-5.6%",
+   "reason": "板块",
+   "why_not": "同上。"
+  },
+  {
+   "symbol": "TSM",
+   "direction": "put",
+   "gap": "-3.4%",
+   "reason": "板块",
+   "why_not": "台湾股市收 −5%，芯片整体，不是它自己的消息。"
+  }
+ ],
+ "claude_b_pick": "08:35 未知",
+ "notes": "预选（08:35 例程写）。前因：周末到今早两条公司自己的消息——特斯拉和 SpaceX 合并谈判终止、司法部查 Megaspeed 前高管（英伟达链）。排除的财报反应日股票：上周五盘后 / 今天盘前没有我们记录里的反应日股票（research/earnings-forecast/2026-12-04.json 里 reaction_day = 12-07 的为空）。主账户拿着 44 股特斯拉，狙击在多账本，彼此独立。09:01 例程确认、否决或换人；claude-b 如果也选了特斯拉，09:01 换成英伟达。只记录，不是投资建议。"
+}
