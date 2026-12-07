@@ -1941,33 +1941,11 @@
   },
   "opengap-500": {
    "start": 500.0,
-   "cash": 33.0,
-   "round": 5,
+   "cash": 500.0,
+   "round": 6,
    "heroes": 0,
-   "zeros": 4,
-   "open": [
-    {
-     "tid": "20261207-c81808",
-     "kind": "opengap",
-     "sym": "NVDA261207P00127000",
-     "asset": "option",
-     "und": "NVDA",
-     "qty": 1,
-     "cost": 1.22,
-     "paid": 122.0,
-     "opened": "2026-12-07 09:40",
-     "why": "NVDA 低开 -6.5%、开盘后继续跌，买看跌 127（2026-12-07 到期），一半 3 倍止盈、一半翻倍后回撤 40% 卖，最晚 15:30",
-     "best_bid": 0.65,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 3.65
-    }
-   ],
+   "zeros": 5,
+   "open": [],
    "closed": [
     {
      "tid": "20261022-157840",
@@ -2507,6 +2485,33 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": -1.0
+    },
+    {
+     "tid": "20261207-c81808",
+     "kind": "opengap",
+     "sym": "NVDA261207P00127000",
+     "asset": "option",
+     "und": "NVDA",
+     "qty": 1,
+     "cost": 1.22,
+     "paid": 122.0,
+     "opened": "2026-12-07 09:40",
+     "why": "NVDA 低开 -6.5%、开盘后继续跌，买看跌 127（2026-12-07 到期），一半 3 倍止盈、一半翻倍后回撤 40% 卖，最晚 15:30",
+     "best_bid": 0.65,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 3.65,
+     "state": "closed",
+     "exit_price": 0.03,
+     "proceeds": 3.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.975
     }
    ],
    "slots": {
@@ -2565,9 +2570,17 @@
      "peak": 525.0,
      "trades": 3,
      "day": "2026-12-03"
+    },
+    {
+     "round": 5,
+     "end": "zero",
+     "cash": 36.0,
+     "peak": 500.0,
+     "trades": 2,
+     "day": "2026-12-07"
     }
    ],
-   "round_from": 20
+   "round_from": 22
   },
   "opengap-1000": {
    "start": 1000.0,
@@ -2575,29 +2588,7 @@
    "round": 4,
    "heroes": 0,
    "zeros": 3,
-   "open": [
-    {
-     "tid": "20261207-fa59e7",
-     "kind": "opengap",
-     "sym": "TSLA261207P00357500",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 1,
-     "cost": 4.32,
-     "paid": 432.0,
-     "opened": "2026-12-07 09:40",
-     "why": "TSLA 低开 -9.7%、开盘后继续跌，买看跌 357.5（2026-12-07 到期），一半 3 倍止盈、一半翻倍后回撤 40% 卖，最晚 15:30",
-     "best_bid": 2.8,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 12.95
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261022-1dd77d",
@@ -3241,6 +3232,33 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": -0.897
+    },
+    {
+     "tid": "20261207-fa59e7",
+     "kind": "opengap",
+     "sym": "TSLA261207P00357500",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 1,
+     "cost": 4.32,
+     "paid": 432.0,
+     "opened": "2026-12-07 09:40",
+     "why": "TSLA 低开 -9.7%、开盘后继续跌，买看跌 357.5（2026-12-07 到期），一半 3 倍止盈、一半翻倍后回撤 40% 卖，最晚 15:30",
+     "best_bid": 2.8,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 12.95,
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -6999,31 +7017,11 @@
   },
   "gap-plan-1000": {
    "start": 1000.0,
-   "cash": 290.0,
+   "cash": 417.0,
    "round": 5,
    "heroes": 0,
    "zeros": 4,
-   "open": [
-    {
-     "tid": "20261207-1c8853",
-     "kind": "gap",
-     "sym": "TSLA261207C00370000",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 1,
-     "cost": 2.0,
-     "paid": 200.0,
-     "opened": "2026-12-07 09:50",
-     "why": "TSLA 低开 -9.7%，买看涨 370（2026-12-07 到期），翻倍后回撤 40% 卖，最晚 15:50",
-     "best_bid": 2.18,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:50",
-     "trail": true,
-     "expiry_out": null
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261022-6e655a",
@@ -8024,6 +8022,31 @@
      "how": "翻倍后从最高 $1.98 回撤 40%",
      "closed": "2026-12-07 11:30",
      "ret": -0.082
+    },
+    {
+     "tid": "20261207-1c8853",
+     "kind": "gap",
+     "sym": "TSLA261207C00370000",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 1,
+     "cost": 2.0,
+     "paid": 200.0,
+     "opened": "2026-12-07 09:50",
+     "why": "TSLA 低开 -9.7%，买看涨 370（2026-12-07 到期），翻倍后回撤 40% 卖，最晚 15:50",
+     "best_bid": 2.18,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:50",
+     "trail": true,
+     "expiry_out": null,
+     "state": "closed",
+     "exit_price": 1.27,
+     "proceeds": 127.0,
+     "how": "到期日 15:30 卖出，不留到收盘",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.365
     }
    ],
    "slots": {
@@ -8088,33 +8111,11 @@
   },
   "flush-plan-500": {
    "start": 500.0,
-   "cash": 79.0,
+   "cash": 80.0,
    "round": 4,
    "heroes": 0,
    "zeros": 3,
-   "open": [
-    {
-     "tid": "20261207-edd09f",
-     "kind": "flush",
-     "sym": "NVDA261207C00132000",
-     "asset": "option",
-     "und": "NVDA",
-     "qty": 1,
-     "cost": 0.8,
-     "paid": 80.0,
-     "opened": "2026-12-07 10:00",
-     "why": "NVDA 开盘后跌了 2.3%，买看涨 132（2026-12-07 到期），2 倍止盈，最晚 15:50",
-     "best_bid": 1.4,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:50",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 2,
-     "take": 1.6
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261022-0eb08d",
@@ -8736,6 +8737,33 @@
      "how": "到期日 15:30 卖出，不留到收盘",
      "closed": "2026-12-04 15:30",
      "ret": -0.644
+    },
+    {
+     "tid": "20261207-edd09f",
+     "kind": "flush",
+     "sym": "NVDA261207C00132000",
+     "asset": "option",
+     "und": "NVDA",
+     "qty": 1,
+     "cost": 0.8,
+     "paid": 80.0,
+     "opened": "2026-12-07 10:00",
+     "why": "NVDA 开盘后跌了 2.3%，买看涨 132（2026-12-07 到期），2 倍止盈，最晚 15:50",
+     "best_bid": 1.4,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:50",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 2,
+     "take": 1.6,
+     "state": "closed",
+     "exit_price": 0.01,
+     "proceeds": 1.0,
+     "how": "到期日 15:30 卖出，不留到收盘",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.988
     }
    ],
    "slots": {
@@ -8792,33 +8820,11 @@
   },
   "flush-plan-1000": {
    "start": 1000.0,
-   "cash": 621.0,
+   "cash": 763.0,
    "round": 3,
    "heroes": 0,
    "zeros": 2,
-   "open": [
-    {
-     "tid": "20261207-c0359c",
-     "kind": "flush",
-     "sym": "MU261207C00672500",
-     "asset": "option",
-     "und": "MU",
-     "qty": 1,
-     "cost": 5.15,
-     "paid": 515.0,
-     "opened": "2026-12-07 10:00",
-     "why": "MU 开盘后跌了 4.1%，买看涨 672.5（2026-12-07 到期），2 倍止盈，最晚 15:50",
-     "best_bid": 8.61,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:50",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 2,
-     "take": 10.3
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261022-c63335",
@@ -9683,6 +9689,33 @@
      "how": "2 倍止盈（买价到了止盈价）",
      "closed": "2026-12-07 10:40",
      "ret": 1.009
+    },
+    {
+     "tid": "20261207-c0359c",
+     "kind": "flush",
+     "sym": "MU261207C00672500",
+     "asset": "option",
+     "und": "MU",
+     "qty": 1,
+     "cost": 5.15,
+     "paid": 515.0,
+     "opened": "2026-12-07 10:00",
+     "why": "MU 开盘后跌了 4.1%，买看涨 672.5（2026-12-07 到期），2 倍止盈，最晚 15:50",
+     "best_bid": 8.61,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:50",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 2,
+     "take": 10.3,
+     "state": "closed",
+     "exit_price": 1.42,
+     "proceeds": 142.0,
+     "how": "到期日 15:30 卖出，不留到收盘",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.724
     }
    ],
    "slots": {
@@ -9939,27 +9972,7 @@
    "round": 4,
    "heroes": 0,
    "zeros": 3,
-   "open": [
-    {
-     "tid": "20261207-6fb93d",
-     "kind": "sniper",
-     "sym": "TSLA261207P00355000",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 1,
-     "cost": 4.43,
-     "paid": 443.0,
-     "opened": "2026-12-07 09:30",
-     "why": "开盘狙击 TSLA看跌 355（2026-12-07 到期，离现价 1.7%（平时一天波动 2.9% 的一半））：特斯拉向监管机构申报：两家公司的特别委员会在估值和条款上谈不拢，和 SpaceX 的合并谈判终止（InvestingLive、ZeroHedge、Blockonomi，12-07 盘前）。它自己的消息，不是板块；上周一（11-30）的预选就；翻倍后回撤 40% 卖，否则到期日 15:30 卖",
-     "best_bid": 3.15,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": true,
-     "expiry_out": null
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261023-91c806",
@@ -10460,6 +10473,31 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": 2.0
+    },
+    {
+     "tid": "20261207-6fb93d",
+     "kind": "sniper",
+     "sym": "TSLA261207P00355000",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 1,
+     "cost": 4.43,
+     "paid": 443.0,
+     "opened": "2026-12-07 09:30",
+     "why": "开盘狙击 TSLA看跌 355（2026-12-07 到期，离现价 1.7%（平时一天波动 2.9% 的一半））：特斯拉向监管机构申报：两家公司的特别委员会在估值和条款上谈不拢，和 SpaceX 的合并谈判终止（InvestingLive、ZeroHedge、Blockonomi，12-07 盘前）。它自己的消息，不是板块；上周一（11-30）的预选就；翻倍后回撤 40% 卖，否则到期日 15:30 卖",
+     "best_bid": 3.15,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": true,
+     "expiry_out": null,
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -10520,27 +10558,7 @@
    "round": 3,
    "heroes": 0,
    "zeros": 2,
-   "open": [
-    {
-     "tid": "20261207-fb6d68",
-     "kind": "sniper",
-     "sym": "TSLA261207P00350000",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 1,
-     "cost": 3.14,
-     "paid": 314.0,
-     "opened": "2026-12-07 09:30",
-     "why": "开盘狙击 TSLA看跌 350（2026-12-07 到期，离现价 3.1%（平时一天波动 2.9% 的一半））：特斯拉向监管机构申报：两家公司的特别委员会在估值和条款上谈不拢，和 SpaceX 的合并谈判终止（InvestingLive、ZeroHedge、Blockonomi，12-07 盘前）。它自己的消息，不是板块；上周一（11-30）的预选就；翻倍后回撤 40% 卖，否则到期日 15:30 卖",
-     "best_bid": 1.86,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": true,
-     "expiry_out": null
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261023-eb9d3a",
@@ -11091,6 +11109,31 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": 2.0
+    },
+    {
+     "tid": "20261207-fb6d68",
+     "kind": "sniper",
+     "sym": "TSLA261207P00350000",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 1,
+     "cost": 3.14,
+     "paid": 314.0,
+     "opened": "2026-12-07 09:30",
+     "why": "开盘狙击 TSLA看跌 350（2026-12-07 到期，离现价 3.1%（平时一天波动 2.9% 的一半））：特斯拉向监管机构申报：两家公司的特别委员会在估值和条款上谈不拢，和 SpaceX 的合并谈判终止（InvestingLive、ZeroHedge、Blockonomi，12-07 盘前）。它自己的消息，不是板块；上周一（11-30）的预选就；翻倍后回撤 40% 卖，否则到期日 15:30 卖",
+     "best_bid": 1.86,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": true,
+     "expiry_out": null,
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -11139,33 +11182,11 @@
   },
   "spy0dte-old-plan-500": {
    "start": 500.0,
-   "cash": 123.0,
+   "cash": 147.0,
    "round": 4,
    "heroes": 0,
    "zeros": 3,
-   "open": [
-    {
-     "tid": "20261207-80688a",
-     "kind": "zdte",
-     "sym": "SPY261207P00719000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 0.7,
-     "paid": 70.0,
-     "opened": "2026-12-07 10:00",
-     "why": "SPY 开盘 $724.75、现在 $723.61，顺势买当天到期看跌 719（离现价 0.6%），3 倍止盈，15:30 平仓",
-     "best_bid": 1.24,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 2.1
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261022-93ed6e",
@@ -12478,6 +12499,33 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": 0.375
+    },
+    {
+     "tid": "20261207-80688a",
+     "kind": "zdte",
+     "sym": "SPY261207P00719000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 0.7,
+     "paid": 70.0,
+     "opened": "2026-12-07 10:00",
+     "why": "SPY 开盘 $724.75、现在 $723.61，顺势买当天到期看跌 719（离现价 0.6%），3 倍止盈，15:30 平仓",
+     "best_bid": 1.24,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 2.1,
+     "state": "closed",
+     "exit_price": 0.24,
+     "proceeds": 24.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.657
     }
    ],
    "slots": {
@@ -12534,33 +12582,11 @@
   },
   "spy0dte-old-plan-1000": {
    "start": 1000.0,
-   "cash": 140.0,
+   "cash": 164.0,
    "round": 3,
    "heroes": 0,
    "zeros": 2,
-   "open": [
-    {
-     "tid": "20261207-e386e9",
-     "kind": "zdte",
-     "sym": "SPY261207P00719000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 0.7,
-     "paid": 70.0,
-     "opened": "2026-12-07 10:00",
-     "why": "SPY 开盘 $724.75、现在 $723.61，顺势买当天到期看跌 719（离现价 0.6%），3 倍止盈，15:30 平仓",
-     "best_bid": 1.24,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 2.1
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261022-fb0bdb",
@@ -13948,6 +13974,33 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": 0.375
+    },
+    {
+     "tid": "20261207-e386e9",
+     "kind": "zdte",
+     "sym": "SPY261207P00719000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 0.7,
+     "paid": 70.0,
+     "opened": "2026-12-07 10:00",
+     "why": "SPY 开盘 $724.75、现在 $723.61，顺势买当天到期看跌 719（离现价 0.6%），3 倍止盈，15:30 平仓",
+     "best_bid": 1.24,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 2.1,
+     "state": "closed",
+     "exit_price": 0.24,
+     "proceeds": 24.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.657
     }
    ],
    "slots": {
@@ -18329,7 +18382,7 @@
   },
   "fadelotto-plan": {
    "start": 10000.0,
-   "cash": 7687.0,
+   "cash": 7726.0,
    "round": 1,
    "heroes": 0,
    "zeros": 0,
@@ -18375,27 +18428,6 @@
      "expiry_out": null,
      "take_x": 3,
      "take": 2.04
-    },
-    {
-     "tid": "202612071220-9f01ae",
-     "kind": "fadelotto",
-     "sym": "TSLA261207C00372500",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 1,
-     "cost": 0.35,
-     "paid": 35.0,
-     "opened": "2026-12-07 12:20",
-     "why": "彩票：TSLA 低开 -9.7%（开盘 $370.97），现在 $366.57、还在开盘下方 1.2%；看涨 372.5（今天到期）卖价 $0.35，涨回 $372.5 以上才开始值钱；一半 3 倍止盈、一半翻倍后回撤 40% 卖，最晚 15:30",
-     "best_bid": 0.43,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 1.05
     },
     {
      "tid": "202612071240-c4999f",
@@ -21242,6 +21274,33 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": -1.0
+    },
+    {
+     "tid": "202612071220-9f01ae",
+     "kind": "fadelotto",
+     "sym": "TSLA261207C00372500",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 1,
+     "cost": 0.35,
+     "paid": 35.0,
+     "opened": "2026-12-07 12:20",
+     "why": "彩票：TSLA 低开 -9.7%（开盘 $370.97），现在 $366.57、还在开盘下方 1.2%；看涨 372.5（今天到期）卖价 $0.35，涨回 $372.5 以上才开始值钱；一半 3 倍止盈、一半翻倍后回撤 40% 卖，最晚 15:30",
+     "best_bid": 0.43,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 1.05,
+     "state": "closed",
+     "exit_price": 0.39,
+     "proceeds": 39.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": 0.114
     }
    ],
    "slots": {
@@ -23474,27 +23533,7 @@
    "round": 5,
    "heroes": 0,
    "zeros": 4,
-   "open": [
-    {
-     "tid": "20261207-b45d46",
-     "kind": "sniper",
-     "sym": "NVDA261207P00125000",
-     "asset": "option",
-     "und": "NVDA",
-     "qty": 3,
-     "cost": 0.82,
-     "paid": 246.0,
-     "opened": "2026-12-07 09:30",
-     "why": "开盘狙击 NVDA看跌 125（2026-12-07 到期，离现价 3.0%（平时一天波动 5.2% 的一半））：候选第 2 名：CBS：司法部在查 Megaspeed 一位前高管是否当了外国代理人，接着周五盘后公司确认 10-Q 迟交、内控有重大缺陷；盘前 −5.4%（约平时 1.1 倍），离 20 日低点 $125.53 约 4%。但它是消息链还在；翻倍后回撤 40% 卖，否则到期日 15:30 卖",
-     "best_bid": 0.58,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": true,
-     "expiry_out": null
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261023-00fbfa",
@@ -23744,6 +23783,31 @@
      "proceeds": 0.0,
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
+     "ret": -1.0
+    },
+    {
+     "tid": "20261207-b45d46",
+     "kind": "sniper",
+     "sym": "NVDA261207P00125000",
+     "asset": "option",
+     "und": "NVDA",
+     "qty": 3,
+     "cost": 0.82,
+     "paid": 246.0,
+     "opened": "2026-12-07 09:30",
+     "why": "开盘狙击 NVDA看跌 125（2026-12-07 到期，离现价 3.0%（平时一天波动 5.2% 的一半））：候选第 2 名：CBS：司法部在查 Megaspeed 一位前高管是否当了外国代理人，接着周五盘后公司确认 10-Q 迟交、内控有重大缺陷；盘前 −5.4%（约平时 1.1 倍），离 20 日低点 $125.53 约 4%。但它是消息链还在；翻倍后回撤 40% 卖，否则到期日 15:30 卖",
+     "best_bid": 0.58,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": true,
+     "expiry_out": null,
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
      "ret": -1.0
     }
    ],
@@ -24282,33 +24346,11 @@
   },
   "dia0dte-plan-500": {
    "start": 500.0,
-   "cash": 75.1,
+   "cash": 571.1,
    "round": 2,
    "heroes": 0,
    "zeros": 1,
-   "open": [
-    {
-     "tid": "20261207-d815ba",
-     "kind": "zdte",
-     "sym": "DIA261211P00506000",
-     "asset": "option",
-     "und": "DIA",
-     "qty": 1,
-     "cost": 3.77,
-     "paid": 377.0,
-     "opened": "2026-12-07 10:00",
-     "why": "DIA 开盘 $508.14、现在 $507.82，顺势买最近到期（12-11，今天没有当天到期的）看跌 506（离现价 0.4%），3 倍止盈，15:30 平仓",
-     "best_bid": 5.43,
-     "sim": true,
-     "expiry": "2026-12-11",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 11.3
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261023-605bcbr",
@@ -25344,6 +25386,33 @@
      "how": "3 倍止盈（买价到了止盈价）",
      "closed": "2026-12-04 15:30",
      "ret": 2.0
+    },
+    {
+     "tid": "20261207-d815ba",
+     "kind": "zdte",
+     "sym": "DIA261211P00506000",
+     "asset": "option",
+     "und": "DIA",
+     "qty": 1,
+     "cost": 3.77,
+     "paid": 377.0,
+     "opened": "2026-12-07 10:00",
+     "why": "DIA 开盘 $508.14、现在 $507.82，顺势买最近到期（12-11，今天没有当天到期的）看跌 506（离现价 0.4%），3 倍止盈，15:30 平仓",
+     "best_bid": 5.43,
+     "sim": true,
+     "expiry": "2026-12-11",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 11.3,
+     "state": "closed",
+     "exit_price": 4.96,
+     "proceeds": 496.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": 0.316
     }
    ],
    "slots": {
@@ -25668,52 +25737,11 @@
   },
   "nvda0dte-plan-500": {
    "start": 500.0,
-   "cash": 234.0,
+   "cash": 256.0,
    "round": 3,
    "heroes": 0,
    "zeros": 2,
-   "open": [
-    {
-     "tid": "20261207-ea94bd",
-     "kind": "zdte",
-     "sym": "NVDA261207C00131000",
-     "asset": "option",
-     "und": "NVDA",
-     "qty": 1,
-     "cost": 1.1,
-     "paid": 110.0,
-     "opened": "2026-12-07 10:00",
-     "why": "NVDA 开盘 $129.60、现在 $129.91，顺势买当天到期看涨 131（离现价 0.8%），3 倍止盈，15:30 平仓",
-     "best_bid": 1.98,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 3.3
-    },
-    {
-     "tid": "20261207-ea94bdr",
-     "kind": "zdte",
-     "sym": "NVDA261207C00131000",
-     "asset": "option",
-     "und": "NVDA",
-     "qty": 1,
-     "cost": 1.1,
-     "paid": 110.0,
-     "opened": "2026-12-07 10:00",
-     "why": "NVDA 开盘 $129.60、现在 $129.91，顺势买当天到期看涨 131（离现价 0.8%），3 倍止盈，15:30 平仓",
-     "best_bid": 1.98,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": true,
-     "expiry_out": null
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261026-c569af",
@@ -27022,6 +27050,58 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": -0.052
+    },
+    {
+     "tid": "20261207-ea94bd",
+     "kind": "zdte",
+     "sym": "NVDA261207C00131000",
+     "asset": "option",
+     "und": "NVDA",
+     "qty": 1,
+     "cost": 1.1,
+     "paid": 110.0,
+     "opened": "2026-12-07 10:00",
+     "why": "NVDA 开盘 $129.60、现在 $129.91，顺势买当天到期看涨 131（离现价 0.8%），3 倍止盈，15:30 平仓",
+     "best_bid": 1.98,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 3.3,
+     "state": "closed",
+     "exit_price": 0.11,
+     "proceeds": 11.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.9
+    },
+    {
+     "tid": "20261207-ea94bdr",
+     "kind": "zdte",
+     "sym": "NVDA261207C00131000",
+     "asset": "option",
+     "und": "NVDA",
+     "qty": 1,
+     "cost": 1.1,
+     "paid": 110.0,
+     "opened": "2026-12-07 10:00",
+     "why": "NVDA 开盘 $129.60、现在 $129.91，顺势买当天到期看涨 131（离现价 0.8%），3 倍止盈，15:30 平仓",
+     "best_bid": 1.98,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": true,
+     "expiry_out": null,
+     "state": "closed",
+     "exit_price": 0.11,
+     "proceeds": 11.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.9
     }
    ],
    "slots": {
@@ -27070,33 +27150,11 @@
   },
   "tsla0dte-5x-plan-500": {
    "start": 500.0,
-   "cash": 23.0,
-   "round": 12,
+   "cash": 500.0,
+   "round": 13,
    "heroes": 0,
-   "zeros": 11,
-   "open": [
-    {
-     "tid": "20261207-6e966c",
-     "kind": "zdte",
-     "sym": "TSLA261207P00357500",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 1,
-     "cost": 2.96,
-     "paid": 296.0,
-     "opened": "2026-12-07 10:00",
-     "why": "TSLA 开盘 $370.97、现在 $360.76，顺势买当天到期看跌 357.5（离现价 0.9%），5 倍止盈，15:30 平仓",
-     "best_bid": 2.18,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 5,
-     "take": 14.8
-    }
-   ],
+   "zeros": 12,
+   "open": [],
    "closed": [
     {
      "tid": "20261026-5d1d1b",
@@ -27901,6 +27959,33 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": -0.411
+    },
+    {
+     "tid": "20261207-6e966c",
+     "kind": "zdte",
+     "sym": "TSLA261207P00357500",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 1,
+     "cost": 2.96,
+     "paid": 296.0,
+     "opened": "2026-12-07 10:00",
+     "why": "TSLA 开盘 $370.97、现在 $360.76，顺势买当天到期看跌 357.5（离现价 0.9%），5 倍止盈，15:30 平仓",
+     "best_bid": 2.18,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 5,
+     "take": 14.8,
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -28015,9 +28100,17 @@
      "peak": 500.0,
      "trades": 2,
      "day": "2026-12-03"
+    },
+    {
+     "round": 12,
+     "end": "zero",
+     "cash": 23.0,
+     "peak": 500.0,
+     "trades": 3,
+     "day": "2026-12-07"
     }
    ],
-   "round_from": 28
+   "round_from": 31
   },
   "spydip-plan-500": {
    "start": 500.0,
@@ -28025,29 +28118,7 @@
    "round": 3,
    "heroes": 0,
    "zeros": 2,
-   "open": [
-    {
-     "tid": "20261207-445f69",
-     "kind": "zdte",
-     "sym": "SPY261207C00726000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 1.1,
-     "paid": 110.0,
-     "opened": "2026-12-07 10:00",
-     "why": "昨天 SPY 收跌 -1.5%，SPY 开盘 $724.75、现在 $723.61，买当天到期看涨 726（离现价 0.3%），3 倍止盈，15:30 平仓",
-     "best_bid": 0.93,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 3.3
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261102-aea45er",
@@ -28235,6 +28306,33 @@
      "how": "2026-11-23 15:30 到时卖出",
      "closed": "2026-11-23 15:30",
      "ret": -0.606
+    },
+    {
+     "tid": "20261207-445f69",
+     "kind": "zdte",
+     "sym": "SPY261207C00726000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 1.1,
+     "paid": 110.0,
+     "opened": "2026-12-07 10:00",
+     "why": "昨天 SPY 收跌 -1.5%，SPY 开盘 $724.75、现在 $723.61，买当天到期看涨 726（离现价 0.3%），3 倍止盈，15:30 平仓",
+     "best_bid": 0.93,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 3.3,
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -28459,52 +28557,11 @@
   },
   "qqq0dte-plan-500": {
    "start": 500.0,
-   "cash": 399.0,
+   "cash": 423.0,
    "round": 4,
    "heroes": 0,
    "zeros": 3,
-   "open": [
-    {
-     "tid": "20261207-067c3c",
-     "kind": "zdte",
-     "sym": "QQQ261207P00640000",
-     "asset": "option",
-     "und": "QQQ",
-     "qty": 1,
-     "cost": 1.71,
-     "paid": 171.0,
-     "opened": "2026-12-07 09:40",
-     "why": "QQQ 开盘 $646.79、现在 $644.68，顺势买当天到期看跌 640（离现价 0.7%），3 倍止盈，15:30 平仓",
-     "best_bid": 1.22,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 5.15
-    },
-    {
-     "tid": "20261207-067c3cr",
-     "kind": "zdte",
-     "sym": "QQQ261207P00640000",
-     "asset": "option",
-     "und": "QQQ",
-     "qty": 1,
-     "cost": 1.71,
-     "paid": 171.0,
-     "opened": "2026-12-07 09:40",
-     "why": "QQQ 开盘 $646.79、现在 $644.68，顺势买当天到期看跌 640（离现价 0.7%），3 倍止盈，15:30 平仓",
-     "best_bid": 1.22,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": true,
-     "expiry_out": null
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "20261026-c3314b",
@@ -29488,6 +29545,58 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": 0.719
+    },
+    {
+     "tid": "20261207-067c3c",
+     "kind": "zdte",
+     "sym": "QQQ261207P00640000",
+     "asset": "option",
+     "und": "QQQ",
+     "qty": 1,
+     "cost": 1.71,
+     "paid": 171.0,
+     "opened": "2026-12-07 09:40",
+     "why": "QQQ 开盘 $646.79、现在 $644.68，顺势买当天到期看跌 640（离现价 0.7%），3 倍止盈，15:30 平仓",
+     "best_bid": 1.22,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 5.15,
+     "state": "closed",
+     "exit_price": 0.12,
+     "proceeds": 12.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.93
+    },
+    {
+     "tid": "20261207-067c3cr",
+     "kind": "zdte",
+     "sym": "QQQ261207P00640000",
+     "asset": "option",
+     "und": "QQQ",
+     "qty": 1,
+     "cost": 1.71,
+     "paid": 171.0,
+     "opened": "2026-12-07 09:40",
+     "why": "QQQ 开盘 $646.79、现在 $644.68，顺势买当天到期看跌 640（离现价 0.7%），3 倍止盈，15:30 平仓",
+     "best_bid": 1.22,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": true,
+     "expiry_out": null,
+     "state": "closed",
+     "exit_price": 0.12,
+     "proceeds": 12.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -0.93
     }
    ],
    "slots": {
@@ -29544,33 +29653,11 @@
   },
   "tsla0dte-plan-500": {
    "start": 500.0,
-   "cash": 23.0,
-   "round": 11,
+   "cash": 500.0,
+   "round": 12,
    "heroes": 0,
-   "zeros": 10,
-   "open": [
-    {
-     "tid": "20261207-64aa77",
-     "kind": "zdte",
-     "sym": "TSLA261207P00357500",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 1,
-     "cost": 2.96,
-     "paid": 296.0,
-     "opened": "2026-12-07 10:00",
-     "why": "TSLA 开盘 $370.97、现在 $360.76，顺势买当天到期看跌 357.5（离现价 0.9%），3 倍止盈，15:30 平仓",
-     "best_bid": 2.18,
-     "sim": true,
-     "expiry": "2026-12-07",
-     "exit_day": "2026-12-07",
-     "exit_at": "15:30",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 8.9
-    }
-   ],
+   "zeros": 11,
+   "open": [],
    "closed": [
     {
      "tid": "20261026-1b25c2",
@@ -30375,6 +30462,33 @@
      "how": "2026-12-04 15:30 到时卖出",
      "closed": "2026-12-04 15:30",
      "ret": -0.411
+    },
+    {
+     "tid": "20261207-64aa77",
+     "kind": "zdte",
+     "sym": "TSLA261207P00357500",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 1,
+     "cost": 2.96,
+     "paid": 296.0,
+     "opened": "2026-12-07 10:00",
+     "why": "TSLA 开盘 $370.97、现在 $360.76，顺势买当天到期看跌 357.5（离现价 0.9%），3 倍止盈，15:30 平仓",
+     "best_bid": 2.18,
+     "sim": true,
+     "expiry": "2026-12-07",
+     "exit_day": "2026-12-07",
+     "exit_at": "15:30",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 8.9,
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "2026-12-07 15:30 到时卖出",
+     "closed": "2026-12-07 15:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -30481,9 +30595,17 @@
      "peak": 500.0,
      "trades": 2,
      "day": "2026-12-03"
+    },
+    {
+     "round": 11,
+     "end": "zero",
+     "cash": 23.0,
+     "peak": 500.0,
+     "trades": 3,
+     "day": "2026-12-07"
     }
    ],
-   "round_from": 28
+   "round_from": 31
   },
   "bottom-plan-500": {
    "start": 500.0,
@@ -31073,5 +31195,5 @@
    "created": null
   }
  },
- "topups": 56191.8
+ "topups": 57609.8
 }
