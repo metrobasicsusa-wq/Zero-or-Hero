@@ -9269,7 +9269,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 12.0,
-     "take_cid": "sl-net-500-2026W47-4cb2f8-tca74"
+     "take_cid": "sl-net-500-2026W47-4cb2f8-t690c"
     },
     {
      "tid": "2026W48-f21c48",
@@ -9290,7 +9290,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 16.8,
-     "take_cid": "sl-net-500-2026W48-f21c48-t0737"
+     "take_cid": "sl-net-500-2026W48-f21c48-t1be3"
     },
     {
      "tid": "2026W49-4ac390",
@@ -9311,7 +9311,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 14.6,
-     "take_cid": "sl-net-500-2026W49-4ac390-t8e9a"
+     "take_cid": "sl-net-500-2026W49-4ac390-tb334"
     }
    ],
    "closed": [],
@@ -9330,11 +9330,12 @@
   },
   "net-1000": {
    "start": 1000.0,
-   "cash": 55.0,
-   "round": 1,
+   "cash": 1000.0,
+   "round": 2,
    "heroes": 0,
-   "zeros": 0,
-   "open": [
+   "zeros": 1,
+   "open": [],
+   "closed": [
     {
      "tid": "2026W46-2e6fc5",
      "kind": "net",
@@ -9355,10 +9356,15 @@
      "take_x": 20,
      "take": 189.0,
      "sell_cid": "sl-net-1000-2026W46-2e6fc5-x71b0",
-     "sell_why": "2026-12-04 15:30 到时卖出"
+     "sell_why": "2026-12-04 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "券商已无持仓（到期作废）",
+     "closed": "2026-12-07 09:30",
+     "ret": -1.0
     }
    ],
-   "closed": [],
    "slots": {
     "2026-W42": "2026-10-12T10:00-04:00",
     "2026-W43": "2026-10-19T10:00-04:00",
@@ -9370,7 +9376,18 @@
     "2026-W49": "2026-11-30T10:00-05:00"
    },
    "best": 1000.0,
-   "created": null
+   "created": null,
+   "rounds": [
+    {
+     "round": 1,
+     "end": "zero",
+     "cash": 55.0,
+     "peak": 1000.0,
+     "trades": 1,
+     "day": "2026-12-07"
+    }
+   ],
+   "round_from": 1
   },
   "gap-500": {
    "start": 500.0,
@@ -10725,28 +10742,11 @@
   },
   "tqqq-500": {
    "start": 500.0,
-   "cash": 0.01,
+   "cash": 433.65,
    "round": 1,
    "heroes": 0,
    "zeros": 0,
-   "open": [
-    {
-     "tid": "20261201-b0b4e3",
-     "kind": "letf",
-     "sym": "TQQQ",
-     "asset": "stock",
-     "und": "TQQQ",
-     "qty": 8.745679939,
-     "cost": 53.24,
-     "paid": 465.62,
-     "opened": "2026-12-01 15:50",
-     "why": "TQQQ $53.23 在 20 日均线 $52.90 上方，买入拿着",
-     "exit_at": "15:50",
-     "best_bid": 54.39,
-     "sell_cid": "sl-tqqq-500-20261201-b0b4e3-x4b91",
-     "sell_why": "TQQQ 跌破 20 日均线（$52.02）"
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "7d48412eeb",
@@ -10768,6 +10768,28 @@
      "proceeds": 465.62,
      "how": "TQQQ 跌破 20 日均线（$78.89）",
      "closed": "2026-10-14 15:50",
+     "ret": -0.069
+    },
+    {
+     "tid": "20261201-b0b4e3",
+     "kind": "letf",
+     "sym": "TQQQ",
+     "asset": "stock",
+     "und": "TQQQ",
+     "qty": 8.745679939,
+     "cost": 53.24,
+     "paid": 465.62,
+     "opened": "2026-12-01 15:50",
+     "why": "TQQQ $53.23 在 20 日均线 $52.90 上方，买入拿着",
+     "exit_at": "15:50",
+     "best_bid": 54.39,
+     "sell_cid": "sl-tqqq-500-20261201-b0b4e3-x4b91",
+     "sell_why": "TQQQ 跌破 20 日均线（$52.02）",
+     "state": "closed",
+     "exit_price": 49.583721,
+     "proceeds": 433.64,
+     "how": "TQQQ 跌破 20 日均线（$52.02）",
+     "closed": "2026-12-07 09:30",
      "ret": -0.069
     }
    ],
@@ -11692,7 +11714,7 @@
     }
    ],
    "round_from": 8,
-   "stopped_day": "2026-12-04"
+   "stopped_day": "2026-12-07"
   },
   "sniper-1000": {
    "start": 1000.0,
@@ -12022,7 +12044,7 @@
     }
    ],
    "round_from": 5,
-   "stopped_day": "2026-12-04"
+   "stopped_day": "2026-12-07"
   },
   "overnight-500": {
    "start": 500.0,
@@ -12048,8 +12070,8 @@
      "trail": true,
      "best_bid": 3.43,
      "expiry_out": null,
-     "sell_cid": "sl-overnight-500-20261201-1f7386-xeab4",
-     "sell_why": "2026-12-04 15:50 到时卖出"
+     "sell_why": "2026-12-04 15:50 到时卖出",
+     "sell_cid": "sl-overnight-500-20261201-1f7386-xc875"
     }
    ],
    "closed": [
@@ -12623,14 +12645,6 @@
    "best": 500.0,
    "created": null,
    "pead_watch": {
-    "2026-11-24": [
-     "HPE",
-     "ADI",
-     "MDT"
-    ],
-    "2026-11-25": [
-     "DELL"
-    ],
     "2026-12-02": [
      "CRDO",
      "MRVL"
@@ -13872,7 +13886,7 @@
      "expiry_out": null,
      "take_x": 2,
      "take": 11.4,
-     "take_cid": "sl-dipweek-take-500-20261130-de8c38-t99ca"
+     "take_cid": "sl-dipweek-take-500-20261130-de8c38-t86f4"
     },
     {
      "tid": "20261202-72d694",
@@ -13893,7 +13907,7 @@
      "expiry_out": null,
      "take_x": 2,
      "take": 15.9,
-     "take_cid": "sl-dipweek-take-500-20261202-72d694-t9133"
+     "take_cid": "sl-dipweek-take-500-20261202-72d694-tfb43"
     },
     {
      "tid": "20261203-ebbc54",
@@ -13914,7 +13928,7 @@
      "expiry_out": null,
      "take_x": 2,
      "take": 9.9,
-     "take_cid": "sl-dipweek-take-500-20261203-ebbc54-tbfa7"
+     "take_cid": "sl-dipweek-take-500-20261203-ebbc54-t0492"
     },
     {
      "tid": "20261204-e69594",
@@ -13931,11 +13945,11 @@
      "exit_day": "2026-12-11",
      "exit_at": "15:30",
      "trail": false,
-     "best_bid": 0.0,
+     "best_bid": 3.32,
      "expiry_out": null,
      "take_x": 2,
      "take": 14.9,
-     "take_cid": "sl-dipweek-take-500-20261204-e69594-t7377"
+     "take_cid": "sl-dipweek-take-500-20261204-e69594-tf304"
     }
    ],
    "closed": [
@@ -14210,7 +14224,7 @@
      "expiry_out": null,
      "take_x": 2,
      "take": 1.94,
-     "take_cid": "sl-dipweek-take-1000-20261202-c5015f-tbab6"
+     "take_cid": "sl-dipweek-take-1000-20261202-c5015f-t8e89"
     }
    ],
    "closed": [
@@ -14922,5 +14936,5 @@
    "created": null
   }
  },
- "topups": -16376.18
+ "topups": -15431.18
 }
