@@ -1,6 +1,7 @@
 # Zero-or-Hero：给 Claude 会话的约定
 
 - 用中文回复用户。
+- 整体流程（谁在什么时候做什么、东西怎么从读到走到改规则）在 `docs/flow.md`；加、改、停例程时跟着改那一页。
 - 两个 Alpaca 模拟盘：主账户 $100k（`journal/`、`config/strategy.json`），多账本 $50k（`journal-s500/`、`config/s500.json`）。
 - 钥匙只放 GitHub Secrets；公开仓库不放账户号、订单号；改实盘交易代码的推送在收盘后（或用户同意时）。
 - 推送前跑测试：`.githooks/pre-push` 在改了代码 / 配置 / 工作流时自动跑，失败就推不上去（会话开始时由 `.claude/settings.json` 启用）；不要用 `--no-verify` 绕过。
