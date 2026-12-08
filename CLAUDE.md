@@ -62,7 +62,7 @@
 - 周六例程 1d 加读每周档案和多标的档案（`research/weekbook/ledger.json`、`research/horizonbook/`）：报这一周事先记的读数和实际，只记录。
 - 券商接口：交易日历用 `hero/session.py` 的离线规则，不接进交易代码；到期 / 指派记录只在研究里核对（`data/broker/`）；多腿单不接（交易方式没有证据要改）。
 - 要做的研究（验证档）：「档案说会大波动的日子押小一点」能不能让 SPY 当天到期那几个账本变好，用真实期权价、事先写死的线，过了线再提。
-- cron-job.org 加 scout / broker / goal 三条只能用户在那边加；加之前靠兜底例程，收盘例程先查 broker 今天跑了没有，没跑就手动触发。
+- cron-job.org 的 scout / broker / goal 三条 12-08 傍晚加上了（用户让浏览器里的 Claude 照 review 那条复制的：工作日 15:40、工作日 16:40、周六 09:10，美东）。还没验证：12-09 收盘后看 scout、broker 是不是被它准点触发（GitHub 上事件是 workflow_dispatch、时间在整点那一分钟），12-12 周六看 goal。验证通过才撤 `scout.yml` / `broker.yml` / `goal.yml` 里 GitHub 自带的 `schedule` 和 15:42 的兜底例程，并改 README 和 `docs/flow.md`；没通过就保留兜底、告诉用户哪条没触发。
 
 ## 12-08 用户「为赚钱，改成每天押净值 1%」：near 两本不再押满
 
