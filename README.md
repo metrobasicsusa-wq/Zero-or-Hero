@@ -58,6 +58,7 @@ python -m unittest discover -s tests
 | review | 工作日 16:55 |
 | evolve | 周六 10:17 |
 | scout（待加） | 工作日 15:40 |
+| broker（待加） | 工作日 16:40 |
 | goal（待加） | 周六 9:10 |
 
 ## 监控面板
