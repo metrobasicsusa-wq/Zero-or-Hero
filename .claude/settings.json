@@ -1,4 +1,11 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(pip install yt-dlp)",
+      "Bash(pip install -U yt-dlp)",
+      "Bash(yt-dlp *)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
