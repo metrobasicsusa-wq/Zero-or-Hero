@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-08",
+ "generated_at": "2026-12-08T09:02-05:00",
+ "sniper": {
+  "symbol": "T",
+  "direction": "put",
+  "order": "first",
+  "confidence": 0.3,
+  "premarket_vs_normal": 5.8,
+  "catalyst": "AT&T 盘前发布「更新财务展望和资本配置计划」（Benzinga 标题，扫描）；一家盘前摘要写它把 2026 年调整后 EBITDA 增长上调到 4% 以上，股价却跌（Swingfolio），跌的原因多半在资本配置（回购 / 资本开支），原文没看到。它自己的消息。盘前 $21.89，对昨收 $22.98 −4.8%，约平时单日波动（20 日平均 0.83%）的 5.8 倍；20 日低点 $21.80，盘前还在上面一点，没破——按「破 20 日高低 + 跳空 ≥3 倍」两条都要才拿过夜，不拿过夜（当天到期）。",
+  "catalyst_type": "company news",
+  "wrong_if": "10:00 时 AT&T 回到自己开盘价上方；或者报道说跌的原因是误读、公司澄清回购不变。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "T",
+   "direction": "put",
+   "confidence": 0.3,
+   "order": "first",
+   "premarket_vs_normal": 5.8,
+   "why": "公司更新展望和资本配置，盘前 −4.8%（约平时 5.8 倍），贴着 20 日低点 $21.80 没破，不拿过夜。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价上方，或公司澄清。"
+  },
+  {
+   "rank": 2,
+   "symbol": "CMCSA",
+   "direction": "call",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 2.4,
+   "why": "Wolfe 上调到跑赢，盘前 +3.0%（约平时 2.4 倍），离 20 日高点 $26.08 很近；只有评级，减分。",
+   "catalyst_type": "analyst rating",
+   "wrong_if": "10:00 回到开盘价下方。"
+  },
+  {
+   "rank": 3,
+   "symbol": "BKV",
+   "direction": "call",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 4.1,
+   "why": "盘前 +16%（约平时 4.1 倍），扫描里没有新闻，原因不明；中盘股跳空超过 6% 常已反映。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价下方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "MOD",
+   "direction": "call",
+   "gap": "+32%",
+   "reason": "跳空已吃掉",
+   "why_not": "三星收购谈判的报道，盘前已涨三成。"
+  },
+  {
+   "symbol": "AMAT",
+   "direction": "call",
+   "gap": "+1.4%",
+   "reason": "claude-b 已选",
+   "why_not": "claude-b 今天选了它。"
+  },
+  {
+   "symbol": "TOL",
+   "direction": "put",
+   "gap": "-7.7%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报。"
+  },
+  {
+   "symbol": "COHR",
+   "direction": "call",
+   "gap": "+2.5%",
+   "reason": "其他",
+   "why_not": "没有它自己的新闻，芯片和光模块整体反弹。"
+  },
+  {
+   "symbol": "SNXX",
+   "direction": "call",
+   "gap": "+714%",
+   "reason": "其他",
+   "why_not": "杠杆或异常的票，跳空离谱。"
+  }
+ ],
+ "claude_b_pick": "AMAT 看涨（New Street 上调到买入，盘前 +1.4%；它自己写信心 0.25、只当影子记录）",
+ "notes": "08:35 没写预选（前因不清楚）。09:02 扫描后选 AT&T 看跌。今天的财报反应日（不选）：TOL、AZO、SAIL、SUNB、CNM、OLLI、ASO、THO、KFY、UNFI、WLY、BRC、GIII、YEXT、SGU。只记录，不是投资建议。"
+}
