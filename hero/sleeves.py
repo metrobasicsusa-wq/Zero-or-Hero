@@ -6,7 +6,9 @@ When the fraction cannot buy one contract (or one whole share) but what is left 
 one (owner, 10-22: a ledger below the price of two contracts but above the zero line must not sit out for
 good -- QQQ 0DTE had not traded since 10-14). Below 10% of its start the round is over (a zero);
 at $10,000 it is a hero; either way it starts again at its start from the shared pool, and the round
-count is kept. A flat ledger that cannot buy even one unit with all it has left is a zero on the spot
+count is kept. A ledger with `equity_stake` in its spec is not such a small account (owner, 12-08: 「为赚钱，改成每天押净值
+1%」): each entry may spend that share of the whole account's equity and never more, and its rounds are over -- no zero,
+no hero, no restart; its cash is only the running result. A flat ledger that cannot buy even one unit with all it has left is a zero on the spot
 and restarts the same cycle (owner, 10-23: the dead zone between 10% and one contract gave no samples). Every broker order carries a client_order_id naming the sleeve and the ticket, and
 every fill is booked from the broker's own fill price, so the ledgers add up to the real account.
 
@@ -228,6 +230,35 @@ class Runner:
         self.plan_notes: dict[str, dict] = {}      # one look at an option's quote time a cycle, shared by the plan ledgers
         self.hhmm = session.clock(now)            # 11-24: on an early-close day the afternoon reads 3 hours later
 
+    # ---- sizing by the account (owner, 12-08: the near ledgers bet a share of the account's equity, not their own cash) ----
+    def account(self) -> dict:
+        """The broker's account, read once a cycle. {} when it cannot be read: a staked ledger then buys nothing."""
+        if "_acct" not in self.__dict__:
+            try:
+                self._acct = self.c.account() or {}
+            except Exception:
+                self._acct = {}
+        return self._acct
+
+    def stake(self, spec: dict) -> float | None:
+        """Dollars one entry of an `equity_stake` ledger may spend (the cap; whole contracts only, so often less);
+        None for an ordinary ledger, which bets a fraction of its own cash."""
+        if not spec.get("equity_stake"):
+            return None
+        return round(float(spec["equity_stake"]) * float(self.account().get("equity") or 0), 2)
+
+    def staked(self, sid: str) -> bool:
+        return any(sp["id"] == sid and sp.get("equity_stake") for sp in self.specs)
+
+    def round_checks(self, dry_run: bool) -> None:
+        for spec in self.specs:
+            if spec.get("equity_stake"):   # no rounds: its cash is a running result, not a small account
+                continue
+            msg = self.book.round_check(spec["id"], {**self.p, **{k: spec[k] for k in ("zero_line", "target") if k in spec}},
+                                        self.today.isoformat())
+            if msg:
+                self.j.event("sleeve_round", dry_run=dry_run, sleeve=spec["id"], why=msg + ("（演算）" if dry_run else ""))
+
     # ---- earnings guard (owner, 10-19: earnings only in shares or 2x funds; option IV collapses after the report) ----
     def report_inside(self, und: str | None, until: str | None) -> dict | None:
         """The underlying's report whose reaction falls after today and on or before `until` (the day an option
@@ -341,11 +372,7 @@ class Runner:
     def run(self) -> None:
         self.recover()
         self.manage()
-        for spec in self.specs:
-            msg = self.book.round_check(spec["id"], {**self.p, **{k: spec[k] for k in ("zero_line", "target") if k in spec}},
-                                        self.today.isoformat())
-            if msg:
-                self.j.event("sleeve_round", dry_run=False, sleeve=spec["id"], why=msg)
+        self.round_checks(dry_run=False)
         self.enter()
 
     def recover(self) -> None:
@@ -538,11 +565,7 @@ class Runner:
     # with its results and starts a new round like a real one.
     def plan(self) -> None:
         self.plan_manage()
-        for spec in self.specs:
-            msg = self.book.round_check(spec["id"], {**self.p, **{k: spec[k] for k in ("zero_line", "target") if k in spec}},
-                                        self.today.isoformat())
-            if msg:
-                self.j.event("sleeve_round", dry_run=True, sleeve=spec["id"], why=f"{msg}（演算）")
+        self.round_checks(dry_run=True)
         for spec in self.specs:
             rule = self.rules.get(spec["kind"])
             s = self.book.s(spec["id"])
@@ -560,29 +583,32 @@ class Runner:
             if not picks:
                 self.j.event("sleeve_plan", dry_run=True, sleeve=spec["id"], why=f"{spec['id']}（演算）：{slot} 没有要买的")
                 continue
-            each = spec.get("fraction", self.p["fraction"]) * s["cash"] / len(picks)
+            stake = self.stake(spec)
+            each = (stake if stake is not None else spec.get("fraction", self.p["fraction"]) * s["cash"]) / len(picks)
+            cap = lambda: stake if stake is not None else s["cash"]   # what one pick may use at most: the stake, or the ledger
             for pk in picks:
                 if pk["asset"] == "stock":
                     notional = math.floor(each * float(pk.get("scale", 1)) * 100) / 100   # scale: a 3x fund takes a third
                     ask = float(pk.get("ask") or 0)
                     if pk.get("whole"):
-                        if ask > 0 and units(notional, s["cash"], ask)[0] < 1:
+                        if ask > 0 and units(notional, cap(), ask)[0] < 1:
                             each, _ = self.restart_dead(spec["id"], each, s["cash"], ask, dry_run=True)
                             notional = math.floor(each * float(pk.get("scale", 1)) * 100) / 100
-                        qty, allin = units(notional, s["cash"], ask)
+                        qty, allin = units(notional, cap(), ask)
                     else:
                         qty, allin = (round(notional / ask, 6) if ask > 0 else 0), False
                     size = f"一半 ${each:,.2f} 买不起一股，押上账本买 1 股" if allin else f"买 ${each:,.2f}"
                 else:
                     limit = tick(pk["ask"] + self.p["buy_pad"])
-                    qty, allin = units(each, s["cash"], limit * 100)
+                    qty, allin = units(each, cap(), limit * 100)
                     if qty < 1 and not spec.get("qty"):
                         each, _ = self.restart_dead(spec["id"], each, s["cash"], limit * 100, dry_run=True)
-                        qty, allin = units(each, s["cash"], limit * 100)
+                        qty, allin = units(each, cap(), limit * 100)
                     if spec.get("qty"):   # a sample ledger: a fixed number of contracts a find (owner, 10-21)
                         qty, allin = (int(spec["qty"]) if limit * 100 * int(spec["qty"]) <= s["cash"] else 0), False
                     size = ((f"{qty} 张 × ${limit:.2f}" + (f"（一半 ${each:,.2f} 买不起一张，押上账本）" if allin else "")) if qty
-                            else f"一张 ${limit * 100:,.2f} 超过账本剩下的 ${s['cash']:,.2f}，买不起")
+                            else f"一张 ${limit * 100:,.2f} 超过" + (f"这一笔最多能押的 ${stake:,.2f}（账户净值的 {float(spec['equity_stake']):.2%}），不买"
+                                                                   if stake is not None else f"账本剩下的 ${s['cash']:,.2f}，买不起"))
                 self.j.event("sleeve_plan", dry_run=True, sleeve=spec["id"], symbol=pk["sym"],
                              why=f"{spec['id']}（演算，不下单）：{pk['why']}；{size}")
                 if qty and qty > 0:
@@ -680,7 +706,7 @@ class Runner:
         """Owner, 10-23: a flat ledger that cannot buy one unit at all starts a new round on the spot (a zero on its record)
         and this pick is sized from the fresh start. `each` keeps its share of the ledger; `left` is the ledger's cash."""
         s = self.book.s(sid)
-        if left != s["cash"]:   # something else of this cycle is already sized from this ledger
+        if self.staked(sid) or left != s["cash"]:   # a staked ledger has no rounds; or this cycle already sized from this ledger
             return each, left
         msg = self.book.dead_zone_restart(sid, need, self.today.isoformat())
         if not msg:
@@ -711,9 +737,11 @@ class Runner:
                 self.j.event("sleeve_skip", dry_run=False, sleeve=spec["id"], symbol=picks[0]["sym"],
                              why=f"{spec['id']}：券商已有 {slot} 这个时段的买单（上一轮的账本没保存上），不重复买")
                 continue
-            fraction = spec.get("fraction", self.p["fraction"])
-            each = fraction * s["cash"] / len(picks)
+            stake = self.stake(spec)
+            each = (stake if stake is not None else spec.get("fraction", self.p["fraction"]) * s["cash"]) / len(picks)
             for pk in picks:
+                if stake is not None:
+                    pk = {**pk, "why": f"{pk['why']}；最多押账户净值的 {float(spec['equity_stake']):.2%}（${stake:,.2f}）"}
                 r = self.report_inside(pk.get("und"), pk.get("exit_day") or pk.get("expiry")) if pk["asset"] == "option" else None
                 if r:
                     self.j.event("sleeve_skip", dry_run=False, sleeve=spec["id"], symbol=pk["sym"],
@@ -724,16 +752,14 @@ class Runner:
                 intents.append((spec, pk, each, slot))
         if not intents:
             return
-        try:
-            cash = float(self.c.account().get("cash") or 0)
-        except Exception:
-            cash = 0.0
+        cash = float(self.account().get("cash") or 0)
         room = cash - self.p["cash_buffer"]
         opts, stocks = [], []
         left = {}   # what each ledger still has this cycle: one pick may go all in when its half cannot buy one unit
         for spec, pk, each, slot in intents:
             sid = spec["id"]
-            left.setdefault(sid, self.book.s(sid)["cash"])
+            stake = self.stake(spec)   # a staked ledger's cap is its stake, whatever its own cash says
+            left.setdefault(sid, stake if stake is not None else self.book.s(sid)["cash"])
             if pk["asset"] == "stock":
                 notional = math.floor(min(each * float(pk.get("scale", 1)), room) * 100) / 100
                 ask = float(pk.get("ask") or 0)
@@ -755,7 +781,8 @@ class Runner:
             if qty < 1:
                 self.j.event("sleeve_skip", dry_run=False, sleeve=sid, symbol=pk["sym"],
                              why=f"{sid}：{pk['sym']} 一张 ${limit * 100:,.2f}，超过这笔可用的 ${each:,.2f}"
-                                 f"（账本剩下 ${left[sid]:,.2f} 也不够），不买")
+                                 + (f"（账户净值的 {float(spec['equity_stake']):.2%}，只少不多），不买" if stake is not None
+                                    else f"（账本剩下 ${left[sid]:,.2f} 也不够），不买"))
                 continue
             if qty * limit * 100 > room:
                 self.j.event("sleeve_skip", dry_run=False, sleeve=sid, symbol=pk["sym"], why=f"{sid}：账户现金不够，不买")

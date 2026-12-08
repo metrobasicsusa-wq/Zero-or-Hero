@@ -52,7 +52,7 @@ EVENT_KINDS = {"lotto_alert": "提醒", "sleeve_skip": "跳过", "sleeve_plan": 
                "sleeve_plan_fill": "演算买进", "sleeve_plan_result": "演算结果"}
 MAX_EVENTS = 40
 SHOW_SPEC = ("und", "offset", "min_move", "below_avg", "above_avg", "take", "half_take", "entry", "side", "after_drop",
-             "n", "mode", "fraction", "switch_at", "zero_line", "sym", "ma", "gap", "hold", "unds", "instrument", "stop_entries", "stop_if_losing")
+             "n", "mode", "fraction", "equity_stake", "switch_at", "zero_line", "sym", "ma", "gap", "hold", "unds", "instrument", "stop_entries", "stop_if_losing")
 
 
 def family(sleeve_id: str) -> str:
@@ -523,8 +523,13 @@ def feature(data: dict, f: dict) -> str:
         if s.get("note"):
             rule.append(f'<p class="meta">{esc(s["note"])}</p>')
         rule.append(f'<p><code>{esc(spec_lines(s))}</code></p>')
-    rule.append(f'<p class="meta">共同规则：每笔押账本的 {c.get("fraction") or 0.5:.0%}（个别方向全仓，见上面 fraction），只买整张；'
-                f'低于起始的 {c.get("zero_line") or 0.1:.0%} 算归零、到 {usd(c.get("target") or 10000, 0)} 算成功，都从公共资金重开。</p>')
+    if any(s.get("equity_stake") for s in specs):   # 12-08: sized by the account, no rounds
+        rule.append('<p class="meta">下注（12-08 起）：' + "；".join(
+            f'{esc(s["id"])} 每次最多押账户净值的 {float(s["equity_stake"]):.2%}' for s in specs if s.get("equity_stake"))
+            + '。只买整张，一张比这一份贵就不买；不再按轮归零 / 成功重开，账本的现金只是累计结果。</p>')
+    else:
+        rule.append(f'<p class="meta">共同规则：每笔押账本的 {c.get("fraction") or 0.5:.0%}（个别方向全仓，见上面 fraction），只买整张；'
+                    f'低于起始的 {c.get("zero_line") or 0.1:.0%} 算归零、到 {usd(c.get("target") or 10000, 0)} 算成功，都从公共资金重开。</p>')
     for r in f["ledgers"]:
         sl = r.get("stop_line")
         if sl:

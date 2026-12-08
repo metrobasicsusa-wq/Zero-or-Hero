@@ -3452,6 +3452,47 @@ class Sleeves(unittest.TestCase):
         log = [json.loads(l) for l in (self.root / "trades.jsonl").read_text().splitlines()] if (self.root / "trades.jsonl").exists() else []
         return book, log
 
+    def test_a_staked_ledger_bets_a_share_of_the_account_not_its_own_cash(self):
+        """Owner, 12-08 (「为赚钱，改成每天押净值 1%」): `equity_stake` sizes an entry from the account's equity; the
+        ledger's own cash is neither the budget nor a cap."""
+        specs = [{"id": "spy0dte-near-500", "kind": "zdte", "start": 500, "und": "SPY", "offset": 0.003, "take": 3,
+                  "half_take": True, "equity_stake": 0.005}]
+        b = SleeveBroker(lambda s: (0.98, 1.00), cash=56_000)                           # stake = 0.5% x $56,000 = $280
+        book, log = self.cycle(b, 10, 0, specs)
+        buys = [o for o in b.orders.values() if o["side"] == "buy"]
+        self.assertEqual([int(o["qty"]) for o in buys], [2])                             # $280 // $101 a contract: 2, not 500 // 101 = 4
+        self.assertEqual(book.s("spy0dte-near-500")["cash"], round(500 - 2 * 101, 2))    # the ledger still keeps the running result
+        self.assertIn("最多押账户净值的 0.50%（$280.00）", next(e["why"] for e in log if e["kind"] == "sleeve_buy"))
+
+    def test_a_staked_ledger_sits_out_when_one_contract_costs_more_than_its_stake(self):
+        specs = [{"id": "spy0dte-near-500", "kind": "zdte", "start": 500, "und": "SPY", "offset": 0.003, "take": 3,
+                  "equity_stake": 0.005}]
+        b = SleeveBroker(lambda s: (2.95, 3.00), cash=56_000)                           # $301 a contract > the $280 stake
+        book, log = self.cycle(b, 10, 0, specs)
+        self.assertEqual(b.orders, {})                                                   # never more than the stake: no "all in for one"
+        self.assertEqual((book.s("spy0dte-near-500")["cash"], book.s("spy0dte-near-500")["round"]), (500.0, 1))
+        self.assertIn("只少不多", next(e["why"] for e in log if e["kind"] == "sleeve_skip"))
+
+    def test_a_staked_ledger_has_no_rounds_and_buys_nothing_when_the_account_cannot_be_read(self):
+        from hero import sleeves
+        specs = [{"id": "spy0dte-near-500", "kind": "zdte", "start": 500, "und": "SPY", "offset": 0.003, "take": 3,
+                  "equity_stake": 0.005}]
+        book = sleeves.Book(self.root / "sleeves.json", specs, {"spy0dte-near-500": -120.0})   # lost more than it started with
+        book.save()
+        b = SleeveBroker(lambda s: (0.98, 1.00), cash=56_000)
+        book, log = self.cycle(b, 10, 0, specs)
+        s = book.s("spy0dte-near-500")
+        self.assertEqual((s["round"], s["zeros"], s["cash"]), (1, 0, round(-120 - 2 * 101, 2)))   # no zero, no restart: it just bets its stake
+        self.assertFalse([e for e in log if e["kind"] == "sleeve_round"])
+
+        class Down(SleeveBroker):
+            def account(self): raise RuntimeError("503")
+        (self.root / "sleeves.json").unlink()
+        (self.root / "trades.jsonl").unlink()
+        d = Down(lambda s: (0.98, 1.00))
+        book, log = self.cycle(d, 10, 0, specs)
+        self.assertEqual(d.orders, {})                                                   # no equity, no stake, no order
+
     def test_two_sleeves_buy_the_same_contract_on_their_own_money_and_take_profits(self):
         b = SleeveBroker(lambda s: (0.08, 0.10))
         book, log = self.cycle(b, 10, 0)
@@ -7173,8 +7214,11 @@ class HeroPlanConfig(unittest.TestCase):
         cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
         by = {s["id"]: s for s in cfg["sleeves"]["list"]}
         self.assertEqual(len(by), len(cfg["sleeves"]["list"]))
-        for sid in ("spy0dte-500", "spy0dte-1000", "spy0dte-near-500", "spy0dte-near-1000"):
+        for sid in ("spy0dte-500", "spy0dte-1000"):
             self.assertEqual(by[sid].get("fraction"), 1.0, sid)                          # the SPY 0DTE ledgers go all in
+        near = [by[sid] for sid in ("spy0dte-near-500", "spy0dte-near-1000")]            # owner, 12-08: 「为赚钱，改成每天押净值 1%」
+        self.assertTrue(all("fraction" not in s for s in near))
+        self.assertAlmostEqual(sum(s["equity_stake"] for s in near), 0.01)               # the two together: 1% of the account a day
         for sid in ("nvda0dte-500", "nvda0dte-1000", "tsla0dte-5x-500", "tsla0dte-5x-1000", "spydip-500", "spydip-1000", "pead-1000",
                     "qqq0dte-500", "qqq0dte-1000", "tsla0dte-500", "tsla0dte-1000"):
             self.assertTrue(by[sid].get("stop_entries"), sid)                             # not hero candidates (or too dear): no new entries
