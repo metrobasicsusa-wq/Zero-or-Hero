@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-09",
+ "generated_at": "2026-12-09T09:03-05:00",
+ "sniper": {
+  "symbol": "MSFT",
+  "direction": "put",
+  "order": "first",
+  "confidence": 0.2,
+  "premarket_vs_normal": 1.7,
+  "catalyst": "微软盘前 $463.28，对昨收 $476.88 −2.9%，约平时单日波动（20 日平均 1.65%）的 1.7 倍，把周二 +4.0% 吐回大半。两家盘前摘要（MarketReader、一家科技媒体）把下跌归到微软总裁呼吁给 AI 安全立法、以及它向中国提供先进 AI 技术受到审视；扫描里 Benzinga 的标题是「英伟达、OpenAI、微软组建 AI 代理联盟」。前因不算清楚（也可能只是回吐加等联储），所以信心放最低档。20 日低点 $446.13，没破——不符合「破 20 日高低 + 跳空 ≥3 倍」，不拿过夜（最近到期）。今天 14:00 联储决议。",
+  "catalyst_type": "legal-regulatory",
+  "wrong_if": "10:00 时微软回到自己开盘价上方；或者当天有报道说下跌和 AI 立法、对华供应无关，只是整组回吐。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "MSFT",
+   "direction": "put",
+   "confidence": 0.2,
+   "order": "first",
+   "premarket_vs_normal": 1.7,
+   "why": "总裁呼吁 AI 安全立法、对华 AI 供应受审视（两家摘要），盘前 −2.9%（约平时 1.7 倍），吐回周二的 +4%；没破 20 日低点 $446.13，不拿过夜。诉讼 / 监管类消息减分。",
+   "catalyst_type": "legal-regulatory",
+   "wrong_if": "10:00 回到开盘价上方。"
+  },
+  {
+   "rank": 2,
+   "symbol": "MSTR",
+   "direction": "call",
+   "confidence": 0.15,
+   "order": "second",
+   "premarket_vs_normal": 1.1,
+   "why": "比特币隔夜 +2.8% 到约 $49,000，MSTR 盘前 +5.7%（约平时 1.1 倍）；没有它自己的消息，离 20 日高点 $126.40 很远。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 回到开盘价下方，或比特币把隔夜涨幅吐回。"
+  },
+  {
+   "rank": 3,
+   "symbol": "SAIL",
+   "direction": "put",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 1.6,
+   "why": "昨天财报后 +11%，今早盘前 −6.7%（约平时 1.6 倍），没有新消息，像是回吐；中盘股跳空超过 6% 常已反映。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 回到开盘价上方。"
+  },
+  {
+   "rank": 4,
+   "symbol": "NET",
+   "direction": "put",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 0.8,
+   "why": "一家盘前摘要说周二晚苹果几项服务出问题、牵到 Cloudflare，公司说自己运行正常；盘前 −3.5%（约平时 0.8 倍）。消息没核到第二个来源。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价上方，或确认故障和它无关。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "SPWR",
+   "direction": "call",
+   "gap": "+15.6%",
+   "reason": "其他",
+   "why_not": "扫描里没有新闻，原因不明，跳空已大。"
+  },
+  {
+   "symbol": "SNDK",
+   "direction": "put",
+   "gap": "-2.0%",
+   "reason": "消息太弱",
+   "why_not": "只有高管按计划卖股的申报。"
+  },
+  {
+   "symbol": "NVDA",
+   "direction": "call",
+   "gap": "+1.7%",
+   "reason": "其他",
+   "why_not": "迟交的季报今天到期，交不交、里面写什么都不知道，方向没法事先判。"
+  },
+  {
+   "symbol": "ASML",
+   "direction": "put",
+   "gap": "-2.2%",
+   "reason": "消息太弱",
+   "why_not": "跟着东京电子 −8% 走，东京电子没有自己的消息，美股设备股盘前跌幅已收窄。"
+  },
+  {
+   "symbol": "CRWD",
+   "direction": "put",
+   "gap": "-2.9%",
+   "reason": "消息太弱",
+   "why_not": "回吐周二网络安全股的涨幅，没有新消息。"
+  },
+  {
+   "symbol": "COIN",
+   "direction": "call",
+   "gap": "+4.9%",
+   "reason": "消息太弱",
+   "why_not": "跟着比特币，和 MSTR 同一条，已列 MSTR。"
+  },
+  {
+   "symbol": "AVGO",
+   "direction": "put",
+   "gap": "-1.6%",
+   "reason": "财报临近",
+   "why_not": "今晚盘后发财报。"
+  },
+  {
+   "symbol": "AVAV",
+   "direction": "call",
+   "gap": "+13%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报。"
+  },
+  {
+   "symbol": "CHWY",
+   "direction": "call",
+   "gap": "+10%",
+   "reason": "财报反应日",
+   "why_not": "今早盘前财报。"
+  },
+  {
+   "symbol": "NAVN",
+   "direction": "call",
+   "gap": "+13%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报。"
+  },
+  {
+   "symbol": "SNPS",
+   "direction": "call",
+   "gap": "+3.8%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报。"
+  },
+  {
+   "symbol": "LULU",
+   "direction": "put",
+   "gap": "-7.6%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报。"
+  },
+  {
+   "symbol": "GME",
+   "direction": "put",
+   "gap": "-5.9%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后财报。"
+  },
+  {
+   "symbol": "WOOF",
+   "direction": "put",
+   "gap": "-17.7%",
+   "reason": "财报反应日",
+   "why_not": "财报和全年指引。"
+  }
+ ],
+ "claude_b_pick": "今天没选（它的 sniper 是 null，08:31 写的）",
+ "notes": "08:35 没写预选（前因不清楚）。09:02 扫描很薄（229 只里只有 MSFT、SNDK 带新闻标题），按「每天都填第 1 名」选微软看跌，信心最低档。今天 14:00 联储决议、英伟达迟交的季报到期、博通盘后财报。今天的财报反应日（不选）：AVAV、BNED、BRZE、CASY、CGNT、CHWY、CPB、LULU、MAMA、NAVN、PLAB、PPIH、SNPS，另有 GME、WOOF。只记录，不是投资建议。"
+}
