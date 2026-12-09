@@ -7214,20 +7214,24 @@ class HeroPlanConfig(unittest.TestCase):
         cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
         by = {s["id"]: s for s in cfg["sleeves"]["list"]}
         self.assertEqual(len(by), len(cfg["sleeves"]["list"]))
-        for sid in ("spy0dte-500", "spy0dte-1000"):
-            self.assertEqual(by[sid].get("fraction"), 1.0, sid)                          # the SPY 0DTE ledgers go all in
         near = [by[sid] for sid in ("spy0dte-near-500", "spy0dte-near-1000")]            # owner, 12-08: 「为赚钱，改成每天押净值 1%」
         self.assertTrue(all("fraction" not in s for s in near))
         self.assertAlmostEqual(sum(s["equity_stake"] for s in near), 0.01)               # the two together: 1% of the account a day
+        drive = [by[sid] for sid in ("spy0dte-500", "spy0dte-1000")]                     # owner, 12-09: 「改」 -- no longer all in
+        self.assertTrue(all("fraction" not in s and s["equity_stake"] == 0.005 for s in drive))
+        self.assertEqual([s["min_move"] for s in drive], [0.005, 0.005])                 # the trigger and the takes stay as they were
+        self.assertEqual([s["take"] for s in drive], [3, 5])
+        self.assertAlmostEqual(sum(s.get("equity_stake", 0) for s in by.values()), 0.02)  # all four SPY ledgers on a trigger day
         for sid in ("nvda0dte-500", "nvda0dte-1000", "tsla0dte-5x-500", "tsla0dte-5x-1000", "spydip-500", "spydip-1000", "pead-1000",
                     "qqq0dte-500", "qqq0dte-1000", "tsla0dte-500", "tsla0dte-1000"):
             self.assertTrue(by[sid].get("stop_entries"), sid)                             # not hero candidates (or too dear): no new entries
             self.assertNotEqual(by[sid].get("fraction"), 1.0, sid)
         for sid in ("nvda0dte-plan-500", "tsla0dte-5x-plan-500", "spydip-plan-500", "pead-plan-1000", "qqq0dte-plan-500", "tsla0dte-plan-500"):
             self.assertTrue(by[sid].get("plan_only"), sid)                                # their plan twins keep the record
-        for sid in ("overnight-500", "overnight-1000"):                                   # momentum calls: back on, with the cap
-            self.assertFalse(by[sid].get("stop_entries"), sid)
+        for sid in ("overnight-500", "overnight-1000"):                                   # momentum calls: the spread cap stays
             self.assertEqual(by[sid].get("max_spread"), 0.10, sid)
+        self.assertFalse(by["overnight-500"].get("stop_entries"))                         # 12-09: made smaller by keeping one ledger live
+        self.assertTrue(by["overnight-1000"].get("stop_entries") and by["overnight-plan-1000"].get("plan_only"))
         dip = {sid: s for sid, s in by.items() if s["kind"] == "dipweek"}
         self.assertEqual(sorted(dip), ["dipweek-1000", "dipweek-500", "dipweek-hold-1000", "dipweek-hold-500", "dipweek-take-1000", "dipweek-take-500"])
         self.assertTrue(all(s.get("max_spread") == 0.10 and s.get("fraction") == 0.5 and s.get("min_vol") == 0.103 for s in dip.values()))
@@ -7236,6 +7240,26 @@ class HeroPlanConfig(unittest.TestCase):
         for sid in ("iwm0dte-plan-500", "amd0dte-plan-500", "amzn0dte-plan-500", "meta0dte-plan-500", "msft0dte-plan-500"):
             self.assertNotIn(sid, by)                                                    # answered by the backtests already
         self.assertIn("dia0dte-plan-500", by)
+
+    def test_the_ledgers_stopped_on_12_09_keep_a_plan_twin_with_the_same_rule(self):
+        """Owner, 12-09 (「改」「都可以按你的建议改」, after research/2026-12-08-ledger-stop.md): wk-trend and the seven thin
+        methods open no new real tickets; a plan-only ledger goes on recording the same rule."""
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
+        by = {s["id"]: s for s in cfg["sleeves"]["list"]}
+        own_twin = ("wk-trend", "wk-momo", "relay", "net", "breakgap", "tqqq")
+        for base in own_twin:
+            for size in ("500", "1000"):
+                live, twin = by[f"{base}-{size}"], by[f"{base}-plan-{size}"]
+                self.assertTrue(live.get("stop_entries"), live["id"])
+                self.assertTrue(twin.get("plan_only") and not twin.get("stop_entries"), twin["id"])
+                rule = lambda s: {k: v for k, v in s.items() if k not in ("id", "name", "note", "variant", "stop_entries", "plan_only")}
+                self.assertEqual(rule(live), rule(twin), twin["id"])                      # the same rule, to the last setting
+        for sid in ("bottom-500", "bottom-1000", "bottom-2000", "green-2000"):            # these had plan ledgers of their kind already
+            self.assertTrue(by[sid].get("stop_entries"), sid)
+        self.assertTrue(all(by[sid].get("plan_only") for sid in ("bottom-plan-500", "bottom-plan-1000", "bottom-plan-2000", "green-plan-2000")))
+        for sid in ("dipweek-hold-500", "dipweek-hold-1000", "dipweek-500", "dipweek-take-500", "wk-news-500", "wk-news-1000",
+                    "spy0dte-near-500", "bounce-500", "pead-500"):
+            self.assertFalse(by[sid].get("stop_entries"), sid)                           # left as they were
 
 
 class WeekendStudies(unittest.TestCase):
