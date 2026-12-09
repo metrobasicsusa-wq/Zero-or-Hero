@@ -5,8 +5,8 @@ name: broker
 # and dividends, the options level. Only GET requests; never places, changes or cancels an order. Owner 11-23:
 # 「可以，先接第一组」. Commits only data/broker/ and research/broker/.
 on:
-  schedule:
-    - cron: "40 21 * * 1-5"   # 16:40 ET in winter (17:40 in summer): after the close, before the 17:25 routine reads it
+  # Scheduled by cron-job.org via the workflow_dispatch API, weekdays 16:40 New York: after the close, before the 17:25
+  # routine reads it (12-09: verified on time; GitHub's own cron ran hours late, so it was taken out).
   workflow_dispatch:
 
 concurrency:

@@ -3,9 +3,8 @@ name: scout
 # Our own after-the-close agent (hero/scout.py, hero/scout_ledger.py): where things stand, whether today is a big drop
 # day, the list, real option quotes for three structures and a plan ledger. It sends no orders.
 on:
-  schedule:
-    - cron: "40 20 * * 1-5"   # 15:40 in New York in winter
-    - cron: "40 19 * * 1-5"   # 15:40 in New York in summer; the script skips whichever falls outside 15:30-16:45
+  # Scheduled by cron-job.org via the workflow_dispatch API, weekdays 15:40 New York (12-09: verified on time; GitHub's own
+  # cron ran 7-9 hours late, so it was taken out).
   workflow_dispatch:
     inputs:
       dry:
