@@ -1,0 +1,1378 @@
+{
+ "date": "2026-12-10",
+ "open": {
+  "label": "open",
+  "taken_at": "2026-12-10T09:31:41-05:00",
+  "source": "Moomoo OpenD get_market_snapshot on the ATM pair of the nearest expiry",
+  "symbols": {
+   "SPY": {
+    "underlying_last": 720.6135,
+    "expiry": "2026-12-10",
+    "days_to_expiry": 0,
+    "atm_strike": 721.0,
+    "legs": [
+     {
+      "code": "US.SPY261210C721000",
+      "last_price": 2.73,
+      "bid_price": 2.74,
+      "ask_price": 2.75,
+      "volume": 7140.0,
+      "option_open_interest": 2864,
+      "option_implied_volatility": 46.417,
+      "option_delta": 0.381790455,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.SPY261210P721000",
+      "last_price": 3.15,
+      "bid_price": 3.12,
+      "ask_price": 3.15,
+      "volume": 2260.0,
+      "option_open_interest": 4833,
+      "option_implied_volatility": 21.917,
+      "option_delta": -0.741761821,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "QQQ": {
+    "underlying_last": 650.3599,
+    "expiry": "2026-12-10",
+    "days_to_expiry": 0,
+    "atm_strike": 650.0,
+    "legs": [
+     {
+      "code": "US.QQQ261210C650000",
+      "last_price": 4.01,
+      "bid_price": 4.0,
+      "ask_price": 4.01,
+      "volume": 9892.0,
+      "option_open_interest": 9760,
+      "option_implied_volatility": 71.267,
+      "option_delta": 0.40515732,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.QQQ261210P650000",
+      "last_price": 3.62,
+      "bid_price": 3.62,
+      "ask_price": 3.65,
+      "volume": 1715.0,
+      "option_open_interest": 11666,
+      "option_implied_volatility": 32.498,
+      "option_delta": -0.706802018,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "NVDA": {
+    "underlying_last": 131.24,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 131.0,
+    "legs": [
+     {
+      "code": "US.NVDA261211C131000",
+      "last_price": 3.05,
+      "bid_price": 3.0,
+      "ask_price": 3.1,
+      "volume": 850.0,
+      "option_open_interest": 2698,
+      "option_implied_volatility": 110.218,
+      "option_delta": 0.502783957,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.NVDA261211P131000",
+      "last_price": 2.88,
+      "bid_price": 2.75,
+      "ask_price": 2.88,
+      "volume": 816.0,
+      "option_open_interest": 3844,
+      "option_implied_volatility": 103.918,
+      "option_delta": -0.498636692,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "TSLA": {
+    "underlying_last": 350.3,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 350.0,
+    "legs": [
+     {
+      "code": "US.TSLA261211C350000",
+      "last_price": 6.01,
+      "bid_price": 5.85,
+      "ask_price": 6.2,
+      "volume": 1276.0,
+      "option_open_interest": 1870,
+      "option_implied_volatility": 84.045,
+      "option_delta": 0.493999503,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.TSLA261211P350000",
+      "last_price": 5.62,
+      "bid_price": 5.5,
+      "ask_price": 5.75,
+      "volume": 943.0,
+      "option_open_interest": 5532,
+      "option_implied_volatility": 62.881,
+      "option_delta": -0.513972437,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "META": {
+    "underlying_last": 658.63,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 657.5,
+    "legs": [
+     {
+      "code": "US.META261211C657500",
+      "last_price": 11.1,
+      "bid_price": 10.25,
+      "ask_price": 11.35,
+      "volume": 75.0,
+      "option_open_interest": 540,
+      "option_implied_volatility": 83.052,
+      "option_delta": 0.479212167,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.META261211P657500",
+      "last_price": 8.9,
+      "bid_price": 8.4,
+      "ask_price": 10.0,
+      "volume": 51.0,
+      "option_open_interest": 226,
+      "option_implied_volatility": 51.753,
+      "option_delta": -0.543086505,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AAPL": {
+    "underlying_last": 349.92,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 350.0,
+    "legs": [
+     {
+      "code": "US.AAPL261211C350000",
+      "last_price": 2.67,
+      "bid_price": 2.62,
+      "ask_price": 2.7,
+      "volume": 1862.0,
+      "option_open_interest": 8295,
+      "option_implied_volatility": 35.999,
+      "option_delta": 0.382901433,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AAPL261211P350000",
+      "last_price": 2.66,
+      "bid_price": 2.52,
+      "ask_price": 2.72,
+      "volume": 328.0,
+      "option_open_interest": 5544,
+      "option_implied_volatility": 25.857,
+      "option_delta": -0.664122268,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AMD": {
+    "underlying_last": 435.786,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 435.0,
+    "legs": [
+     {
+      "code": "US.AMD261211C435000",
+      "last_price": 11.8,
+      "bid_price": 11.5,
+      "ask_price": 12.3,
+      "volume": 227.0,
+      "option_open_interest": 3985,
+      "option_implied_volatility": 117.947,
+      "option_delta": 0.499247673,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AMD261211P435000",
+      "last_price": 11.0,
+      "bid_price": 10.55,
+      "ask_price": 11.8,
+      "volume": 15.0,
+      "option_open_interest": 448,
+      "option_implied_volatility": 110.212,
+      "option_delta": -0.50274852,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "MSFT": {
+    "underlying_last": 457.59,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 457.5,
+    "legs": [
+     {
+      "code": "US.MSFT261211C457500",
+      "last_price": 5.4,
+      "bid_price": 5.1,
+      "ask_price": 5.4,
+      "volume": 75.0,
+      "option_open_interest": 580,
+      "option_implied_volatility": 52.23,
+      "option_delta": 0.492400326,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.MSFT261211P457500",
+      "last_price": 5.55,
+      "bid_price": 5.35,
+      "ask_price": 5.9,
+      "volume": 22.0,
+      "option_open_interest": 865,
+      "option_implied_volatility": 55.572,
+      "option_delta": -0.506506935,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "GOOGL": {
+    "underlying_last": 279.1,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 280.0,
+    "legs": [
+     {
+      "code": "US.GOOGL261211C280000",
+      "last_price": 3.2,
+      "bid_price": 2.98,
+      "ask_price": 3.2,
+      "volume": 572.0,
+      "option_open_interest": 1347,
+      "option_implied_volatility": 63.633,
+      "option_delta": 0.473993618,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.GOOGL261211P280000",
+      "last_price": 4.25,
+      "bid_price": 4.25,
+      "ask_price": 4.55,
+      "volume": 49.0,
+      "option_open_interest": 2567,
+      "option_implied_volatility": 56.993,
+      "option_delta": -0.530824062,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AMZN": {
+    "underlying_last": 254.43,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 255.0,
+    "legs": [
+     {
+      "code": "US.AMZN261211C255000",
+      "last_price": 3.0,
+      "bid_price": 3.0,
+      "ask_price": 3.0,
+      "volume": 219.0,
+      "option_open_interest": 7186,
+      "option_implied_volatility": 52.787,
+      "option_delta": 0.459667659,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AMZN261211P255000",
+      "last_price": 3.4,
+      "bid_price": 3.4,
+      "ask_price": 3.65,
+      "volume": 127.0,
+      "option_open_interest": 3495,
+      "option_implied_volatility": 53.444,
+      "option_delta": -0.539838609,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AVGO": {
+    "underlying_last": 331.86,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 332.5,
+    "legs": [
+     {
+      "code": "US.AVGO261211C332500",
+      "last_price": 7.6,
+      "bid_price": 7.6,
+      "ask_price": 8.3,
+      "volume": 524.0,
+      "option_open_interest": 7302,
+      "option_implied_volatility": 117.766,
+      "option_delta": 0.48824754,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AVGO261211P332500",
+      "last_price": 8.5,
+      "bid_price": 8.4,
+      "ask_price": 9.3,
+      "volume": 25.0,
+      "option_open_interest": 141,
+      "option_implied_volatility": 100.63,
+      "option_delta": -0.518203262,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "MU": {
+    "underlying_last": 752.4905,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 750.0,
+    "legs": [
+     {
+      "code": "US.MU261211C750000",
+      "last_price": 24.49,
+      "bid_price": 24.25,
+      "ask_price": 24.75,
+      "volume": 1418.0,
+      "option_open_interest": 5229,
+      "option_implied_volatility": 126.275,
+      "option_delta": 0.5192041,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.MU261211P750000",
+      "last_price": 20.4,
+      "bid_price": 20.4,
+      "ask_price": 20.65,
+      "volume": 215.0,
+      "option_open_interest": 971,
+      "option_implied_volatility": 128.125,
+      "option_delta": -0.48067961,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "ORCL": {
+    "underlying_last": 100.85,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 101.0,
+    "legs": [
+     {
+      "code": "US.ORCL261211C101000",
+      "last_price": 2.2,
+      "bid_price": 2.13,
+      "ask_price": 2.3,
+      "volume": 143.0,
+      "option_open_interest": 1425,
+      "option_implied_volatility": 112.148,
+      "option_delta": 0.486466483,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.ORCL261211P101000",
+      "last_price": 4.02,
+      "bid_price": 2.09,
+      "ask_price": 2.91,
+      "volume": 77.0,
+      "option_open_interest": 993,
+      "option_implied_volatility": 95.314,
+      "option_delta": -0.520312173,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "PLTR": {
+    "underlying_last": 189.4538,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 190.0,
+    "legs": [
+     {
+      "code": "US.PLTR261211C190000",
+      "last_price": 3.16,
+      "bid_price": 3.05,
+      "ask_price": 3.2,
+      "volume": 1598.0,
+      "option_open_interest": 11048,
+      "option_implied_volatility": 77.74,
+      "option_delta": 0.42753148,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.PLTR261211P190000",
+      "last_price": 3.5,
+      "bid_price": 3.35,
+      "ask_price": 3.7,
+      "volume": 20.0,
+      "option_open_interest": 338,
+      "option_implied_volatility": 74.517,
+      "option_delta": -0.576442453,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "JPM": {
+    "underlying_last": 311.586,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 312.5,
+    "legs": [
+     {
+      "code": "US.JPM261211C312500",
+      "last_price": 2.03,
+      "bid_price": 2.39,
+      "ask_price": 2.64,
+      "volume": 1.0,
+      "option_open_interest": 475,
+      "option_implied_volatility": 42.411,
+      "option_delta": 0.395498507,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.JPM261211P312500",
+      "last_price": 3.0271,
+      "bid_price": 3.25,
+      "ask_price": 3.7,
+      "volume": 0.0,
+      "option_open_interest": 2160,
+      "option_implied_volatility": 38.024,
+      "option_delta": -0.617599383,
+      "option_type": "PUT"
+     }
+    ]
+   }
+  },
+  "market_state": "AFTERNOON"
+ },
+ "1000": {
+  "label": "1000",
+  "taken_at": "2026-12-10T10:01:41-05:00",
+  "source": "Moomoo OpenD get_market_snapshot on the ATM pair of the nearest expiry",
+  "symbols": {
+   "SPY": {
+    "underlying_last": 720.68,
+    "expiry": "2026-12-10",
+    "days_to_expiry": 0,
+    "atm_strike": 721.0,
+    "legs": [
+     {
+      "code": "US.SPY261210C721000",
+      "last_price": 2.5,
+      "bid_price": 2.5,
+      "ask_price": 2.51,
+      "volume": 26356.0,
+      "option_open_interest": 2864,
+      "option_implied_volatility": 35.799,
+      "option_delta": 0.526963787,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.SPY261210P721000",
+      "last_price": 2.91,
+      "bid_price": 2.93,
+      "ask_price": 2.95,
+      "volume": 52917.0,
+      "option_open_interest": 4833,
+      "option_implied_volatility": 34.594,
+      "option_delta": -0.472297322,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "QQQ": {
+    "underlying_last": 652.96,
+    "expiry": "2026-12-10",
+    "days_to_expiry": 0,
+    "atm_strike": 653.0,
+    "legs": [
+     {
+      "code": "US.QQQ261210C653000",
+      "last_price": 3.5,
+      "bid_price": 3.5,
+      "ask_price": 3.51,
+      "volume": 13888.0,
+      "option_open_interest": 902,
+      "option_implied_volatility": 44.369,
+      "option_delta": 0.580790404,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.QQQ261210P653000",
+      "last_price": 3.57,
+      "bid_price": 3.57,
+      "ask_price": 3.59,
+      "volume": 30605.0,
+      "option_open_interest": 1166,
+      "option_implied_volatility": 55.557,
+      "option_delta": -0.434292449,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "NVDA": {
+    "underlying_last": 130.5665,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 131.0,
+    "legs": [
+     {
+      "code": "US.NVDA261211C131000",
+      "last_price": 2.44,
+      "bid_price": 2.44,
+      "ask_price": 2.46,
+      "volume": 7539.0,
+      "option_open_interest": 2698,
+      "option_implied_volatility": 84.004,
+      "option_delta": 0.522492115,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.NVDA261211P131000",
+      "last_price": 2.84,
+      "bid_price": 2.83,
+      "ask_price": 2.88,
+      "volume": 7991.0,
+      "option_open_interest": 3844,
+      "option_implied_volatility": 85.469,
+      "option_delta": -0.477618173,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "TSLA": {
+    "underlying_last": 358.37,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 357.5,
+    "legs": [
+     {
+      "code": "US.TSLA261211C357500",
+      "last_price": 5.66,
+      "bid_price": 5.7,
+      "ask_price": 5.8,
+      "volume": 8394.0,
+      "option_open_interest": 5177,
+      "option_implied_volatility": 62.995,
+      "option_delta": 0.560558136,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.TSLA261211P357500",
+      "last_price": 4.7,
+      "bid_price": 4.65,
+      "ask_price": 4.75,
+      "volume": 4263.0,
+      "option_open_interest": 4825,
+      "option_implied_volatility": 60.585,
+      "option_delta": -0.437710676,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "META": {
+    "underlying_last": 666.9451,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 667.5,
+    "legs": [
+     {
+      "code": "US.META261211C667500",
+      "last_price": 9.05,
+      "bid_price": 8.75,
+      "ask_price": 9.55,
+      "volume": 1747.0,
+      "option_open_interest": 589,
+      "option_implied_volatility": 66.935,
+      "option_delta": 0.513970796,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.META261211P667500",
+      "last_price": 9.41,
+      "bid_price": 9.15,
+      "ask_price": 9.75,
+      "volume": 505.0,
+      "option_open_interest": 116,
+      "option_implied_volatility": 50.961,
+      "option_delta": -0.486113476,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AAPL": {
+    "underlying_last": 350.1399,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 350.0,
+    "legs": [
+     {
+      "code": "US.AAPL261211C350000",
+      "last_price": 2.6,
+      "bid_price": 2.52,
+      "ask_price": 2.63,
+      "volume": 4463.0,
+      "option_open_interest": 8295,
+      "option_implied_volatility": 29.017,
+      "option_delta": 0.571409293,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AAPL261211P350000",
+      "last_price": 2.34,
+      "bid_price": 2.32,
+      "ask_price": 2.34,
+      "volume": 7286.0,
+      "option_open_interest": 5544,
+      "option_implied_volatility": 31.031,
+      "option_delta": -0.43294931,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AMD": {
+    "underlying_last": 438.76,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 440.0,
+    "legs": [
+     {
+      "code": "US.AMD261211C440000",
+      "last_price": 9.6,
+      "bid_price": 9.2,
+      "ask_price": 9.6,
+      "volume": 2223.0,
+      "option_open_interest": 1070,
+      "option_implied_volatility": 98.144,
+      "option_delta": 0.496189693,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AMD261211P440000",
+      "last_price": 10.84,
+      "bid_price": 10.7,
+      "ask_price": 11.2,
+      "volume": 1022.0,
+      "option_open_interest": 1211,
+      "option_implied_volatility": 102.053,
+      "option_delta": -0.50282279,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "MSFT": {
+    "underlying_last": 457.3,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 457.5,
+    "legs": [
+     {
+      "code": "US.MSFT261211C457500",
+      "last_price": 5.0,
+      "bid_price": 4.6,
+      "ask_price": 5.25,
+      "volume": 509.0,
+      "option_open_interest": 580,
+      "option_implied_volatility": 46.896,
+      "option_delta": 0.516277351,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.MSFT261211P457500",
+      "last_price": 4.89,
+      "bid_price": 4.75,
+      "ask_price": 5.05,
+      "volume": 358.0,
+      "option_open_interest": 865,
+      "option_implied_volatility": 45.397,
+      "option_delta": -0.483697785,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "GOOGL": {
+    "underlying_last": 280.01,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 280.0,
+    "legs": [
+     {
+      "code": "US.GOOGL261211C280000",
+      "last_price": 3.23,
+      "bid_price": 3.15,
+      "ask_price": 3.3,
+      "volume": 1767.0,
+      "option_open_interest": 1347,
+      "option_implied_volatility": 48.743,
+      "option_delta": 0.54824858,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.GOOGL261211P280000",
+      "last_price": 3.1,
+      "bid_price": 3.05,
+      "ask_price": 3.1,
+      "volume": 1445.0,
+      "option_open_interest": 2567,
+      "option_implied_volatility": 48.171,
+      "option_delta": -0.451442674,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AMZN": {
+    "underlying_last": 255.825,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 255.0,
+    "legs": [
+     {
+      "code": "US.AMZN261211C255000",
+      "last_price": 3.45,
+      "bid_price": 3.25,
+      "ask_price": 3.7,
+      "volume": 1421.0,
+      "option_open_interest": 7186,
+      "option_implied_volatility": 47.564,
+      "option_delta": 0.587486546,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AMZN261211P255000",
+      "last_price": 2.4,
+      "bid_price": 2.35,
+      "ask_price": 2.4,
+      "volume": 2299.0,
+      "option_open_interest": 3495,
+      "option_implied_volatility": 47.799,
+      "option_delta": -0.412995442,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AVGO": {
+    "underlying_last": 338.695,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 337.5,
+    "legs": [
+     {
+      "code": "US.AVGO261211C337500",
+      "last_price": 7.5,
+      "bid_price": 7.3,
+      "ask_price": 8.05,
+      "volume": 1061.0,
+      "option_open_interest": 1202,
+      "option_implied_volatility": 85.502,
+      "option_delta": 0.554668835,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AVGO261211P337500",
+      "last_price": 6.0,
+      "bid_price": 5.95,
+      "ask_price": 6.3,
+      "volume": 483.0,
+      "option_open_interest": 341,
+      "option_implied_volatility": 85.609,
+      "option_delta": -0.445431951,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "MU": {
+    "underlying_last": 762.6,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 765.0,
+    "legs": [
+     {
+      "code": "US.MU261211C765000",
+      "last_price": 19.0,
+      "bid_price": 18.95,
+      "ask_price": 19.3,
+      "volume": 3005.0,
+      "option_open_interest": 558,
+      "option_implied_volatility": 108.801,
+      "option_delta": 0.522670868,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.MU261211P765000",
+      "last_price": 21.21,
+      "bid_price": 21.1,
+      "ask_price": 21.35,
+      "volume": 1908.0,
+      "option_open_interest": 281,
+      "option_implied_volatility": 118.103,
+      "option_delta": -0.477065725,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "ORCL": {
+    "underlying_last": 101.62,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 102.0,
+    "legs": [
+     {
+      "code": "US.ORCL261211C102000",
+      "last_price": 2.18,
+      "bid_price": 1.9,
+      "ask_price": 2.16,
+      "volume": 1020.0,
+      "option_open_interest": 4273,
+      "option_implied_volatility": 91.327,
+      "option_delta": 0.48701403,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.ORCL261211P102000",
+      "last_price": 2.27,
+      "bid_price": 2.15,
+      "ask_price": 2.35,
+      "volume": 2819.0,
+      "option_open_interest": 1164,
+      "option_implied_volatility": 88.407,
+      "option_delta": -0.514180425,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "PLTR": {
+    "underlying_last": 189.71,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 190.0,
+    "legs": [
+     {
+      "code": "US.PLTR261211C190000",
+      "last_price": 2.74,
+      "bid_price": 2.66,
+      "ask_price": 2.81,
+      "volume": 6563.0,
+      "option_open_interest": 11048,
+      "option_implied_volatility": 64.42,
+      "option_delta": 0.479732175,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.PLTR261211P190000",
+      "last_price": 3.24,
+      "bid_price": 3.05,
+      "ask_price": 3.3,
+      "volume": 1669.0,
+      "option_open_interest": 338,
+      "option_implied_volatility": 67.326,
+      "option_delta": -0.518831598,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "JPM": {
+    "underlying_last": 311.33,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 312.5,
+    "legs": [
+     {
+      "code": "US.JPM261211C312500",
+      "last_price": 2.55,
+      "bid_price": 2.2,
+      "ask_price": 2.38,
+      "volume": 69.0,
+      "option_open_interest": 475,
+      "option_implied_volatility": 38.589,
+      "option_delta": 0.438299401,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.JPM261211P312500",
+      "last_price": 2.67,
+      "bid_price": 3.15,
+      "ask_price": 3.5,
+      "volume": 160.0,
+      "option_open_interest": 2160,
+      "option_implied_volatility": 37.427,
+      "option_delta": -0.564142646,
+      "option_type": "PUT"
+     }
+    ]
+   }
+  },
+  "market_state": "AFTERNOON"
+ },
+ "close": {
+  "label": "close",
+  "taken_at": "2026-12-10T16:01:40-05:00",
+  "source": "Moomoo OpenD get_market_snapshot on the ATM pair of the nearest expiry",
+  "symbols": {
+   "SPY": {
+    "underlying_last": 703.72,
+    "expiry": "2026-12-10",
+    "days_to_expiry": 0,
+    "atm_strike": 704.0,
+    "legs": [
+     {
+      "code": "US.SPY261210C704000",
+      "last_price": 0.29,
+      "bid_price": 0.29,
+      "ask_price": 0.3,
+      "volume": 41834.0,
+      "option_open_interest": 23,
+      "option_implied_volatility": 22.537,
+      "option_delta": 0.476843236,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.SPY261210P704000",
+      "last_price": 1.3,
+      "bid_price": 1.33,
+      "ask_price": 1.4,
+      "volume": 289132.0,
+      "option_open_interest": 1323,
+      "option_implied_volatility": 78.297,
+      "option_delta": -0.505916141,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "QQQ": {
+    "underlying_last": 632.63,
+    "expiry": "2026-12-10",
+    "days_to_expiry": 0,
+    "atm_strike": 633.0,
+    "legs": [
+     {
+      "code": "US.QQQ261210C633000",
+      "last_price": 0.48,
+      "bid_price": 0.47,
+      "ask_price": 0.49,
+      "volume": 34235.0,
+      "option_open_interest": 26,
+      "option_implied_volatility": 26.352,
+      "option_delta": 0.48213757,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.QQQ261210P633000",
+      "last_price": 1.41,
+      "bid_price": 1.37,
+      "ask_price": 1.42,
+      "volume": 137438.0,
+      "option_open_interest": 1621,
+      "option_implied_volatility": 117.14,
+      "option_delta": -0.502873646,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "NVDA": {
+    "underlying_last": 125.57,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 126.0,
+    "legs": [
+     {
+      "code": "US.NVDA261211C126000",
+      "last_price": 2.1,
+      "bid_price": 2.06,
+      "ask_price": 2.12,
+      "volume": 27308.0,
+      "option_open_interest": 316,
+      "option_implied_volatility": 86.645,
+      "option_delta": 0.480953427,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.NVDA261211P126000",
+      "last_price": 2.6,
+      "bid_price": 2.45,
+      "ask_price": 2.58,
+      "volume": 48059.0,
+      "option_open_interest": 6035,
+      "option_implied_volatility": 87.419,
+      "option_delta": -0.518778348,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "TSLA": {
+    "underlying_last": 347.87,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 347.5,
+    "legs": [
+     {
+      "code": "US.TSLA261211C347500",
+      "last_price": 4.8,
+      "bid_price": 4.7,
+      "ask_price": 4.8,
+      "volume": 12541.0,
+      "option_open_interest": 345,
+      "option_implied_volatility": 62.913,
+      "option_delta": 0.520916525,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.TSLA261211P347500",
+      "last_price": 4.5,
+      "bid_price": 4.5,
+      "ask_price": 4.45,
+      "volume": 17391.0,
+      "option_open_interest": 1129,
+      "option_implied_volatility": 62.741,
+      "option_delta": -0.479145751,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "META": {
+    "underlying_last": 649.34,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 650.0,
+    "legs": [
+     {
+      "code": "US.META261211C650000",
+      "last_price": 8.45,
+      "bid_price": 8.05,
+      "ask_price": 8.65,
+      "volume": 3034.0,
+      "option_open_interest": 1332,
+      "option_implied_volatility": 67.188,
+      "option_delta": 0.47750264,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.META261211P650000",
+      "last_price": 8.8,
+      "bid_price": 8.45,
+      "ask_price": 9.2,
+      "volume": 3912.0,
+      "option_open_interest": 1196,
+      "option_implied_volatility": 58.341,
+      "option_delta": -0.528006633,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AAPL": {
+    "underlying_last": 341.45,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 342.5,
+    "legs": [
+     {
+      "code": "US.AAPL261211C342500",
+      "last_price": 2.4,
+      "bid_price": 2.13,
+      "ask_price": 1.99,
+      "volume": 8890.0,
+      "option_open_interest": 364,
+      "option_implied_volatility": 31.511,
+      "option_delta": 0.463436986,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AAPL261211P342500",
+      "last_price": 2.72,
+      "bid_price": 2.89,
+      "ask_price": 2.7,
+      "volume": 19521.0,
+      "option_open_interest": 2109,
+      "option_implied_volatility": 35.8,
+      "option_delta": -0.531568324,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AMD": {
+    "underlying_last": 407.01,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 407.5,
+    "legs": [
+     {
+      "code": "US.AMD261211C407500",
+      "last_price": 9.9,
+      "bid_price": 9.05,
+      "ask_price": 10.1,
+      "volume": 80.0,
+      "option_open_interest": 73,
+      "option_implied_volatility": 105.003,
+      "option_delta": 0.531354372,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AMD261211P407500",
+      "last_price": 9.48,
+      "bid_price": 9.2,
+      "ask_price": 10.05,
+      "volume": 983.0,
+      "option_open_interest": 411,
+      "option_implied_volatility": 119.041,
+      "option_delta": -0.469607446,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "MSFT": {
+    "underlying_last": 441.6,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 442.5,
+    "legs": [
+     {
+      "code": "US.MSFT261211C442500",
+      "last_price": 4.11,
+      "bid_price": 3.9,
+      "ask_price": 4.2,
+      "volume": 1011.0,
+      "option_open_interest": 12,
+      "option_implied_volatility": 47.313,
+      "option_delta": 0.479766871,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.MSFT261211P442500",
+      "last_price": 4.75,
+      "bid_price": 4.7,
+      "ask_price": 5.2,
+      "volume": 4290.0,
+      "option_open_interest": 1049,
+      "option_implied_volatility": 49.515,
+      "option_delta": -0.519015743,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "GOOGL": {
+    "underlying_last": 271.98,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 272.5,
+    "legs": [
+     {
+      "code": "US.GOOGL261211C272500",
+      "last_price": 2.5,
+      "bid_price": 2.62,
+      "ask_price": 2.77,
+      "volume": 2074.0,
+      "option_open_interest": 133,
+      "option_implied_volatility": 56.775,
+      "option_delta": 0.449554236,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.GOOGL261211P272500",
+      "last_price": 2.95,
+      "bid_price": 3.0,
+      "ask_price": 3.35,
+      "volume": 3923.0,
+      "option_open_interest": 818,
+      "option_implied_volatility": 44.858,
+      "option_delta": -0.566718114,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AMZN": {
+    "underlying_last": 249.89,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 250.0,
+    "legs": [
+     {
+      "code": "US.AMZN261211C250000",
+      "last_price": 2.77,
+      "bid_price": 2.71,
+      "ask_price": 2.74,
+      "volume": 5793.0,
+      "option_open_interest": 1758,
+      "option_implied_volatility": 51.487,
+      "option_delta": 0.508405562,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AMZN261211P250000",
+      "last_price": 2.63,
+      "bid_price": 2.58,
+      "ask_price": 2.7,
+      "volume": 13802.0,
+      "option_open_interest": 4830,
+      "option_implied_volatility": 50.828,
+      "option_delta": -0.491740669,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "AVGO": {
+    "underlying_last": 322.22,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 322.5,
+    "legs": [
+     {
+      "code": "US.AVGO261211C322500",
+      "last_price": 6.82,
+      "bid_price": 6.45,
+      "ask_price": 7.05,
+      "volume": 2452.0,
+      "option_open_interest": 799,
+      "option_implied_volatility": 104.658,
+      "option_delta": 0.496345485,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.AVGO261211P322500",
+      "last_price": 6.6,
+      "bid_price": 6.25,
+      "ask_price": 6.85,
+      "volume": 1946.0,
+      "option_open_interest": 945,
+      "option_implied_volatility": 92.054,
+      "option_delta": -0.50703452,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "MU": {
+    "underlying_last": 709.77,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 710.0,
+    "legs": [
+     {
+      "code": "US.MU261211C710000",
+      "last_price": 17.2,
+      "bid_price": 16.5,
+      "ask_price": 17.2,
+      "volume": 1256.0,
+      "option_open_interest": 594,
+      "option_implied_volatility": 114.946,
+      "option_delta": 0.507290008,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.MU261211P710000",
+      "last_price": 17.55,
+      "bid_price": 15.5,
+      "ask_price": 17.25,
+      "volume": 5756.0,
+      "option_open_interest": 622,
+      "option_implied_volatility": 111.16,
+      "option_delta": -0.493310626,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "ORCL": {
+    "underlying_last": 96.83,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 97.0,
+    "legs": [
+     {
+      "code": "US.ORCL261211C97000",
+      "last_price": 1.72,
+      "bid_price": 1.71,
+      "ask_price": 1.88,
+      "volume": 3100.0,
+      "option_open_interest": 1676,
+      "option_implied_volatility": 92.102,
+      "option_delta": 0.496243017,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.ORCL261211P97000",
+      "last_price": 2.05,
+      "bid_price": 1.85,
+      "ask_price": 2.0,
+      "volume": 4829.0,
+      "option_open_interest": 4381,
+      "option_implied_volatility": 90.717,
+      "option_delta": -0.504163221,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "PLTR": {
+    "underlying_last": 180.87,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 180.0,
+    "legs": [
+     {
+      "code": "US.PLTR261211C180000",
+      "last_price": 3.35,
+      "bid_price": 3.2,
+      "ask_price": 3.4,
+      "volume": 1007.0,
+      "option_open_interest": 2296,
+      "option_implied_volatility": 83.589,
+      "option_delta": 0.522983226,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.PLTR261211P180000",
+      "last_price": 2.44,
+      "bid_price": 2.42,
+      "ask_price": 2.55,
+      "volume": 5760.0,
+      "option_open_interest": 2091,
+      "option_implied_volatility": 71.185,
+      "option_delta": -0.475909002,
+      "option_type": "PUT"
+     }
+    ]
+   },
+   "JPM": {
+    "underlying_last": 303.2,
+    "expiry": "2026-12-11",
+    "days_to_expiry": 1,
+    "atm_strike": 302.5,
+    "legs": [
+     {
+      "code": "US.JPM261211C302500",
+      "last_price": 3.1,
+      "bid_price": 2.82,
+      "ask_price": 2.93,
+      "volume": 138.0,
+      "option_open_interest": 49,
+      "option_implied_volatility": 39.575,
+      "option_delta": 0.54964996,
+      "option_type": "CALL"
+     },
+     {
+      "code": "US.JPM261211P302500",
+      "last_price": 1.85,
+      "bid_price": 2.04,
+      "ask_price": 2.22,
+      "volume": 1534.0,
+      "option_open_interest": 1148,
+      "option_implied_volatility": 39.121,
+      "option_delta": -0.45001349,
+      "option_type": "PUT"
+     }
+    ]
+   }
+  },
+  "market_state": "AFTER_HOURS_BEGIN"
+ },
+ "missing": []
+}
