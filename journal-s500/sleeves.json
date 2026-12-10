@@ -3229,33 +3229,11 @@
   },
   "spy0dte-near-500": {
    "start": 500.0,
-   "cash": -172.0,
+   "cash": -171.0,
    "round": 12,
    "heroes": 0,
    "zeros": 11,
-   "open": [
-    {
-     "tid": "20261210-62dfb6",
-     "kind": "zdte",
-     "sym": "SPY261210C00724000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 1.48,
-     "paid": 148.0,
-     "opened": "2026-12-10 10:00",
-     "why": "SPY 开盘 $718.06、现在 $721.16，顺势买当天到期看涨 724（离现价 0.4%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$240.80）",
-     "expiry": "2026-12-10",
-     "exit_day": "2026-12-10",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 0.71,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 4.45,
-     "take_cid": "sl-spy0dte-near-500-20261210-62dfb6-t1cac"
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "271d9ed519",
@@ -5147,6 +5125,34 @@
      "how": "券商已无持仓（到期作废）",
      "closed": "2026-12-10 09:30",
      "ret": -1.0
+    },
+    {
+     "tid": "20261210-62dfb6",
+     "kind": "zdte",
+     "sym": "SPY261210C00724000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 1.48,
+     "paid": 148.0,
+     "opened": "2026-12-10 10:00",
+     "why": "SPY 开盘 $718.06、现在 $721.16，顺势买当天到期看涨 724（离现价 0.4%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$240.80）",
+     "expiry": "2026-12-10",
+     "exit_day": "2026-12-10",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 0.71,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 4.45,
+     "sell_cid": "sl-spy0dte-near-500-20261210-62dfb6-xbd16",
+     "sell_why": "2026-12-10 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 0.01,
+     "proceeds": 1.0,
+     "how": "2026-12-10 15:30 到时卖出",
+     "closed": "2026-12-10 15:30",
+     "ret": -0.993
     }
    ],
    "slots": {
@@ -5291,7 +5297,8 @@
      "expiry_out": null,
      "take_x": 3,
      "take": 5.35,
-     "take_cid": "sl-spy0dte-near-1000-20261210-e16c70-td21d"
+     "sell_cid": "sl-spy0dte-near-1000-20261210-e16c70-x8c1b",
+     "sell_why": "2026-12-10 15:30 到时卖出"
     }
    ],
    "closed": [
