@@ -1,0 +1,128 @@
+{
+ "date": "2026-12-10",
+ "generated_at": "2026-12-10T08:38-05:00",
+ "preselected": true,
+ "preselected_at": "2026-12-10T08:38-05:00",
+ "sniper": {
+  "symbol": "CRWV",
+  "direction": "put",
+  "order": "second",
+  "confidence": 0.25,
+  "premarket_vs_normal": 0.35,
+  "catalyst": "Nscale（英国的 AI 算力建造商，没上市）昨晚说暂停西弗吉尼亚 Monarch 园区的施工——约 $450 亿、给 Anthropic 建的——原因是「全部融资还没落实，眼下的市场条件让它要更多时间」，预计 2027 年初复工（Investing.com、Yahoo、Invezz 三处报道一致）。靠借债建数据中心的那一组（CoreWeave、Nebius、IREN）盘前一起跌，一只跟踪这一组的 ETF 盘前一度跌 4% 以上；股指期货也因为「AI 建设的钱从哪来」走低。CoreWeave 是这一组里负债最重、最有代表性的一只：08:40 盘前 $45.70，对昨收 $46.94 −2.6%（盘前最低 −3.4%），只有它平时单日波动（20 日平均 7.5%）的三分之一，消息还没被跳空吃掉；昨天它 +4.6%。不是它的财报反应日（11-10 发过）。今天 08:30 出了 CPI（具体数没查到；SPY 盘前从 −0.4% 到 −0.9%），上午黄仁勋在国会作证。没破 20 日低点 $39.51，不拿过夜（最近到期）。",
+  "catalyst_type": "peer plan hits a group",
+  "wrong_if": "10:00 时 CoreWeave 回到自己开盘价上方；或者 Nebius 和 IREN 两只都翻红（这一组没跟着跌）；或者 Nscale / Anthropic 出来说融资已经落实、项目照常。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "CRWV",
+   "direction": "put",
+   "confidence": 0.25,
+   "order": "second",
+   "premarket_vs_normal": 0.35,
+   "why": "同行 Nscale 因为融资没落实暂停 $450 亿的项目，直接读到靠借债建算力的这一组；CoreWeave 负债最重。盘前 −2.6%，只有平时波动的三分之一。减分：昨天 +4.6%，盘前低点（−3.4%）之后已经弹回一些；消息是昨晚的，市场已经看了一夜。",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 回到开盘价上方，或 Nebius、IREN 都翻红。"
+  },
+  {
+   "rank": 2,
+   "symbol": "NBIS",
+   "direction": "put",
+   "confidence": 0.2,
+   "order": "second",
+   "premarket_vs_normal": 0.28,
+   "why": "同一条消息、同一组；盘前 −2.4%（平时 8.7%），昨天 +8.2%。和第 1 名是一回事，只留一只。",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 回到开盘价上方，或 CoreWeave 翻红。"
+  },
+  {
+   "rank": 3,
+   "symbol": "ORCL",
+   "direction": "put",
+   "confidence": 0.15,
+   "order": "second",
+   "premarket_vs_normal": 0.2,
+   "why": "「AI 建设的钱从哪来」里最大的一家（今年资本开支 $900 亿以上、有债券持有人诉讼）；但盘前只 −0.8%，而且 12-14 周一盘后发财报，期权已经很贵。",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 回到开盘价上方。"
+  },
+  {
+   "rank": 4,
+   "symbol": "TGT",
+   "direction": "put",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 2.5,
+   "why": "高盛把评级从中性降到卖出，盘前 −3.3%（约平时的 2.5 倍）。只有分析师评级，减分；跳空已经是平时的两倍多。",
+   "catalyst_type": "analyst rating",
+   "wrong_if": "10:00 回到开盘价上方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "ANT",
+   "direction": "put",
+   "gap": "+2.2%",
+   "reason": "其他",
+   "why_not": "停工的项目是给它建的，照理是它自己的消息；但盘前是涨的，不在股票池里，有没有一周内的期权也没核。"
+  },
+  {
+   "symbol": "MSTR",
+   "direction": "put",
+   "gap": "-4.2%",
+   "reason": "消息太弱",
+   "why_not": "跟着比特币跌，没有自己的消息；昨天 +8.9%。"
+  },
+  {
+   "symbol": "MU",
+   "direction": "put",
+   "gap": "-1.3%",
+   "reason": "消息太弱",
+   "why_not": "昨天 +11% 涨在「可以恢复回购」，今早没有新消息，只是跟着芯片回落。"
+  },
+  {
+   "symbol": "INTC",
+   "direction": "put",
+   "gap": "-2.7%",
+   "reason": "消息太弱",
+   "why_not": "报道只说芯片股跟着跌，没查到它自己的消息。"
+  },
+  {
+   "symbol": "AVGO",
+   "direction": "call",
+   "gap": "+1%",
+   "reason": "财报反应日",
+   "why_not": "昨晚发的财报，今天是反应日，一律不选。"
+  },
+  {
+   "symbol": "ADBE",
+   "direction": "put",
+   "gap": "-5.6%",
+   "reason": "财报反应日",
+   "why_not": "昨晚发的财报（新财年收入指引低于预期），不选。"
+  },
+  {
+   "symbol": "CIEN",
+   "direction": "put",
+   "gap": "-5.2%",
+   "reason": "财报反应日",
+   "why_not": "今早盘前发财报，不选。"
+  },
+  {
+   "symbol": "BIRK",
+   "direction": "put",
+   "gap": "-18%",
+   "reason": "财报反应日",
+   "why_not": "今早发财报、指引不及，不选。"
+  }
+ ],
+ "claude_b_pick": "08:35 未知",
+ "notes": [
+  "前因：Nscale 暂停给 Anthropic 建的 $450 亿园区，说融资没落实——又一次「链条往融资那一环走」（上一次是 11-02，当天选的是甲骨文和 Marvell 看跌的方向）。这次最直接的是靠借债建算力的那一组。",
+  "排除的财报名单（今天是反应日）：AVGO、ADBE、CIEN、MTN、BIRK、UEC、OXM、DAKT、MEI、JACK、FEIM、ASYS、VRA、LOVE、HOFT。今晚盘后发的 COST、RH、PL 也不选。",
+  "要小心的：消息是昨晚的；这一组昨天刚涨了 5%–8%；CPI 的数我没查到；黄仁勋今天在国会作证，可能把 AI 这一串往两边带。信心放低档。",
+  "多账本别的账本里有 CoreWeave、Nebius 的看涨（抄底给一周），和这条方向相反：预选只管狙击这一本（现在只演算、不下真单），不动别的账本。",
+  "08:35 例程写的预选；09:01 的例程确认、否决或换人。"
+ ]
+}
