@@ -2584,7 +2584,7 @@
   },
   "2026-12-11": {
    "TSLA": {
-    "status": "open",
+    "status": "closed",
     "contract": "TSLA261211C00350000",
     "kind": "C",
     "strike": 350.0,
@@ -2594,10 +2594,16 @@
     "ask": 1.54,
     "spread": 0.0131,
     "opened_at": "10:00",
-    "best_bid": 2.31
+    "best_bid": 2.31,
+    "exit": "time",
+    "exit_bid": 0.88,
+    "exit_ask": 0.91,
+    "exit_at": "15:30",
+    "exit_spread": 0.0335,
+    "ret": -0.429
    },
    "NVDA": {
-    "status": "open",
+    "status": "closed",
     "contract": "NVDA261211P00123000",
     "kind": "P",
     "strike": 123.0,
@@ -2607,7 +2613,13 @@
     "ask": 0.82,
     "spread": 0.0123,
     "opened_at": "10:00",
-    "best_bid": 0.81
+    "best_bid": 0.81,
+    "exit": "time",
+    "exit_bid": 0.01,
+    "exit_ask": 0.04,
+    "exit_at": "15:30",
+    "exit_spread": 1.2,
+    "ret": -0.988
    },
    "AMZN": {
     "status": "closed",
@@ -2627,7 +2639,7 @@
     "ret": 2
    },
    "SPY": {
-    "status": "open",
+    "status": "closed",
     "contract": "SPY261211P00698000",
     "kind": "P",
     "strike": 698.0,
@@ -2637,7 +2649,13 @@
     "ask": 1.47,
     "spread": 0.0068,
     "opened_at": "10:00",
-    "best_bid": 1.46
+    "best_bid": 1.46,
+    "exit": "time",
+    "exit_bid": 0.04,
+    "exit_ask": 0.05,
+    "exit_at": "15:30",
+    "exit_spread": 0.2222,
+    "ret": -0.973
    }
   }
  }
