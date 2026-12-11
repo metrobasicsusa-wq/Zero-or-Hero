@@ -2610,7 +2610,7 @@
     "best_bid": 0.81
    },
    "AMZN": {
-    "status": "open",
+    "status": "closed",
     "contract": "AMZN261211C00252500",
     "kind": "C",
     "strike": 252.5,
@@ -2620,7 +2620,11 @@
     "ask": 0.93,
     "spread": 0.0217,
     "opened_at": "10:00",
-    "best_bid": 2.65
+    "best_bid": 3.31,
+    "exit": "take",
+    "exit_bid": 3.31,
+    "exit_at": "11:00",
+    "ret": 2
    },
    "SPY": {
     "status": "open",
