@@ -5277,30 +5277,7 @@
    "round": 11,
    "heroes": 3,
    "zeros": 7,
-   "open": [
-    {
-     "tid": "20261210-e16c70",
-     "kind": "zdte",
-     "sym": "SPY261210C00727000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 1.78,
-     "paid": 178.0,
-     "opened": "2026-12-10 09:40",
-     "why": "SPY 开盘 $718.06、现在 $724.76，顺势买当天到期看涨 727（离现价 0.3%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$242.53）",
-     "expiry": "2026-12-10",
-     "exit_day": "2026-12-10",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 1.07,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 5.35,
-     "sell_cid": "sl-spy0dte-near-1000-20261210-e16c70-x8c1b",
-     "sell_why": "2026-12-10 15:30 到时卖出"
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "a4cab2ccb2",
@@ -7289,6 +7266,34 @@
      "how": "2026-12-09 15:30 到时卖出",
      "closed": "2026-12-09 15:30",
      "ret": -0.994
+    },
+    {
+     "tid": "20261210-e16c70",
+     "kind": "zdte",
+     "sym": "SPY261210C00727000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 1.78,
+     "paid": 178.0,
+     "opened": "2026-12-10 09:40",
+     "why": "SPY 开盘 $718.06、现在 $724.76，顺势买当天到期看涨 727（离现价 0.3%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$242.53）",
+     "expiry": "2026-12-10",
+     "exit_day": "2026-12-10",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 1.07,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 5.35,
+     "sell_cid": "sl-spy0dte-near-1000-20261210-e16c70-x8c1b",
+     "sell_why": "2026-12-10 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "券商已无持仓（到期作废）",
+     "closed": "2026-12-11 09:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -9860,7 +9865,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 12.0,
-     "take_cid": "sl-net-500-2026W47-4cb2f8-t5446"
+     "take_cid": "sl-net-500-2026W47-4cb2f8-t318e"
     },
     {
      "tid": "2026W48-f21c48",
@@ -9881,7 +9886,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 16.8,
-     "take_cid": "sl-net-500-2026W48-f21c48-t078e"
+     "take_cid": "sl-net-500-2026W48-f21c48-t645d"
     },
     {
      "tid": "2026W49-4ac390",
@@ -9902,7 +9907,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 14.6,
-     "take_cid": "sl-net-500-2026W49-4ac390-teb95"
+     "take_cid": "sl-net-500-2026W49-4ac390-t9347"
     },
     {
      "tid": "2026W50-1068f3",
@@ -9923,7 +9928,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 43.2,
-     "take_cid": "sl-net-500-2026W50-1068f3-tb2e4"
+     "take_cid": "sl-net-500-2026W50-1068f3-t8d11"
     }
    ],
    "closed": [],
@@ -9967,7 +9972,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 110.0,
-     "take_cid": "sl-net-1000-2026W50-b99601-tba0c"
+     "take_cid": "sl-net-1000-2026W50-b99601-t4b18"
     },
     {
      "tid": "2026W50-2b9230",
@@ -9988,7 +9993,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 43.2,
-     "take_cid": "sl-net-1000-2026W50-2b9230-t19aa"
+     "take_cid": "sl-net-1000-2026W50-2b9230-tfc6c"
     }
    ],
    "closed": [
@@ -12371,7 +12376,7 @@
     }
    ],
    "round_from": 8,
-   "stopped_day": "2026-12-10"
+   "stopped_day": "2026-12-11"
   },
   "sniper-1000": {
    "start": 1000.0,
@@ -12701,7 +12706,7 @@
     }
    ],
    "round_from": 5,
-   "stopped_day": "2026-12-10"
+   "stopped_day": "2026-12-11"
   },
   "overnight-500": {
    "start": 500.0,
@@ -13327,6 +13332,10 @@
     ],
     "2026-12-17": [
      "ACN"
+    ],
+    "2026-12-18": [
+     "MU",
+     "NKE"
     ]
    }
   },
@@ -13943,7 +13952,7 @@
      "exit_day": "2026-12-17",
      "exit_at": "15:50",
      "trail": true,
-     "best_bid": 0.0,
+     "best_bid": 6.46,
      "expiry_out": null
     }
    ],
@@ -14379,7 +14388,7 @@
      "exit_day": "2026-12-17",
      "exit_at": "15:50",
      "trail": false,
-     "best_bid": 0.0,
+     "best_bid": 6.46,
      "expiry_out": null
     }
    ],
@@ -14631,33 +14640,11 @@
   },
   "dipweek-take-500": {
    "start": 500.0,
-   "cash": 15.0,
+   "cash": 17.0,
    "round": 1,
    "heroes": 0,
    "zeros": 0,
    "open": [
-    {
-     "tid": "20261203-ebbc54",
-     "kind": "dipweek",
-     "sym": "CRM261211C00182500",
-     "asset": "option",
-     "und": "CRM",
-     "qty": 1,
-     "cost": 4.95,
-     "paid": 495.0,
-     "opened": "2026-12-03 15:50",
-     "why": "抄底给一周：CRM 低开 -11.4%，已回到开盘之上；买看涨 182.5（2026-12-11 到期，离现价 0.5%），买价 $4.59 / 卖价 $4.97（价差占中间价 8%）；2 倍止盈，否则 12-10 15:50 卖",
-     "expiry": "2026-12-11",
-     "exit_day": "2026-12-10",
-     "exit_at": "15:50",
-     "trail": false,
-     "best_bid": 8.27,
-     "expiry_out": null,
-     "take_x": 2,
-     "take": 9.9,
-     "sell_cid": "sl-dipweek-take-500-20261203-ebbc54-x241f",
-     "sell_why": "2026-12-10 15:50 到时卖出"
-    },
     {
      "tid": "20261204-e69594",
      "kind": "dipweek",
@@ -14677,7 +14664,7 @@
      "expiry_out": null,
      "take_x": 2,
      "take": 14.9,
-     "take_cid": "sl-dipweek-take-500-20261204-e69594-tae75"
+     "take_cid": "sl-dipweek-take-500-20261204-e69594-ted7d"
     },
     {
      "tid": "20261210-c65117",
@@ -14694,11 +14681,11 @@
      "exit_day": "2026-12-17",
      "exit_at": "15:50",
      "trail": false,
-     "best_bid": 0.0,
+     "best_bid": 3.18,
      "expiry_out": null,
      "take_x": 2,
      "take": 7.8,
-     "take_cid": "sl-dipweek-take-500-20261210-c65117-t5258"
+     "take_cid": "sl-dipweek-take-500-20261210-c65117-t61ca"
     }
    ],
    "closed": [
@@ -14976,6 +14963,34 @@
      "how": "2026-12-09 15:50 到时卖出",
      "closed": "2026-12-09 15:50",
      "ret": -0.616
+    },
+    {
+     "tid": "20261203-ebbc54",
+     "kind": "dipweek",
+     "sym": "CRM261211C00182500",
+     "asset": "option",
+     "und": "CRM",
+     "qty": 1,
+     "cost": 4.95,
+     "paid": 495.0,
+     "opened": "2026-12-03 15:50",
+     "why": "抄底给一周：CRM 低开 -11.4%，已回到开盘之上；买看涨 182.5（2026-12-11 到期，离现价 0.5%），买价 $4.59 / 卖价 $4.97（价差占中间价 8%）；2 倍止盈，否则 12-10 15:50 卖",
+     "expiry": "2026-12-11",
+     "exit_day": "2026-12-10",
+     "exit_at": "15:50",
+     "trail": false,
+     "best_bid": 8.27,
+     "expiry_out": null,
+     "take_x": 2,
+     "take": 9.9,
+     "sell_cid": "sl-dipweek-take-500-20261203-ebbc54-x241f",
+     "sell_why": "2026-12-10 15:50 到时卖出",
+     "state": "closed",
+     "exit_price": 0.02,
+     "proceeds": 2.0,
+     "how": "2026-12-10 15:50 到时卖出",
+     "closed": "2026-12-11 09:30",
+     "ret": -0.996
     }
    ],
    "slots": {
@@ -15029,7 +15044,7 @@
      "expiry_out": null,
      "take_x": 2,
      "take": 1.4,
-     "take_cid": "sl-dipweek-take-1000-20261208-c7a213-t5ada"
+     "take_cid": "sl-dipweek-take-1000-20261208-c7a213-t0d64"
     }
    ],
    "closed": [
