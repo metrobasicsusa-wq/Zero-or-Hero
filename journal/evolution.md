@@ -93,3 +93,12 @@
 - options decision: keep
 - briefing accuracy (record only, 45 days): predictions 61/85 (72%), predictions unverifiable 3, bias vs SPY 21/32 (66%), bias after the open 12/25 (48%), against the gap 5/14 (36%)
 
+## 2026-12-12 — generation 5
+- live return since start: -8.41% over 51 days
+- current score 0.03 (train 1.17, val 0.03, val DD -9.7%)
+- best score 0.92 (train 0.92, val 0.99, val DD -6.6%) {'momentum_lookback': '63 -> 126', 'trend_sma': '50 -> 200', 'rsi_applies_to_holdings': 'False -> True', 'rank_buffer': '4 -> 0'}
+- decision: ADOPT
+- options: current score 0.86 (val 1.17, 24 val trades, options P&L +2,457); best 0.94 (val 0.96, 33 val trades, P&L +1,934) {'take_profit': '1.0 -> 0.4', 'stop_loss': '-0.3 -> -0.4'}
+- options decision: keep (needs >= 20 validation trades and +0.15)
+- briefing accuracy (record only, 50 days): predictions 67/91 (74%), predictions unverifiable 7, bias vs SPY 21/32 (66%), bias after the open 12/25 (48%), against the gap 7/18 (39%)
+

@@ -1,5 +1,5 @@
 {
-  "generation": 4,
+  "generation": 5,
   "universe": [
     "SPY",
     "QQQ",
@@ -24,15 +24,15 @@
   ],
   "regime_symbol": "SPY",
   "stocks": {
-    "momentum_lookback": 63,
-    "trend_sma": 50,
+    "momentum_lookback": 126,
+    "trend_sma": 200,
     "top_n": 5,
     "rsi_max": 80,
     "gross_exposure": 0.8,
     "rebalance_drift": 0.25,
-    "rsi_applies_to_holdings": false,
+    "rsi_applies_to_holdings": true,
     "macro_scale": 1.0,
-    "rank_buffer": 4,
+    "rank_buffer": 0,
     "group_cap": 2
   },
   "options": {
