@@ -3,8 +3,8 @@ name: goal
 # The goal book (hero/goal.py): once a week it reads the multi-ledger journals, records next week's choice of
 # methods and writes its page. It places no orders and needs no keys.
 on:
-  schedule:
-    - cron: "10 14 * * 6"      # Saturday 09:10 New York in winter, 10:10 in summer: after Friday's last journal commit
+  # Scheduled by cron-job.org via the workflow_dispatch API, Saturdays 09:10 New York, after Friday's last journal commit
+  # (12-12: verified on time; GitHub's own cron ran about seven hours late, so it was taken out).
   workflow_dispatch:
     inputs:
       day:
