@@ -9921,7 +9921,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 12.0,
-     "take_cid": "sl-net-500-2026W47-4cb2f8-t318e"
+     "take_cid": "sl-net-500-2026W47-4cb2f8-t8ac5"
     },
     {
      "tid": "2026W48-f21c48",
@@ -9942,7 +9942,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 16.8,
-     "take_cid": "sl-net-500-2026W48-f21c48-t645d"
+     "take_cid": "sl-net-500-2026W48-f21c48-tab72"
     },
     {
      "tid": "2026W49-4ac390",
@@ -9963,7 +9963,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 14.6,
-     "take_cid": "sl-net-500-2026W49-4ac390-t9347"
+     "take_cid": "sl-net-500-2026W49-4ac390-tf640"
     },
     {
      "tid": "2026W50-1068f3",
@@ -9984,7 +9984,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 43.2,
-     "take_cid": "sl-net-500-2026W50-1068f3-t8d11"
+     "take_cid": "sl-net-500-2026W50-1068f3-tb5cf"
     }
    ],
    "closed": [],
@@ -10028,7 +10028,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 110.0,
-     "take_cid": "sl-net-1000-2026W50-b99601-t4b18"
+     "take_cid": "sl-net-1000-2026W50-b99601-t3641"
     },
     {
      "tid": "2026W50-2b9230",
@@ -10049,7 +10049,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 43.2,
-     "take_cid": "sl-net-1000-2026W50-2b9230-tfc6c"
+     "take_cid": "sl-net-1000-2026W50-2b9230-te84e"
     }
    ],
    "closed": [
@@ -12432,7 +12432,7 @@
     }
    ],
    "round_from": 8,
-   "stopped_day": "2026-12-11"
+   "stopped_day": "2026-12-14"
   },
   "sniper-1000": {
    "start": 1000.0,
@@ -12762,7 +12762,7 @@
     }
    ],
    "round_from": 5,
-   "stopped_day": "2026-12-11"
+   "stopped_day": "2026-12-14"
   },
   "overnight-500": {
    "start": 500.0,
@@ -13368,14 +13368,6 @@
    "best": 500.0,
    "created": null,
    "pead_watch": {
-    "2026-12-02": [
-     "CRDO",
-     "MRVL"
-    ],
-    "2026-12-03": [
-     "CRM",
-     "SNOW"
-    ],
     "2026-12-10": [
      "AVGO",
      "CIEN"
@@ -14026,7 +14018,7 @@
      "exit_day": "2026-12-18",
      "exit_at": "15:30",
      "trail": true,
-     "best_bid": 0.0,
+     "best_bid": 2.29,
      "expiry_out": null
     }
    ],
@@ -14298,7 +14290,7 @@
      "exit_day": "2026-12-18",
      "exit_at": "15:30",
      "trail": false,
-     "best_bid": 0.0,
+     "best_bid": 0.4,
      "expiry_out": null
     }
    ],
@@ -14499,7 +14491,7 @@
      "exit_day": "2026-12-18",
      "exit_at": "15:30",
      "trail": false,
-     "best_bid": 0.0,
+     "best_bid": 2.29,
      "expiry_out": null
     }
    ],
@@ -14757,28 +14749,6 @@
    "zeros": 0,
    "open": [
     {
-     "tid": "20261204-e69594",
-     "kind": "dipweek",
-     "sym": "ARM261211C00162500",
-     "asset": "option",
-     "und": "ARM",
-     "qty": 1,
-     "cost": 7.45,
-     "paid": 745.0,
-     "opened": "2026-12-04 15:50",
-     "why": "抄底给一周：ARM 低开 -8.4%，收盘前仍低于开盘；买看涨 162.5（2026-12-11 到期，离现价 1.0%），买价 $7.15 / 卖价 $7.54（价差占中间价 5%）；2 倍止盈，否则 12-11 15:30 卖；一半 $383.50 买不起一张，押上账本买 1 张",
-     "expiry": "2026-12-11",
-     "exit_day": "2026-12-11",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 5.33,
-     "expiry_out": null,
-     "take_x": 2,
-     "take": 14.9,
-     "sell_cid": "sl-dipweek-take-500-20261204-e69594-x15f3",
-     "sell_why": "2026-12-11 15:30 到时卖出"
-    },
-    {
      "tid": "20261210-c65117",
      "kind": "dipweek",
      "sym": "MSTR261218C00065000",
@@ -14797,7 +14767,7 @@
      "expiry_out": null,
      "take_x": 2,
      "take": 7.8,
-     "take_cid": "sl-dipweek-take-500-20261210-c65117-t61ca"
+     "take_cid": "sl-dipweek-take-500-20261210-c65117-tb96f"
     }
    ],
    "closed": [
@@ -15103,6 +15073,34 @@
      "how": "2026-12-10 15:50 到时卖出",
      "closed": "2026-12-11 09:30",
      "ret": -0.996
+    },
+    {
+     "tid": "20261204-e69594",
+     "kind": "dipweek",
+     "sym": "ARM261211C00162500",
+     "asset": "option",
+     "und": "ARM",
+     "qty": 1,
+     "cost": 7.45,
+     "paid": 745.0,
+     "opened": "2026-12-04 15:50",
+     "why": "抄底给一周：ARM 低开 -8.4%，收盘前仍低于开盘；买看涨 162.5（2026-12-11 到期，离现价 1.0%），买价 $7.15 / 卖价 $7.54（价差占中间价 5%）；2 倍止盈，否则 12-11 15:30 卖；一半 $383.50 买不起一张，押上账本买 1 张",
+     "expiry": "2026-12-11",
+     "exit_day": "2026-12-11",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 5.33,
+     "expiry_out": null,
+     "take_x": 2,
+     "take": 14.9,
+     "sell_cid": "sl-dipweek-take-500-20261204-e69594-x15f3",
+     "sell_why": "2026-12-11 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "券商已无持仓（到期作废）",
+     "closed": "2026-12-14 09:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -15156,7 +15154,7 @@
      "expiry_out": null,
      "take_x": 2,
      "take": 1.4,
-     "take_cid": "sl-dipweek-take-1000-20261208-c7a213-t0d64"
+     "take_cid": "sl-dipweek-take-1000-20261208-c7a213-t1395"
     }
    ],
    "closed": [
