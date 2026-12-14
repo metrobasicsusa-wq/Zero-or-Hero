@@ -2,8 +2,11 @@
 
 Each candidate is scored on a training window and a later validation window; the
 score is the worse of the two Sharpe ratios, so a parameter set has to work in
-both periods. The live config is replaced only when the best candidate beats it
-by a clear margin. Every decision is appended to journal/evolution.md.
+both periods. Every decision is appended to journal/evolution.md.
+
+The options half replaces its live set when the best candidate beats it by a clear margin. The stock half
+searched and switched the same way until 2026-12-12; since 12-13 it searches and reports only
+(AUTO_ADOPT_STOCKS below), and what the old rule would be holding is carried in cfg["evolve_shadow"].
 """
 
 from __future__ import annotations
@@ -34,6 +37,13 @@ DEFAULTS = {"rank_buffer": 0, "group_cap": 0}   # what a config without the key 
 WARMUP = 210
 TRAIN_FRACTION = 0.7
 MIN_IMPROVEMENT = 0.15
+# 12-13 (daily experiment 8, research/2026-12-13-evolve-replay.md; the reading was written before the run): every
+# weekly decision from 2018-01 to 2026-11 replayed with evaluate() below, on the live universe and on a second one.
+# The top-scoring set beat the median set over the next four weeks 52% / 59% of the time, by +0.36 / +0.17 points;
+# switching on the +0.15 gate had a Sharpe of 0.90 / 0.57 against 0.83 / 0.59 for the median set simply held. Both
+# pre-set lines failed on both universes, and the consequence written beforehand was: the stock half searches and
+# reports, it does not switch. False = that. True = the rule as it ran through 2026-12-12.
+AUTO_ADOPT_STOCKS = False
 
 
 def evaluate(closes: dict, p: dict, cfg: dict, n: int, macro_closes: dict | None = None) -> dict:
@@ -44,6 +54,21 @@ def evaluate(closes: dict, p: dict, cfg: dict, n: int, macro_closes: dict | None
     return {"train": train, "val": val, "score": min(train["sharpe"], val["sharpe"])}
 
 
+def _top(start_p: dict, start: dict, scored: list[tuple[dict, dict]]) -> tuple[dict, dict]:
+    """The search as it always ran: begin at the set being held, walk the grid in order, move only on a strictly
+    higher score."""
+    best_p, best = start_p, start
+    for p, res in scored:
+        if res["score"] > best["score"]:
+            best_p, best = p, res
+    return best_p, best
+
+
+def _changed(a: dict, b: dict) -> dict:
+    a = {**DEFAULTS, **a}
+    return {k: f"{a.get(k)} -> {b[k]}" for k in GRID if a.get(k) != b[k]}
+
+
 def evolve(cfg: dict, closes: dict, live_curve: list[float], today: date,
            macro_closes: dict | None = None) -> tuple[dict, str]:
     n = min(len(xs) for xs in closes.values())
@@ -51,16 +76,16 @@ def evolve(cfg: dict, closes: dict, live_curve: list[float], today: date,
         return cfg, f"not enough history ({n} days)"
 
     current = evaluate(closes, cfg["stocks"], cfg, n, macro_closes)
-    best_p, best = cfg["stocks"], current
+    scored = []
     for combo in itertools.product(*GRID.values()):
         p = {**cfg["stocks"], **dict(zip(GRID, combo))}
         if p["macro_scale"] < 1.0 and not macro_closes:
             continue  # cannot test a macro rule without macro history
-        res = evaluate(closes, p, cfg, n, macro_closes)
-        if res["score"] > best["score"]:
-            best_p, best = p, res
+        scored.append((p, evaluate(closes, p, cfg, n, macro_closes)))
+    best_p, best = _top(cfg["stocks"], current, scored)
 
-    adopt = best_p is not cfg["stocks"] and best["score"] >= current["score"] + MIN_IMPROVEMENT
+    would = best_p is not cfg["stocks"] and best["score"] >= current["score"] + MIN_IMPROVEMENT
+    adopt = would and AUTO_ADOPT_STOCKS
     new = copy.deepcopy(cfg)
     if adopt:
         new["stocks"] = best_p
@@ -69,18 +94,43 @@ def evolve(cfg: dict, closes: dict, live_curve: list[float], today: date,
     live = ""
     if len(live_curve) >= 2:
         live = f"- live return since start: {live_curve[-1] / live_curve[0] - 1:+.2%} over {len(live_curve)} days\n"
-    cur_p = {**DEFAULTS, **cfg["stocks"]}
-    changed = {k: f"{cur_p.get(k)} -> {best_p[k]}" for k in GRID if cur_p.get(k) != best_p[k]}
     report = (
         f"## {today.isoformat()} — generation {new['generation']}\n"
         f"{live}"
         f"- current score {current['score']:.2f} (train {current['train']['sharpe']:.2f}, "
         f"val {current['val']['sharpe']:.2f}, val DD {current['val']['max_drawdown']:.1%})\n"
         f"- best score {best['score']:.2f} (train {best['train']['sharpe']:.2f}, "
-        f"val {best['val']['sharpe']:.2f}, val DD {best['val']['max_drawdown']:.1%}) {changed or ''}\n"
+        f"val {best['val']['sharpe']:.2f}, val DD {best['val']['max_drawdown']:.1%}) {_changed(cfg['stocks'], best_p) or ''}\n"
         f"- decision: {'ADOPT' if adopt else 'keep'}\n"
     )
+    if not AUTO_ADOPT_STOCKS:
+        report += _shadow(cfg, new, closes, n, macro_closes, scored, today)
     return new, report
+
+
+def _shadow(cfg: dict, new: dict, closes: dict, n: int, macro_closes: dict | None, scored: list, today: date) -> str:
+    """Record only: the set the old rule (switch when the best beats the set held by MIN_IMPROVEMENT) would be
+    holding. It starts as the live set and moves on its own from there; new["evolve_shadow"] carries it to next week
+    with every move it made, so the two paths can be compared later. Nothing here touches new["stocks"]."""
+    was = cfg.get("evolve_shadow") or {}
+    held = {**cfg["stocks"], **{k: v for k, v in (was.get("stocks") or {}).items() if k in GRID}}
+    same = all({**DEFAULTS, **held}.get(k) == {**DEFAULTS, **cfg["stocks"]}.get(k) for k in GRID)
+    held_res = next((res for p, res in scored if all(p[k] == {**DEFAULTS, **held}.get(k) for k in GRID)), None)
+    if held_res is None:
+        held_res = evaluate(closes, held, cfg, n, macro_closes)
+    top_p, top = _top(held, held_res, scored)
+    move = top_p is not held and top["score"] >= held_res["score"] + MIN_IMPROVEMENT
+    path = list(was.get("path") or [])
+    if move:
+        path.append([today.isoformat(), {k: top_p[k] for k in GRID}])
+    now = top_p if move else held
+    new["evolve_shadow"] = {"since": was.get("since") or today.isoformat(), "stocks": {k: {**DEFAULTS, **now}[k] for k in GRID},
+                            "path": path}
+    holding = "the live set" if same else f"{ {k: {**DEFAULTS, **held}[k] for k in GRID} } (score {held_res['score']:.2f})"
+    return (f"- stock search is report-only (since 2026-12-13); the old rule, tracked as a shadow since "
+            f"{new['evolve_shadow']['since']} ({len(path)} switches): holding {holding}; "
+            + (f"it would ADOPT {_changed(held, top_p)} (best {top['score']:.2f})" if move else "it would keep")
+            + "\n")
 
 
 OPTION_KEYS = ("target_delta", "take_profit", "stop_loss", "exit_dte", "allocation")

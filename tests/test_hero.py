@@ -391,6 +391,57 @@ class Evolution(unittest.TestCase):
         self.assertIn(new["stocks"]["macro_scale"], (1.0, 0.5))
         self.assertIn(new["stocks"].get("group_cap", 0), (0, 2))
 
+    def test_stock_search_reports_only(self):
+        """12-13 (research/2026-12-13-evolve-replay.md): the stock half searches and reports; the live set stays,
+        and the set the old rule would be holding is carried along as a shadow."""
+        self.assertFalse(evolve.AUTO_ADOPT_STOCKS)
+        small = {k: v[:2] for k, v in evolve.GRID.items()}
+        closes = {"SPY": [100.0] * 400}
+
+        def fake(closes, p, cfg, n, macro_closes=None):      # the score is a plain function of the knobs
+            sc = 0.1 * p["top_n"] + (0.3 if p["rank_buffer"] else 0.0) - 0.001 * p["momentum_lookback"]
+            run = {"sharpe": sc, "max_drawdown": -0.1}
+            return {"train": run, "val": run, "score": sc}
+
+        with unittest.mock.patch.object(evolve, "GRID", small), unittest.mock.patch.object(evolve, "evaluate", fake):
+            c = cfg()
+            c["stocks"].update({"momentum_lookback": 126, "trend_sma": 50, "top_n": 3, "rsi_applies_to_holdings": True,
+                                "macro_scale": 1.0, "rank_buffer": 0, "group_cap": 0})
+            new, report = evolve.evolve(c, closes, [], TODAY)
+            self.assertEqual(new["stocks"], c["stocks"])                 # the live set is not touched
+            self.assertEqual(new["generation"], c["generation"])
+            self.assertIn("- decision: keep\n", report)
+            self.assertIn("report-only", report)
+            self.assertIn("holding the live set; it would ADOPT", report)
+            sh = new["evolve_shadow"]
+            self.assertEqual(sh["since"], TODAY.isoformat())
+            self.assertEqual((sh["stocks"]["momentum_lookback"], sh["stocks"]["top_n"], sh["stocks"]["rank_buffer"]), (63, 5, 4))
+            self.assertEqual(sh["path"], [[TODAY.isoformat(), sh["stocks"]]])
+            self.assertNotIn("evolve_shadow", c)                         # the input config is not mutated
+            # the rule as it ran through 12-12 makes exactly the move the shadow recorded
+            with unittest.mock.patch.object(evolve, "AUTO_ADOPT_STOCKS", True):
+                old, old_report = evolve.evolve(c, closes, [], TODAY)
+            self.assertIn("- decision: ADOPT\n", old_report)
+            self.assertNotIn("report-only", old_report)
+            self.assertNotIn("evolve_shadow", old)
+            self.assertEqual(old["generation"], c["generation"] + 1)
+            self.assertEqual({k: old["stocks"][k] for k in small}, sh["stocks"])
+            # the week after: the shadow starts from its own set (already the best, so it keeps), the live set stays
+            new2, report2 = evolve.evolve(new, closes, [], TODAY)
+            self.assertEqual(new2["stocks"], c["stocks"])
+            self.assertEqual(new2["evolve_shadow"], sh)
+            self.assertIn("(1 switches): holding {", report2)
+            self.assertIn("it would keep", report2)
+            self.assertIn("- decision: keep\n", report2)
+            # a move smaller than the gate is no move, for the shadow as for the live set
+            near = dict(sh["stocks"], rank_buffer=0, top_n=5, momentum_lookback=63)     # 0.437 against the best 0.737
+            with unittest.mock.patch.object(evolve, "MIN_IMPROVEMENT", 0.5):
+                new3, report3 = evolve.evolve({**new, "evolve_shadow": {"since": "2026-12-12", "stocks": near, "path": []}},
+                                              closes, [], TODAY)
+            self.assertEqual(new3["evolve_shadow"], {"since": "2026-12-12", "stocks": near, "path": []})
+            self.assertIn("since 2026-12-12 (0 switches)", report3)
+            self.assertIn("it would keep", report3)
+
     def test_evolve_options_gate(self):
         c = cfg()
         c["options"] = {"enabled": True, "allocation": 0.1, "max_positions": 3, "min_dte": 30, "max_dte": 60,

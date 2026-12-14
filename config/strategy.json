@@ -54,5 +54,18 @@
     "stop_min_pct": 0.08,
     "stop_max_pct": 0.15
   },
-  "name": "Claude"
+  "name": "Claude",
+  "evolve_shadow": {
+    "since": "2026-12-12",
+    "stocks": {
+      "momentum_lookback": 126,
+      "trend_sma": 200,
+      "top_n": 5,
+      "rsi_applies_to_holdings": true,
+      "macro_scale": 1.0,
+      "rank_buffer": 0,
+      "group_cap": 2
+    },
+    "path": []
+  }
 }
