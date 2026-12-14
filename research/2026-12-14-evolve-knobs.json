@@ -1,0 +1,2634 @@
+{
+ "cells": {
+  "alt_1": {
+   "days": 1004,
+   "first": "2018-01-08",
+   "half": "1",
+   "last": "2021-12-31",
+   "median_all": 0.619462,
+   "universe": "alt"
+  },
+  "alt_2": {
+   "days": 1231,
+   "first": "2022-01-03",
+   "half": "2",
+   "last": "2026-11-27",
+   "median_all": 0.583327,
+   "universe": "alt"
+  },
+  "main_1": {
+   "days": 1004,
+   "first": "2018-01-08",
+   "half": "1",
+   "last": "2021-12-31",
+   "median_all": 0.990415,
+   "universe": "main"
+  },
+  "main_2": {
+   "days": 1231,
+   "first": "2022-01-03",
+   "half": "2",
+   "last": "2026-11-27",
+   "median_all": 0.671546,
+   "universe": "main"
+  }
+ },
+ "cost3": {
+  "changed": [
+   [
+    "rsi_applies_to_holdings",
+    "True",
+    "分不出",
+    "该避开"
+   ],
+   [
+    "rsi_applies_to_holdings",
+    "False",
+    "分不出",
+    "可取"
+   ]
+  ],
+  "knobs": {
+   "group_cap": {
+    "avoid": [],
+    "prefer": [],
+    "values": {
+     "0": {
+      "best_cells": 2,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": 0.01876,
+       "main_2": 0.005293
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.396345,
+       "alt_2": 0.425822,
+       "main_1": 0.863213,
+       "main_2": 0.47457
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 0
+     },
+     "2": {
+      "best_cells": 0,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": 0.116987,
+       "main_2": 0.003907
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": true,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.396345,
+       "alt_2": 0.425822,
+       "main_1": 0.727465,
+       "main_2": 0.46537
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 2
+     },
+     "3": {
+      "best_cells": 0,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.396345,
+       "alt_2": 0.425822,
+       "main_1": 0.844453,
+       "main_2": 0.469277
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 0
+     }
+    }
+   },
+   "momentum_lookback": {
+    "avoid": [],
+    "prefer": [],
+    "values": {
+     "126": {
+      "best_cells": 2,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": 0.029886,
+       "main_2": 0.000248
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": 0.148148,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": true,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.410627,
+       "alt_2": 0.310632,
+       "main_1": 0.888359,
+       "main_2": 0.505692
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 1
+     },
+     "189": {
+      "best_cells": 0,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": 0.020983,
+       "alt_2": null,
+       "main_1": 0.162182,
+       "main_2": 0.063842
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": true,
+       "main_2": true
+      },
+      "median": {
+       "alt_1": 0.389644,
+       "alt_2": 0.45878,
+       "main_1": 0.696292,
+       "main_2": 0.441601
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 3
+     },
+     "63": {
+      "best_cells": 2,
+      "high": {
+       "alt_1": 0.015949,
+       "alt_2": 0.005822,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.426575,
+       "alt_2": 0.464602,
+       "main_1": 0.858474,
+       "main_2": 0.505444
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 0
+     }
+    }
+   },
+   "rank_buffer": {
+    "avoid": [],
+    "prefer": [],
+    "values": {
+     "0": {
+      "best_cells": 0,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": 0.231696,
+       "alt_2": 0.103387,
+       "main_1": 0.024671,
+       "main_2": 0.121988
+      },
+      "low_ok": {
+       "alt_1": true,
+       "alt_2": true,
+       "main_1": false,
+       "main_2": true
+      },
+      "median": {
+       "alt_1": 0.295343,
+       "alt_2": 0.36649,
+       "main_1": 0.788045,
+       "main_2": 0.414498
+      },
+      "n": 162,
+      "shortfall": 0.120436,
+      "worst_cells": 4
+     },
+     "4": {
+      "best_cells": 4,
+      "high": {
+       "alt_1": 0.231696,
+       "alt_2": 0.103387,
+       "main_1": 0.024671,
+       "main_2": 0.121988
+      },
+      "high_ok": {
+       "alt_1": true,
+       "alt_2": true,
+       "main_1": false,
+       "main_2": true
+      },
+      "label": "分不出",
+      "lead": 0.120436,
+      "low": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.527039,
+       "alt_2": 0.469877,
+       "main_1": 0.812717,
+       "main_2": 0.536486
+      },
+      "n": 162,
+      "shortfall": null,
+      "worst_cells": 0
+     }
+    }
+   },
+   "rsi_applies_to_holdings": {
+    "avoid": [
+     "True"
+    ],
+    "prefer": [
+     "False"
+    ],
+    "values": {
+     "False": {
+      "best_cells": 4,
+      "high": {
+       "alt_1": 0.086634,
+       "alt_2": 0.0901,
+       "main_1": 0.328086,
+       "main_2": 0.205159
+      },
+      "high_ok": {
+       "alt_1": true,
+       "alt_2": true,
+       "main_1": true,
+       "main_2": true
+      },
+      "label": "可取",
+      "lead": 0.177495,
+      "low": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.463025,
+       "alt_2": 0.478219,
+       "main_1": 0.996828,
+       "main_2": 0.56757
+      },
+      "n": 162,
+      "shortfall": null,
+      "worst_cells": 0
+     },
+     "True": {
+      "best_cells": 0,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "该避开",
+      "lead": null,
+      "low": {
+       "alt_1": 0.086634,
+       "alt_2": 0.0901,
+       "main_1": 0.328086,
+       "main_2": 0.205159
+      },
+      "low_ok": {
+       "alt_1": true,
+       "alt_2": true,
+       "main_1": true,
+       "main_2": true
+      },
+      "median": {
+       "alt_1": 0.376391,
+       "alt_2": 0.388118,
+       "main_1": 0.668742,
+       "main_2": 0.36241
+      },
+      "n": 162,
+      "shortfall": 0.177495,
+      "worst_cells": 4
+     }
+    }
+   },
+   "top_n": {
+    "avoid": [],
+    "prefer": [],
+    "values": {
+     "3": {
+      "best_cells": 1,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": 0.086485,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": true,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": 0.22546,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": true,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.392258,
+       "alt_2": 0.217964,
+       "main_1": 0.90313,
+       "main_2": 0.493993
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 1
+     },
+     "5": {
+      "best_cells": 2,
+      "high": {
+       "alt_1": 0.027143,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": 0.005931
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.419401,
+       "alt_2": 0.443424,
+       "main_1": 0.816645,
+       "main_2": 0.499924
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 0
+     },
+     "8": {
+      "best_cells": 1,
+      "high": {
+       "alt_1": null,
+       "alt_2": 0.040916,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": 0.006791,
+       "alt_2": null,
+       "main_1": 0.135248,
+       "main_2": 0.112521
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": true,
+       "main_2": true
+      },
+      "median": {
+       "alt_1": 0.385468,
+       "alt_2": 0.48434,
+       "main_1": 0.681397,
+       "main_2": 0.381473
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 3
+     }
+    }
+   },
+   "trend_sma": {
+    "avoid": [],
+    "prefer": [],
+    "values": {
+     "100": {
+      "best_cells": 0,
+      "high": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": 0.079946,
+       "main_1": null,
+       "main_2": 0.002326
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": true,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.38845,
+       "alt_2": 0.353546,
+       "main_1": 0.784808,
+       "main_2": 0.415127
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 2
+     },
+     "200": {
+      "best_cells": 3,
+      "high": {
+       "alt_1": 0.15849,
+       "alt_2": null,
+       "main_1": 0.225529,
+       "main_2": 0.160059
+      },
+      "high_ok": {
+       "alt_1": true,
+       "alt_2": false,
+       "main_1": true,
+       "main_2": true
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": null,
+       "alt_2": null,
+       "main_1": null,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.54694,
+       "alt_2": 0.433491,
+       "main_1": 1.010336,
+       "main_2": 0.577511
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 0
+     },
+     "50": {
+      "best_cells": 1,
+      "high": {
+       "alt_1": null,
+       "alt_2": 0.039165,
+       "main_1": null,
+       "main_2": null
+      },
+      "high_ok": {
+       "alt_1": false,
+       "alt_2": false,
+       "main_1": false,
+       "main_2": false
+      },
+      "label": "分不出",
+      "lead": null,
+      "low": {
+       "alt_1": 0.152645,
+       "alt_2": null,
+       "main_1": 0.22627,
+       "main_2": null
+      },
+      "low_ok": {
+       "alt_1": true,
+       "alt_2": false,
+       "main_1": true,
+       "main_2": false
+      },
+      "median": {
+       "alt_1": 0.235805,
+       "alt_2": 0.472656,
+       "main_1": 0.558538,
+       "main_2": 0.417452
+      },
+      "n": 108,
+      "shortfall": null,
+      "worst_cells": 2
+     }
+    }
+   }
+  },
+  "median_all": {
+   "alt_1": 0.396345,
+   "alt_2": 0.425822,
+   "main_1": 0.799511,
+   "main_2": 0.469277
+  },
+  "turnover": {
+   "group_cap": {
+    "0": {
+     "alt": 28.886486,
+     "main": 30.085756
+    },
+    "2": {
+     "alt": 28.886486,
+     "main": 29.806121
+    },
+    "3": {
+     "alt": 28.886486,
+     "main": 30.036596
+    }
+   },
+   "momentum_lookback": {
+    "126": {
+     "alt": 27.759012,
+     "main": 29.208999
+    },
+    "189": {
+     "alt": 27.326239,
+     "main": 27.380617
+    },
+    "63": {
+     "alt": 33.734164,
+     "main": 33.069423
+    }
+   },
+   "rank_buffer": {
+    "0": {
+     "alt": 40.431216,
+     "main": 35.644864
+    },
+    "4": {
+     "alt": 18.491726,
+     "main": 24.512215
+    }
+   },
+   "rsi_applies_to_holdings": {
+    "False": {
+     "alt": 24.10953,
+     "main": 24.362717
+    },
+    "True": {
+     "alt": 38.139383,
+     "main": 38.818846
+    }
+   },
+   "top_n": {
+    "3": {
+     "alt": 24.358872,
+     "main": 24.345342
+    },
+    "5": {
+     "alt": 32.165348,
+     "main": 32.031399
+    },
+    "8": {
+     "alt": 30.911656,
+     "main": 33.62197
+    }
+   },
+   "trend_sma": {
+    "100": {
+     "alt": 28.886486,
+     "main": 28.974314
+    },
+    "200": {
+     "alt": 23.052306,
+     "main": 24.313106
+    },
+    "50": {
+     "alt": 40.565885,
+     "main": 36.495893
+    }
+   }
+  },
+  "turnover_all": {
+   "alt": 28.886486,
+   "main": 30.021702
+  },
+  "verdict": {
+   "all_unclear": false,
+   "avoid": [
+    [
+     "rsi_applies_to_holdings",
+     "True"
+    ]
+   ],
+   "gen4_avoid": [],
+   "gen4_prefer": [
+    [
+     "rsi_applies_to_holdings",
+     "False",
+     0.177495
+    ]
+   ],
+   "gen5_avoid": [
+    [
+     "rsi_applies_to_holdings",
+     "True",
+     0.177495
+    ]
+   ],
+   "gen5_first": [
+    "rsi_applies_to_holdings",
+    "True"
+   ],
+   "gen5_missing_prefer": [
+    [
+     "rsi_applies_to_holdings",
+     "False"
+    ]
+   ],
+   "gen5_prefer": [],
+   "prefer": [
+    [
+     "rsi_applies_to_holdings",
+     "False"
+    ]
+   ]
+  }
+ },
+ "crosscheck": {
+  "alt": {
+   "gen4": [
+    0.699874,
+    0.699874
+   ],
+   "gen5": [
+    0.606506,
+    0.606506
+   ]
+  },
+  "main": {
+   "gen4": [
+    0.995676,
+    0.995676
+   ],
+   "gen5": [
+    1.06278,
+    1.06278
+   ]
+  }
+ },
+ "day": "2026-12-14",
+ "disclosure": "写读法之前，出题的人已经在实验 8 的结果里看过整段夏普最好和最差的各一组（最好那组 RSI 只管进场、缓冲 4；最差那组 RSI 对持仓也算、缓冲 0），也看过第 5 代和上一代两组整段的数；线没有因此调过。",
+ "fixes": {
+  "cap": {
+   "0": [
+    1.0,
+    1.05,
+    37.6
+   ],
+   "2": [
+    1.2,
+    1.14,
+    29.7
+   ],
+   "3": [
+    1.12,
+    1.02,
+    29.7
+   ],
+   "4": [
+    1.16,
+    0.97,
+    32.6
+   ]
+  },
+  "file": "research/2026-11-02-momentum-fixes.md",
+  "knob": {
+   "rank_buffer": {
+    "0": [
+     0.72,
+     0.9,
+     30.2,
+     0.68
+    ],
+    "2": [
+     0.76,
+     0.81,
+     17.6,
+     0.92
+    ],
+    "4": [
+     0.9,
+     0.94,
+     13.4,
+     1.23
+    ]
+   }
+  }
+ },
+ "knobs": {
+  "group_cap": {
+   "avoid": [],
+   "prefer": [],
+   "values": {
+    "0": {
+     "best_cells": 1,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": 0.004915,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": 0.010672
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.619462,
+      "alt_2": 0.583327,
+      "main_1": 1.053569,
+      "main_2": 0.661479
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 1
+    },
+    "2": {
+     "best_cells": 1,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": 0.024463
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": 0.131311,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": true,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.619462,
+      "alt_2": 0.583327,
+      "main_1": 0.917344,
+      "main_2": 0.696615
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 1
+    },
+    "3": {
+     "best_cells": 0,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.619462,
+      "alt_2": 0.583327,
+      "main_1": 1.048654,
+      "main_2": 0.672152
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 0
+    }
+   }
+  },
+  "momentum_lookback": {
+   "avoid": [],
+   "prefer": [],
+   "values": {
+    "126": {
+     "best_cells": 1,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": 0.033009,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": 0.126681,
+      "main_1": null,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": true,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.623223,
+      "alt_2": 0.477248,
+      "main_1": 1.087935,
+      "main_2": 0.677255
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 1
+    },
+    "189": {
+     "best_cells": 0,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": 0.074529,
+      "alt_2": null,
+      "main_1": 0.191702,
+      "main_2": 0.044167
+     },
+     "low_ok": {
+      "alt_1": true,
+      "alt_2": false,
+      "main_1": true,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.548694,
+      "alt_2": 0.603928,
+      "main_1": 0.863224,
+      "main_2": 0.633088
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 3
+    },
+    "63": {
+     "best_cells": 3,
+     "high": {
+      "alt_1": 0.022729,
+      "alt_2": 0.061126,
+      "main_1": null,
+      "main_2": 0.029878
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": true,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.645952,
+      "alt_2": 0.665054,
+      "main_1": 1.054925,
+      "main_2": 0.707134
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 0
+    }
+   }
+  },
+  "rank_buffer": {
+   "avoid": [],
+   "prefer": [],
+   "values": {
+    "0": {
+     "best_cells": 1,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": 0.044052,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": 0.069842,
+      "alt_2": 0.016692,
+      "main_1": null,
+      "main_2": 0.02446
+     },
+     "low_ok": {
+      "alt_1": true,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.575793,
+      "alt_2": 0.572587,
+      "main_1": 1.015386,
+      "main_2": 0.662202
+     },
+     "n": 162,
+     "shortfall": null,
+     "worst_cells": 3
+    },
+    "4": {
+     "best_cells": 3,
+     "high": {
+      "alt_1": 0.069842,
+      "alt_2": 0.016692,
+      "main_1": null,
+      "main_2": 0.02446
+     },
+     "high_ok": {
+      "alt_1": true,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": 0.044052,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.645635,
+      "alt_2": 0.589279,
+      "main_1": 0.971334,
+      "main_2": 0.686662
+     },
+     "n": 162,
+     "shortfall": null,
+     "worst_cells": 1
+    }
+   }
+  },
+  "rsi_applies_to_holdings": {
+   "avoid": [],
+   "prefer": [],
+   "values": {
+    "False": {
+     "best_cells": 4,
+     "high": {
+      "alt_1": 0.017937,
+      "alt_2": 0.010794,
+      "main_1": 0.256721,
+      "main_2": 0.086514
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": true,
+      "main_2": true
+     },
+     "label": "分不出",
+     "lead": 0.092991,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.630587,
+      "alt_2": 0.588278,
+      "main_1": 1.144754,
+      "main_2": 0.717184
+     },
+     "n": 162,
+     "shortfall": null,
+     "worst_cells": 0
+    },
+    "True": {
+     "best_cells": 0,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": 0.017937,
+      "alt_2": 0.010794,
+      "main_1": 0.256721,
+      "main_2": 0.086514
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": true,
+      "main_2": true
+     },
+     "median": {
+      "alt_1": 0.61265,
+      "alt_2": 0.577484,
+      "main_1": 0.888033,
+      "main_2": 0.630671
+     },
+     "n": 162,
+     "shortfall": 0.092991,
+     "worst_cells": 4
+    }
+   }
+  },
+  "top_n": {
+   "avoid": [],
+   "prefer": [],
+   "values": {
+    "3": {
+     "best_cells": 1,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": 0.065578,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": true,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": 0.043304,
+      "alt_2": 0.207969,
+      "main_1": null,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": true,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.580322,
+      "alt_2": 0.395959,
+      "main_1": 1.075937,
+      "main_2": 0.668001
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 2
+    },
+    "5": {
+     "best_cells": 2,
+     "high": {
+      "alt_1": 0.02908,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": 0.012029
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.652706,
+      "alt_2": 0.603928,
+      "main_1": 1.010359,
+      "main_2": 0.68003
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 0
+    },
+    "8": {
+     "best_cells": 1,
+     "high": {
+      "alt_1": null,
+      "alt_2": 0.066478,
+      "main_1": null,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": true,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": 0.116136,
+      "main_2": 0.025049
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": true,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.623626,
+      "alt_2": 0.670407,
+      "main_1": 0.894223,
+      "main_2": 0.642952
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 2
+    }
+   }
+  },
+  "trend_sma": {
+   "avoid": [],
+   "prefer": [],
+   "values": {
+    "100": {
+     "best_cells": 0,
+     "high": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": 0.051655,
+      "main_1": null,
+      "main_2": 0.061637
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": true,
+      "main_1": false,
+      "main_2": true
+     },
+     "median": {
+      "alt_1": 0.59945,
+      "alt_2": 0.520773,
+      "main_1": 0.971373,
+      "main_2": 0.613068
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 2
+    },
+    "200": {
+     "best_cells": 3,
+     "high": {
+      "alt_1": 0.1103,
+      "alt_2": null,
+      "main_1": 0.171253,
+      "main_2": 0.066657
+     },
+     "high_ok": {
+      "alt_1": true,
+      "alt_2": false,
+      "main_1": true,
+      "main_2": true
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": null,
+      "alt_2": null,
+      "main_1": null,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": false,
+      "alt_2": false,
+      "main_1": false,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.70975,
+      "alt_2": 0.572427,
+      "main_1": 1.142627,
+      "main_2": 0.741363
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 0
+    },
+    "50": {
+     "best_cells": 1,
+     "high": {
+      "alt_1": null,
+      "alt_2": 0.095362,
+      "main_1": null,
+      "main_2": null
+     },
+     "high_ok": {
+      "alt_1": false,
+      "alt_2": true,
+      "main_1": false,
+      "main_2": false
+     },
+     "label": "分不出",
+     "lead": null,
+     "low": {
+      "alt_1": 0.052992,
+      "alt_2": null,
+      "main_1": 0.191345,
+      "main_2": null
+     },
+     "low_ok": {
+      "alt_1": true,
+      "alt_2": false,
+      "main_1": true,
+      "main_2": false
+     },
+     "median": {
+      "alt_1": 0.546458,
+      "alt_2": 0.667789,
+      "main_1": 0.780029,
+      "main_2": 0.674705
+     },
+     "n": 108,
+     "shortfall": null,
+     "worst_cells": 2
+    }
+   }
+  }
+ },
+ "next": "第 5 代那组里有「该避开」的取值 → 提出只换那一个旋钮（多于一个就先换四格里平均差得最多的那个）；主账户一次只改一样，今天已经改了进化的规则，所以先并排记 20 个交易日「换了会怎么做」的演算，到期再定，不在今晚改。没有 → 第 5 代不动，下个季度末（2027-03 最后一个周六）再看一次。六个旋钮全是「分不出」→ 写「固定哪一组都差不多」，不再为选正股参数花时间，待做 18 也降到最后。",
+ "pairs": {
+  "group_cap": [
+   {
+    "a": "0",
+    "b": "2",
+    "cells": {
+     "alt_1": {
+      "a": 0,
+      "b": 0,
+      "share": null,
+      "ties": 108
+     },
+     "alt_2": {
+      "a": 0,
+      "b": 0,
+      "share": null,
+      "ties": 108
+     },
+     "main_1": {
+      "a": 83,
+      "b": 25,
+      "share": 0.768519,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 30,
+      "b": 78,
+      "share": 0.277778,
+      "ties": 0
+     }
+    },
+    "n": 108
+   },
+   {
+    "a": "0",
+    "b": "3",
+    "cells": {
+     "alt_1": {
+      "a": 0,
+      "b": 0,
+      "share": null,
+      "ties": 108
+     },
+     "alt_2": {
+      "a": 0,
+      "b": 0,
+      "share": null,
+      "ties": 108
+     },
+     "main_1": {
+      "a": 37,
+      "b": 35,
+      "share": 0.513889,
+      "ties": 36
+     },
+     "main_2": {
+      "a": 19,
+      "b": 53,
+      "share": 0.263889,
+      "ties": 36
+     }
+    },
+    "n": 108
+   },
+   {
+    "a": "2",
+    "b": "3",
+    "cells": {
+     "alt_1": {
+      "a": 0,
+      "b": 0,
+      "share": null,
+      "ties": 108
+     },
+     "alt_2": {
+      "a": 0,
+      "b": 0,
+      "share": null,
+      "ties": 108
+     },
+     "main_1": {
+      "a": 29,
+      "b": 79,
+      "share": 0.268519,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 64,
+      "b": 44,
+      "share": 0.592593,
+      "ties": 0
+     }
+    },
+    "n": 108
+   }
+  ],
+  "momentum_lookback": [
+   {
+    "a": "63",
+    "b": "126",
+    "cells": {
+     "alt_1": {
+      "a": 63,
+      "b": 45,
+      "share": 0.583333,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 93,
+      "b": 15,
+      "share": 0.861111,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 45,
+      "b": 63,
+      "share": 0.416667,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 61,
+      "b": 47,
+      "share": 0.564815,
+      "ties": 0
+     }
+    },
+    "n": 108
+   },
+   {
+    "a": "63",
+    "b": "189",
+    "cells": {
+     "alt_1": {
+      "a": 72,
+      "b": 36,
+      "share": 0.666667,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 63,
+      "b": 45,
+      "share": 0.583333,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 90,
+      "b": 18,
+      "share": 0.833333,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 70,
+      "b": 38,
+      "share": 0.648148,
+      "ties": 0
+     }
+    },
+    "n": 108
+   },
+   {
+    "a": "126",
+    "b": "189",
+    "cells": {
+     "alt_1": {
+      "a": 63,
+      "b": 45,
+      "share": 0.583333,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 6,
+      "b": 102,
+      "share": 0.055556,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 99,
+      "b": 9,
+      "share": 0.916667,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 79,
+      "b": 29,
+      "share": 0.731481,
+      "ties": 0
+     }
+    },
+    "n": 108
+   }
+  ],
+  "rank_buffer": [
+   {
+    "a": "0",
+    "b": "4",
+    "cells": {
+     "alt_1": {
+      "a": 63,
+      "b": 99,
+      "share": 0.388889,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 87,
+      "b": 75,
+      "share": 0.537037,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 87,
+      "b": 75,
+      "share": 0.537037,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 61,
+      "b": 101,
+      "share": 0.376543,
+      "ties": 0
+     }
+    },
+    "n": 162
+   }
+  ],
+  "rsi_applies_to_holdings": [
+   {
+    "a": "True",
+    "b": "False",
+    "cells": {
+     "alt_1": {
+      "a": 75,
+      "b": 87,
+      "share": 0.462963,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 48,
+      "b": 114,
+      "share": 0.296296,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 7,
+      "b": 155,
+      "share": 0.04321,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 24,
+      "b": 138,
+      "share": 0.148148,
+      "ties": 0
+     }
+    },
+    "n": 162
+   }
+  ],
+  "top_n": [
+   {
+    "a": "3",
+    "b": "5",
+    "cells": {
+     "alt_1": {
+      "a": 33,
+      "b": 75,
+      "share": 0.305556,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 12,
+      "b": 96,
+      "share": 0.111111,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 78,
+      "b": 30,
+      "share": 0.722222,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 55,
+      "b": 53,
+      "share": 0.509259,
+      "ties": 0
+     }
+    },
+    "n": 108
+   },
+   {
+    "a": "3",
+    "b": "8",
+    "cells": {
+     "alt_1": {
+      "a": 45,
+      "b": 63,
+      "share": 0.416667,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 3,
+      "b": 105,
+      "share": 0.027778,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 100,
+      "b": 8,
+      "share": 0.925926,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 56,
+      "b": 52,
+      "share": 0.518519,
+      "ties": 0
+     }
+    },
+    "n": 108
+   },
+   {
+    "a": "5",
+    "b": "8",
+    "cells": {
+     "alt_1": {
+      "a": 60,
+      "b": 48,
+      "share": 0.555556,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 12,
+      "b": 96,
+      "share": 0.111111,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 93,
+      "b": 15,
+      "share": 0.861111,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 63,
+      "b": 45,
+      "share": 0.583333,
+      "ties": 0
+     }
+    },
+    "n": 108
+   }
+  ],
+  "trend_sma": [
+   {
+    "a": "50",
+    "b": "100",
+    "cells": {
+     "alt_1": {
+      "a": 36,
+      "b": 72,
+      "share": 0.333333,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 105,
+      "b": 3,
+      "share": 0.972222,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 7,
+      "b": 101,
+      "share": 0.064815,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 74,
+      "b": 34,
+      "share": 0.685185,
+      "ties": 0
+     }
+    },
+    "n": 108
+   },
+   {
+    "a": "50",
+    "b": "200",
+    "cells": {
+     "alt_1": {
+      "a": 3,
+      "b": 105,
+      "share": 0.027778,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 93,
+      "b": 15,
+      "share": 0.861111,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 5,
+      "b": 103,
+      "share": 0.046296,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 39,
+      "b": 69,
+      "share": 0.361111,
+      "ties": 0
+     }
+    },
+    "n": 108
+   },
+   {
+    "a": "100",
+    "b": "200",
+    "cells": {
+     "alt_1": {
+      "a": 18,
+      "b": 90,
+      "share": 0.166667,
+      "ties": 0
+     },
+     "alt_2": {
+      "a": 24,
+      "b": 84,
+      "share": 0.222222,
+      "ties": 0
+     },
+     "main_1": {
+      "a": 10,
+      "b": 98,
+      "share": 0.092593,
+      "ties": 0
+     },
+     "main_2": {
+      "a": 15,
+      "b": 93,
+      "share": 0.138889,
+      "ties": 0
+     }
+    },
+    "n": 108
+   }
+  ]
+ },
+ "params": {
+  "base": {
+   "gross_exposure": 0.8,
+   "rsi_max": 80
+  },
+  "cost": 0.0005,
+  "cost_3x": 0.0015,
+  "first_decision_day": "2018-01-05",
+  "first_end": "2021-12-31",
+  "last": "2026-11-27",
+  "margin": 0.05,
+  "max_pos": 0.2,
+  "regime": "SPY",
+  "second_start": "2022-01-03",
+  "sets": 324,
+  "warmup": 210,
+  "warmup_day": "2015-11-02"
+ },
+ "prices": {
+  "days": 2995,
+  "digest": "b78708c09aac3ff6",
+  "file": "research/blackbox/prices.json",
+  "from": "2015-01-02",
+  "last_used": "2026-11-27",
+  "to": "2026-11-30",
+  "unused_days": 1
+ },
+ "ranks": {
+  "gen4": {
+   "cells": {
+    "alt_1": {
+     "beats": 225,
+     "of": 324,
+     "rank": 97,
+     "sharpe": 0.671878
+    },
+    "alt_2": {
+     "beats": 273,
+     "of": 324,
+     "rank": 49,
+     "sharpe": 0.729049
+    },
+    "main_1": {
+     "beats": 227,
+     "of": 324,
+     "rank": 97,
+     "sharpe": 1.13148
+    },
+    "main_2": {
+     "beats": 288,
+     "of": 324,
+     "rank": 36,
+     "sharpe": 0.871297
+    }
+   },
+   "cells_3x": {
+    "alt_1": {
+     "beats": 216,
+     "of": 324,
+     "rank": 106,
+     "sharpe": 0.525266
+    },
+    "alt_2": {
+     "beats": 303,
+     "of": 324,
+     "rank": 19,
+     "sharpe": 0.627616
+    },
+    "main_1": {
+     "beats": 217,
+     "of": 324,
+     "rank": 107,
+     "sharpe": 0.940261
+    },
+    "main_2": {
+     "beats": 263,
+     "of": 324,
+     "rank": 61,
+     "sharpe": 0.640338
+    }
+   },
+   "set": "63/50/top5/rsi进/buf4/cap2",
+   "whole": {
+    "alt": {
+     "beats": 276,
+     "of": 324,
+     "rank": 46,
+     "sharpe": 0.701606
+    },
+    "main": {
+     "beats": 261,
+     "of": 324,
+     "rank": 63,
+     "sharpe": 0.995319
+    }
+   }
+  },
+  "gen5": {
+   "cells": {
+    "alt_1": {
+     "beats": 228,
+     "of": 324,
+     "rank": 94,
+     "sharpe": 0.683614
+    },
+    "alt_2": {
+     "beats": 150,
+     "of": 324,
+     "rank": 172,
+     "sharpe": 0.565341
+    },
+    "main_1": {
+     "beats": 210,
+     "of": 324,
+     "rank": 114,
+     "sharpe": 1.089564
+    },
+    "main_2": {
+     "beats": 322,
+     "of": 324,
+     "rank": 2,
+     "sharpe": 1.041268
+    }
+   },
+   "cells_3x": {
+    "alt_1": {
+     "beats": 171,
+     "of": 324,
+     "rank": 151,
+     "sharpe": 0.435023
+    },
+    "alt_2": {
+     "beats": 126,
+     "of": 324,
+     "rank": 196,
+     "sharpe": 0.382246
+    },
+    "main_1": {
+     "beats": 187,
+     "of": 324,
+     "rank": 137,
+     "sharpe": 0.860147
+    },
+    "main_2": {
+     "beats": 312,
+     "of": 324,
+     "rank": 12,
+     "sharpe": 0.815779
+    }
+   },
+   "set": "126/200/top5/rsi全/buf0/cap2",
+   "whole": {
+    "alt": {
+     "beats": 177,
+     "of": 324,
+     "rank": 145,
+     "sharpe": 0.607603
+    },
+    "main": {
+     "beats": 297,
+     "of": 324,
+     "rank": 27,
+     "sharpe": 1.062869
+    }
+   }
+  }
+ },
+ "reading": "事先写死，不看结果改。分前半段（2018-01-05 到 2021-12-31）和后半段（2022-01-03 到 2026-11-27）、两批标的，一共四格。六个旋钮（动量回看、趋势线、持仓数、RSI 对不对持仓算、排名缓冲、同组上限）每个取值，在每一格里算「取这个值的所有组」的夏普中位数。**该避开** = 这个取值在四格里都是本旋钮里最差的，而且每一格都比次差的那个低 ≥0.05；**可取** = 四格里都是最好的，而且每一格都比次好的高 ≥0.05；并列不算最差也不算最好；其余**分不出**。（「低 ≥0.05」这一条是今晚跑之前加的，待做 19 原来没写幅度——不加的话 0.01 的差别也会被当成结论。同组上限在另一批标的上不起作用，那两格必然并列，所以它最多是「分不出」。）只作描述、不设线：同一旋钮两两配对（其余五个旋钮相同）谁赢的比例；各年份；3 倍成本下四格的中位数；第 5 代和上一代那两组在四格里各排第几；和 `research/2026-11-02-momentum-fixes.md` 那张按旋钮的表（三年、实盘时点）并排。**照实写一条**：写这条读法之前，我已经在实验 8 的结果里看过整段夏普最好和最差的各一组（最好那组 RSI 只管进场、缓冲 4；最差那组 RSI 对持仓也算、缓冲 0），也看过第 5 代和上一代两组整段的数；所以对这两个旋钮我不是完全不知情。线没有因此调过。",
+ "universes": {
+  "alt": {
+   "distinct_series": 108,
+   "name": "另一批标的",
+   "symbols": [
+    "ABBV",
+    "ACN",
+    "ADI",
+    "AMAT",
+    "ANET",
+    "APH",
+    "ASML",
+    "BA",
+    "BAC",
+    "BKNG",
+    "BSX",
+    "CAT",
+    "CIEN",
+    "COHR",
+    "COST",
+    "CRM",
+    "CSCO",
+    "CVX",
+    "DHR",
+    "SPY"
+   ]
+  },
+  "main": {
+   "distinct_series": 288,
+   "name": "主账户股票池",
+   "symbols": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "DIA",
+    "XLK",
+    "XLF",
+    "XLE",
+    "XLV",
+    "XLY",
+    "XLI",
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "TSLA",
+    "AMD",
+    "AVGO",
+    "JPM"
+   ]
+  }
+ },
+ "verdict": {
+  "all_unclear": true,
+  "avoid": [],
+  "gen4_avoid": [],
+  "gen4_prefer": [],
+  "gen5_avoid": [],
+  "gen5_first": null,
+  "gen5_missing_prefer": [],
+  "gen5_prefer": [],
+  "prefer": []
+ },
+ "years": {
+  "alt": {
+   "all": {
+    "2018": -0.06989,
+    "2019": 0.140528,
+    "2020": 0.031056,
+    "2021": 0.297027,
+    "2022": -0.142886,
+    "2023": 0.020641,
+    "2024": 0.211902,
+    "2025": 0.220141,
+    "2026": 0.178204
+   },
+   "group_cap": {
+    "0": {
+     "2018": -0.06989,
+     "2019": 0.140528,
+     "2020": 0.031056,
+     "2021": 0.297027,
+     "2022": -0.142886,
+     "2023": 0.020641,
+     "2024": 0.211902,
+     "2025": 0.220141,
+     "2026": 0.178204
+    },
+    "2": {
+     "2018": -0.06989,
+     "2019": 0.140528,
+     "2020": 0.031056,
+     "2021": 0.297027,
+     "2022": -0.142886,
+     "2023": 0.020641,
+     "2024": 0.211902,
+     "2025": 0.220141,
+     "2026": 0.178204
+    },
+    "3": {
+     "2018": -0.06989,
+     "2019": 0.140528,
+     "2020": 0.031056,
+     "2021": 0.297027,
+     "2022": -0.142886,
+     "2023": 0.020641,
+     "2024": 0.211902,
+     "2025": 0.220141,
+     "2026": 0.178204
+    }
+   },
+   "momentum_lookback": {
+    "126": {
+     "2018": -0.065099,
+     "2019": 0.139761,
+     "2020": 0.015132,
+     "2021": 0.312899,
+     "2022": -0.131521,
+     "2023": -0.00728,
+     "2024": 0.139373,
+     "2025": 0.188811,
+     "2026": 0.171535
+    },
+    "189": {
+     "2018": -0.095165,
+     "2019": 0.14061,
+     "2020": 0.042708,
+     "2021": 0.266919,
+     "2022": -0.13368,
+     "2023": 0.025167,
+     "2024": 0.282263,
+     "2025": 0.256331,
+     "2026": 0.1058
+    },
+    "63": {
+     "2018": -0.065908,
+     "2019": 0.14394,
+     "2020": 0.02434,
+     "2021": 0.291067,
+     "2022": -0.15393,
+     "2023": 0.038933,
+     "2024": 0.207522,
+     "2025": 0.19559,
+     "2026": 0.270734
+    }
+   },
+   "rank_buffer": {
+    "0": {
+     "2018": -0.054715,
+     "2019": 0.137139,
+     "2020": 0.010186,
+     "2021": 0.292834,
+     "2022": -0.141455,
+     "2023": 0.01142,
+     "2024": 0.201791,
+     "2025": 0.241284,
+     "2026": 0.168977
+    },
+    "4": {
+     "2018": -0.086979,
+     "2019": 0.145416,
+     "2020": 0.044285,
+     "2021": 0.299369,
+     "2022": -0.145148,
+     "2023": 0.025334,
+     "2024": 0.21374,
+     "2025": 0.198049,
+     "2026": 0.183456
+    }
+   },
+   "rsi_applies_to_holdings": {
+    "False": {
+     "2018": -0.065762,
+     "2019": 0.127547,
+     "2020": 0.039994,
+     "2021": 0.284645,
+     "2022": -0.134893,
+     "2023": 0.026992,
+     "2024": 0.213548,
+     "2025": 0.2426,
+     "2026": 0.163294
+    },
+    "True": {
+     "2018": -0.084206,
+     "2019": 0.14545,
+     "2020": 0.029042,
+     "2021": 0.299767,
+     "2022": -0.149023,
+     "2023": 0.014813,
+     "2024": 0.19642,
+     "2025": 0.199782,
+     "2026": 0.200734
+    }
+   },
+   "top_n": {
+    "3": {
+     "2018": -0.042427,
+     "2019": 0.141861,
+     "2020": -0.035339,
+     "2021": 0.27238,
+     "2022": -0.116086,
+     "2023": -0.019618,
+     "2024": 0.110769,
+     "2025": 0.154913,
+     "2026": 0.156748
+    },
+    "5": {
+     "2018": -0.063079,
+     "2019": 0.13923,
+     "2020": 0.042708,
+     "2021": 0.312679,
+     "2022": -0.159499,
+     "2023": 0.016464,
+     "2024": 0.203097,
+     "2025": 0.240469,
+     "2026": 0.221033
+    },
+    "8": {
+     "2018": -0.100106,
+     "2019": 0.142256,
+     "2020": 0.056631,
+     "2021": 0.284209,
+     "2022": -0.14936,
+     "2023": 0.066386,
+     "2024": 0.247463,
+     "2025": 0.220682,
+     "2026": 0.176264
+    }
+   },
+   "trend_sma": {
+    "100": {
+     "2018": -0.068733,
+     "2019": 0.140276,
+     "2020": 0.022847,
+     "2021": 0.279232,
+     "2022": -0.143021,
+     "2023": -0.018417,
+     "2024": 0.236465,
+     "2025": 0.202092,
+     "2026": 0.175014
+    },
+    "200": {
+     "2018": -0.023624,
+     "2019": 0.149776,
+     "2020": 0.04212,
+     "2021": 0.298106,
+     "2022": -0.164146,
+     "2023": 0.062814,
+     "2024": 0.252947,
+     "2025": 0.223273,
+     "2026": 0.137498
+    },
+    "50": {
+     "2018": -0.130291,
+     "2019": 0.126907,
+     "2020": 0.0279,
+     "2021": 0.310098,
+     "2022": -0.102573,
+     "2023": 0.017107,
+     "2024": 0.166925,
+     "2025": 0.247598,
+     "2026": 0.221961
+    }
+   }
+  },
+  "main": {
+   "all": {
+    "2018": -0.047085,
+    "2019": 0.170925,
+    "2020": 0.409209,
+    "2021": 0.165688,
+    "2022": -0.122971,
+    "2023": 0.283094,
+    "2024": 0.263582,
+    "2025": 0.07442,
+    "2026": 0.028521
+   },
+   "group_cap": {
+    "0": {
+     "2018": -0.052602,
+     "2019": 0.196274,
+     "2020": 0.476463,
+     "2021": 0.187987,
+     "2022": -0.149549,
+     "2023": 0.309889,
+     "2024": 0.291439,
+     "2025": 0.087482,
+     "2026": -0.027213
+    },
+    "2": {
+     "2018": -0.04864,
+     "2019": 0.147777,
+     "2020": 0.350172,
+     "2021": 0.151189,
+     "2022": -0.103441,
+     "2023": 0.255703,
+     "2024": 0.217357,
+     "2025": 0.057787,
+     "2026": 0.056855
+    },
+    "3": {
+     "2018": -0.039684,
+     "2019": 0.177132,
+     "2020": 0.437879,
+     "2021": 0.165602,
+     "2022": -0.125967,
+     "2023": 0.302866,
+     "2024": 0.248552,
+     "2025": 0.074246,
+     "2026": 0.029298
+    }
+   },
+   "momentum_lookback": {
+    "126": {
+     "2018": -0.007199,
+     "2019": 0.15045,
+     "2020": 0.457634,
+     "2021": 0.167781,
+     "2022": -0.115104,
+     "2023": 0.280377,
+     "2024": 0.261603,
+     "2025": 0.076716,
+     "2026": 0.030969
+    },
+    "189": {
+     "2018": -0.075522,
+     "2019": 0.179261,
+     "2020": 0.407574,
+     "2021": 0.091149,
+     "2022": -0.123706,
+     "2023": 0.240775,
+     "2024": 0.326186,
+     "2025": 0.025604,
+     "2026": 0.030422
+    },
+    "63": {
+     "2018": -0.052614,
+     "2019": 0.173815,
+     "2020": 0.373549,
+     "2021": 0.236993,
+     "2022": -0.126523,
+     "2023": 0.335047,
+     "2024": 0.209566,
+     "2025": 0.115211,
+     "2026": 0.022693
+    }
+   },
+   "rank_buffer": {
+    "0": {
+     "2018": -0.052218,
+     "2019": 0.16886,
+     "2020": 0.431915,
+     "2021": 0.163325,
+     "2022": -0.124174,
+     "2023": 0.281309,
+     "2024": 0.275033,
+     "2025": 0.057787,
+     "2026": 0.028521
+    },
+    "4": {
+     "2018": -0.040591,
+     "2019": 0.173436,
+     "2020": 0.395404,
+     "2021": 0.167003,
+     "2022": -0.121071,
+     "2023": 0.287586,
+     "2024": 0.240205,
+     "2025": 0.098816,
+     "2026": 0.027901
+    }
+   },
+   "rsi_applies_to_holdings": {
+    "False": {
+     "2018": -0.011108,
+     "2019": 0.172623,
+     "2020": 0.433716,
+     "2021": 0.205179,
+     "2022": -0.117617,
+     "2023": 0.299445,
+     "2024": 0.275256,
+     "2025": 0.07403,
+     "2026": 0.038977
+    },
+    "True": {
+     "2018": -0.077713,
+     "2019": 0.170095,
+     "2020": 0.405709,
+     "2021": 0.119669,
+     "2022": -0.126323,
+     "2023": 0.276608,
+     "2024": 0.240026,
+     "2025": 0.074577,
+     "2026": 0.000798
+    }
+   },
+   "top_n": {
+    "3": {
+     "2018": -0.022767,
+     "2019": 0.186418,
+     "2020": 0.498478,
+     "2021": 0.128871,
+     "2022": -0.1174,
+     "2023": 0.307622,
+     "2024": 0.289876,
+     "2025": 0.052917,
+     "2026": 0.036833
+    },
+    "5": {
+     "2018": -0.037272,
+     "2019": 0.180174,
+     "2020": 0.43363,
+     "2021": 0.175545,
+     "2022": -0.126239,
+     "2023": 0.284875,
+     "2024": 0.271701,
+     "2025": 0.082889,
+     "2026": 0.02673
+    },
+    "8": {
+     "2018": -0.064753,
+     "2019": 0.147088,
+     "2020": 0.306982,
+     "2021": 0.183306,
+     "2022": -0.123395,
+     "2023": 0.272848,
+     "2024": 0.217718,
+     "2025": 0.089886,
+     "2026": 0.017657
+    }
+   },
+   "trend_sma": {
+    "100": {
+     "2018": -0.051286,
+     "2019": 0.179238,
+     "2020": 0.400719,
+     "2021": 0.178582,
+     "2022": -0.133637,
+     "2023": 0.280084,
+     "2024": 0.264532,
+     "2025": 0.057137,
+     "2026": 0.030206
+    },
+    "200": {
+     "2018": -0.011108,
+     "2019": 0.21374,
+     "2020": 0.500903,
+     "2021": 0.167003,
+     "2022": -0.137902,
+     "2023": 0.321741,
+     "2024": 0.368572,
+     "2025": 0.026718,
+     "2026": 0.046032
+    },
+    "50": {
+     "2018": -0.084329,
+     "2019": 0.125655,
+     "2020": 0.34638,
+     "2021": 0.136309,
+     "2022": -0.091727,
+     "2023": 0.261014,
+     "2024": 0.197715,
+     "2025": 0.110663,
+     "2026": 0.010619
+    }
+   }
+  }
+ }
+}
