@@ -2747,7 +2747,7 @@
     "status": "no_expiry"
    },
    "SPY": {
-    "status": "open",
+    "status": "closed",
     "contract": "SPY261215P00693000",
     "kind": "P",
     "strike": 693.0,
@@ -2757,7 +2757,13 @@
     "ask": 1.17,
     "spread": 0.0086,
     "opened_at": "10:00",
-    "best_bid": 2.04
+    "best_bid": 2.04,
+    "exit": "time",
+    "exit_bid": 1.04,
+    "exit_ask": 1.06,
+    "exit_at": "15:30",
+    "exit_spread": 0.019,
+    "ret": -0.111
    }
   }
  }
