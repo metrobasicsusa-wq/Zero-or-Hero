@@ -2,6 +2,11 @@
 
 每条写清楚：哪天、发生了什么、学到什么、改了什么（或还没改）。按日期倒序。
 
+## 2026-12-14 周日第二遍留下的两件核对（都查清了，没有要改的）
+
+- **财报记分卡对官方价名单以外的股票怎么取价**：它根本不读 `data/broker/auctions.json`。`hero/research_earnings_forecast.py` 的 `score_row` 对所有股票用同一个来源——SIP 的原始日线（`daily_bars(..., adjustment="raw", feed="sip")`）的开盘和收盘。所以 Ciena、好市多这些不在 41 只官方价名单里的，和名单里的记法一样，没有两套口径。周日拿博通、特斯拉对过，日线开盘和官方竞价价差在四舍五入以内。
+- **停了真单的那几本，演算记在哪**：`journal-s500/sleeves_plan.json`，账本名是原名加 `-plan`（`wk-trend-plan-500`、`net-plan-1000` 这样）。12-10 停真单以来到 12-14：已平的只有 `relay-plan` 两笔（−$26、−$53）；还开着的有 `wk-trend-plan` 5 笔、`net-plan` 5 笔、`wk-momo-plan-1000` 1 笔、`overnight-plan-500` 1 笔、`bottom-plan-2000` 1 笔、`green-plan-2000` 1 笔。周六例程报「真单加演算满 30 笔」就从这里数。
+
 ## 2026-12-14 改了记分规则：午盘的下午方向（pm_dir）记满 20 次，按线停
 
 - **改了什么**（12-09「不用先问」之下我停的；当天收盘摘要和 Discord 每日总结都说了）：12-15 起 12:22 的午盘不再写 `pm_dir`，17:25 的收盘不再核对；`exchange/claude/pm-dir-scores.md` 到此为止。午盘和收盘两条定时任务的说明同一天改了，`CLAUDE.md`、`docs/flow.md` 跟着改。这是记分规则，不是交易规则；没有账本用过它。
