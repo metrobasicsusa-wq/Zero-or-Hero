@@ -35564,7 +35564,7 @@
   },
   "wk-trend-plan-1000": {
    "start": 1000.0,
-   "cash": 207.0,
+   "cash": 512.0,
    "round": 1,
    "heroes": 0,
    "zeros": 0,
@@ -35591,27 +35591,6 @@
      "take": 16.45
     },
     {
-     "tid": "2026W51-3679fd",
-     "kind": "weekly",
-     "sym": "XOM261218P00150000",
-     "asset": "option",
-     "und": "XOM",
-     "qty": 1,
-     "cost": 1.01,
-     "paid": 101.0,
-     "opened": "2026-12-14 10:00",
-     "why": "随机挑中 XOM，20 日跌；买 12-18 到期看跌 150，3 倍止盈，到期前一天 15:50 卖",
-     "best_bid": 2.96,
-     "sim": true,
-     "expiry": "2026-12-18",
-     "exit_day": "2026-12-17",
-     "exit_at": "15:50",
-     "trail": false,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 3.05
-    },
-    {
      "tid": "2026W51-4b598f",
      "kind": "weekly",
      "sym": "SMCI261218P00021500",
@@ -35633,7 +35612,35 @@
      "take": 2.16
     }
    ],
-   "closed": [],
+   "closed": [
+    {
+     "tid": "2026W51-3679fd",
+     "kind": "weekly",
+     "sym": "XOM261218P00150000",
+     "asset": "option",
+     "und": "XOM",
+     "qty": 1,
+     "cost": 1.01,
+     "paid": 101.0,
+     "opened": "2026-12-14 10:00",
+     "why": "随机挑中 XOM，20 日跌；买 12-18 到期看跌 150，3 倍止盈，到期前一天 15:50 卖",
+     "best_bid": 2.96,
+     "sim": true,
+     "expiry": "2026-12-18",
+     "exit_day": "2026-12-17",
+     "exit_at": "15:50",
+     "trail": false,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 3.05,
+     "state": "closed",
+     "exit_price": 3.05,
+     "proceeds": 305.0,
+     "how": "3 倍止盈（买价到了止盈价）",
+     "closed": "2026-12-15 15:20",
+     "ret": 2.02
+    }
+   ],
    "slots": {
     "2026-W51": "2026-12-14T10:00-05:00"
    },
