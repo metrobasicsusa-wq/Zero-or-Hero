@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-15",
+ "generated_at": "2026-12-15T08:37-05:00",
+ "preselected": true,
+ "preselected_at": "2026-12-15T08:37-05:00",
+ "sniper": {
+  "symbol": "NET",
+  "direction": "call",
+  "order": "first",
+  "confidence": 0.3,
+  "premarket_vs_normal": 1.4,
+  "catalyst": "Cloudflare 周一盘后公布：和一家没点名的美国 AI 公司签了七年、$86 亿以上的合同（$79 亿算力基础设施 + $7.5 亿以上云服务），同时把第四季度收入指引抬到 $8.75–8.76 亿；公司说为交付这笔合同要新增约 $23 亿服务器开支（Yahoo Finance https://finance.yahoo.com/technology/ai/articles/cloudflare-stock-rises-4-8-220135890.html ；Benzinga https://www.benzinga.com/trading-ideas/movers/26/12/64155048/why-is-cloudflare-stock-trading-higher-on-tuesday ）。是它自己的消息，不是财报。08:36 盘前 $331.76，对周一收盘 $311.54 +6.5%，约是它平时单日波动（20 日平均 4.7%）的 1.4 倍，离 20 日高点 $389 还远——「破 20 日高点 + 跳空 3 倍以上」那条加分不符合，所以不拿过夜。减分照实写：跳空已经到「约 6% 常已反映」的边上；这个月市场专挑「要花钱建算力」的消息卖，这笔合同自带 $23 亿开支；我们选看涨的记录是 6 次对 1 次。大盘盘前 SPY +0.6%、QQQ +0.8%（甲骨文财报后）。",
+  "catalyst_type": "company news",
+  "wrong_if": "10:00 时 NET 回到自己开盘价下方；或者 10:00 前回吐一半以上的跳空（回到约 $321.6 下方）；或者公司 / 报道说这笔合同的开支要靠新发股发债来付。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "NET",
+   "direction": "call",
+   "confidence": 0.3,
+   "order": "first",
+   "premarket_vs_normal": 1.4,
+   "why": "自己的消息：七年 $86 亿以上的 AI 合同，加上调第四季度收入指引；08:36 盘前 +6.5%，约平时的 1.4 倍，没破 20 日高点，不拿过夜。减分：跳空已在 6% 边上；合同自带约 $23 亿服务器开支，这个月「要花钱」的消息常被卖。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价下方，或回吐一半跳空（约 $321.6）。"
+  },
+  {
+   "rank": 2,
+   "symbol": "NBIS",
+   "direction": "call",
+   "confidence": 0.2,
+   "order": "second",
+   "premarket_vs_normal": 0.3,
+   "why": "甲骨文昨晚的读穿：它说 2027–2030 财年这一轮的融资已经全部有着落，资本开支和现金流时间表都没动，下一季收入指引高于一致（公司新闻稿）；甲骨文自己盘前 +6.2%（财报反应日，不选它）。靠借钱建算力的这一组上周被卖得最重，Nebius 盘前只 +2.1%（约平时的 0.3 倍），还没跟。减分：昨天这一组就没跟着芯片走；多账本别的账本已经拿着它的看涨。",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 回到开盘价下方；或者甲骨文开盘后跌回昨收（$98.60）下方。"
+  },
+  {
+   "rank": 3,
+   "symbol": "CRWV",
+   "direction": "call",
+   "confidence": 0.15,
+   "order": "second",
+   "premarket_vs_normal": 0.3,
+   "why": "同一条读穿，CoreWeave 盘前 +1.9%（约平时的 0.3 倍）。排在 Nebius 后面：它昨天跟着芯片跌了 2.9%，离 20 日低点 $37.40 只有 7%。",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 回到开盘价下方。"
+  }
+ ],
+ "claude_b_pick": "08:35 未知",
+ "notes": [
+  "前因：昨晚盘后到今早，自己的消息里最清楚的是 Cloudflare 的大合同；甲骨文财报留下的读穿排第二、第三。大盘盘前 SPY +0.6%、QQQ +0.8%、芯片 ETF +0.8%，08:30 有 PPI（数没在这里核，09:15 早盘看）。",
+  "排除的财报反应日：甲骨文（+6.2%）、Dave & Buster's、ABVX、KMTS、CSBR（research/earnings-forecast/2026-12-14.json 里反应日是今天的），一律不选。",
+  "不选的：Anthropic（ANT）禁售期今天到期（只见一条标题，没另核），盘前 +1.1%，是早就知道的事；Meta 周日夜里的宕机已经过了一天、昨天跌了 4.1%，今早 +1.6%，没有新的后续，第二天追要减分；柯达 +3.7% 没查原因；一处榜单写戴尔 −7.6%、联合航空 +5%，行情对不上（实际 +1.3%、+1.5%），是旧数。",
+  "持仓自己的消息（12-14 起每天查一次，只记录）：甲骨文新闻稿点名 Meta 和谷歌是它新签 $420 亿合同的客户；其余持有的（苹果、雪佛龙、默沙东、摩根士丹利、万事达、Uber、MSTR、安费诺、IREN）今早没查到自己的消息。雪佛龙和 MSTR 盘前在 20 日低点上。",
+  "11:00 的影子线只给 second 的判断记：今天第 1 名是 first；第 2、3 名是 second，收盘时各记一行（只记录）。"
+ ],
+ "skipped": [
+  {
+   "symbol": "ORCL",
+   "direction": "call",
+   "gap": "+6.2%",
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后发的财报，今天是反应日，不选。"
+  },
+  {
+   "symbol": "ANT",
+   "direction": "put",
+   "gap": "+1.1%",
+   "reason": "早就知道的事",
+   "why_not": "禁售期到期是事先公开的日子，没核到今天有新的卖压消息。"
+  },
+  {
+   "symbol": "META",
+   "direction": "call",
+   "gap": "+1.6%",
+   "reason": "第二天追",
+   "why_not": "宕机是周日夜里的事，已经过了一天；今早没有新消息。"
+  }
+ ]
+}
