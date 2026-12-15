@@ -1,0 +1,1360 @@
+{
+ "generated": "2026-12-15",
+ "question": "回测里成本的单位有没有混",
+ "reading": "比 = 实际扣的 ÷ 报告说扣的（每 $1 平均对不计成本少了多少，按能从盘上重建的全部笔加总）；≥10 或 ≤0.1（含 0 和负）→ 单位错；全部在 0.5–2 → 单位没混；其余列出是口径还是错",
+ "sites": [
+  {
+   "id": "A",
+   "group": "A",
+   "where": "hero/robust.py:27，hero/robust.py:22",
+   "formula": "max((1+r)(1−s)/(1+s) − 1, −1)，s = EXTRA_COST = 0.05",
+   "said": "「买卖再各多 5% 成本」",
+   "extra_cost": 0.05,
+   "example": {
+    "source": "2026-11-17-zdte-times.json 第一行 10:00（0/0）",
+    "r": -0.9747,
+    "hand": -0.97711,
+    "function": -0.97711,
+    "buy_per1": 0.05,
+    "sell_per1": 0.001265
+   },
+   "n": 697,
+   "ratio": 1.0,
+   "times": "两次（买、卖各一次）",
+   "matches_wording": true,
+   "open": "不适用（只处理交给它的已平仓结果）",
+   "floored_at_minus1": 0,
+   "ratio_used": 1.0,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "B1",
+   "group": "B",
+   "where": "hero/research_zdte_cost.py:41，hero/research_zdte_cost.py:48",
+   "formula": "买：p + max(p·s, $0.01)；卖：max(q − max(q·s, $0.01), 0)；3 倍那一半按限价 3×成本记 +2.0（不扣卖出成本）",
+   "said": "「买卖各 5%」（2026-12-05-near-check 等）",
+   "n": 1395,
+   "match": 1395,
+   "mismatch": 0,
+   "sym_diff": 0,
+   "function_sample": [
+    40,
+    40
+   ],
+   "charged": 0.098302,
+   "said_cost": 0.102546,
+   "ratio": 0.95861,
+   "times": "两次；3 倍限价那一半只扣买入一次",
+   "matches_wording": "大体相符：报告写「买卖各」，3 倍限价那一半没有卖出成本（限价单的约定，12-07 实盘 3 倍止盈全部按限价成交）",
+   "floor_trades": 785,
+   "take_trades": 340,
+   "example": {
+    "day": "2024-02-01",
+    "t": "10:00",
+    "sym": "SPY240201P00483000",
+    "entry_at": "10:00",
+    "entry_close": 0.79,
+    "exit_close": 0.02,
+    "take_hit": false,
+    "buy_charged": 0.0395,
+    "buy_said": 0.0395,
+    "sell_charged": 0.01,
+    "sell_said": 0.001,
+    "ratio_dollars": 1.222222,
+    "per1_free": -0.974684,
+    "per1_code": -0.987945,
+    "per1_said": -0.977095,
+    "saved_5": -0.9879,
+    "saved_0": -0.9747
+   },
+   "by_kind": {
+    "hold_loss": {
+     "n": 775,
+     "ratio": 3.057817
+    },
+    "other": {
+     "n": 280,
+     "ratio": 1.038872
+    },
+    "take": {
+     "n": 340,
+     "ratio": 0.605279
+    }
+   },
+   "open": "没有：15:30 一律平；15:30 前再没有成交的记 −100%（见第 3 步）",
+   "ratio_used": 0.95861,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "B2",
+   "group": "B",
+   "where": "hero/research_zdte_cost.py:31",
+   "formula": "同 B1 的 side()，成本四档 (0.10,0.10) (0.05,0.05) (0,0.10) (0,0)",
+   "said": "「买多付 10%、卖少拿 10%」等四档",
+   "levels": {
+    "0.1/0.1": {
+     "n": 677,
+     "match": 677,
+     "mismatch": 0,
+     "ratio": 0.893939
+    },
+    "0.05/0.05": {
+     "n": 677,
+     "match": 677,
+     "mismatch": 0,
+     "ratio": 0.986371
+    },
+    "0/0.1": {
+     "n": 677,
+     "match": 677,
+     "mismatch": 0,
+     "ratio": 0.754026
+    }
+   },
+   "n": 677,
+   "match": 677,
+   "mismatch": 0,
+   "ratio": 0.893939,
+   "times": "两次（0/0.1 那档只卖出一次，和名字一致）",
+   "matches_wording": true,
+   "open": "没有：15:30 一律平",
+   "ratio_used": 0.893939,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "B3",
+   "group": "B",
+   "where": "hero/research_zdte_lines.py:39，hero/research_zdte_lines.py:64",
+   "formula": "COSTS = (0.05,0.05) 和 (0,0)，用 play_cost；cost_per_hero = (hero 数 + 归零数) × $1000 ÷ hero 数（是本金，不是交易成本）",
+   "said": "「买卖各 5% 成本」",
+   "per_und": {
+    "IWM": {
+     "n": 392,
+     "ratio": 4.20029,
+     "rows_over_2x": 338,
+     "skipped_not_hold": 305
+    },
+    "QQQ": {
+     "n": 407,
+     "ratio": 2.068037,
+     "rows_over_2x": 300,
+     "skipped_not_hold": 290
+    }
+   },
+   "n": 799,
+   "ratio": 3.047694,
+   "method": "盘上没有 QQQ/IWM 的分钟价；只用不计成本也亏的行（两档都拿到 15:30）从存下的两个结果反推",
+   "times": "两次",
+   "matches_wording": true,
+   "open": "没有：15:30 一律平",
+   "ratio_used": 3.047694,
+   "band": "2–10 倍",
+   "why": "口径：只量了不计成本也亏、拿到 15:30 的行；这些行没有限价止盈，代码和说法唯一的差别是「至少一分钱」，便宜的合约卖出时 5% 不到一分钱，按一分钱扣（多扣，偏保守）。同一个函数在 B1 的全部笔上是 0.96。"
+  },
+  {
+   "id": "B4",
+   "group": "B",
+   "where": "hero/research_zdte_times.py:31",
+   "formula": "从 zdte_lines 引 COSTS、从 zdte_cost 引 play_cost，不另算成本",
+   "said": "「买卖各 5% 成本」",
+   "per_time": {
+    "09:45": {
+     "n": 389,
+     "ratio": 2.965352,
+     "rows_over_2x": 314,
+     "skipped_not_hold": 309
+    },
+    "10:00": {
+     "n": 387,
+     "ratio": 3.235951,
+     "rows_over_2x": 314,
+     "skipped_not_hold": 310
+    },
+    "10:30": {
+     "n": 397,
+     "ratio": 3.060324,
+     "rows_over_2x": 313,
+     "skipped_not_hold": 301
+    },
+    "11:00": {
+     "n": 419,
+     "ratio": 3.888167,
+     "rows_over_2x": 338,
+     "skipped_not_hold": 280
+    },
+    "12:00": {
+     "n": 414,
+     "ratio": 4.607302,
+     "rows_over_2x": 337,
+     "skipped_not_hold": 286
+    }
+   },
+   "n": 2006,
+   "ratio": 3.67623,
+   "proxy_check": {
+    "09:45": {
+     "n": 389,
+     "exact_ratio": 2.964509,
+     "implied_ratio": 2.965352,
+     "trailed_in_subset": 0
+    },
+    "10:00": {
+     "n": 387,
+     "exact_ratio": 2.836569,
+     "implied_ratio": 3.235951,
+     "trailed_in_subset": 1
+    }
+   },
+   "method": "五个时点都用：不计成本也亏的行（两档都拿到 15:30）反推（09:45、10:00 另在 B1 用分钟价逐笔重放）",
+   "times": "两次",
+   "matches_wording": true,
+   "open": "没有：15:30 一律平",
+   "ratio_used": 3.67623,
+   "band": "2–10 倍",
+   "why": "口径：同 B3（一分钱下限，只量了亏到 15:30 的行；时点越晚权利金越便宜，倍数越大）。09:45、10:00 用分钟价逐笔核过反推法。"
+  },
+  {
+   "id": "B5",
+   "group": "B",
+   "where": "hero/research_0dte.py:39，hero/research_0dte.py:77",
+   "formula": "买：p + max(0.10p, $0.01)；卖：max(q − max(0.10q, $0.01), 0)；限价止盈按限价、不扣卖出成本",
+   "said": "docstring「pay 10% over … get 10% under … the limit fills at its price」",
+   "key": "SPY|10:00|0.003|3|trend",
+   "saved_days": 656,
+   "n": 631,
+   "match": 631,
+   "mismatch": 25,
+   "mismatch_other_contract": 1,
+   "ratio": 0.510181,
+   "example": {
+    "day": "2024-02-09",
+    "sym": "SPY240209C00501000",
+    "entry_close": 0.32,
+    "exit_close": 0.27,
+    "buy_charged": 0.032,
+    "buy_said": 0.032,
+    "sell_charged": 0.027,
+    "sell_said": 0.027,
+    "per1_saved": -0.3097,
+    "per1_hand": -0.309659
+   },
+   "times": "两次；限价止盈只扣买入一次（docstring 写明了）",
+   "matches_wording": true,
+   "open": "没有：15:30 一律平；之后再没有成交的按 $0 卖",
+   "ratio_used": 0.510181,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "C1",
+   "group": "C",
+   "where": "hero/research_near_check.py:34",
+   "formula": "直接读 zdte-times 存的 0.05/0.05 结果，不另算成本",
+   "said": "「5%/5%」（10:00 −6.6%、09:45 −3.9%）",
+   "headline": {
+    "10:00": {
+     "n": 697,
+     "mean5": -0.065623,
+     "mean0": 0.034047
+    },
+    "09:45": {
+     "n": 698,
+     "mean5": -0.038509,
+     "mean0": 0.058426
+    }
+   },
+   "ratio": null,
+   "inherits": "B1",
+   "times": "两次（同 B1）",
+   "matches_wording": true,
+   "open": "没有（同 B1）",
+   "ratio_used": 0.95861,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "C2",
+   "group": "C",
+   "where": "hero/research_near_timing.py:40",
+   "formula": "同 C1：读存的 0.05/0.05",
+   "said": "「5%/5% costs」",
+   "ratio": null,
+   "inherits": "B1",
+   "times": "两次（同 B1）",
+   "matches_wording": true,
+   "open": "没有（同 B1）",
+   "ratio_used": 0.95861,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "C3",
+   "group": "C",
+   "where": "hero/research_near_sizing.py:38",
+   "formula": "实测档 = r0 + (0.0054/0.05)(r5 − r0)，直线插值",
+   "said": "「插值 0.54%」（每边）",
+   "per_time": {
+    "09:45": {
+     "n": 698,
+     "ratio": 0.737658,
+     "interp": 0.047956,
+     "said": 0.044233,
+     "code_exact": 0.00619
+    },
+    "10:00": {
+     "n": 697,
+     "ratio": 0.685299,
+     "interp": 0.023283,
+     "said": 0.01834,
+     "code_exact": -0.021251
+    }
+   },
+   "ratio": 0.685299,
+   "ratio_both": [
+    0.685299,
+    0.737658
+   ],
+   "times": "两次（插值的两端都是两次）",
+   "matches_wording": "报告自己写了是近似",
+   "open": "没有（同 B1）",
+   "ratio_used": 0.685299,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "C4",
+   "group": "C",
+   "where": "hero/research_near_fillcost.py:45",
+   "formula": "c* = 0.05·m0/(m0 − m5)；按 c 读 = r0 + c/0.05 (r5 − r0)",
+   "said": "「c = 0.54%（每边）」",
+   "c": 0.005435,
+   "per_time": {
+    "09:45": {
+     "n": 698,
+     "ratio": 0.739348,
+     "interp": 0.047888,
+     "said": 0.044173,
+     "code_exact": 0.006182
+    },
+    "10:00": {
+     "n": 697,
+     "ratio": 0.650881,
+     "interp": 0.023213,
+     "said": 0.017402,
+     "code_exact": -0.021258
+    }
+   },
+   "break_even": {
+    "10:00": {
+     "exact_said": 0.014541,
+     "saved_interp": 0.01708
+    },
+    "09:45": {
+     "exact_said": 0.025878,
+     "saved_interp": 0.030137
+    }
+   },
+   "ratio": 0.650881,
+   "ratio_both": [
+    0.650881,
+    0.739348
+   ],
+   "times": "两次",
+   "matches_wording": "报告自己写了是近似",
+   "open": "没有（同 B1）",
+   "ratio_used": 0.650881,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "C5",
+   "group": "C",
+   "where": "hero/research_zdte_cycle.py:44",
+   "formula": "每边 0.6% = r0 + (0.006/0.05)(r5 − r0)；5% 档用 side()（同 B1）",
+   "said": "「每边 0.6%（插值）」「各 5%（每边至少一分钱）」",
+   "per_time": {
+    "09:45": {
+     "n": 714,
+     "ratio": 0.7687,
+     "interp": 0.046527,
+     "said": 0.043035,
+     "code_exact": 0.006644
+    },
+    "10:00": {
+     "n": 713,
+     "ratio": 0.682476,
+     "interp": 0.009147,
+     "said": 0.003654,
+     "code_exact": -0.033484
+    }
+   },
+   "ratio": 0.682476,
+   "ratio_both": [
+    0.682476,
+    0.7687
+   ],
+   "times": "两次",
+   "matches_wording": "报告写明是近似、写明至少一分钱",
+   "open": "没有（同 B1）",
+   "ratio_used": 0.682476,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "C6",
+   "group": "C",
+   "where": "hero/research_zdte_spike.py:67",
+   "formula": "每边 0.6% = r0 + (0.006/0.05)(r5 − r0)；5% 档用 side()（同 B1）",
+   "said": "「每边 0.6%（插值）」「各 5%（每边至少一分钱）」",
+   "per_time": {
+    "09:45": {
+     "n": 714,
+     "ratio": 0.7687,
+     "interp": 0.046527,
+     "said": 0.043035,
+     "code_exact": 0.006644
+    },
+    "10:00": {
+     "n": 713,
+     "ratio": 0.682476,
+     "interp": 0.009147,
+     "said": 0.003654,
+     "code_exact": -0.033484
+    }
+   },
+   "ratio": 0.682476,
+   "ratio_both": [
+    0.682476,
+    0.7687
+   ],
+   "times": "两次",
+   "matches_wording": "报告写明是近似、写明至少一分钱",
+   "open": "没有（同 B1）",
+   "ratio_used": 0.682476,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "C7",
+   "group": "C",
+   "where": "hero/research_zdte_segments.py",
+   "formula": "不扣成本（每一段是同一张合约的价差）",
+   "said": "「No costs anywhere」",
+   "calls_cost": false,
+   "ratio": null,
+   "inherits": null,
+   "times": "零次（和说的一致）",
+   "matches_wording": true,
+   "open": "没有",
+   "ratio_used": null,
+   "band": "不扣成本，无从比"
+  },
+  {
+   "id": "C8",
+   "group": "C",
+   "where": "hero/research_gap_scalp.py:23",
+   "formula": "每笔 − 0.0002（一次）",
+   "said": "「买卖合计成本 0.02%」",
+   "code_cost": 0.0002,
+   "said_cost": 0.0002,
+   "ratio": 1.0,
+   "code_only": true,
+   "times": "一次 = 来回合计（和说的一致）",
+   "matches_wording": true,
+   "note": "盘上没有 SPY 分钟线，不能拿真实一笔重算，只按代码核；它的稳健性表「多付成本后」按 robust 默认各 5% 扣（标签也写 5%），对正股是期权尺度",
+   "open": "没有：15:59 一律平",
+   "ratio_used": 1.0,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "D1",
+   "group": "D",
+   "where": "hero/research_ledger_fillcost.py:49",
+   "formula": "r_c = (1+r)(1+c0)/(1−c0) · (1−c)/(1+c) − 1，c0 = 回测的成本（5% 或 10%）",
+   "said": "「换到实测成本 c = 0.61%（每边）」",
+   "c": 0.00613,
+   "n_rows": 1395,
+   "function_match": 50,
+   "function_n": 50,
+   "headline_saved": 0.03496,
+   "headline_hand": 0.03496,
+   "n": 1395,
+   "ratio": 0.679148,
+   "means_rebuilt": {
+    "conv": 0.03496,
+    "said": 0.029629,
+    "code_exact": -0.007681
+   },
+   "take_rows": 340,
+   "take_gain_per_row": 0.185538,
+   "times": "按两次换算；但存的 5% 结果里 3 倍限价那一半只付过买入，换算时也把一次没付过的卖出成本退了回去",
+   "matches_wording": "不完全：除以 (1−c0) 假定每一笔都付过卖出成本",
+   "open": "不适用（换算存好的结果）",
+   "ratio_used": 0.679148,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "D2",
+   "group": "D",
+   "where": "hero/research_near_fillcost.py:97",
+   "formula": "半个价差 = (ask − bid)/2 ÷ mid，小数（0.0061 = 0.61%）",
+   "said": "「半个价差中位数 0.61%」",
+   "example": {
+    "day": "2026-11-20",
+    "bid": 3.04,
+    "ask": 3.08,
+    "mid": 3.06,
+    "half_spread": 0.006536
+   },
+   "saved": 0.00654,
+   "ratio": 1.00062,
+   "units": "c 和回测的 c0 都是「占权利金的比例、每边」，同一单位",
+   "times": "每边（买入那一侧量的，卖出那一侧借用）",
+   "matches_wording": true,
+   "open": "不适用",
+   "ratio_used": 1.00062,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "D3",
+   "group": "D",
+   "where": "hero/research_ledger_stop.py:203",
+   "formula": "实盘：每笔 got/paid − 1（成交价，不另加成本）；长历史：用 goal.PRIORS 的结果，成本照那边写的（核对见 F）",
+   "said": "表里「回测成本」一列",
+   "labels": {
+    "dipweek": "买入多付 5%、卖出少拿 5%，回测没有波动门槛，按期权的日线收盘卖",
+    "dipweek-hold": "买入多付 5%、卖出少拿 5%，回测没有波动门槛",
+    "nvda0dte": "买入多付 10%、卖出少拿 10%",
+    "overnight": "买入多付 10%、卖出少拿 10%，按期权的日线收盘卖",
+    "pead": "买入多付 10%、卖出少拿 10%，按期权的日线收盘卖",
+    "qqq0dte": "买入多付 5%、卖出少拿 5%",
+    "spy0dte": "买入多付 5%、卖出少拿 5%",
+    "tsla0dte": "买入多付 10%、卖出少拿 10%",
+    "tsla0dte-5x": "买入多付 10%、卖出少拿 10%",
+    "wk-trend": "买入多付 10%、卖出少拿 10%"
+   },
+   "label_bad": [],
+   "ratio": null,
+   "inherits": "F",
+   "times": "实盘按成交价（买卖各一次真实成交）；长历史同 F",
+   "matches_wording": true,
+   "open": "没算：还开着的真单按花的钱 bottom $315、dipweek $186、dipweek-hold $116、net $1,199、wk-momo $1,070、wk-trend $170",
+   "ratio_used": 0.893914,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "E",
+   "group": "E",
+   "where": "hero/backtest.py:8，hero/research_evolve_persist.py:138，hero/research_evolve_knobs.py:57，hero/research_evolve_persist.py:79",
+   "formula": "每天 r = Σ w·(收盘涨跌) − 0.0005 × Σ|w_今 − w_昨|；换参数时另扣 0.0008（= 1.6 × 0.0005）；灵敏度列 0.0015",
+   "said": "「扣 0.05% × 换手」「每单位换手 0.05%」「8 个基点 = 换手 1.6 × 0.05%」",
+   "cost": 0.0005,
+   "window": [
+    "2015-11-02",
+    "2015-12-29"
+   ],
+   "days": 39,
+   "max_abs_diff_vs_series": 0.0,
+   "backtest_run_total": 0.009263,
+   "hand_total": 0.009263,
+   "first_day_turnover": 0.8,
+   "example": {
+    "day": "2015-11-04",
+    "turnover": 0.64,
+    "traded_one_side_per_1": 0.64,
+    "charged": 0.00032,
+    "said": 0.00032,
+    "gross": 0.002515,
+    "hand": 0.002195,
+    "function": 0.002195,
+    "sells": {
+     "SPY": 0.16,
+     "XLY": 0.16
+    },
+    "buys": {
+     "XLV": 0.16,
+     "XLF": 0.16
+    }
+   },
+   "patch_3x_max_err": 0.0,
+   "switch_cost_hand": 0.0008,
+   "switch_cost_code": 0.0008,
+   "ratio": 1.0,
+   "times": "两次：Σ|Δw| 把卖旧的和买新的各算一边，每边 0.05%；第一天从空仓买进也扣一次",
+   "matches_wording": true,
+   "open": "数据结束时还拿着的仓不扣卖出成本（整段一次，约 0.05% × 毛仓位 0.8 = 0.04%）",
+   "ratio_used": 1.0,
+   "band": "2 倍以内"
+  },
+  {
+   "id": "F",
+   "group": "F",
+   "where": "hero/goal.py:50，hero/goal.py:88",
+   "formula": "COST 是存档里结果的键「0.05/0.05」；PRIORS 的第三项为空 = 各 5%，写 TEN = 各 10%",
+   "said": "「5% paid on each side unless the last item says otherwise」",
+   "cost_key": "0.05/0.05",
+   "priors": [
+    {
+     "method": "spy0dte-near",
+     "file": "research/2026-11-17-zdte-times.json",
+     "label": 0.05,
+     "code": 0.05,
+     "where": "play_cost 档 0.05/0.05",
+     "agree": true
+    },
+    {
+     "method": "spy0dte",
+     "file": "research/2026-11-17-zdte-times.json",
+     "label": 0.05,
+     "code": 0.05,
+     "where": "play_cost 档 0.05/0.05",
+     "agree": true
+    },
+    {
+     "method": "qqq0dte",
+     "file": "research/2026-11-17-zdte-lines.json",
+     "label": 0.05,
+     "code": 0.05,
+     "where": "play_cost 档 0.05/0.05",
+     "agree": true
+    },
+    {
+     "method": "wk-news",
+     "file": "research/2026-10-07-weekly-news.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_weekly.SLIP",
+     "agree": true
+    },
+    {
+     "method": "wk-trend",
+     "file": "research/2026-10-07-weekly-news.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_weekly.SLIP",
+     "agree": true
+    },
+    {
+     "method": "dipweek",
+     "file": "research/2026-10-23-dip-week-broad.json",
+     "label": 0.05,
+     "code": 0.05,
+     "where": "research_dip_week res 档",
+     "agree": true
+    },
+    {
+     "method": "dipweek-hold",
+     "file": "research/2026-10-23-dip-week-broad.json",
+     "label": 0.05,
+     "code": 0.05,
+     "where": "research_dip_week res 档",
+     "agree": true
+    },
+    {
+     "method": "dipweek-take",
+     "file": "research/2026-10-23-dip-week-broad.json",
+     "label": 0.05,
+     "code": 0.05,
+     "where": "research_dip_week res 档",
+     "agree": true
+    },
+    {
+     "method": "overnight",
+     "file": "research/2026-10-13-overnight.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_ideas.cost_of → research_0dte.SLIP",
+     "agree": true
+    },
+    {
+     "method": "pead",
+     "file": "research/2026-10-13-pead.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_ideas.cost_of → research_0dte.SLIP",
+     "agree": true
+    },
+    {
+     "method": "vixspike",
+     "file": "research/2026-10-13-vixspike.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_ideas.cost_of → research_0dte.SLIP",
+     "agree": true
+    },
+    {
+     "method": "nvda0dte",
+     "file": "research/2026-10-16-zdte-minmove.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_zdte_timing → research_0dte.SLIP",
+     "agree": true
+    },
+    {
+     "method": "tsla0dte",
+     "file": "research/2026-10-16-zdte-minmove.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_zdte_timing → research_0dte.SLIP",
+     "agree": true
+    },
+    {
+     "method": "tsla0dte-5x",
+     "file": "research/2026-10-16-zdte-minmove.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_zdte_timing → research_0dte.SLIP",
+     "agree": true
+    },
+    {
+     "method": "fadelotto",
+     "file": "research/2026-10-22-fade-lotto.json",
+     "label": 0.1,
+     "code": 0.1,
+     "where": "research_ideas.cost_of → research_0dte.SLIP",
+     "agree": true
+    }
+   ],
+   "label_mismatch": [],
+   "dip": {
+    "rows": 19706,
+    "q_median": 1.105821,
+    "q_said": 1.10582,
+    "implied_s": 0.05,
+    "ratio": 1.000008
+   },
+   "minmove_spy": {
+    "n": 664,
+    "match": 664,
+    "ratio": 0.893914
+   },
+   "ratio": 0.893914,
+   "times": "两次（各 5% / 各 10%，限价止盈只扣买入一次）",
+   "matches_wording": true,
+   "uncheckable": [
+    "wk-news",
+    "wk-trend",
+    "overnight",
+    "pead",
+    "vixspike",
+    "fadelotto",
+    "nvda0dte",
+    "tsla0dte",
+    "tsla0dte-5x"
+   ],
+   "weekly_r2_none": 0,
+   "open": "账本：还开着的仓不进记分（goal 页面另列花的钱）；长历史：见第 3 步计数",
+   "ratio_used": 0.893914,
+   "band": "2 倍以内"
+  }
+ ],
+ "overall": "没有单位错；2–10 倍的点都是口径",
+ "wrong": [],
+ "wide": [
+  "B3",
+  "B4"
+ ],
+ "corrected": {},
+ "extra": {
+  "dip_ratio": 1.000008,
+  "D2_ratio": 1.00062
+ },
+ "counts": {
+  "cache": {
+   "days": 717,
+   "from": "2024-02-01",
+   "to": "2026-12-09",
+   "skipped_by_fetch": {
+    "bars_failed": 0,
+    "no_bars": 3,
+    "no_contracts": 0,
+    "no_pick": 0
+   },
+   "per_entry": {
+    "09:45": {
+     "no_pick": 0,
+     "no_series": 1
+    },
+    "10:00": {
+     "no_pick": 0,
+     "no_series": 2
+    }
+   }
+  },
+  "dirty": {
+   "close_le_0": 0,
+   "high_le_0": 0,
+   "entry_minute_missing_fallback": 2,
+   "entry_late_minutes": {
+    "1": 2
+   },
+   "entry_none_within_5": 4,
+   "exit_1530_missing_fallback": 40,
+   "no_close_after_entry_booked_minus1": 0,
+   "stale_runs_ge_30": 73,
+   "stale_runs_above_5c": 0,
+   "zero_volume_bars": 0,
+   "series_checked": 1188,
+   "exit_at_or_below_1c": 408,
+   "exit_fallback_minutes_median": 3.0,
+   "exit_fallback_minutes_max": 139
+  },
+  "times": {
+   "calendar_days": 701,
+   "end": "2026-11-16",
+   "missing": {
+    "09:45": 3,
+    "10:00": 4,
+    "10:30": 3,
+    "11:00": 2,
+    "12:00": 1
+   },
+   "near_check_mentions_missing": true
+  },
+  "lines": {
+   "IWM": {
+    "calendar_days": 701,
+    "rows": 697,
+    "not_same_day": 21,
+    "missing": 4
+   },
+   "QQQ": {
+    "calendar_days": 701,
+    "rows": 697,
+    "not_same_day": 0,
+    "missing": 4
+   }
+  },
+  "zdte_cost": {
+   "calendar_days": 681,
+   "rows": 678,
+   "missing": 3,
+   "no_0.3": 1
+  },
+  "odte": {
+   "calendar_days": 670,
+   "trades": 656,
+   "missing": 14,
+   "days_used": {
+    "SPY": 659,
+    "QQQ": 647
+   }
+  },
+  "open": {
+   "dip_rows": 9033,
+   "dip_without_d5": 436,
+   "dip_partial_field": false,
+   "weekly_rows": 1312,
+   "weekly_r2_none": 0,
+   "ledger_stop_open_real_cost": {
+    "bottom": 315.0,
+    "dipweek": 186.0,
+    "dipweek-hold": 116.0,
+    "net": 1199.0,
+    "wk-momo": 1070.0,
+    "wk-trend": 170.0
+   },
+   "zdte_no_close_after_entry": 0
+  },
+  "quotes": {
+   "bottom": {
+    "fills": 4,
+    "quoted": 1
+   },
+   "breakgap": {
+    "fills": 9,
+    "quoted": 2
+   },
+   "dipweek": {
+    "fills": 16,
+    "quoted": 2
+   },
+   "dipweek-hold": {
+    "fills": 13,
+    "quoted": 2
+   },
+   "dipweek-take": {
+    "fills": 21,
+    "quoted": 9
+   },
+   "net": {
+    "fills": 7,
+    "quoted": 5
+   },
+   "overnight": {
+    "fills": 12,
+    "quoted": 1
+   },
+   "spy0dte": {
+    "fills": 32,
+    "quoted": 6
+   },
+   "spy0dte-near": {
+    "fills": 80,
+    "quoted": 24
+   },
+   "wk-momo": {
+    "fills": 12,
+    "quoted": 5
+   },
+   "wk-news": {
+    "fills": 30,
+    "quoted": 12
+   },
+   "wk-trend": {
+    "fills": 24,
+    "quoted": 6
+   }
+  }
+ },
+ "inventory": {
+  "n": 82,
+  "files": 31,
+  "items": [
+   {
+    "file": "hero/blackbox.py",
+    "line": 576,
+    "expr": "L += [\"\", robust.table({f\"作答者挑股 {h} 天的超额\": robust.summary(xs, extra_cost=0.0),"
+   },
+   {
+    "file": "hero/blackbox.py",
+    "line": 577,
+    "expr": "f\"动量 {h} 天的超额\": robust.summary([(p['day'], p['mom']) for p in pk['per'] if p['h'] == h], extra_cost=0.0)},"
+   },
+   {
+    "file": "hero/blackbox_lab.py",
+    "line": 455,
+    "expr": "rob[f\"{arm} {a.get('label', '')}\"] = robust.summary(ex, extra_cost=0.0) if ex else None"
+   },
+   {
+    "file": "hero/research_analyst.py",
+    "line": 133,
+    "expr": "nxt[k] = round(out_px(float(d[0][\"c\"])) / cost - 1, 4)"
+   },
+   {
+    "file": "hero/research_beat_drift.py",
+    "line": 79,
+    "expr": "return got[0], cost_of(float(got[1][\"c\"]))"
+   },
+   {
+    "file": "hero/research_bottom_2m.py",
+    "line": 98,
+    "expr": "res = {f\"d{k}\": out_px(path[k - 1]) for k in (21, 42) if len(path) >= k}"
+   },
+   {
+    "file": "hero/research_bottom_2m.py",
+    "line": 102,
+    "expr": "res.setdefault(f\"d{k}\", out_px(path[-1]))"
+   },
+   {
+    "file": "hero/research_bottom_2m.py",
+    "line": 103,
+    "expr": "res[\"d63\"] = out_px(path[-1])"
+   },
+   {
+    "file": "hero/research_bottom_2m.py",
+    "line": 110,
+    "expr": "res[\"trail42\"] = out_px(c)"
+   },
+   {
+    "file": "hero/research_bottom_deep.py",
+    "line": 169,
+    "expr": "res = {f\"d{k}\": out_px(path[k - 1]) for k in (10, 20) if len(path) >= k}"
+   },
+   {
+    "file": "hero/research_bottom_deep.py",
+    "line": 173,
+    "expr": "res.setdefault(f\"d{k}\", out_px(path[-1]))"
+   },
+   {
+    "file": "hero/research_bottom_deep.py",
+    "line": 174,
+    "expr": "res[\"d30\"] = out_px(path[-1])"
+   },
+   {
+    "file": "hero/research_bottom_deep.py",
+    "line": 180,
+    "expr": "res[\"trail2\"] = out_px(c)"
+   },
+   {
+    "file": "hero/research_bottom_long.py",
+    "line": 58,
+    "expr": "res = {f\"d{k}\": out_px(path[k - 1]) for k in (5, 10, 15) if len(path) >= k}"
+   },
+   {
+    "file": "hero/research_bottom_long.py",
+    "line": 62,
+    "expr": "res.setdefault(f\"d{k}\", out_px(path[-1]))"
+   },
+   {
+    "file": "hero/research_bottom_long.py",
+    "line": 63,
+    "expr": "res[\"d20\"] = out_px(path[-1])"
+   },
+   {
+    "file": "hero/research_bottom_long.py",
+    "line": 64,
+    "expr": "res[\"take2\"] = next((out_px(c) for c in path if c >= 2 * cost), res[\"d20\"])"
+   },
+   {
+    "file": "hero/research_bottom_long.py",
+    "line": 65,
+    "expr": "res[\"take3\"] = next((out_px(c) for c in path if c >= 3 * cost), res[\"d20\"])"
+   },
+   {
+    "file": "hero/research_bottom_long.py",
+    "line": 71,
+    "expr": "res[\"trail2\"] = out_px(c)"
+   },
+   {
+    "file": "hero/research_bottom_spread.py",
+    "line": 63,
+    "expr": "res = {f\"d{k}\": out_px(path[k - 1]) for k in (21, 42) if len(path) >= k}"
+   },
+   {
+    "file": "hero/research_bottom_spread.py",
+    "line": 67,
+    "expr": "res.setdefault(f\"d{k}\", out_px(path[-1]))"
+   },
+   {
+    "file": "hero/research_bottom_spread.py",
+    "line": 68,
+    "expr": "res[\"d63\"] = out_px(path[-1])"
+   },
+   {
+    "file": "hero/research_bottom_spread.py",
+    "line": 69,
+    "expr": "res[\"take80\"] = out_px(0.8 * WIDTH) if any(c >= 0.8 * WIDTH for c in path) else res[\"d63\"]"
+   },
+   {
+    "file": "hero/research_chip_beat.py",
+    "line": 125,
+    "expr": "STOCK_COST = 0.001"
+   },
+   {
+    "file": "hero/research_chip_beat.py",
+    "line": 217,
+    "expr": "end, extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_daybook_long.py",
+    "line": 198,
+    "expr": "robust.table({f\"{POSITIONS[p]}、{HOLDS[h][0]}：{name}\": robust.summary(trades(rows, reads, \"1m\", p, h, hi, keep), extra_cost=0.0)"
+   },
+   {
+    "file": "hero/research_dip_week.py",
+    "line": 66,
+    "expr": "res = {f\"d{k}\": out_px(path[k - 1]) for k in (1, 3) if len(path) >= k}"
+   },
+   {
+    "file": "hero/research_dip_week.py",
+    "line": 69,
+    "expr": "res[\"d1\"] = res.get(\"d1\", out_px(path[-1]))"
+   },
+   {
+    "file": "hero/research_dip_week.py",
+    "line": 70,
+    "expr": "res[\"d3\"] = res.get(\"d3\", out_px(path[-1]))"
+   },
+   {
+    "file": "hero/research_dip_week.py",
+    "line": 71,
+    "expr": "res[\"d5\"] = out_px(path[-1])"
+   },
+   {
+    "file": "hero/research_dip_week.py",
+    "line": 72,
+    "expr": "res[\"take2\"] = next((out_px(c) for c in path if c >= 2 * cost), res[\"d5\"])"
+   },
+   {
+    "file": "hero/research_dip_week.py",
+    "line": 78,
+    "expr": "res[\"trail2\"] = out_px(c)"
+   },
+   {
+    "file": "hero/research_earnings_overshoot.py",
+    "line": 37,
+    "expr": "STOCK_COST = 0.001   # robust's extra cost per side for a stock trade (its default 5% is for options)"
+   },
+   {
+    "file": "hero/research_earnings_overshoot.py",
+    "line": 176,
+    "expr": "extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_earnings_overshoot.py",
+    "line": 178,
+    "expr": "extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_event_turn.py",
+    "line": 105,
+    "expr": "res = {f\"d{k}\": out_px(path[k - 1]) for k in (5, 10, 20) if len(path) >= k}"
+   },
+   {
+    "file": "hero/research_event_turn.py",
+    "line": 116,
+    "expr": "res[\"trail2\"] = out_px(path[gone])"
+   },
+   {
+    "file": "hero/research_event_turn.py",
+    "line": 118,
+    "expr": "res[\"take3_trail\"] = res[\"trail2\"] if k3 is None else 0.5 * out_px(path[k3]) + 0.5 * res[\"trail2\"]"
+   },
+   {
+    "file": "hero/research_fade_lotto.py",
+    "line": 130,
+    "expr": "cost = cost_of(float(opt[first][\"c\"]))"
+   },
+   {
+    "file": "hero/research_flow_open.py",
+    "line": 125,
+    "expr": "got = play_cost(mins, ENTRY, buy, sell) if mins else None"
+   },
+   {
+    "file": "hero/research_fundamentals.py",
+    "line": 36,
+    "expr": "STOCK_COST = 0.001"
+   },
+   {
+    "file": "hero/research_fundamentals.py",
+    "line": 155,
+    "expr": "rob[f\"{name.strip()} · 收盘买、拿 {h} 天（减 SPY）\"] = robust.summary(xs, end, extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_ideas.py",
+    "line": 25,
+    "expr": "def cost_of(px: float) -> float:"
+   },
+   {
+    "file": "hero/research_ideas.py",
+    "line": 29,
+    "expr": "def out_of(px: float) -> float:"
+   },
+   {
+    "file": "hero/research_ideas.py",
+    "line": 75,
+    "expr": "return got[0], cost_of(float(got[1][\"c\"]))"
+   },
+   {
+    "file": "hero/research_ideas.py",
+    "line": 85,
+    "expr": "last = out_of(path[-1]) / cost - 1 if path else -1.0"
+   },
+   {
+    "file": "hero/research_ideas.py",
+    "line": 94,
+    "expr": "res[\"trail2\"] = out_of(c) / cost - 1"
+   },
+   {
+    "file": "hero/research_ideas.py",
+    "line": 106,
+    "expr": "end = out_of(closes[-1]) / cost - 1"
+   },
+   {
+    "file": "hero/research_ideas.py",
+    "line": 107,
+    "expr": "res = {\"next_open\": out_of(float(days[0][\"o\"])) / cost - 1, \"next_close\": out_of(closes[0]) / cost - 1, f\"close_d{hold}\": end}"
+   },
+   {
+    "file": "hero/research_ideas.py",
+    "line": 114,
+    "expr": "res[\"trail2\"] = out_of(c) / cost - 1"
+   },
+   {
+    "file": "hero/research_news_chains.py",
+    "line": 74,
+    "expr": "STOCK_COST = 0.001   # robust's extra cost per side for a stock trade (its default 5% is for options)"
+   },
+   {
+    "file": "hero/research_news_chains.py",
+    "line": 710,
+    "expr": "table = {k: robust.summary(v, end=today, extra_cost=STOCK_COST) for k, v in stock_trades(chains, placebos).items()}"
+   },
+   {
+    "file": "hero/research_open_catalyst.py",
+    "line": 104,
+    "expr": "nxt = round(out_px(float(daily[0][\"c\"])) / cost - 1, 4)"
+   },
+   {
+    "file": "hero/research_peer_signals.py",
+    "line": 198,
+    "expr": "out[\"holds\"][f\"c{h}\"] = robust.summary(xs, extra_cost=COST) if xs else None"
+   },
+   {
+    "file": "hero/research_peer_signals.py",
+    "line": 202,
+    "expr": "out[\"excess\"][f\"{name}|c{h}\"] = robust.summary(ex, extra_cost=COST) if ex else None"
+   },
+   {
+    "file": "hero/research_peer_signals.py",
+    "line": 204,
+    "expr": "out[\"ladder\"] = robust.summary(lad, extra_cost=COST) if lad else None"
+   },
+   {
+    "file": "hero/research_runup.py",
+    "line": 32,
+    "expr": "STOCK_COST = 0.001"
+   },
+   {
+    "file": "hero/research_runup.py",
+    "line": 129,
+    "expr": "rob[f\"{name.strip()} · 财报前做空、开盘回补\"] = robust.summary([(r[\"day\"], -r[\"gap\"]) for r in rs], end, extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_runup.py",
+    "line": 132,
+    "expr": "rob[\"财报前 20 天跌 10% 以上 · 财报前买、开盘卖\"] = robust.summary([(r[\"day\"], r[\"gap\"]) for r in rs], end, extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_scout_past.py",
+    "line": 148,
+    "expr": "s = robust.summary([(r[\"day\"], r[\"ex\"]) for r in first_of_month(mine)], extra_cost=0.001)"
+   },
+   {
+    "file": "hero/research_shares_signals.py",
+    "line": 157,
+    "expr": "s = robust.summary(xs, end=end, extra_cost=COST)"
+   },
+   {
+    "file": "hero/research_shock.py",
+    "line": 188,
+    "expr": "s = robust.summary(xs, extra_cost=0.001)        # shares: another 0.1% each way, not the 5% used for options"
+   },
+   {
+    "file": "hero/research_shock_pit.py",
+    "line": 240,
+    "expr": "s = robust.summary(xs, extra_cost=0.001)        # shares: another 0.1% each way, not the 5% used for options"
+   },
+   {
+    "file": "hero/research_sniper_stop.py",
+    "line": 65,
+    "expr": "end = ri.out_of(p2[-1][1]) / cost - 1"
+   },
+   {
+    "file": "hero/research_sniper_stop.py",
+    "line": 72,
+    "expr": "stop = ri.out_of(c) / cost - 1"
+   },
+   {
+    "file": "hero/research_sniper_stop.py",
+    "line": 87,
+    "expr": "out = ri.out_of(c) / cost - 1"
+   },
+   {
+    "file": "hero/research_support.py",
+    "line": 51,
+    "expr": "STOCK_COST = 0.001"
+   },
+   {
+    "file": "hero/research_support.py",
+    "line": 282,
+    "expr": "rob[f\"{name.strip()} · 拿 20 天\"] = robust.summary(per_day(es, \"r20\"), end, extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_support.py",
+    "line": 283,
+    "expr": "rob[f\"{name.strip()} · 比对照多（20 天）\"] = robust.summary(per_day(es, \"x_r20\"), end, extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_support.py",
+    "line": 323,
+    "expr": "rob[f\"{name.strip()} · 拿 {h} 天\"] = robust.summary(per_day(es, f\"r{h}\"), end, extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_support.py",
+    "line": 324,
+    "expr": "rob[f\"{name.strip()} · 拿 {h} 天比对照多\"] = robust.summary(per_day(es, f\"x_r{h}\"), end, extra_cost=STOCK_COST)"
+   },
+   {
+    "file": "hero/research_yearend.py",
+    "line": 36,
+    "expr": "STOCK_COST = 0.001"
+   },
+   {
+    "file": "hero/research_yearend.py",
+    "line": 296,
+    "expr": "extra_cost=STOCK_COST) for s, rows in rows_by.items()}"
+   },
+   {
+    "file": "hero/research_yearend_plan.py",
+    "line": 118,
+    "expr": "\"robust\": robust.summary([(e[\"day\"], e[\"f42\"]) for e in rs if e.get(\"f42\") is not None], extra_cost=0.001),"
+   },
+   {
+    "file": "hero/research_zdte_stop.py",
+    "line": 76,
+    "expr": "hold = out_px(path[-1][1]) / cost - 1"
+   },
+   {
+    "file": "hero/research_zdte_stop.py",
+    "line": 84,
+    "expr": "return out_px(c) / cost - 1, \"stop\""
+   },
+   {
+    "file": "hero/research_zdte_stop.py",
+    "line": 88,
+    "expr": "return out_px(c) / cost - 1, \"back\""
+   },
+   {
+    "file": "hero/research_zdte_stop.py",
+    "line": 90,
+    "expr": "return out_px(c) / cost - 1, \"time\""
+   },
+   {
+    "file": "hero/research_zdte_stop.py",
+    "line": 101,
+    "expr": "trail = out_px(c) / cost - 1"
+   },
+   {
+    "file": "hero/research_zdte_timing.py",
+    "line": 42,
+    "expr": "def out_px(px: float) -> float:"
+   },
+   {
+    "file": "hero/research_zdte_timing.py",
+    "line": 57,
+    "expr": "res = {\"hold\": out_px(last) / cost - 1}"
+   },
+   {
+    "file": "hero/research_zdte_timing.py",
+    "line": 68,
+    "expr": "return out_px(c) / cost - 1"
+   }
+  ],
+  "robust_table_label": [
+   {
+    "file": "hero/blackbox.py",
+    "line": 576,
+    "extra_cost": "0.0"
+   },
+   {
+    "file": "hero/research_daybook_long.py",
+    "line": 198,
+    "extra_cost": "0.0"
+   }
+  ]
+ },
+ "measured": {
+  "near_12_07_c": 0.005435,
+  "ledger_12_09": {
+   "bottom": 0.00478,
+   "breakgap": 0.10869,
+   "dipweek": 0.03863,
+   "dipweek-hold": 0.02576,
+   "dipweek-take": 0.02664,
+   "net": 0.09036,
+   "overnight": 0.00355,
+   "spy0dte": 0.00373,
+   "spy0dte-near": 0.00613,
+   "wk-momo": 0.05682,
+   "wk-news": 0.08303,
+   "wk-trend": 0.02469
+  },
+  "families_12_09": {
+   "wk 三本（趋势 / 动量 / 新闻）": 0.0393,
+   "dipweek 三本": 0.03111
+  },
+  "replays_charge": {
+   "0dte 5% 档": 0.05,
+   "0dte / 周 / 隔夜 / 财报 10% 档": 0.1,
+   "robust 多付": 0.05,
+   "near 插值": 0.0054,
+   "spike/cycle 插值": 0.006,
+   "正股引擎": 0.0005
+  }
+ }
+}
