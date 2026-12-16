@@ -3285,33 +3285,11 @@
   },
   "spy0dte-near-500": {
    "start": 500.0,
-   "cash": -570.0,
+   "cash": -569.0,
    "round": 12,
    "heroes": 0,
    "zeros": 11,
-   "open": [
-    {
-     "tid": "20261216-79fafa",
-     "kind": "zdte",
-     "sym": "SPY261216P00687000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 1.45,
-     "paid": 145.0,
-     "opened": "2026-12-16 10:00",
-     "why": "SPY 开盘 $691.97、现在 $689.12，顺势买当天到期看跌 687（离现价 0.3%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$220.65）",
-     "expiry": "2026-12-16",
-     "exit_day": "2026-12-16",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 1.45,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 4.35,
-     "take_cid": "sl-spy0dte-near-500-20261216-79fafa-t4691"
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "271d9ed519",
@@ -5341,6 +5319,34 @@
      "how": "2026-12-15 15:30 到时卖出",
      "closed": "2026-12-15 15:30",
      "ret": 0.729
+    },
+    {
+     "tid": "20261216-79fafa",
+     "kind": "zdte",
+     "sym": "SPY261216P00687000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 1.45,
+     "paid": 145.0,
+     "opened": "2026-12-16 10:00",
+     "why": "SPY 开盘 $691.97、现在 $689.12，顺势买当天到期看跌 687（离现价 0.3%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$220.65）",
+     "expiry": "2026-12-16",
+     "exit_day": "2026-12-16",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 1.45,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 4.35,
+     "sell_cid": "sl-spy0dte-near-500-20261216-79fafa-xda15",
+     "sell_why": "2026-12-16 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 0.01,
+     "proceeds": 1.0,
+     "how": "2026-12-16 15:30 到时卖出",
+     "closed": "2026-12-16 15:30",
+     "ret": -0.993
     }
    ],
    "slots": {
@@ -5461,33 +5467,11 @@
   },
   "spy0dte-near-1000": {
    "start": 1000.0,
-   "cash": -200.0,
+   "cash": -198.0,
    "round": 11,
    "heroes": 3,
    "zeros": 7,
-   "open": [
-    {
-     "tid": "20261216-2732e6",
-     "kind": "zdte",
-     "sym": "SPY261216P00689000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 1.25,
-     "paid": 125.0,
-     "opened": "2026-12-16 09:40",
-     "why": "SPY 开盘 $691.97、现在 $691.82，顺势买当天到期看跌 689（离现价 0.4%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$220.34）",
-     "expiry": "2026-12-16",
-     "exit_day": "2026-12-16",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 2.25,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 3.75,
-     "take_cid": "sl-spy0dte-near-1000-20261216-2732e6-ted35"
-    }
-   ],
+   "open": [],
    "closed": [
     {
      "tid": "a4cab2ccb2",
@@ -7613,6 +7597,34 @@
      "how": "3 倍止盈（券商挂单成交）",
      "closed": "2026-12-15 10:20",
      "ret": 2.007
+    },
+    {
+     "tid": "20261216-2732e6",
+     "kind": "zdte",
+     "sym": "SPY261216P00689000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 1.25,
+     "paid": 125.0,
+     "opened": "2026-12-16 09:40",
+     "why": "SPY 开盘 $691.97、现在 $691.82，顺势买当天到期看跌 689（离现价 0.4%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$220.34）",
+     "expiry": "2026-12-16",
+     "exit_day": "2026-12-16",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 2.25,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 3.75,
+     "sell_cid": "sl-spy0dte-near-1000-20261216-2732e6-xc543",
+     "sell_why": "2026-12-16 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 0.02,
+     "proceeds": 2.0,
+     "how": "2026-12-16 15:30 到时卖出",
+     "closed": "2026-12-16 15:30",
+     "ret": -0.984
     }
    ],
    "slots": {
