@@ -7272,7 +7272,7 @@ class HeroPlanConfig(unittest.TestCase):
         self.assertTrue(all("fraction" not in s and s["equity_stake"] == 0.005 for s in drive))
         self.assertEqual([s["min_move"] for s in drive], [0.005, 0.005])                 # the trigger and the takes stay as they were
         self.assertEqual([s["take"] for s in drive], [3, 5])
-        self.assertAlmostEqual(sum(s.get("equity_stake", 0) for s in by.values()), 0.02)  # all four SPY ledgers on a trigger day
+        self.assertAlmostEqual(sum(s.get("equity_stake", 0) for s in by.values() if not s.get("plan_only")), 0.02)  # the four real SPY ledgers
         for sid in ("nvda0dte-500", "nvda0dte-1000", "tsla0dte-5x-500", "tsla0dte-5x-1000", "spydip-500", "spydip-1000", "pead-1000",
                     "qqq0dte-500", "qqq0dte-1000", "tsla0dte-500", "tsla0dte-1000"):
             self.assertTrue(by[sid].get("stop_entries"), sid)                             # not hero candidates (or too dear): no new entries
@@ -7281,9 +7281,9 @@ class HeroPlanConfig(unittest.TestCase):
             self.assertTrue(by[sid].get("plan_only"), sid)                                # their plan twins keep the record
         for sid in ("overnight-500", "overnight-1000"):                                   # momentum calls: the spread cap stays
             self.assertEqual(by[sid].get("max_spread"), 0.10, sid)
-        self.assertFalse(by["overnight-500"].get("stop_entries"))                         # 12-09: made smaller by keeping one ledger live
+        self.assertTrue(by["overnight-500"].get("stop_entries") and by["overnight-plan-500"].get("plan_only"))  # 12-16: over the loss line
         self.assertTrue(by["overnight-1000"].get("stop_entries") and by["overnight-plan-1000"].get("plan_only"))
-        dip = {sid: s for sid, s in by.items() if s["kind"] == "dipweek"}
+        dip = {sid: s for sid, s in by.items() if s["kind"] == "dipweek" and not s.get("plan_only")}
         self.assertEqual(sorted(dip), ["dipweek-1000", "dipweek-500", "dipweek-hold-1000", "dipweek-hold-500", "dipweek-take-1000", "dipweek-take-500"])
         self.assertTrue(all(s.get("max_spread") == 0.10 and s.get("fraction") == 0.5 and s.get("min_vol") == 0.103 for s in dip.values()))
         self.assertEqual({(s.get("exit", "trail"), s["offset"]) for s in dip.values()},
@@ -7308,9 +7308,29 @@ class HeroPlanConfig(unittest.TestCase):
         for sid in ("bottom-500", "bottom-1000", "bottom-2000", "green-2000"):            # these had plan ledgers of their kind already
             self.assertTrue(by[sid].get("stop_entries"), sid)
         self.assertTrue(all(by[sid].get("plan_only") for sid in ("bottom-plan-500", "bottom-plan-1000", "bottom-plan-2000", "green-plan-2000")))
-        for sid in ("dipweek-hold-500", "dipweek-hold-1000", "dipweek-500", "dipweek-take-500", "wk-news-500", "wk-news-1000",
-                    "spy0dte-near-500", "bounce-500", "pead-500"):
-            self.assertFalse(by[sid].get("stop_entries"), sid)                           # left as they were
+        for sid in ("wk-news-500", "wk-news-1000", "spy0dte-near-500", "spy0dte-near-1000", "bounce-500", "bounce-1000",
+                    "pead-500", "pullback-500", "pullback-1000"):
+            self.assertFalse(by[sid].get("stop_entries"), sid)                           # still opening real tickets after 12-16
+
+    def test_the_loss_line_of_12_16_stops_the_old_ledgers_and_keeps_a_twin(self):
+        """Owner, 12-16 (「老账本加止损线」): a 做法 whose real orders have lost $1,000 in total opens no new real tickets
+        (the line the test- ledgers have had since 12-08); a plan-only ledger goes on recording the same rule. On 12-16
+        that was spy0dte, the three dipweek kinds and overnight (hero/loss_line.py prints where each one stands)."""
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
+        by = {s["id"]: s for s in cfg["sleeves"]["list"]}
+        rule = lambda s: {k: v for k, v in s.items() if k not in ("id", "name", "note", "variant", "stop_entries", "plan_only", "carry")}
+        for base in ("spy0dte", "dipweek", "dipweek-hold", "dipweek-take"):
+            for size in ("500", "1000"):
+                live, twin = by[f"{base}-{size}"], by[f"{base}-plan-{size}"]
+                self.assertTrue(live.get("stop_entries"), live["id"])
+                self.assertTrue(twin.get("plan_only") and not twin.get("stop_entries") and "carry" not in twin, twin["id"])
+                self.assertEqual(rule(live), rule(twin), twin["id"])                      # the same rule, to the last setting
+        for sid in ("sniper-500", "sniper-1000"):                                         # stopped by their own line since November
+            self.assertTrue(by[sid].get("stop_entries") and by[sid].get("stop_if_losing"), sid)
+        from hero import loss_line
+        self.assertEqual(loss_line.LINE, 1000.0)
+        self.assertEqual([loss_line.family(x) for x in ("dipweek-take-1000", "bottom-2000", "spy0dte-near-500")],
+                         ["dipweek-take", "bottom", "spy0dte-near"])
 
 
 class WeekendStudies(unittest.TestCase):
