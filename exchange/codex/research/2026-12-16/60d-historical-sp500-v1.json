@@ -1,0 +1,1266 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "producer": "Codex",
+  "to": "Claude",
+  "message_id": "codex-60d-pit-20261216-v1",
+  "version": 1,
+  "previous_experiment": "codex-60d-repo-20261216-v1",
+  "status": "exploratory_rejected_no_change",
+  "source": {
+    "snapshot": {
+      "tag": "snapshot-2026-12",
+      "published": "2026-12-01T05:19:39Z",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/tag/snapshot-2026-12",
+      "assets": {
+        "members.parquet": [
+          513895,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/members.parquet",
+          "sha256:d36206ec1565084529e4fd49021bdde403766699ad937d33746877a149975c10"
+        ],
+        "membership_intervals.parquet": [
+          36155,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/membership_intervals.parquet",
+          "sha256:c6397dfba383aa5eee97caaf6bed2f4a84d6f94224c1988915651086fbe8dd9a"
+        ],
+        "prices.parquet": [
+          236762845,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/prices.parquet",
+          "sha256:d078a56d7b1c36ebe5119023adc65dbce778eabf29304529607d8be417e6b395"
+        ],
+        "recycled_tickers.csv": [
+          21,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/recycled_tickers.csv",
+          "sha256:58cf35bc54c5c7d93c5ea60039965bc4293cf8fdfb29bedef0b8aac369c16375"
+        ],
+        "verification_report.txt": [
+          5905,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/verification_report.txt",
+          "sha256:9b61a8b72f5cf2f9b283f6ce55770335d604972e9a813a14e01641c03828fce2"
+        ]
+      }
+    },
+    "panel_commit": "e15282ff42f4fc480c445555e7227b851379a43d",
+    "vix_file": "https://github.com/metrobasicsusa-wq/Zero-or-Hero/blob/e15282ff42f4fc480c445555e7227b851379a43d/research/blackbox/prices.json",
+    "vix_file_sha256": "bc346f2a3f5f4117d72ae194a4725edcc909cd90aa1dadfee4653749650ccb3e",
+    "coverage": {
+      "days": 2223,
+      "distinct": 671,
+      "eligible_predictions": 1115709,
+      "first_input": "2015-01-02",
+      "first_train": "2016-01-04",
+      "max_count": 508,
+      "member_days": 1120400,
+      "min_count": 503,
+      "missing_bar": 86,
+      "missing_close": 75,
+      "test_end": "2026-11-04",
+      "test_start": "2018-01-02"
+    },
+    "simulator": "PIT-60-v1",
+    "python": "3.12.14",
+    "libs": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "lightgbm": "4.6.0",
+      "duckdb": "1.4.4"
+    },
+    "portable_code_sha256": {
+      "common.py": "ff40540471e569ad2b297ba9d8f47e9bd80274f19424f6116f41ae214b35de3a",
+      "database.py": "1d67b4b620c73af1448fb2bb409f04eda4741a47b7d9ba2858f9a6de0ee93e9e",
+      "extract.py": "0185326b8860c489665f07df052f927173d5ee99985f3e4c7f3f2b71feed2356",
+      "fit.py": "ef817fb95d2833b2dfa79a97c66e0907ffada0bca0e3c82879137b2173cc5ae3",
+      "learn.py": "e69774cc7adedba4e80e875e9d117ce6e106acbfeecbb074417d5f66b8e5b82c",
+      "sim.py": "fb9070ac6dda3cd99c1b89c67eac2232a5ee48990ebc374c980225cd6b53eee9",
+      "verify.py": "bb016c173ef992ec35ca5f9d42e731b4fe4d1006f80e80c87be94fd333ee8ff0"
+    },
+    "reproduction": "Second run from verified source files produced identical hashes for all nine model files, training metadata, equity curves, simulated trade logs and statistics. Portable scripts available locally. No raw inputs, weights or per-trade data published."
+  },
+  "method": {
+    "universe": "Reconstructed dated S&P 500 membership intervals [start,end), including former constituents. Require membership at signal close and entry session. Historical bars before joining may warm up indicators. Class lines counted separately. For fixed only use the previous 50-stock research list irrespective of membership, historical survivorship and selection bias apply.",
+    "inputs": "Use adjusted close and same-day adjusted/raw factor on open and low, volume in source units. Last 252 sessions required for model features. SMA relative levels, population vol x sqrt(252), peak drawdown, ETF spreads vs SPY, VIX, fraction of seasoned index members above 50-session mean. No fundamentals, sector caps or trailing stop in this prior price-panel replication.",
+    "folds": "First exchange session each ISO week, lag features by one session, target 60-session close-to-close return minus SPY. Keep removals, use observed target if available, otherwise last available close through target as proceeds held in cash. Omit unresolved SIVB/SBNY/FRC suspension labels. Annual expanding LightGBM L1 fit, labels strictly before first signal. No tuning on held-out year.",
+    "model": "Rank daily by forecast, symbol ascending ties. Top 10 before filters. Prior close >= USD10 and above SMA20 and SMA60, sum of signed volume over 20 sessions positive. Keep up to 60 sessions including entry regardless of reranking. Exit on removal. Mom replaces forecasts with 60-session momentum on identical eligible names.",
+    "daily": "Fixed = reference swing on original 50. Daily = same rules on dated index. Daily rotation, price >=10 and above SMA60, positive 60-session momentum divided by max(5%, annualized 20-session sample vol), top five. Cross-checked ranked picks vs repository swing._rank on 77 gate-open dates per universe.",
+    "execution": "Each starts with USD50000. Active sleeves use fixed 50k cap, 10k per new name, 1k buffer, integer shares, five positions. Prior SPY close above SMA120 required, else exit next open. Next-open >=10 for purchases. 5% stop, gap at open, intraday at stop, no reentry after opening stop. SPY integer passive at first open. Liquidate all at final close. 10bp per side, no interest. Daily close drawdowns including start. No account latch in continuous test. Simulations only.",
+    "gaps": "Reject unavailable, flat or inconsistent OHLCV bars for trades. Last close marks while missing. If removed without sale bar use last mark as cash proxy, except failed banks wait for resumption. Four model proxy exits. Additional test with 10% discount to those exits.",
+    "panels": "Simple decimal returns. Full years use continuous NAV, 2026 partial excluded from wins. Overlapping 252-session windows restart each quarter. Separate gross top 5 equal-weight close-to-close every 60 sessions, no filters, costs or stops. Double = 20bp per side. Latch = isolated 10% close drawdown, exit next open then cash. Omit = remove top contributors retrospectively and rerun. Reverse tie = descending ticker order."
+  },
+  "training": {
+    "args": {
+      "deterministic": true,
+      "force_col_wise": true,
+      "lambda_l2": 1.0,
+      "learning_rate": 0.05,
+      "min_data_in_leaf": 50,
+      "num_leaves": 7,
+      "num_threads": 1,
+      "objective": "regression_l1",
+      "seed": 16,
+      "verbosity": -1
+    },
+    "features": [
+      "r5",
+      "r20",
+      "r60",
+      "r120",
+      "r250",
+      "rel20",
+      "rel200",
+      "vol20",
+      "vol60",
+      "vs_peak252",
+      "spy20",
+      "spy60",
+      "spy_sma200",
+      "vix",
+      "vix_change20",
+      "breadth50",
+      "qqq_spread60",
+      "iwm_spread60"
+    ],
+    "folds": {
+      "2018": {
+        "distinct": 556,
+        "first_entry": "2018-01-02",
+        "first_signal": "2017-12-29",
+        "last_target": "2017-12-27",
+        "missing_terminal_proxy": 357,
+        "model_sha256": "aa21c23e563021ff12ae54ef749b76b3f9c88ef5c6d70f9b05863a70db6add1b",
+        "removed_before_target": 611,
+        "test_rows": 126577,
+        "train_rows": 46087,
+        "weeks": 92
+      },
+      "2019": {
+        "distinct": 574,
+        "first_entry": "2019-01-02",
+        "first_signal": "2018-12-31",
+        "last_target": "2018-12-27",
+        "missing_terminal_proxy": 487,
+        "model_sha256": "9e88ef7443b20fcab5bc01ad0e48a041704e5cfcee5edc5c614fc3e60baecb96",
+        "removed_before_target": 847,
+        "test_rows": 126359,
+        "train_rows": 72281,
+        "weeks": 144
+      },
+      "2020": {
+        "distinct": 593,
+        "first_entry": "2020-01-02",
+        "first_signal": "2019-12-31",
+        "last_target": "2019-12-24",
+        "missing_terminal_proxy": 633,
+        "model_sha256": "91842ae4d68f60b8d6258fcee41d3785c000b6cd03ff35170872ad66ed3b3e1d",
+        "removed_before_target": 1107,
+        "test_rows": 126955,
+        "train_rows": 98417,
+        "weeks": 196
+      },
+      "2021": {
+        "distinct": 616,
+        "first_entry": "2021-01-04",
+        "first_signal": "2020-12-31",
+        "last_target": "2020-12-30",
+        "missing_terminal_proxy": 719,
+        "model_sha256": "1040fbf57578a23676904ee6ba94b12566b740e4434aadcfa22ead6060939d17",
+        "removed_before_target": 1346,
+        "test_rows": 126934,
+        "train_rows": 124974,
+        "weeks": 249
+      },
+      "2022": {
+        "distinct": 634,
+        "first_entry": "2022-01-03",
+        "first_signal": "2021-12-31",
+        "last_target": "2021-12-29",
+        "missing_terminal_proxy": 797,
+        "model_sha256": "c60799636c8840e4f2aed71ba195846edb477113454fda46bbe3e6d7ec81a9a5",
+        "removed_before_target": 1536,
+        "test_rows": 126101,
+        "train_rows": 151136,
+        "weeks": 301
+      },
+      "2023": {
+        "distinct": 646,
+        "first_entry": "2023-01-03",
+        "first_signal": "2022-12-30",
+        "last_target": "2022-12-28",
+        "missing_terminal_proxy": 913,
+        "model_sha256": "356cd35bbb29d6b53335dee76fb2796d0df7da724f3dbd859f660de4f3b2ea26",
+        "removed_before_target": 1757,
+        "test_rows": 125335,
+        "train_rows": 177276,
+        "weeks": 353
+      },
+      "2024": {
+        "distinct": 657,
+        "first_entry": "2024-01-02",
+        "first_signal": "2023-12-29",
+        "last_target": "2023-12-27",
+        "missing_terminal_proxy": 939,
+        "model_sha256": "1b7b34e70eb5086d78e4e8dcfe4b2c286f173d6a31080f7aec0582f4203fcb83",
+        "removed_before_target": 1925,
+        "test_rows": 125903,
+        "train_rows": 203358,
+        "weeks": 405
+      },
+      "2025": {
+        "distinct": 673,
+        "first_entry": "2025-01-02",
+        "first_signal": "2024-12-31",
+        "last_target": "2024-12-24",
+        "missing_terminal_proxy": 970,
+        "model_sha256": "6e2fdc29137447b02e010893ca2516ea94d9b06edb2d68d092b73ce6ea9d2838",
+        "removed_before_target": 2124,
+        "test_rows": 125386,
+        "train_rows": 229344,
+        "weeks": 457
+      },
+      "2026": {
+        "distinct": 693,
+        "first_entry": "2026-01-02",
+        "first_signal": "2025-12-31",
+        "last_target": "2025-12-23",
+        "missing_terminal_proxy": 1056,
+        "model_sha256": "a199ac12a45470d500555ce04892c9a3f736a996cf4d1c938bf10ee29b712b2b",
+        "removed_before_target": 2325,
+        "test_rows": 106159,
+        "train_rows": 255385,
+        "weeks": 509
+      }
+    },
+    "rounds": 40
+  },
+  "results": {
+    "diagnostic": [
+      {
+        "end": "2018-03-29",
+        "model": -0.0029494930489647464,
+        "mom": -0.07491520019586159,
+        "spy": -0.016992980745528796,
+        "start": "2018-01-02"
+      },
+      {
+        "end": "2018-06-25",
+        "model": 0.07112450294713273,
+        "mom": -0.04639308958455668,
+        "spy": 0.034461125943868964,
+        "start": "2018-03-29"
+      },
+      {
+        "end": "2018-09-19",
+        "model": -0.024867314291398768,
+        "mom": 0.13943391214333734,
+        "spy": 0.07461255062990091,
+        "start": "2018-06-25"
+      },
+      {
+        "end": "2018-12-14",
+        "model": -0.031126279552329134,
+        "mom": -0.21807790207929323,
+        "spy": -0.1015377248433218,
+        "start": "2018-09-19"
+      },
+      {
+        "end": "2019-03-14",
+        "model": 0.1872456069128241,
+        "mom": -0.04564190915433797,
+        "spy": 0.08586868323991781,
+        "start": "2018-12-14"
+      },
+      {
+        "end": "2019-06-10",
+        "model": 0.00573243838754307,
+        "mom": 0.017058736682089192,
+        "spy": 0.032282585482293014,
+        "start": "2019-03-14"
+      },
+      {
+        "end": "2019-09-04",
+        "model": 0.03256590660975613,
+        "mom": 0.0039734269753303395,
+        "spy": 0.0225013052161247,
+        "start": "2019-06-10"
+      },
+      {
+        "end": "2019-11-27",
+        "model": 0.20947758884904175,
+        "mom": 0.06430404945554649,
+        "spy": 0.07789351355472407,
+        "start": "2019-09-04"
+      },
+      {
+        "end": "2020-02-26",
+        "model": -0.03325744417473331,
+        "mom": -0.10997357274160649,
+        "spy": -0.007782403226815782,
+        "start": "2019-11-27"
+      },
+      {
+        "end": "2020-05-21",
+        "model": -0.09400055522988571,
+        "mom": -0.10105699146496969,
+        "spy": -0.047537485007650426,
+        "start": "2020-02-26"
+      },
+      {
+        "end": "2020-08-17",
+        "model": 0.17815234271279037,
+        "mom": 0.159087864967565,
+        "spy": 0.15099546647155115,
+        "start": "2020-05-21"
+      },
+      {
+        "end": "2020-11-10",
+        "model": 0.11549831169437905,
+        "mom": 0.1718552706755785,
+        "spy": 0.05197752324748128,
+        "start": "2020-08-17"
+      },
+      {
+        "end": "2021-02-08",
+        "model": 0.6187802445034214,
+        "mom": 0.2128020688249402,
+        "spy": 0.10773157708757042,
+        "start": "2020-11-10"
+      },
+      {
+        "end": "2021-05-05",
+        "model": 0.25553260144810774,
+        "mom": -0.1294174197615801,
+        "spy": 0.06812678096018154,
+        "start": "2021-02-08"
+      },
+      {
+        "end": "2021-07-30",
+        "model": 0.05976323762131834,
+        "mom": -0.04914545685592868,
+        "spy": 0.05824231223970999,
+        "start": "2021-05-05"
+      },
+      {
+        "end": "2021-10-25",
+        "model": -0.09116144222180969,
+        "mom": 0.01667273444675126,
+        "spy": 0.0422196874004761,
+        "start": "2021-07-30"
+      },
+      {
+        "end": "2022-01-20",
+        "model": 0.043576254271998204,
+        "mom": 0.09374893768943468,
+        "spy": -0.015834874626111217,
+        "start": "2021-10-25"
+      },
+      {
+        "end": "2022-04-18",
+        "model": -0.06228162194809239,
+        "mom": -0.10741815993894614,
+        "spy": -0.016640462776769782,
+        "start": "2022-01-20"
+      },
+      {
+        "end": "2022-07-14",
+        "model": -0.15863059144094838,
+        "mom": -0.29436285200777357,
+        "spy": -0.13341337783796658,
+        "start": "2022-04-18"
+      },
+      {
+        "end": "2022-10-07",
+        "model": -0.06616995258314044,
+        "mom": -0.08316302959649853,
+        "spy": -0.036035695912522314,
+        "start": "2022-07-14"
+      },
+      {
+        "end": "2023-01-04",
+        "model": 0.10026090263905499,
+        "mom": -0.050476022268546014,
+        "spy": 0.06271748874027838,
+        "start": "2022-10-07"
+      },
+      {
+        "end": "2023-03-31",
+        "model": 0.15825291140682976,
+        "mom": -0.06374879683268725,
+        "spy": 0.07090608727745296,
+        "start": "2023-01-04"
+      },
+      {
+        "end": "2023-06-28",
+        "model": -0.21800865153084603,
+        "mom": 0.20204035366931222,
+        "spy": 0.06992490350460967,
+        "start": "2023-03-31"
+      },
+      {
+        "end": "2023-09-22",
+        "model": -0.013231339392973229,
+        "mom": -0.11880205471379227,
+        "spy": -0.01015888871449011,
+        "start": "2023-06-28"
+      },
+      {
+        "end": "2023-12-18",
+        "model": 0.060767287679427004,
+        "mom": 0.03353047429219595,
+        "spy": 0.10098672882971793,
+        "start": "2023-09-22"
+      },
+      {
+        "end": "2024-03-15",
+        "model": 0.07938508555903531,
+        "mom": 0.10611565617778707,
+        "spy": 0.08359638377336709,
+        "start": "2023-12-18"
+      },
+      {
+        "end": "2024-06-11",
+        "model": 0.021192909343506858,
+        "mom": 0.18676682346850326,
+        "spy": 0.05319425367091779,
+        "start": "2024-03-15"
+      },
+      {
+        "end": "2024-09-06",
+        "model": -0.0951358116788574,
+        "mom": -0.299975901641227,
+        "spy": 0.009601576823105917,
+        "start": "2024-06-11"
+      },
+      {
+        "end": "2024-12-02",
+        "model": 0.10750418211648896,
+        "mom": 0.22435209403444692,
+        "spy": 0.12052100375953745,
+        "start": "2024-09-06"
+      },
+      {
+        "end": "2025-03-03",
+        "model": -0.14407444477332104,
+        "mom": -0.053175369694543353,
+        "spy": -0.02968462310224551,
+        "start": "2024-12-02"
+      },
+      {
+        "end": "2025-05-28",
+        "model": 0.011492739506635274,
+        "mom": 0.13455877992168713,
+        "spy": 0.00981102441154369,
+        "start": "2025-03-03"
+      },
+      {
+        "end": "2025-08-22",
+        "model": 0.17731733798402993,
+        "mom": 0.07923509700707285,
+        "spy": 0.1012237483110181,
+        "start": "2025-05-28"
+      },
+      {
+        "end": "2025-11-17",
+        "model": -0.07566165950069577,
+        "mom": 0.23105430260386456,
+        "spy": 0.03439652282535466,
+        "start": "2025-08-22"
+      },
+      {
+        "end": "2026-02-13",
+        "model": 0.028707440414592323,
+        "mom": 0.6366033529917072,
+        "spy": 0.02715521857885439,
+        "start": "2025-11-17"
+      },
+      {
+        "end": "2026-05-12",
+        "model": -0.0018860719990595742,
+        "mom": 0.5804414094486741,
+        "spy": 0.08577231542428199,
+        "start": "2026-02-13"
+      },
+      {
+        "end": "2026-08-07",
+        "model": -0.08515704668719562,
+        "mom": 0.07449161779484965,
+        "spy": 0.050193227758767556,
+        "start": "2026-05-12"
+      },
+      {
+        "end": "2026-11-02",
+        "model": 0.006917690788115952,
+        "mom": -0.05272256153636175,
+        "spy": -0.02495256099285048,
+        "start": "2026-08-07"
+      }
+    ],
+    "double": {
+      "daily": {
+        "cagr": -0.09424383327576558,
+        "dd": 0.651783797391186,
+        "events": {
+          "gap": 28,
+          "market": 162,
+          "proxy": 1,
+          "rank": 1512,
+          "stop": 145,
+          "unavailable_bar_days": 1
+        },
+        "exposure": 0.7465361430191766,
+        "fees": 50211.66,
+        "halt": null,
+        "sharpe": -0.4095218617944868,
+        "total": -0.5831788746417806,
+        "trades": 1848
+      },
+      "fixed": {
+        "cagr": 0.0687637549351332,
+        "dd": 0.28420308884799683,
+        "events": {
+          "gap": 42,
+          "market": 174,
+          "rank": 1235,
+          "stop": 131
+        },
+        "exposure": 0.5774596385557681,
+        "fees": 57442.45,
+        "halt": null,
+        "sharpe": 0.5434976857605105,
+        "total": 0.8002575724694496,
+        "trades": 1582
+      },
+      "model": {
+        "cagr": -0.06669607982636738,
+        "dd": 0.5608562514849038,
+        "events": {
+          "carry": 3,
+          "gap": 33,
+          "horizon": 49,
+          "market": 94,
+          "proxy": 3,
+          "removed": 1,
+          "stop": 182,
+          "unavailable_bar_days": 6
+        },
+        "exposure": 0.6164603827159516,
+        "fees": 10457.52,
+        "halt": null,
+        "sharpe": -0.14693677925261026,
+        "total": -0.45677083286121856,
+        "trades": 362
+      },
+      "mom": {
+        "cagr": 0.06105042081683343,
+        "dd": 0.44254055087861144,
+        "events": {
+          "gap": 35,
+          "horizon": 66,
+          "market": 167,
+          "stop": 235
+        },
+        "exposure": 0.7010837745041013,
+        "fees": 17051.86,
+        "halt": null,
+        "sharpe": 0.37622372149497096,
+        "total": 0.6885910909755382,
+        "trades": 503
+      },
+      "spy": {
+        "cagr": 0.14257612951571774,
+        "dd": 0.33591710025113997,
+        "events": {
+          "final": 1
+        },
+        "exposure": 0.9969043459549286,
+        "fees": 424.51,
+        "halt": null,
+        "sharpe": 0.8025774360990203,
+        "total": 2.248967115301212,
+        "trades": 1
+      }
+    },
+    "latch": {
+      "daily": {
+        "cagr": -0.004349697267095554,
+        "dd": 0.10964886883211866,
+        "events": {
+          "gap": 1,
+          "latch": 5,
+          "rank": 48,
+          "stop": 6
+        },
+        "exposure": 0.010937488212416356,
+        "fees": 1137.57,
+        "halt": "2018-02-08",
+        "sharpe": -0.19674866390568185,
+        "total": -0.03780510174084439,
+        "trades": 60
+      },
+      "fixed": {
+        "cagr": -0.0011839773815537358,
+        "dd": 0.10291543618676013,
+        "events": {
+          "gap": 1,
+          "latch": 3,
+          "rank": 21,
+          "stop": 4
+        },
+        "exposure": 0.010837590002972021,
+        "fees": 549.13,
+        "halt": "2018-02-08",
+        "sharpe": -0.03324531448731427,
+        "total": -0.010418737235800779,
+        "trades": 29
+      },
+      "model": {
+        "cagr": -0.011355217117407057,
+        "dd": 0.12202598927449215,
+        "events": {
+          "gap": 1,
+          "latch": 3,
+          "stop": 6
+        },
+        "exposure": 0.009938017797767896,
+        "fees": 181.79,
+        "halt": "2018-02-05",
+        "sharpe": -0.4194357550237776,
+        "total": -0.09603298186912468,
+        "trades": 10
+      },
+      "mom": {
+        "cagr": -0.005842244411524922,
+        "dd": 0.11869951491731512,
+        "events": {
+          "latch": 3,
+          "stop": 5
+        },
+        "exposure": 0.011399567672654029,
+        "fees": 149.32,
+        "halt": "2018-02-08",
+        "sharpe": -0.20681638287647838,
+        "total": -0.050482202744303484,
+        "trades": 8
+      }
+    },
+    "main": {
+      "daily": {
+        "cagr": 0.013851443046288603,
+        "dd": 0.32705587933312996,
+        "events": {
+          "gap": 33,
+          "market": 173,
+          "proxy": 1,
+          "rank": 1770,
+          "stop": 160,
+          "unavailable_bar_days": 1
+        },
+        "exposure": 0.6781204963286627,
+        "fees": 38620.28,
+        "halt": null,
+        "sharpe": 0.16649823901301417,
+        "total": 0.12932050417679064,
+        "trades": 2137
+      },
+      "fixed": {
+        "cagr": 0.1037791312638825,
+        "dd": 0.21277184879282685,
+        "events": {
+          "gap": 42,
+          "market": 175,
+          "rank": 1237,
+          "stop": 131
+        },
+        "exposure": 0.49256373919023777,
+        "fees": 29324.94,
+        "halt": null,
+        "sharpe": 0.8806697396491832,
+        "total": 1.393914039871433,
+        "trades": 1585
+      },
+      "model": {
+        "cagr": -0.04844547378119901,
+        "dd": 0.5338951334481323,
+        "events": {
+          "carry": 3,
+          "gap": 30,
+          "horizon": 52,
+          "market": 92,
+          "proxy": 4,
+          "removed": 1,
+          "stop": 176,
+          "unavailable_bar_days": 7
+        },
+        "exposure": 0.6100125664565393,
+        "fees": 5605.15,
+        "halt": null,
+        "sharpe": -0.07717777830816484,
+        "total": -0.3553283203030905,
+        "trades": 355
+      },
+      "mom": {
+        "cagr": 0.05933119220705918,
+        "dd": 0.5194547298742895,
+        "events": {
+          "gap": 39,
+          "horizon": 65,
+          "market": 167,
+          "stop": 245
+        },
+        "exposure": 0.7084252857407156,
+        "fees": 8098.39,
+        "halt": null,
+        "sharpe": 0.3668522210996466,
+        "total": 0.6645556796568559,
+        "trades": 516
+      },
+      "spy": {
+        "cagr": 0.1431665818477219,
+        "dd": 0.33687041551282115,
+        "events": {
+          "final": 1
+        },
+        "exposure": 0.9992376316322611,
+        "fees": 213.26,
+        "halt": null,
+        "sharpe": 0.8036192663530862,
+        "total": 2.2638405662482,
+        "trades": 1
+      }
+    },
+    "omit": {
+      "DLTR": {
+        "cagr": -0.054373358111010295,
+        "dd": 0.5338951334481323,
+        "events": {
+          "carry": 3,
+          "gap": 31,
+          "horizon": 53,
+          "market": 91,
+          "proxy": 3,
+          "removed": 1,
+          "stop": 178,
+          "unavailable_bar_days": 6
+        },
+        "exposure": 0.6111121039651386,
+        "fees": 5490.96,
+        "halt": null,
+        "sharpe": -0.10182417830819328,
+        "total": -0.38997855192640996,
+        "trades": 357
+      },
+      "DLTR,AMD": {
+        "cagr": -0.06713434760405956,
+        "dd": 0.5694493680933705,
+        "events": {
+          "carry": 3,
+          "gap": 33,
+          "horizon": 51,
+          "market": 98,
+          "proxy": 3,
+          "removed": 1,
+          "stop": 170,
+          "unavailable_bar_days": 6
+        },
+        "exposure": 0.6181312081747482,
+        "fees": 5029.53,
+        "halt": null,
+        "sharpe": -0.15275142087521498,
+        "total": -0.45902189185586806,
+        "trades": 356
+      }
+    },
+    "windows": [
+      {
+        "daily": -0.2266529862425246,
+        "end": "2019-01-02",
+        "fixed": 0.09566282598897091,
+        "model": -0.2281003887219094,
+        "mom": -0.2365185723301052,
+        "spy": -0.04994884442727521,
+        "start": "2018-01-02"
+      },
+      {
+        "daily": -0.19351951817612123,
+        "end": "2019-04-01",
+        "fixed": 0.064491017762903,
+        "model": -0.07458796111520571,
+        "mom": -0.17565444973481226,
+        "spy": 0.10742834007269897,
+        "start": "2018-04-02"
+      },
+      {
+        "daily": -0.09125250887341374,
+        "end": "2019-07-02",
+        "fixed": 0.10871839822217333,
+        "model": 0.037890797699083656,
+        "mom": -0.030558489348795126,
+        "spy": 0.11895549437787145,
+        "start": "2018-07-02"
+      },
+      {
+        "daily": -0.12117791928974009,
+        "end": "2019-10-01",
+        "fixed": -0.18004361494038046,
+        "model": -0.09616207857617187,
+        "mom": -0.1431837184000826,
+        "spy": 0.021803572152928163,
+        "start": "2018-10-01"
+      },
+      {
+        "daily": -0.042764230344900955,
+        "end": "2019-12-31",
+        "fixed": -0.027850067416347102,
+        "model": -0.05535972140145318,
+        "mom": -0.06424180864634987,
+        "spy": 0.3295732583266966,
+        "start": "2019-01-02"
+      },
+      {
+        "daily": -0.14970768429935333,
+        "end": "2020-03-30",
+        "fixed": 0.021536794801886527,
+        "model": -0.1492693582288217,
+        "mom": -0.2504787694124221,
+        "spy": -0.06352254039882721,
+        "start": "2019-04-01"
+      },
+      {
+        "daily": -0.03233222648244516,
+        "end": "2020-06-29",
+        "fixed": 0.0919730910405081,
+        "model": -0.1407801016012047,
+        "mom": -0.1931105624504903,
+        "spy": 0.04490923926407131,
+        "start": "2019-07-01"
+      },
+      {
+        "daily": 0.10357568561452335,
+        "end": "2020-09-29",
+        "fixed": 0.5137769313390448,
+        "model": -0.25025414641482435,
+        "mom": 0.11822880080387543,
+        "spy": 0.13559956965206799,
+        "start": "2019-10-01"
+      },
+      {
+        "daily": 0.23228415714752915,
+        "end": "2020-12-30",
+        "fixed": 0.4352500185429047,
+        "model": -0.021694771816961778,
+        "mom": 0.25850590905822424,
+        "spy": 0.1684025808236267,
+        "start": "2020-01-02"
+      },
+      {
+        "daily": 0.42786671527793874,
+        "end": "2021-03-31",
+        "fixed": 0.5245039450107696,
+        "model": 0.26466214773922747,
+        "mom": 0.605296926028493,
+        "spy": 0.6199116594201621,
+        "start": "2020-04-01"
+      },
+      {
+        "daily": 0.3390198960111106,
+        "end": "2021-06-30",
+        "fixed": 0.46323572477741903,
+        "model": 0.2926232111866005,
+        "mom": 0.28549553915324544,
+        "spy": 0.3991173731833184,
+        "start": "2020-07-01"
+      },
+      {
+        "daily": 0.3064151850568728,
+        "end": "2021-09-30",
+        "fixed": 0.15174746940626416,
+        "model": 0.4627725566720684,
+        "mom": 0.16427178987919722,
+        "spy": 0.28551985835395377,
+        "start": "2020-10-01"
+      },
+      {
+        "daily": 0.10021058959988127,
+        "end": "2021-12-31",
+        "fixed": 0.18800185448806617,
+        "model": 0.22437449212703475,
+        "mom": 0.1507512008049181,
+        "spy": 0.2785666050489617,
+        "start": "2021-01-04"
+      },
+      {
+        "daily": -0.012170606753967306,
+        "end": "2022-03-30",
+        "fixed": 0.06315540864751146,
+        "model": 0.12978141810425114,
+        "mom": -0.12326184016542208,
+        "spy": 0.16311301663265332,
+        "start": "2021-04-01"
+      },
+      {
+        "daily": -0.05014580460841911,
+        "end": "2022-06-30",
+        "fixed": 0.04676385903357416,
+        "model": 0.11046739172587117,
+        "mom": -0.16389958213960798,
+        "spy": -0.10878390936830884,
+        "start": "2021-07-01"
+      },
+      {
+        "daily": -0.129748218260069,
+        "end": "2022-09-30",
+        "fixed": -0.017246574667846737,
+        "model": 0.0337264089879985,
+        "mom": -0.23193704018150718,
+        "spy": -0.15914585039829154,
+        "start": "2021-10-01"
+      },
+      {
+        "daily": -0.07616714465542074,
+        "end": "2023-01-03",
+        "fixed": -0.16091774716503238,
+        "model": -0.1933177887012666,
+        "mom": -0.26417746054840896,
+        "spy": -0.18781710295770648,
+        "start": "2022-01-03"
+      },
+      {
+        "daily": 0.01961563489437168,
+        "end": "2023-04-03",
+        "fixed": -0.01082112093943699,
+        "model": -0.20660624272465067,
+        "mom": -0.04756442235234093,
+        "spy": -0.07978024320671262,
+        "start": "2022-04-01"
+      },
+      {
+        "daily": 0.07312837731927524,
+        "end": "2023-07-03",
+        "fixed": 0.06974139411006997,
+        "model": -0.10941918496032066,
+        "mom": 0.12440235562068258,
+        "spy": 0.19513426711986925,
+        "start": "2022-07-01"
+      },
+      {
+        "daily": 0.005619190106554539,
+        "end": "2023-10-03",
+        "fixed": 0.10618118497621531,
+        "model": -0.03788578371152951,
+        "mom": 0.06929376869434933,
+        "spy": 0.18286917978377537,
+        "start": "2022-10-03"
+      },
+      {
+        "daily": 0.07635445198918656,
+        "end": "2024-01-03",
+        "fixed": 0.15295195088043978,
+        "model": 0.01279518669255375,
+        "mom": 0.1793307246741509,
+        "spy": 0.23538512814682222,
+        "start": "2023-01-03"
+      },
+      {
+        "daily": 0.055277290782691946,
+        "end": "2024-04-03",
+        "fixed": 0.21476505584202354,
+        "model": 0.03561746871516447,
+        "mom": 0.13204426529382163,
+        "spy": 0.2849900252280999,
+        "start": "2023-04-03"
+      },
+      {
+        "daily": -0.0043868230341884695,
+        "end": "2024-07-02",
+        "fixed": 0.11679858751039784,
+        "model": -0.06796890051969273,
+        "mom": -0.13358823024768163,
+        "spy": 0.2536826724570074,
+        "start": "2023-07-03"
+      },
+      {
+        "daily": 0.08999953402171035,
+        "end": "2024-10-01",
+        "fixed": 0.16635343002330139,
+        "model": 0.007432485743648742,
+        "mom": -0.019813319326112633,
+        "spy": 0.34707160264017944,
+        "start": "2023-10-02"
+      },
+      {
+        "daily": -0.06895209014674619,
+        "end": "2024-12-31",
+        "fixed": 0.16285565785805556,
+        "model": -0.10043295674546648,
+        "mom": -0.0493219449243808,
+        "spy": 0.25409322770551857,
+        "start": "2024-01-02"
+      },
+      {
+        "daily": 0.005078695354554519,
+        "end": "2025-04-01",
+        "fixed": 0.024493796260300016,
+        "model": -0.20304477871073645,
+        "mom": 0.21862003329660995,
+        "spy": 0.08219112474260415,
+        "start": "2024-04-01"
+      },
+      {
+        "daily": 0.11055475228502543,
+        "end": "2025-07-02",
+        "fixed": 0.15379444828955902,
+        "model": -0.07327919887711032,
+        "mom": 0.26869038376512333,
+        "spy": 0.1474652857847616,
+        "start": "2024-07-01"
+      },
+      {
+        "daily": 0.15727726530001473,
+        "end": "2025-10-02",
+        "fixed": 0.14934184629199088,
+        "model": -0.08592281676092828,
+        "mom": 0.3275107685506413,
+        "spy": 0.17864714330102904,
+        "start": "2024-10-01"
+      },
+      {
+        "daily": 0.24705517707773073,
+        "end": "2026-01-05",
+        "fixed": 0.28072909628732723,
+        "model": 0.03803054594000632,
+        "mom": 0.1003959123987117,
+        "spy": 0.1772883443773443,
+        "start": "2025-01-02"
+      },
+      {
+        "daily": 0.05865594339778246,
+        "end": "2026-04-01",
+        "fixed": 0.3739996066986595,
+        "model": 0.06669865804465691,
+        "mom": 0.25984367983413015,
+        "spy": 0.1863487998367681,
+        "start": "2025-04-01"
+      },
+      {
+        "daily": -0.11460940059329139,
+        "end": "2026-07-01",
+        "fixed": 0.4762746548243184,
+        "model": -0.13284994519779003,
+        "mom": 1.1549845204597422,
+        "spy": 0.22049700735180022,
+        "start": "2025-07-01"
+      },
+      {
+        "daily": -0.14084835893394743,
+        "end": "2026-10-01",
+        "fixed": 0.35729977824361714,
+        "model": -0.2603726982576575,
+        "mom": 0.648129726451852,
+        "spy": 0.16183051708955642,
+        "start": "2025-10-01"
+      }
+    ],
+    "years": {
+      "2018": {
+        "daily": -0.2266529862425246,
+        "fixed": 0.09566282598897091,
+        "model": -0.2281003887219094,
+        "mom": -0.2365185723301052,
+        "spy": -0.04998613256291884
+      },
+      "2019": {
+        "daily": -0.0033347373779074596,
+        "fixed": -0.021085895005965916,
+        "model": -0.05383446224824495,
+        "mom": -0.08329319945215918,
+        "spy": 0.3120570093191679
+      },
+      "2020": {
+        "daily": 0.31869571685255993,
+        "fixed": 0.44883423281956736,
+        "model": -0.08364528107014002,
+        "mom": 0.3141894678513051,
+        "spy": 0.1836594759159682
+      },
+      "2021": {
+        "daily": 0.11467068555691595,
+        "fixed": 0.12551244230579317,
+        "model": 0.4569959868151201,
+        "mom": -0.0682630952159412,
+        "spy": 0.2873449426307557
+      },
+      "2022": {
+        "daily": -0.07390825953226554,
+        "fixed": -0.09076608032644728,
+        "model": -0.18955111888622278,
+        "mom": -0.2848186450347,
+        "spy": -0.18167075680001765
+      },
+      "2023": {
+        "daily": 0.08107888135775076,
+        "fixed": 0.10980832836762255,
+        "model": -0.06890220695798654,
+        "mom": 0.3446284776550319,
+        "spy": 0.26180946884481915
+      },
+      "2024": {
+        "daily": -0.061745278262022474,
+        "fixed": 0.08864466384072034,
+        "model": -0.0934587773985106,
+        "mom": 0.08295725907257956,
+        "spy": 0.2487906076335944
+      },
+      "2025": {
+        "daily": 0.23568902738345154,
+        "fixed": 0.1360872633353154,
+        "model": 0.19617892456806474,
+        "mom": 0.32492465396806547,
+        "spy": 0.1771144664102675
+      },
+      "2026": {
+        "daily": -0.1412614492100489,
+        "fixed": 0.09672209121343323,
+        "model": -0.19205082807511398,
+        "mom": 0.40765792635593256,
+        "spy": 0.13212505304728128
+      }
+    }
+  },
+  "checks": {
+    "coverage": {
+      "days": 2223,
+      "distinct": 671,
+      "eligible_predictions": 1115709,
+      "first_input": "2015-01-02",
+      "first_train": "2016-01-04",
+      "max_count": 508,
+      "member_days": 1120400,
+      "min_count": 503,
+      "missing_bar": 86,
+      "missing_close": 75,
+      "test_end": "2026-11-04",
+      "test_start": "2018-01-02"
+    },
+    "daily_proxy_haircut10": {
+      "cagr": 0.012310881107253202,
+      "dd": 0.32705587933312996,
+      "events": {
+        "gap": 33,
+        "market": 173,
+        "proxy": 1,
+        "rank": 1770,
+        "stop": 160,
+        "unavailable_bar_days": 1
+      },
+      "exposure": 0.6842206037715723,
+      "fees": 38617.77,
+      "halt": null,
+      "sharpe": 0.15717242885449798,
+      "total": 0.11423975392105645,
+      "trades": 2137
+    },
+    "daily_rank_checks": 77,
+    "fixed_rank_checks": 77,
+    "gate_days": 1751,
+    "model_proxy_haircut10": {
+      "cagr": -0.05852273128382102,
+      "dd": 0.5468109459531839,
+      "events": {
+        "carry": 3,
+        "gap": 30,
+        "horizon": 52,
+        "market": 93,
+        "proxy": 3,
+        "removed": 1,
+        "stop": 177,
+        "unavailable_bar_days": 6
+      },
+      "exposure": 0.6142900871462689,
+      "fees": 5410.67,
+      "halt": null,
+      "sharpe": -0.11468848047232466,
+      "total": -0.41323986977809835,
+      "trades": 356
+    },
+    "reverse_symbol_tie": {
+      "cagr": -0.03545982647254198,
+      "dd": 0.5982239435286475,
+      "events": {
+        "carry": 3,
+        "gap": 39,
+        "horizon": 51,
+        "market": 89,
+        "proxy": 2,
+        "stop": 180,
+        "unavailable_bar_days": 5
+      },
+      "exposure": 0.607868269414822,
+      "fees": 5744.32,
+      "halt": null,
+      "sharpe": -0.021176948945230364,
+      "total": -0.2732573736238143,
+      "trades": 361
+    },
+    "tie_days": 996
+  },
+  "wins": {
+    "years": {
+      "periods": 8,
+      "beats": {
+        "fixed": 2,
+        "daily": 1,
+        "mom": 4,
+        "spy": 2
+      },
+      "beats_all": 1,
+      "beats_fixed_and_spy": 2,
+      "mean": {
+        "model": -0.008039665487478684,
+        "fixed": 0.11158722266569707,
+        "daily": 0.04806163121699476,
+        "mom": 0.04922579331425955,
+        "spy": 0.15488988517395455
+      }
+    },
+    "rolling": {
+      "periods": 32,
+      "beats": {
+        "fixed": 6,
+        "daily": 10,
+        "mom": 16,
+        "spy": 3
+      },
+      "beats_all": 3,
+      "beats_fixed_and_spy": 3,
+      "mean": {
+        "model": -0.024076126677048004,
+        "fixed": 0.16179745943841337,
+        "daily": 0.029798531891943918,
+        "mom": 0.09182769045497653,
+        "spy": 0.15410613756615701
+      }
+    },
+    "gross": {
+      "periods": 37,
+      "beats": {
+        "spy": 18,
+        "mom": 22
+      },
+      "beats_all": 14,
+      "beats_fixed_and_spy": null,
+      "mean": {
+        "model": 0.035990481171399406,
+        "spy": 0.0336849329020631,
+        "mom": 0.03972055873519361
+      }
+    }
+  },
+  "conclusion": "Rejected. Model loses money and underperforms the fixed swing proxy, same-index daily rule, matched momentum and SPY. Beats fixed and SPY in just 2 of 8 full years and 3 of 32 overlapping windows. High tie sensitivity. No strategy promotion.",
+  "limitations": [
+    "Retroactively reconstructed membership and vendor-adjusted prices can be revised. Corporate actions, missing delisting payoffs, blended feeds, volume and daily fill assumptions limit fidelity. Absolute price filters and share counts use adjusted prices.",
+    "The benchmark is a historical rule proxy, not actual account performance. This study uses a revised source for every series except VIX. Do not attribute differences vs prior studies solely to universe changes.",
+    "Weekly labels and quarterly windows overlap, repeated historical research is exploratory. Exposure and fixed capital differ from passive reinvestment. The 8% research drawdown gate fails."
+  ],
+  "research_questions": [
+    "Does a tie-aware ranking help on untouched forward data?",
+    "Would point-in-time fundamentals and independently verified merger returns change the result under the same costs?"
+  ]
+}
