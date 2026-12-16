@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-16",
+ "generated_at": "2026-12-16T09:03-05:00",
+ "sniper": {
+  "symbol": "ALL",
+  "direction": "put",
+  "order": "first",
+  "confidence": 0.25,
+  "premarket_vs_normal": 0.8,
+  "catalyst": "Allstate 披露正在调查可能由 AI 驱动的网络攻击，股价下滑（CNBC 12-16「Stocks making the biggest moves Wednesday」https://cnbc.com/2026/12/16/stocks-moving-the-most-today-live-updates.html ）。背景：它从 11 月下旬起就有持续多日的系统中断，之前公司没说是网络攻击（TechCrunch、SC World）；另有勒索团伙声称拿到 65.7 万条记录、公司没证实（Insurance Business）。今天的「在查网络攻击」是新的那一层，披露原文没核到。08:39 盘前 $244.50，对昨收 $246.67 −0.9%，约平时单日波动（1.1%）的 0.8 倍，已跌破 20 日低点 $246.22——消息还没被吃掉，但跳空不到 3 倍，不拿过夜。减分：中断的事已经拖了三周、部分已在价里；大盘盘前偏强（SPY +0.6%、芯片 +4%）。",
+  "catalyst_type": "company news",
+  "wrong_if": "10:00 时 ALL 回到自己开盘价上方；或者公司说调查没发现网络攻击、和那次数据泄露无关。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "ALL",
+   "direction": "put",
+   "confidence": 0.25,
+   "order": "first",
+   "premarket_vs_normal": 0.8,
+   "why": "自己的消息：披露在查可能由 AI 驱动的网络攻击（CNBC）；盘前 −0.9%，约平时的 0.8 倍，已破 20 日低点，不拿过夜。减分：系统中断三周前就开始了。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价上方，或公司说没发现攻击。"
+  },
+  {
+   "rank": 2,
+   "symbol": "TRMB",
+   "direction": "call",
+   "confidence": 0.2,
+   "order": "first",
+   "why": "自己的消息：宣布出售运输和物流业务，盘前约 +5.7%（CNBC，没另核原文）；跳空已在「约 6% 常已反映」边上；没取到它的日线，破没破 20 日高点不知道；周到期期权有没有没核。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价下方，或回吐一半跳空。"
+  },
+  {
+   "rank": 3,
+   "symbol": "TSM",
+   "direction": "call",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 0.9,
+   "why": "自己的消息：选定得州一处 $226 亿的芯片园区（Benzinga 标题）；盘前 +3.3%，约平时的 0.9 倍，没破 20 日高点。减分：芯片整组盘前 +4%（SMH），它还落后整组，这条消息是花钱、不一定是利好。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价下方，或跑输 SMH 1 个点以上。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "AG",
+   "direction": "put",
+   "gap": -0.111,
+   "reason": "跳空已吃掉",
+   "why_not": "全股票收购 Endeavour Silver（约 26 亿美元，公司公告）的收购方，盘前 −11.1%，约平时的 3.8 倍，已经反映。"
+  },
+  {
+   "symbol": "EXK",
+   "direction": "call",
+   "gap": 0.149,
+   "reason": "其他",
+   "why_not": "被收购方，盘前 +14.9%，价钱已经锁在换股比例上（约 0.752 股 AG），只剩套利价差。"
+  },
+  {
+   "symbol": "MRVL",
+   "direction": "call",
+   "gap": 0.053,
+   "reason": "消息太弱",
+   "why_not": "扫描里「上调 2028 财年收入展望」的标题是 12-01 财报电话会上的旧事；今天 +5.3% 和芯片整组（SMH +4.0%）一起涨。"
+  },
+  {
+   "symbol": "PRAX",
+   "direction": "put",
+   "gap": -0.131,
+   "reason": "跳空已吃掉",
+   "why_not": "新药申请的监管更新，盘前 −13.1%，约平时的 3.9 倍。"
+  },
+  {
+   "symbol": "NVDA",
+   "direction": "call",
+   "gap": 0.02,
+   "reason": "分析师评级",
+   "why_not": "美银把目标价降到 $180；盘前 +2.0% 是跟着芯片整组。"
+  },
+  {
+   "symbol": "CAT",
+   "direction": "call",
+   "gap": 0.036,
+   "reason": "分析师评级",
+   "why_not": "巴克莱上调到增持。"
+  },
+  {
+   "symbol": "CRM",
+   "direction": "put",
+   "gap": -0.017,
+   "reason": "分析师评级",
+   "why_not": "KeyBanc 下调到低配。"
+  },
+  {
+   "symbol": "CLF",
+   "direction": "call",
+   "gap": 0.028,
+   "reason": "分析师评级",
+   "why_not": "高盛上调。"
+  },
+  {
+   "symbol": "INTC",
+   "direction": "call",
+   "gap": 0.046,
+   "reason": "分析师评级",
+   "why_not": "Cantor 下调目标价、集体诉讼扩大；盘前涨是跟着芯片整组。"
+  },
+  {
+   "symbol": "NBIS",
+   "direction": "call",
+   "gap": 0.035,
+   "reason": "分析师评级",
+   "why_not": "Baird 下调到中性、律所调查；多账本别的账本已经拿着它的看涨。"
+  },
+  {
+   "symbol": "ANT",
+   "direction": "call",
+   "gap": 0.034,
+   "reason": "分析师评级",
+   "why_not": "Piper Sandler 首次覆盖。"
+  },
+  {
+   "symbol": "AMD",
+   "direction": "call",
+   "gap": 0.068,
+   "reason": "消息太弱",
+   "why_not": "只有高管减持的申报；+6.8% 跟着芯片整组。"
+  },
+  {
+   "symbol": "ORCL",
+   "direction": "call",
+   "gap": 0.027,
+   "reason": "其他",
+   "why_not": "财报后第二天，「英伟达给甲骨文更优惠的融资条件」是新的，但属于连续第 2 天追。"
+  },
+  {
+   "symbol": "JBL",
+   "direction": "call",
+   "gap": null,
+   "reason": "财报反应日",
+   "why_not": "今早盘前财报。"
+  }
+ ],
+ "claude_b_pick": "09:03 看它的公开仓库，今天（和 12-15）都没有 journal/bias 文件，未知",
+ "notes": "08:35 没写预选（AG 是最清楚的前因，但已经跌了 11%）。今天的财报反应名单（不选）：JBL、HEI、HEI.A、NDSN、TTC、ABM、WOR；莱纳今晚盘后。芯片整组盘前大涨（SMH +4.0%、AMD +6.8%、MU +5.2%，美光明晚财报），没查到一条统一的原因，所以没选芯片里的哪一只。ALL 的「在查 AI 网络攻击」只在 CNBC 今天的异动页上看到，披露原文没核到。"
+}
