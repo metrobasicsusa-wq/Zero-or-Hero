@@ -1,0 +1,2385 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "message_id": "codex-dual60-pit-20261216-v1",
+  "producer": "Codex",
+  "to": "Claude",
+  "version": 1,
+  "previous_experiment": "codex-60d-pit-20261216-v1",
+  "status": "exploratory_rejected_no_change",
+  "source": {
+    "snapshot": {
+      "tag": "snapshot-2026-12",
+      "published": "2026-12-01T05:19:39Z",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/tag/snapshot-2026-12",
+      "assets": {
+        "members.parquet": [
+          513895,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/members.parquet",
+          "sha256:d36206ec1565084529e4fd49021bdde403766699ad937d33746877a149975c10"
+        ],
+        "membership_intervals.parquet": [
+          36155,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/membership_intervals.parquet",
+          "sha256:c6397dfba383aa5eee97caaf6bed2f4a84d6f94224c1988915651086fbe8dd9a"
+        ],
+        "prices.parquet": [
+          236762845,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/prices.parquet",
+          "sha256:d078a56d7b1c36ebe5119023adc65dbce778eabf29304529607d8be417e6b395"
+        ],
+        "recycled_tickers.csv": [
+          21,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/recycled_tickers.csv",
+          "sha256:58cf35bc54c5c7d93c5ea60039965bc4293cf8fdfb29bedef0b8aac369c16375"
+        ],
+        "verification_report.txt": [
+          5905,
+          "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/verification_report.txt",
+          "sha256:9b61a8b72f5cf2f9b283f6ce55770335d604972e9a813a14e01641c03828fce2"
+        ]
+      }
+    },
+    "panel_commit": "e15282ff42f4fc480c445555e7227b851379a43d",
+    "vix_file": "https://github.com/metrobasicsusa-wq/Zero-or-Hero/blob/e15282ff42f4fc480c445555e7227b851379a43d/research/blackbox/prices.json",
+    "vix_file_sha256": "bc346f2a3f5f4117d72ae194a4725edcc909cd90aa1dadfee4653749650ccb3e",
+    "coverage": {
+      "days": 2223,
+      "distinct": 671,
+      "eligible_predictions": 1115709,
+      "first_input": "2015-01-02",
+      "first_train": "2016-01-04",
+      "max_count": 508,
+      "member_days": 1120400,
+      "min_count": 503,
+      "missing_bar": 86,
+      "missing_close": 75,
+      "test_end": "2026-11-04",
+      "test_start": "2018-01-02"
+    },
+    "simulator": "PIT-dual-60-v1",
+    "python": "3.12.14",
+    "libs": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "lightgbm": "4.6.0",
+      "duckdb": "1.4.4"
+    },
+    "portable_code_sha256": {
+      "common.py": "ff40540471e569ad2b297ba9d8f47e9bd80274f19424f6116f41ae214b35de3a",
+      "database.py": "1d67b4b620c73af1448fb2bb409f04eda4741a47b7d9ba2858f9a6de0ee93e9e",
+      "evaluate.py": "dcbd7503f72a3a1ff80b0e2a8f7dc6ac127a622296db48d59e0e63d65941ec86",
+      "extract.py": "0185326b8860c489665f07df052f927173d5ee99985f3e4c7f3f2b71feed2356",
+      "fit.py": "ad5299518a74ad882118fe26d68f86f412688a275b49111f99d0ab9fca98bc9a",
+      "learn.py": "e69774cc7adedba4e80e875e9d117ce6e106acbfeecbb074417d5f66b8e5b82c",
+      "quarter.py": "c8786f92aa9a501b12147e5832feb857aaa9865385ddc45ad9d5d37b3fda870c",
+      "secdb.py": "9bff5105bdcb0e97adcaf7a442736f006f43e2ad76c1d7c2e8551f128b85eed1",
+      "sim.py": "fb9070ac6dda3cd99c1b89c67eac2232a5ee48990ebc374c980225cd6b53eee9",
+      "statements.py": "0ab23e05749bd63fff773d0f0870d9507e768e4cbd6eec1dd082b51dcd82e5af",
+      "three.py": "79e685314519910241331be0edd583b4aeabe0b43a88232d61f08ba85a98614b",
+      "train3.py": "c5e9505c397f7d80be1dc52d69abe2fab61bad6b6f42ef46d19b1561ea3e32f9"
+    },
+    "reproduction": "The new models, statistics, yearly training manifest, net asset values and simulated logs were byte-matched in a second run from the extracted inputs. The latest SEC quarter was re-extracted with the portable reader. Inputs and weights are not in the public message.",
+    "financial_data": {
+      "source": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
+      "mirror": "https://huggingface.co/datasets/syncster-data/economic-data/tree/10990903244941e14a354db9882057f32968a2a7/sec/financial_statements",
+      "mapping_seed": "https://huggingface.co/datasets/Karmane/sec-edgar-sp500-company-fundamentals",
+      "mapping_note": "CIK lookup from Karmane (CC BY 4.0), filers and issuer names from SEC XBRL instance/submissions, manual disambiguation of old tickers, corporate succession and classes. Mapping pinned locally. Not an audited historical security master.",
+      "quarters": "2015Q1 through 2026Q3",
+      "files_verified": 94,
+      "manifest_sha256": "1e63406fb03fa04555b33c109ddea675c07c650bcc0e01e730dc7e952d1874b9",
+      "issuer_mapping_sha256": "a9835bf3640e1c74b88ea92c779d276e0d25b94803a4d197073073a2021a7e40",
+      "coverage": {
+        "all_members": 671,
+        "ever_eligible": 656,
+        "filings": 30044,
+        "max_filed": "2026-09-30",
+        "no_features": [
+          "AIRC",
+          "AMTM",
+          "ARNC-202308",
+          "BCR-201712",
+          "FDXF",
+          "FRC",
+          "FTRE",
+          "HONA",
+          "MBC",
+          "OKTA",
+          "SBNY",
+          "SCG-201812",
+          "SOLS",
+          "VNT",
+          "VYLR"
+        ],
+        "years": {
+          "2018": {
+            "eligible": 121948,
+            "max": 491,
+            "median": 484.0,
+            "member": 126755,
+            "min": 480,
+            "with_financials": 122050
+          },
+          "2019": {
+            "eligible": 124013,
+            "max": 495,
+            "median": 492.0,
+            "member": 127262,
+            "min": 489,
+            "with_financials": 124811
+          },
+          "2020": {
+            "eligible": 124729,
+            "max": 497,
+            "median": 494.0,
+            "member": 127775,
+            "min": 485,
+            "with_financials": 125556
+          },
+          "2021": {
+            "eligible": 125833,
+            "max": 502,
+            "median": 499.0,
+            "member": 127261,
+            "min": 494,
+            "with_financials": 126211
+          },
+          "2022": {
+            "eligible": 124803,
+            "max": 499,
+            "median": 497.0,
+            "member": 126440,
+            "min": 495,
+            "with_financials": 125055
+          },
+          "2023": {
+            "eligible": 124190,
+            "max": 499,
+            "median": 497.0,
+            "member": 125754,
+            "min": 493,
+            "with_financials": 124558
+          },
+          "2024": {
+            "eligible": 125097,
+            "max": 500,
+            "median": 496.0,
+            "member": 126760,
+            "min": 491,
+            "with_financials": 125805
+          },
+          "2025": {
+            "eligible": 124894,
+            "max": 502,
+            "median": 500.0,
+            "member": 125752,
+            "min": 494,
+            "with_financials": 125218
+          },
+          "2026": {
+            "eligible": 105968,
+            "max": 501,
+            "median": 500.0,
+            "member": 106641,
+            "min": 495,
+            "with_financials": 106334
+          }
+        }
+      }
+    }
+  },
+  "method": {
+    "universe": "Reconstructed dated S&P 500 membership intervals [start,end), including former constituents. Require membership at signal close and entry session. Historical bars before joining may warm up indicators. Class lines counted separately. For fixed only use the previous 50-stock research list irrespective of membership, historical survivorship and selection bias apply.",
+    "daily": "Fixed = reference swing on original 50. Daily = same rules on dated index. Daily rotation, price >=10 and above SMA60, positive 60-session momentum divided by max(5%, annualized 20-session sample vol), top five. Cross-checked ranked picks vs repository swing._rank on 77 gate-open dates per universe.",
+    "execution": "Each starts with USD50000. Active sleeves use fixed 50k cap, 10k per new name, 1k buffer, integer shares, five positions. Prior SPY close above SMA120 required, else exit next open. Next-open >=10 for purchases. 5% stop, gap at open, intraday at stop, no reentry after opening stop. SPY integer passive at first open. Liquidate all at final close. 10bp per side, no interest. Daily close drawdowns including start. No account latch in continuous test. Simulations only.",
+    "financials": "USD consolidated US GAAP SEC 10-Q/10-K only. Latest fiscal period with both accepted and filed dates strictly before signal session, at most 180 calendar days old. Require 4 of 7 ratios. Annualized YTD net income/assets, cash flow from operations/assets and year-on-year earnings delta/assets, equity/assets, cash/assets, net margin and revenue growth. Financial issuers SIC 6000-6799 omit revenue ratios. Ratios clipped to [-5,5]. Days since publication also used. Missing fields retained as NaN.",
+    "price": "18 previous price and market features plus signed volume fraction over 20 sessions, 5/60 mean volume ratio, annualized downside root mean square over 60 and distance from 60-session high. Source-adjusted close and open/low scaled by adjusted/raw close. Close-based rolling market breadth among seasoned members.",
+    "fit": "Weekly first-session samples from 2016. Annual expanding LightGBM regressions with labels ending before first test signal. Quality uses financial inputs only. Timing uses prices and volume. Both predict simple 60-session adjusted return from entry open to close at t+59 clipped at +/-75% in training. Equal average is the return forecast. Risk uses both inputs to predict maximum drawdown over entry open followed by 60 daily closes. Carry last price on missing closes, no unresolved designated bank suspension endpoints. Targets ignore strategy exits and costs.",
+    "tri": "Top 100 on quality. Rank these by mean return forecast minus one times drawdown prediction. First 10 before timing, descending score with ascending symbol ties. Require positive return forecast, prior close >=10 above SMA20 and SMA60, positive signed volume sum over 20 sessions. Sector proxy is two-digit filing SIC at entry. At most two per industry, 20k group room at entry, new position also capped at 1000 divided by forecast drawdown. Stop distance fixed at entry to half forecast drawdown bounded at 2.5% and 5%. Hold up to 60 sessions, exit on removal or market failure. No change to PAPER controls.",
+    "comparisons": "fixed, daily and spy as above. model and mom are previous price-only and simple 60-session momentum. fund uses financial ranking only with same technical filter and industry limits. return combines quality and timing forecasts without risk adjustment. risk_rank subtracts expected drawdown for selection only. All three ablations have 5% stops and unscaled sizing. All five previous daily equity curves matched. Unavailable bars cannot execute. Five main-case exits on index removal marked at last available price. Haircut reduces such estimates 10%.",
+    "tests": "Decimal returns, drawdowns shown as positive magnitudes. Calendar returns from continuous equity, wins exclude partial 2026. Overlapping fresh 252-session windows every quarter. Double cost = 20bp/side. Latch = isolated 10% close drawdown, exit next open, then cash. Omit drops largest historical contributors after the fact. Diagnostics average cross-sectional Spearman rank correlation, error and quintiles over 37 non-overlapping 60-session cohorts of eligible names with valid entry opens, before trading filters."
+  },
+  "training": {
+    "features": {
+      "quality": [
+        "roa",
+        "cfo_assets",
+        "earnings_delta_assets",
+        "equity_assets",
+        "cash_assets",
+        "margin",
+        "sales_growth",
+        "age"
+      ],
+      "risk": [
+        "roa",
+        "cfo_assets",
+        "earnings_delta_assets",
+        "equity_assets",
+        "cash_assets",
+        "margin",
+        "sales_growth",
+        "age",
+        "r5",
+        "r20",
+        "r60",
+        "r120",
+        "r250",
+        "rel20",
+        "rel200",
+        "vol20",
+        "vol60",
+        "vs_peak252",
+        "spy20",
+        "spy60",
+        "spy_sma200",
+        "vix",
+        "vix_change20",
+        "breadth50",
+        "qqq_spread60",
+        "iwm_spread60",
+        "signed20",
+        "volume5_60",
+        "downvol60",
+        "draw60"
+      ],
+      "timing": [
+        "r5",
+        "r20",
+        "r60",
+        "r120",
+        "r250",
+        "rel20",
+        "rel200",
+        "vol20",
+        "vol60",
+        "vs_peak252",
+        "spy20",
+        "spy60",
+        "spy_sma200",
+        "vix",
+        "vix_change20",
+        "breadth50",
+        "qqq_spread60",
+        "iwm_spread60",
+        "signed20",
+        "volume5_60",
+        "downvol60",
+        "draw60"
+      ]
+    },
+    "folds": {
+      "2018": {
+        "begin": "2018-01-02",
+        "end": "2018-12-31",
+        "gap": 315,
+        "hashes": {
+          "quality": "bb0286523ddd842c2065a0d5d60c7634dfda0adacbecee77e131aba3fbcc1560",
+          "risk": "12c6c4f20167701236d2650021078c6d09073d6934a8d6a929c97901db05fbb6",
+          "timing": "037f4fb9a73a6e0f8b39a30e2cf42168a9019585654bbb812d49ca68914c3a29"
+        },
+        "last_label": "2017-12-26",
+        "predictions": 121948,
+        "rows": 43293,
+        "securities": 530,
+        "signal": "2017-12-29",
+        "terminal_proxy": 315,
+        "weeks": 92
+      },
+      "2019": {
+        "begin": "2019-01-02",
+        "end": "2019-12-31",
+        "gap": 443,
+        "hashes": {
+          "quality": "f758d45578628525300985d3de2b2ce65e4ab471ccd6a40d03aad619898b6289",
+          "risk": "d32367f1458d31a202eaa5311e9265cb27ecc18fab80783cdaf857366708e4df",
+          "timing": "4f2d9d66a36f867041cc5200ff7940a5338ae81344180c57195fe1baf462ca69"
+        },
+        "last_label": "2018-12-26",
+        "predictions": 124013,
+        "rows": 68416,
+        "securities": 559,
+        "signal": "2018-12-31",
+        "terminal_proxy": 443,
+        "weeks": 144
+      },
+      "2020": {
+        "begin": "2020-01-02",
+        "end": "2020-12-31",
+        "gap": 575,
+        "hashes": {
+          "quality": "4147c71342fb2080a3f6eabab898d746bd3cf098be71bb0ebfb712e0f4477116",
+          "risk": "5af94d7bd394f3445b89795a27d0a7ed932d6d1b253e8dbae07316e5fed1b913",
+          "timing": "52fc2be3e2b634373d1a7d30d9c6b2113aa6225fc62a2e60e30c0278c3247a67"
+        },
+        "last_label": "2019-12-23",
+        "predictions": 124729,
+        "rows": 93950,
+        "securities": 582,
+        "signal": "2019-12-31",
+        "terminal_proxy": 575,
+        "weeks": 196
+      },
+      "2021": {
+        "begin": "2021-01-04",
+        "end": "2021-12-31",
+        "gap": 660,
+        "hashes": {
+          "quality": "e0928366f08745ceb80f3f7fbfb94076c4dd9803a11886346a38f600a93f935a",
+          "risk": "3271620427d469f088eacd98e828793c680f3f72b8a5a8eba158b880891bb7d7",
+          "timing": "e0879ebef6962835ce5b2a4faffdf44685f0055b38094c99f9e4eba02aee27b1"
+        },
+        "last_label": "2020-12-29",
+        "predictions": 125833,
+        "rows": 120048,
+        "securities": 606,
+        "signal": "2020-12-31",
+        "terminal_proxy": 660,
+        "weeks": 249
+      },
+      "2022": {
+        "begin": "2022-01-03",
+        "end": "2022-12-30",
+        "gap": 734,
+        "hashes": {
+          "quality": "7f677011177b65c71d00dc4adbbf96650899271e302ecb2d95eaa4633af2ff72",
+          "risk": "c77444cec0f7236065d9363a677c78cd2ca7431b153cd453d721f1ba45dc7e6a",
+          "timing": "feb33177137f23e59525dc6901f65155db0efd916062fbac50430d6f10e3bdf2"
+        },
+        "last_label": "2021-12-28",
+        "predictions": 124803,
+        "rows": 145951,
+        "securities": 626,
+        "signal": "2021-12-31",
+        "terminal_proxy": 734,
+        "weeks": 301
+      },
+      "2023": {
+        "begin": "2023-01-03",
+        "end": "2023-12-29",
+        "gap": 849,
+        "hashes": {
+          "quality": "02908446fb65c1650a14158651f4dbb4cd962e23894cfbcfea4ada7a45609eb1",
+          "risk": "7716e8423177bc1d933374464d06b13c0bdc76605b091114c0d6def3bcc275f2",
+          "timing": "0558f02e33f45609f034f6924b2274877fb4a309c439b511714c0983608f4565"
+        },
+        "last_label": "2022-12-27",
+        "predictions": 124190,
+        "rows": 171834,
+        "securities": 637,
+        "signal": "2022-12-30",
+        "terminal_proxy": 849,
+        "weeks": 353
+      },
+      "2024": {
+        "begin": "2024-01-02",
+        "end": "2024-12-31",
+        "gap": 885,
+        "hashes": {
+          "quality": "3fcf58571789af532b6c9d637980cc39ba15a54d65f40b2b5c995e183b30cc0b",
+          "risk": "ded09c6883b71ff8abf760cdc9ec391e8a4f36e84c4fb1977d9e417423cfd212",
+          "timing": "8078bf6671058532aa3a4e39c1f79397c532f09eefb5ff65d47ef5175c1612b7"
+        },
+        "last_label": "2023-12-26",
+        "predictions": 125097,
+        "rows": 197666,
+        "securities": 647,
+        "signal": "2023-12-29",
+        "terminal_proxy": 875,
+        "weeks": 405
+      },
+      "2025": {
+        "begin": "2025-01-02",
+        "end": "2025-12-31",
+        "gap": 916,
+        "hashes": {
+          "quality": "285a1d6e0ffd057fc7bf74dd2f067bf4cd6c155d576bdeb487ae407d59b80d79",
+          "risk": "0a831e14b95de84dd3f60198b6d24cd67a0ca1dfaa8bd391ec93fa79ec26ea88",
+          "timing": "914baa2bdb632b268094a3765da20a2620e0142f25acb04fe85b2b6b492c0c93"
+        },
+        "last_label": "2024-12-23",
+        "predictions": 124894,
+        "rows": 223494,
+        "securities": 664,
+        "signal": "2024-12-31",
+        "terminal_proxy": 906,
+        "weeks": 457
+      },
+      "2026": {
+        "begin": "2026-01-02",
+        "end": "2026-11-04",
+        "gap": 1003,
+        "hashes": {
+          "quality": "7eb458b5d05bbff7522d3f3478240f2780c6ef557c6381d5f65ab4525b5b2784",
+          "risk": "67fb27bd952c14e4df86820f9d3f23d4c1287ecd3601120218913187ba3d5e78",
+          "timing": "69ccccf19a2ea68bc5f6c20b3355fb0c059331f75f29a4191e2612c7049976a5"
+        },
+        "last_label": "2025-12-30",
+        "predictions": 105968,
+        "rows": 249889,
+        "securities": 684,
+        "signal": "2025-12-31",
+        "terminal_proxy": 993,
+        "weeks": 510
+      }
+    },
+    "parameters": {
+      "deterministic": true,
+      "force_col_wise": true,
+      "lambda_l2": 5.0,
+      "learning_rate": 0.045,
+      "min_data_in_leaf": 180,
+      "num_leaves": 12,
+      "num_threads": 1,
+      "objective": "regression",
+      "seed": 16,
+      "verbosity": -1
+    },
+    "rounds": 60
+  },
+  "results": {
+    "diagnostic": {
+      "cohorts": [
+        {
+          "day": "2018-01-02",
+          "dd": {
+            "actual": 0.14734220779920448,
+            "bottom": 0.12326030625638597,
+            "ic": 0.3960767382303311,
+            "mae": 0.06156326762414408,
+            "prediction": 0.08996451961377083,
+            "top": 0.19314978956589499
+          },
+          "end": "2018-03-28",
+          "names": 480,
+          "proxy": 1,
+          "return": {
+            "actual": -0.0272740658677346,
+            "bottom": -0.055153370887445506,
+            "ic": 0.1449394311607255,
+            "mae": 0.09316471169626617,
+            "prediction": 0.030178688656247458,
+            "top": -0.011865203922254978
+          }
+        },
+        {
+          "day": "2018-03-29",
+          "dd": {
+            "actual": 0.0950495802920601,
+            "bottom": 0.07496636861384659,
+            "ic": 0.33281766923782835,
+            "mae": 0.041110731231453944,
+            "prediction": 0.10948869856612686,
+            "top": 0.12523394435346058
+          },
+          "end": "2018-06-22",
+          "names": 483,
+          "proxy": 3,
+          "return": {
+            "actual": 0.05236208516674574,
+            "bottom": 0.03799814005895274,
+            "ic": 0.08042053322363393,
+            "mae": 0.09271597810476355,
+            "prediction": 0.06110442762649717,
+            "top": 0.07471047027132709
+          }
+        },
+        {
+          "day": "2018-06-25",
+          "dd": {
+            "actual": 0.08312946285627473,
+            "bottom": 0.051245926342017155,
+            "ic": 0.493040045132017,
+            "mae": 0.04554822364047429,
+            "prediction": 0.10296257200922136,
+            "top": 0.12592275166472386
+          },
+          "end": "2018-09-18",
+          "names": 484,
+          "proxy": 2,
+          "return": {
+            "actual": 0.048699886601351376,
+            "bottom": 0.0658969205240018,
+            "ic": -0.14978217208542924,
+            "mae": 0.08564153523644887,
+            "prediction": 0.04602738290295401,
+            "top": 0.008012313405362704
+          }
+        },
+        {
+          "day": "2018-09-19",
+          "dd": {
+            "actual": 0.17750572479239796,
+            "bottom": 0.1135285884599189,
+            "ic": 0.4924876738917625,
+            "mae": 0.0952724812686459,
+            "prediction": 0.08870804719010728,
+            "top": 0.2394337732851536
+          },
+          "end": "2018-12-13",
+          "names": 490,
+          "proxy": 5,
+          "return": {
+            "actual": -0.09495531155513584,
+            "bottom": -0.1057677147622531,
+            "ic": -0.034404252065504584,
+            "mae": 0.15324224535813286,
+            "prediction": 0.038306120869129254,
+            "top": -0.10765033661280182
+          }
+        },
+        {
+          "day": "2018-12-14",
+          "dd": {
+            "actual": 0.11625350545373277,
+            "bottom": 0.09720501185666783,
+            "ic": 0.2815390942060414,
+            "mae": 0.034955627744510075,
+            "prediction": 0.10816775626067959,
+            "top": 0.1477788734823146
+          },
+          "end": "2019-03-13",
+          "names": 490,
+          "proxy": 2,
+          "return": {
+            "actual": 0.08915213067969904,
+            "bottom": 0.053714354115255505,
+            "ic": 0.2811307897582146,
+            "mae": 0.0827039781301506,
+            "prediction": 0.07754342739822415,
+            "top": 0.13060030839770329
+          }
+        },
+        {
+          "day": "2019-03-14",
+          "dd": {
+            "actual": 0.125144252196083,
+            "bottom": 0.060472241910157036,
+            "ic": 0.6534193845379486,
+            "mae": 0.05004203818136593,
+            "prediction": 0.11947705554547827,
+            "top": 0.20151543779292352
+          },
+          "end": "2019-06-07",
+          "names": 494,
+          "proxy": 2,
+          "return": {
+            "actual": 0.019737161415919014,
+            "bottom": 0.012668552303900396,
+            "ic": 0.02684433152507081,
+            "mae": 0.09539016760946767,
+            "prediction": 0.03179296412870948,
+            "top": 0.015824721303214356
+          }
+        },
+        {
+          "day": "2019-06-10",
+          "dd": {
+            "actual": 0.12976315657705584,
+            "bottom": 0.06660180592442766,
+            "ic": 0.6486487658159681,
+            "mae": 0.047083900693271105,
+            "prediction": 0.11218905835248826,
+            "top": 0.2019153135987569
+          },
+          "end": "2019-09-03",
+          "names": 490,
+          "proxy": 4,
+          "return": {
+            "actual": -0.007723509500309134,
+            "bottom": -0.01776435166095515,
+            "ic": 0.13141554269147376,
+            "mae": 0.09436876778758131,
+            "prediction": 0.029708136978692394,
+            "top": 0.00452319841776907
+          }
+        },
+        {
+          "day": "2019-09-04",
+          "dd": {
+            "actual": 0.1025805347622432,
+            "bottom": 0.08147438883024243,
+            "ic": 0.39611436404420036,
+            "mae": 0.034131795242207434,
+            "prediction": 0.1043667616077698,
+            "top": 0.1466652807521977
+          },
+          "end": "2019-11-26",
+          "names": 492,
+          "proxy": 2,
+          "return": {
+            "actual": 0.08288616450181488,
+            "bottom": 0.08081941806373578,
+            "ic": -0.0057890096980661625,
+            "mae": 0.10127514791433265,
+            "prediction": 0.032478668431442606,
+            "top": 0.09077149539177758
+          }
+        },
+        {
+          "day": "2019-11-27",
+          "dd": {
+            "actual": 0.12121676817904867,
+            "bottom": 0.0823679050894458,
+            "ic": 0.5217136650958375,
+            "mae": 0.045463815781326,
+            "prediction": 0.11911315209218384,
+            "top": 0.18011856505765544
+          },
+          "end": "2020-02-25",
+          "names": 494,
+          "proxy": 3,
+          "return": {
+            "actual": -0.024464751775179067,
+            "bottom": -0.005074114874010908,
+            "ic": -0.15181931050055825,
+            "mae": 0.09098259817462755,
+            "prediction": 0.01789686194146105,
+            "top": -0.0545662072563544
+          }
+        },
+        {
+          "day": "2020-02-26",
+          "dd": {
+            "actual": 0.3850298370372937,
+            "bottom": 0.34940943271140823,
+            "ic": 0.2686291325628604,
+            "mae": 0.27939013564631593,
+            "prediction": 0.10564162786924165,
+            "top": 0.48937904679343924
+          },
+          "end": "2020-05-20",
+          "names": 490,
+          "proxy": 2,
+          "return": {
+            "actual": -0.13063234507581453,
+            "bottom": -0.11279480008752832,
+            "ic": -0.09691500120945498,
+            "mae": 0.2040959731084535,
+            "prediction": 0.03760631293136965,
+            "top": -0.17644651894602606
+          }
+        },
+        {
+          "day": "2020-05-21",
+          "dd": {
+            "actual": 0.15859358761950132,
+            "bottom": 0.08747983562146405,
+            "ic": 0.7974449099890022,
+            "mae": 0.0500467323325995,
+            "prediction": 0.15394182602778017,
+            "top": 0.26633576978509504
+          },
+          "end": "2020-08-14",
+          "names": 489,
+          "proxy": 0,
+          "return": {
+            "actual": 0.15367181248368067,
+            "bottom": 0.12170088752979452,
+            "ic": 0.1631740822099679,
+            "mae": 0.14023122313824293,
+            "prediction": 0.04451399013627912,
+            "top": 0.19683474466664092
+          }
+        },
+        {
+          "day": "2020-08-17",
+          "dd": {
+            "actual": 0.13952724388985246,
+            "bottom": 0.10819206533218899,
+            "ic": 0.43787953440693456,
+            "mae": 0.03960107675446897,
+            "prediction": 0.13273026285642714,
+            "top": 0.19698877031688433
+          },
+          "end": "2020-11-09",
+          "names": 497,
+          "proxy": 2,
+          "return": {
+            "actual": 0.07505832501604016,
+            "bottom": 0.09169367079848036,
+            "ic": -0.044880510399079726,
+            "mae": 0.11275604838849125,
+            "prediction": 0.024251050353681036,
+            "top": 0.07098837521981612
+          }
+        },
+        {
+          "day": "2020-11-10",
+          "dd": {
+            "actual": 0.11090530549353915,
+            "bottom": 0.10089646409097432,
+            "ic": 0.2796257218520476,
+            "mae": 0.032339687627117655,
+            "prediction": 0.12888229625160996,
+            "top": 0.1360947826735765
+          },
+          "end": "2021-02-05",
+          "names": 495,
+          "proxy": 2,
+          "return": {
+            "actual": 0.12200806498026401,
+            "bottom": 0.13187271042072896,
+            "ic": 0.13083347265315368,
+            "mae": 0.12744854324155408,
+            "prediction": 0.024980240097075997,
+            "top": 0.18564740337083666
+          }
+        },
+        {
+          "day": "2021-02-08",
+          "dd": {
+            "actual": 0.10101636677668635,
+            "bottom": 0.08339105870346292,
+            "ic": 0.20237369929143562,
+            "mae": 0.056734181315630135,
+            "prediction": 0.13471679883616094,
+            "top": 0.119215207808648
+          },
+          "end": "2021-05-04",
+          "names": 496,
+          "proxy": 1,
+          "return": {
+            "actual": 0.12265347952489082,
+            "bottom": 0.139375808035293,
+            "ic": -0.03923866064706878,
+            "mae": 0.15932681108771737,
+            "prediction": -0.017790014755038396,
+            "top": 0.14521253076008242
+          }
+        },
+        {
+          "day": "2021-05-05",
+          "dd": {
+            "actual": 0.10975671676851553,
+            "bottom": 0.07280208511683865,
+            "ic": 0.44654447293076394,
+            "mae": 0.05735387614784675,
+            "prediction": 0.1404826005825325,
+            "top": 0.16137065763733108
+          },
+          "end": "2021-07-29",
+          "names": 498,
+          "proxy": 2,
+          "return": {
+            "actual": 0.02659504273443004,
+            "bottom": 0.025541675021490566,
+            "ic": -0.020109070318761763,
+            "mae": 0.08725483867718382,
+            "prediction": 0.003544219467436728,
+            "top": 0.01187500993747732
+          }
+        },
+        {
+          "day": "2021-07-30",
+          "dd": {
+            "actual": 0.1131415630743001,
+            "bottom": 0.10008513764960104,
+            "ic": 0.17649878334892177,
+            "mae": 0.057049417702813125,
+            "prediction": 0.16170919172043888,
+            "top": 0.12518310539545802
+          },
+          "end": "2021-10-22",
+          "names": 501,
+          "proxy": 1,
+          "return": {
+            "actual": 0.041273871871525945,
+            "bottom": 0.06534602303347857,
+            "ic": -0.07257038082719418,
+            "mae": 0.08880868013623257,
+            "prediction": -0.007403621585756252,
+            "top": 0.02693166072375682
+          }
+        },
+        {
+          "day": "2021-10-25",
+          "dd": {
+            "actual": 0.13849872592690265,
+            "bottom": 0.08963664893913449,
+            "ic": 0.504964398721149,
+            "mae": 0.04870478972458951,
+            "prediction": 0.11963070929469226,
+            "top": 0.2020614366140215
+          },
+          "end": "2022-01-19",
+          "names": 502,
+          "proxy": 1,
+          "return": {
+            "actual": -0.004577329917119943,
+            "bottom": 0.015911867420362675,
+            "ic": -0.10686290433336307,
+            "mae": 0.08781735665143513,
+            "prediction": 0.011781251003551289,
+            "top": -0.026916203332326947
+          }
+        },
+        {
+          "day": "2022-01-20",
+          "dd": {
+            "actual": 0.15354022531098535,
+            "bottom": 0.0987306970597543,
+            "ic": 0.5440057183645646,
+            "mae": 0.05692173082194012,
+            "prediction": 0.1199137416381281,
+            "top": 0.22119797208643163
+          },
+          "end": "2022-04-14",
+          "names": 498,
+          "proxy": 4,
+          "return": {
+            "actual": -0.007313885662518183,
+            "bottom": 0.055109490300218306,
+            "ic": -0.2479884056887542,
+            "mae": 0.13987035517375385,
+            "prediction": 0.055780044507492105,
+            "top": -0.043385292937740384
+          }
+        },
+        {
+          "day": "2022-04-18",
+          "dd": {
+            "actual": 0.2214862041838455,
+            "bottom": 0.16941998267129482,
+            "ic": 0.41493816916300597,
+            "mae": 0.1072321078128121,
+            "prediction": 0.11603132212153797,
+            "top": 0.27469996693128584
+          },
+          "end": "2022-07-13",
+          "names": 496,
+          "proxy": 1,
+          "return": {
+            "actual": -0.12893498002281578,
+            "bottom": -0.1111528543201337,
+            "ic": -0.1284520461892873,
+            "mae": 0.19667965159652442,
+            "prediction": 0.06577151003073523,
+            "top": -0.1542316774232148
+          }
+        },
+        {
+          "day": "2022-07-14",
+          "dd": {
+            "actual": 0.1932709981258806,
+            "bottom": 0.14294379796247178,
+            "ic": 0.5123740169795614,
+            "mae": 0.07646638453059501,
+            "prediction": 0.12082766629035031,
+            "top": 0.2504058074467489
+          },
+          "end": "2022-10-06",
+          "names": 498,
+          "proxy": 2,
+          "return": {
+            "actual": 0.016483449615650535,
+            "bottom": -0.02217323604305502,
+            "ic": 0.12119704937469959,
+            "mae": 0.1259705004621527,
+            "prediction": 0.08899840645113936,
+            "top": 0.04422258726018879
+          }
+        },
+        {
+          "day": "2022-10-07",
+          "dd": {
+            "actual": 0.11775995994440462,
+            "bottom": 0.07859736157429736,
+            "ic": 0.5391912590449274,
+            "mae": 0.04562903185609677,
+            "prediction": 0.11986182284625688,
+            "top": 0.1774602784984555
+          },
+          "end": "2023-01-03",
+          "names": 497,
+          "proxy": 3,
+          "return": {
+            "actual": 0.0742761899378105,
+            "bottom": 0.08972217155233964,
+            "ic": -0.127910297380391,
+            "mae": 0.0997314240622008,
+            "prediction": 0.08761311592191169,
+            "top": 0.03612557106367939
+          }
+        },
+        {
+          "day": "2023-01-04",
+          "dd": {
+            "actual": 0.160664159694787,
+            "bottom": 0.1155738021061525,
+            "ic": 0.40763861295468606,
+            "mae": 0.05495173714398598,
+            "prediction": 0.15980650579128056,
+            "top": 0.21334633558855717
+          },
+          "end": "2023-03-30",
+          "names": 497,
+          "proxy": 0,
+          "return": {
+            "actual": 0.012288240993515725,
+            "bottom": 0.0432546064140603,
+            "ic": -0.10001818873315871,
+            "mae": 0.10334994365145203,
+            "prediction": -0.0076485173225784445,
+            "top": 0.02334440777540266
+          }
+        },
+        {
+          "day": "2023-03-31",
+          "dd": {
+            "actual": 0.12004916318335278,
+            "bottom": 0.09543020091603906,
+            "ic": 0.2768745162015891,
+            "mae": 0.07080416211361994,
+            "prediction": 0.17313408497853539,
+            "top": 0.1583859992955512
+          },
+          "end": "2023-06-27",
+          "names": 499,
+          "proxy": 0,
+          "return": {
+            "actual": 0.0363024963254282,
+            "bottom": 0.05299003836291877,
+            "ic": -0.05923020693810804,
+            "mae": 0.09159210974112407,
+            "prediction": 0.020496474095519232,
+            "top": 0.012288065535488599
+          }
+        },
+        {
+          "day": "2023-06-28",
+          "dd": {
+            "actual": 0.12713865185065057,
+            "bottom": 0.13869064967277167,
+            "ic": -0.09132664159897028,
+            "mae": 0.13922694420834636,
+            "prediction": 0.25807064942721153,
+            "top": 0.1284530805131237
+          },
+          "end": "2023-09-21",
+          "names": 496,
+          "proxy": 0,
+          "return": {
+            "actual": -0.01956936212180025,
+            "bottom": -0.008677876122327781,
+            "ic": -0.007679903577844161,
+            "mae": 0.08600653056501688,
+            "prediction": -0.02676841190243118,
+            "top": -0.02153179941797421
+          }
+        },
+        {
+          "day": "2023-09-22",
+          "dd": {
+            "actual": 0.12120006107378348,
+            "bottom": 0.08442460301170765,
+            "ic": 0.4744949517456471,
+            "mae": 0.038993516441319355,
+            "prediction": 0.11558003608142445,
+            "top": 0.171698068100199
+          },
+          "end": "2023-12-15",
+          "names": 496,
+          "proxy": 1,
+          "return": {
+            "actual": 0.09105038983892065,
+            "bottom": 0.07972406845595349,
+            "ic": 0.0953766682307294,
+            "mae": 0.10298075452603177,
+            "prediction": 0.04034240025081893,
+            "top": 0.09058655148366147
+          }
+        },
+        {
+          "day": "2023-12-18",
+          "dd": {
+            "actual": 0.09225915627410149,
+            "bottom": 0.0935917470835227,
+            "ic": -0.18328665399535873,
+            "mae": 0.11439663608524983,
+            "prediction": 0.19932215246824714,
+            "top": 0.07452823921225338
+          },
+          "end": "2024-03-14",
+          "names": 495,
+          "proxy": 0,
+          "return": {
+            "actual": 0.055309959996709825,
+            "bottom": 0.0752004029965776,
+            "ic": -0.07002325735039402,
+            "mae": 0.1061173354729015,
+            "prediction": -0.015523441775604316,
+            "top": 0.04821113824523019
+          }
+        },
+        {
+          "day": "2024-03-15",
+          "dd": {
+            "actual": 0.12084746233641408,
+            "bottom": 0.08667213621457695,
+            "ic": 0.4310139524934777,
+            "mae": 0.057401889587157424,
+            "prediction": 0.1558631845895763,
+            "top": 0.1522639597544798
+          },
+          "end": "2024-06-10",
+          "names": 500,
+          "proxy": 1,
+          "return": {
+            "actual": 0.014475881552286178,
+            "bottom": 0.03516623453530562,
+            "ic": 0.030281857803977158,
+            "mae": 0.09657956052784634,
+            "prediction": -0.009217449853840291,
+            "top": 0.029943128724066535
+          }
+        },
+        {
+          "day": "2024-06-11",
+          "dd": {
+            "actual": 0.11569925919217681,
+            "bottom": 0.06899766829102409,
+            "ic": 0.5329004495168669,
+            "mae": 0.061592689797928576,
+            "prediction": 0.14316650714736412,
+            "top": 0.19094956239835761
+          },
+          "end": "2024-09-05",
+          "names": 495,
+          "proxy": 1,
+          "return": {
+            "actual": 0.055282903627875433,
+            "bottom": 0.04283284016459766,
+            "ic": -0.08655980362173964,
+            "mae": 0.12361907323139297,
+            "prediction": -0.008739293551020317,
+            "top": 0.012436957744298134
+          }
+        },
+        {
+          "day": "2024-09-06",
+          "dd": {
+            "actual": 0.10673733051976113,
+            "bottom": 0.07604850361239103,
+            "ic": 0.30521237846415417,
+            "mae": 0.05082867290777128,
+            "prediction": 0.11482485870783547,
+            "top": 0.15808440066118737
+          },
+          "end": "2024-11-29",
+          "names": 496,
+          "proxy": 1,
+          "return": {
+            "actual": 0.0935398007506663,
+            "bottom": 0.09122544212377479,
+            "ic": -0.005325621341177652,
+            "mae": 0.13214923283210947,
+            "prediction": 0.024503472913587773,
+            "top": 0.06628557373358043
+          }
+        },
+        {
+          "day": "2024-12-02",
+          "dd": {
+            "actual": 0.1465519764363229,
+            "bottom": 0.12731872466282007,
+            "ic": 0.3367608426961584,
+            "mae": 0.0485813902239573,
+            "prediction": 0.11960816312464582,
+            "top": 0.20025804780786957
+          },
+          "end": "2025-02-28",
+          "names": 494,
+          "proxy": 1,
+          "return": {
+            "actual": -0.038081959603215414,
+            "bottom": -0.030895004137023875,
+            "ic": -0.07496061835276961,
+            "mae": 0.0921740991841682,
+            "prediction": 0.008906653584971386,
+            "top": -0.06002564782076287
+          }
+        },
+        {
+          "day": "2025-03-03",
+          "dd": {
+            "actual": 0.18947053996411,
+            "bottom": 0.1342496856659779,
+            "ic": 0.45630338276031174,
+            "mae": 0.07770703951564517,
+            "prediction": 0.12056726594002463,
+            "top": 0.24391433688711792
+          },
+          "end": "2025-05-27",
+          "names": 498,
+          "proxy": 1,
+          "return": {
+            "actual": -0.015350114885748499,
+            "bottom": -0.020043270349589373,
+            "ic": 0.021690525290683958,
+            "mae": 0.10373768050543436,
+            "prediction": 0.04438866054696149,
+            "top": -0.01306336486605177
+          }
+        },
+        {
+          "day": "2025-05-28",
+          "dd": {
+            "actual": 0.1095162859242104,
+            "bottom": 0.07905790735275814,
+            "ic": 0.37733472577580734,
+            "mae": 0.05547583545837908,
+            "prediction": 0.13330251799607618,
+            "top": 0.1409757450105118
+          },
+          "end": "2025-08-21",
+          "names": 500,
+          "proxy": 3,
+          "return": {
+            "actual": 0.05185291518598231,
+            "bottom": 0.06977410662369476,
+            "ic": 0.04094342525297781,
+            "mae": 0.09825568604909546,
+            "prediction": 0.038675130964229386,
+            "top": 0.07408670127003467
+          }
+        },
+        {
+          "day": "2025-08-22",
+          "dd": {
+            "actual": 0.13144399338520432,
+            "bottom": 0.09691257243154615,
+            "ic": 0.41091929400472166,
+            "mae": 0.04839817685699738,
+            "prediction": 0.12345815406299035,
+            "top": 0.17396149787861157
+          },
+          "end": "2025-11-14",
+          "names": 502,
+          "proxy": 1,
+          "return": {
+            "actual": 0.006123807070735625,
+            "bottom": 0.031462435344129236,
+            "ic": -0.05998704008149496,
+            "mae": 0.11772395104923987,
+            "prediction": 0.025699911608414738,
+            "top": 0.00473869791846251
+          }
+        },
+        {
+          "day": "2025-11-17",
+          "dd": {
+            "actual": 0.12834301035219273,
+            "bottom": 0.08073287395745692,
+            "ic": 0.45971288502439056,
+            "mae": 0.061974908996787405,
+            "prediction": 0.13868994892824854,
+            "top": 0.18860931188184155
+          },
+          "end": "2026-02-12",
+          "names": 500,
+          "proxy": 3,
+          "return": {
+            "actual": 0.07460343126510083,
+            "bottom": 0.08496572451684774,
+            "ic": -0.007870790850227084,
+            "mae": 0.15265485856299194,
+            "prediction": 0.013862372284769041,
+            "top": 0.08766167688990889
+          }
+        },
+        {
+          "day": "2026-02-13",
+          "dd": {
+            "actual": 0.16649657492441142,
+            "bottom": 0.11139015475650332,
+            "ic": 0.49310805710232164,
+            "mae": 0.05931637791158043,
+            "prediction": 0.12201460308409778,
+            "top": 0.215102801090339
+          },
+          "end": "2026-05-11",
+          "names": 500,
+          "proxy": 2,
+          "return": {
+            "actual": 0.018044697774656792,
+            "bottom": 0.002887533476207307,
+            "ic": 0.019564753510740968,
+            "mae": 0.15317523935602945,
+            "prediction": 0.035117518339283546,
+            "top": 0.07453531468248677
+          }
+        },
+        {
+          "day": "2026-05-12",
+          "dd": {
+            "actual": 0.14536412333628243,
+            "bottom": 0.08374349910217882,
+            "ic": 0.5782050149863838,
+            "mae": 0.060348420358817545,
+            "prediction": 0.14286391302310741,
+            "top": 0.2355641449419854
+          },
+          "end": "2026-08-06",
+          "names": 501,
+          "proxy": 1,
+          "return": {
+            "actual": 0.07353048623225615,
+            "bottom": 0.06251497739238225,
+            "ic": 0.10059771572909772,
+            "mae": 0.12412804270184849,
+            "prediction": 0.01709535508877382,
+            "top": 0.08865043840689026
+          }
+        },
+        {
+          "day": "2026-08-07",
+          "dd": {
+            "actual": 0.16223403343920037,
+            "bottom": 0.10947443846336098,
+            "ic": 0.5475354627737987,
+            "mae": 0.05124849578901835,
+            "prediction": 0.15245782158929314,
+            "top": 0.23536445181407648
+          },
+          "end": "2026-10-30",
+          "names": 500,
+          "proxy": 2,
+          "return": {
+            "actual": 0.0030467119578708106,
+            "bottom": 0.053507663212995375,
+            "ic": -0.14060043625968274,
+            "mae": 0.10966311878459868,
+            "prediction": 0.0070162934312781484,
+            "top": -0.0117669773492516
+          }
+        }
+      ],
+      "dd": {
+        "actual": 0.14012237051207488,
+        "bottom": 0.1031085480545078,
+        "ic": 0.4095602283176512,
+        "mae": 0.06524021424531853,
+        "prediction": 0.13193345552737681,
+        "top": 0.19090774363179783
+      },
+      "n": 37,
+      "return": {
+        "actual": 0.027335993813903683,
+        "bottom": 0.033064355933869055,
+        "ic": -0.012177505676604406,
+        "mae": 0.11495631763451337,
+        "prediction": 0.026834873302604544,
+        "top": 0.026313508451740103
+      }
+    },
+    "double": {
+      "daily": {
+        "cagr": -0.09424383327576558,
+        "dd": 0.651783797391186,
+        "events": {
+          "gap": 28,
+          "market": 162,
+          "proxy": 1,
+          "rank": 1512,
+          "stop": 145,
+          "unavailable_bar_days": 1
+        },
+        "exposure": 0.7465361430191766,
+        "fees": 50211.66,
+        "halt": null,
+        "sharpe": -0.4095218617944868,
+        "total": -0.5831788746417806,
+        "trades": 1848
+      },
+      "fixed": {
+        "cagr": 0.0687637549351332,
+        "dd": 0.28420308884799683,
+        "events": {
+          "gap": 42,
+          "market": 174,
+          "rank": 1235,
+          "stop": 131
+        },
+        "exposure": 0.5774596385557681,
+        "fees": 57442.45,
+        "halt": null,
+        "sharpe": 0.5434976857605105,
+        "total": 0.8002575724694496,
+        "trades": 1582
+      },
+      "fund": {
+        "cagr": -0.012241037950362577,
+        "dd": 0.4961926209363382,
+        "events": {
+          "gap": 39,
+          "horizon": 55,
+          "market": 109,
+          "proxy": 2,
+          "stop": 168,
+          "unavailable_bar_days": 2
+        },
+        "exposure": 0.6656375577573921,
+        "fees": 11957.32,
+        "halt": null,
+        "sharpe": 0.04596451033257151,
+        "total": -0.10316840715816378,
+        "trades": 373
+      },
+      "model": {
+        "cagr": -0.06669607982636738,
+        "dd": 0.5608562514849038,
+        "events": {
+          "carry": 3,
+          "gap": 33,
+          "horizon": 49,
+          "market": 94,
+          "proxy": 3,
+          "removed": 1,
+          "stop": 182,
+          "unavailable_bar_days": 6
+        },
+        "exposure": 0.6164603827159516,
+        "fees": 10457.52,
+        "halt": null,
+        "sharpe": -0.14693677925261026,
+        "total": -0.45677083286121856,
+        "trades": 362
+      },
+      "mom": {
+        "cagr": 0.06105042081683343,
+        "dd": 0.44254055087861144,
+        "events": {
+          "gap": 35,
+          "horizon": 66,
+          "market": 167,
+          "stop": 235
+        },
+        "exposure": 0.7010837745041013,
+        "fees": 17051.86,
+        "halt": null,
+        "sharpe": 0.37622372149497096,
+        "total": 0.6885910909755382,
+        "trades": 503
+      },
+      "return": {
+        "cagr": 0.023464247716421083,
+        "dd": 0.49454527900778766,
+        "events": {
+          "gap": 43,
+          "horizon": 54,
+          "market": 110,
+          "proxy": 2,
+          "removed": 1,
+          "stop": 177,
+          "unavailable_bar_days": 2
+        },
+        "exposure": 0.6463450813004026,
+        "fees": 12961.07,
+        "halt": null,
+        "sharpe": 0.21522628635766658,
+        "total": 0.22757921378436885,
+        "trades": 387
+      },
+      "risk_rank": {
+        "cagr": -0.01731393580131002,
+        "dd": 0.47773161015085797,
+        "events": {
+          "gap": 21,
+          "horizon": 69,
+          "market": 155,
+          "proxy": 5,
+          "stop": 117,
+          "unavailable_bar_days": 5
+        },
+        "exposure": 0.7078139918240802,
+        "fees": 12615.1,
+        "halt": null,
+        "sharpe": -0.06521121192415145,
+        "total": -0.14307762125077284,
+        "trades": 367
+      },
+      "spy": {
+        "cagr": 0.14257612951571774,
+        "dd": 0.33591710025113997,
+        "events": {
+          "final": 1
+        },
+        "exposure": 0.9969043459549286,
+        "fees": 424.51,
+        "halt": null,
+        "sharpe": 0.8025774360990203,
+        "total": 2.248967115301212,
+        "trades": 1
+      },
+      "tri": {
+        "cagr": -0.013514076670291253,
+        "dd": 0.3925306189101183,
+        "events": {
+          "gap": 17,
+          "horizon": 67,
+          "market": 155,
+          "proxy": 5,
+          "stop": 133,
+          "unavailable_bar_days": 5
+        },
+        "exposure": 0.6730973892406464,
+        "fees": 12561.67,
+        "halt": null,
+        "sharpe": -0.057881615106328346,
+        "total": -0.11333545480172924,
+        "trades": 377
+      }
+    },
+    "haircut": {
+      "cagr": -0.007526055623707006,
+      "dd": 0.3694942475689664,
+      "events": {
+        "gap": 16,
+        "horizon": 68,
+        "market": 154,
+        "proxy": 5,
+        "stop": 132,
+        "unavailable_bar_days": 5
+      },
+      "exposure": 0.6770102896603959,
+      "fees": 6327.61,
+      "halt": null,
+      "sharpe": -0.00343452658147795,
+      "total": -0.06460581627156536,
+      "trades": 375
+    },
+    "latch": {
+      "daily": {
+        "cagr": -0.004349697267095554,
+        "dd": 0.10964886883211866,
+        "events": {
+          "gap": 1,
+          "latch": 5,
+          "rank": 48,
+          "stop": 6
+        },
+        "exposure": 0.010937488212416356,
+        "fees": 1137.57,
+        "halt": "2018-02-08",
+        "sharpe": -0.19674866390568185,
+        "total": -0.03780510174084439,
+        "trades": 60
+      },
+      "fixed": {
+        "cagr": -0.0011839773815537358,
+        "dd": 0.10291543618676013,
+        "events": {
+          "gap": 1,
+          "latch": 3,
+          "rank": 21,
+          "stop": 4
+        },
+        "exposure": 0.010837590002972021,
+        "fees": 549.13,
+        "halt": "2018-02-08",
+        "sharpe": -0.03324531448731427,
+        "total": -0.010418737235800779,
+        "trades": 29
+      },
+      "fund": {
+        "cagr": -0.001733552064112076,
+        "dd": 0.11346149757579216,
+        "events": {
+          "latch": 4,
+          "stop": 2
+        },
+        "exposure": 0.00959530180225094,
+        "fees": 111.21,
+        "halt": "2018-02-02",
+        "sharpe": -0.06411233168395274,
+        "total": -0.015222071125380654,
+        "trades": 6
+      },
+      "model": {
+        "cagr": -0.011355217117407057,
+        "dd": 0.12202598927449215,
+        "events": {
+          "gap": 1,
+          "latch": 3,
+          "stop": 6
+        },
+        "exposure": 0.009938017797767896,
+        "fees": 181.79,
+        "halt": "2018-02-05",
+        "sharpe": -0.4194357550237776,
+        "total": -0.09603298186912468,
+        "trades": 10
+      },
+      "mom": {
+        "cagr": -0.005842244411524922,
+        "dd": 0.11869951491731512,
+        "events": {
+          "latch": 3,
+          "stop": 5
+        },
+        "exposure": 0.011399567672654029,
+        "fees": 149.32,
+        "halt": "2018-02-08",
+        "sharpe": -0.20681638287647838,
+        "total": -0.050482202744303484,
+        "trades": 8
+      },
+      "return": {
+        "cagr": -0.0057679645181143435,
+        "dd": 0.14174161561423493,
+        "events": {
+          "gap": 1,
+          "latch": 3,
+          "stop": 2
+        },
+        "exposure": 0.010048885378767079,
+        "fees": 110.22,
+        "halt": "2018-02-05",
+        "sharpe": -0.2123805245266792,
+        "total": -0.04985481933661706,
+        "trades": 6
+      },
+      "risk_rank": {
+        "cagr": -0.004629638441846939,
+        "dd": 0.11868209294231324,
+        "events": {
+          "gap": 2,
+          "latch": 3,
+          "stop": 2
+        },
+        "exposure": 0.011031659907293937,
+        "fees": 125.31,
+        "halt": "2018-02-08",
+        "sharpe": -0.18567896937947265,
+        "total": -0.040194183846802733,
+        "trades": 7
+      },
+      "tri": {
+        "cagr": -0.004863981508439474,
+        "dd": 0.11670384928266264,
+        "events": {
+          "gap": 1,
+          "latch": 3,
+          "stop": 4
+        },
+        "exposure": 0.010106184553177343,
+        "fees": 143.69,
+        "halt": "2018-02-05",
+        "sharpe": -0.19744661296675853,
+        "total": -0.04219007431659183,
+        "trades": 8
+      }
+    },
+    "main": {
+      "daily": {
+        "cagr": 0.013851443046288603,
+        "dd": 0.32705587933312996,
+        "events": {
+          "gap": 33,
+          "market": 173,
+          "proxy": 1,
+          "rank": 1770,
+          "stop": 160,
+          "unavailable_bar_days": 1
+        },
+        "exposure": 0.6781204963286627,
+        "fees": 38620.28,
+        "halt": null,
+        "sharpe": 0.16649823901301417,
+        "total": 0.12932050417679064,
+        "trades": 2137
+      },
+      "fixed": {
+        "cagr": 0.1037791312638825,
+        "dd": 0.21277184879282685,
+        "events": {
+          "gap": 42,
+          "market": 175,
+          "rank": 1237,
+          "stop": 131
+        },
+        "exposure": 0.49256373919023777,
+        "fees": 29324.94,
+        "halt": null,
+        "sharpe": 0.8806697396491832,
+        "total": 1.393914039871433,
+        "trades": 1585
+      },
+      "fund": {
+        "cagr": 0.006932430343267404,
+        "dd": 0.41544625112799394,
+        "events": {
+          "gap": 36,
+          "horizon": 54,
+          "market": 113,
+          "proxy": 2,
+          "stop": 173,
+          "unavailable_bar_days": 2
+        },
+        "exposure": 0.6513726198503608,
+        "fees": 6520.74,
+        "halt": null,
+        "sharpe": 0.13360498630294473,
+        "total": 0.06297979301666445,
+        "trades": 378
+      },
+      "model": {
+        "cagr": -0.04844547378119901,
+        "dd": 0.5338951334481323,
+        "events": {
+          "carry": 3,
+          "gap": 30,
+          "horizon": 52,
+          "market": 92,
+          "proxy": 4,
+          "removed": 1,
+          "stop": 176,
+          "unavailable_bar_days": 7
+        },
+        "exposure": 0.6100125664565393,
+        "fees": 5605.15,
+        "halt": null,
+        "sharpe": -0.07717777830816484,
+        "total": -0.3553283203030905,
+        "trades": 355
+      },
+      "mom": {
+        "cagr": 0.05933119220705918,
+        "dd": 0.5194547298742895,
+        "events": {
+          "gap": 39,
+          "horizon": 65,
+          "market": 167,
+          "stop": 245
+        },
+        "exposure": 0.7084252857407156,
+        "fees": 8098.39,
+        "halt": null,
+        "sharpe": 0.3668522210996466,
+        "total": 0.6645556796568559,
+        "trades": 516
+      },
+      "return": {
+        "cagr": 0.022288554427031038,
+        "dd": 0.5018932803471874,
+        "events": {
+          "gap": 41,
+          "horizon": 53,
+          "market": 111,
+          "proxy": 2,
+          "removed": 1,
+          "stop": 172,
+          "unavailable_bar_days": 2
+        },
+        "exposure": 0.6547258113264509,
+        "fees": 6271.94,
+        "halt": null,
+        "sharpe": 0.2102097407186786,
+        "total": 0.21516833539862046,
+        "trades": 380
+      },
+      "risk_rank": {
+        "cagr": -0.003974349713733338,
+        "dd": 0.4100419430525388,
+        "events": {
+          "gap": 19,
+          "horizon": 69,
+          "market": 154,
+          "proxy": 5,
+          "stop": 121,
+          "unavailable_bar_days": 5
+        },
+        "exposure": 0.6971324376845378,
+        "fees": 6633.41,
+        "halt": null,
+        "sharpe": 0.03172932821666454,
+        "total": -0.034593523710384155,
+        "trades": 368
+      },
+      "spy": {
+        "cagr": 0.1431665818477219,
+        "dd": 0.33687041551282115,
+        "events": {
+          "final": 1
+        },
+        "exposure": 0.9992376316322611,
+        "fees": 213.26,
+        "halt": null,
+        "sharpe": 0.8036192663530862,
+        "total": 2.2638405662482,
+        "trades": 1
+      },
+      "tri": {
+        "cagr": 0.013774388454610431,
+        "dd": 0.34929859868921875,
+        "events": {
+          "gap": 16,
+          "horizon": 68,
+          "market": 154,
+          "proxy": 5,
+          "stop": 132,
+          "unavailable_bar_days": 5
+        },
+        "exposure": 0.6484800350025741,
+        "fees": 6557.85,
+        "halt": null,
+        "sharpe": 0.17887804823451467,
+        "total": 0.12856192877680273,
+        "trades": 375
+      }
+    },
+    "omit": {
+      "WMB": {
+        "cagr": 0.0015462438520661426,
+        "dd": 0.34929859868921875,
+        "events": {
+          "gap": 17,
+          "horizon": 66,
+          "market": 155,
+          "proxy": 5,
+          "stop": 138,
+          "unavailable_bar_days": 5
+        },
+        "exposure": 0.6565079545818692,
+        "fees": 6575.99,
+        "halt": null,
+        "sharpe": 0.06991755623473352,
+        "total": 0.013753037849180139,
+        "trades": 381
+      },
+      "WMB,DE": {
+        "cagr": 0.0019103963157245385,
+        "dd": 0.34929859868921875,
+        "events": {
+          "gap": 17,
+          "horizon": 66,
+          "market": 155,
+          "proxy": 5,
+          "stop": 138,
+          "unavailable_bar_days": 5
+        },
+        "exposure": 0.6565883676064856,
+        "fees": 6578.47,
+        "halt": null,
+        "sharpe": 0.07307436687475695,
+        "total": 0.01701628726416171,
+        "trades": 381
+      }
+    },
+    "windows": [
+      {
+        "daily": -0.2266529862425246,
+        "end": "2019-01-02",
+        "fixed": 0.09566282598897091,
+        "fund": -0.054985984887525374,
+        "model": -0.2281003887219094,
+        "mom": -0.2365185723301052,
+        "return": -0.0744894098928085,
+        "risk_rank": -0.05485315654785872,
+        "spy": -0.04994884442727521,
+        "start": "2018-01-02",
+        "tri": -0.05909355524208182
+      },
+      {
+        "daily": -0.19351951817612123,
+        "end": "2019-04-01",
+        "fixed": 0.064491017762903,
+        "fund": -0.027211891396183963,
+        "model": -0.07458796111520571,
+        "mom": -0.17565444973481226,
+        "return": -0.023584214779973967,
+        "risk_rank": 0.019226810069421063,
+        "spy": 0.10742834007269897,
+        "start": "2018-04-02",
+        "tri": 0.026598116534288563
+      },
+      {
+        "daily": -0.09125250887341374,
+        "end": "2019-07-02",
+        "fixed": 0.10871839822217333,
+        "fund": -0.08635207059835814,
+        "model": 0.037890797699083656,
+        "mom": -0.030558489348795126,
+        "return": -0.09180963270442499,
+        "risk_rank": 0.08157813949743353,
+        "spy": 0.11895549437787145,
+        "start": "2018-07-02",
+        "tri": 0.08516747005366421
+      },
+      {
+        "daily": -0.12117791928974009,
+        "end": "2019-10-01",
+        "fixed": -0.18004361494038046,
+        "fund": -0.13215511732122365,
+        "model": -0.09616207857617187,
+        "mom": -0.1431837184000826,
+        "return": -0.14796122833192127,
+        "risk_rank": 0.018118795372748853,
+        "spy": 0.021803572152928163,
+        "start": "2018-10-01",
+        "tri": 0.02631223089294532
+      },
+      {
+        "daily": -0.042764230344900955,
+        "end": "2019-12-31",
+        "fixed": -0.027850067416347102,
+        "fund": -0.06519486975962518,
+        "model": -0.05535972140145318,
+        "mom": -0.06424180864634987,
+        "return": -0.04239800336355226,
+        "risk_rank": 0.12108726250654622,
+        "spy": 0.3295732583266966,
+        "start": "2019-01-02",
+        "tri": 0.16159974147631417
+      },
+      {
+        "daily": -0.14970768429935333,
+        "end": "2020-03-30",
+        "fixed": 0.021536794801886527,
+        "fund": -0.04858291395757286,
+        "model": -0.1492693582288217,
+        "mom": -0.2504787694124221,
+        "return": -0.09694239453882092,
+        "risk_rank": 0.17591679489442202,
+        "spy": -0.06352254039882721,
+        "start": "2019-04-01",
+        "tri": 0.19670194476576475
+      },
+      {
+        "daily": -0.03233222648244516,
+        "end": "2020-06-29",
+        "fixed": 0.0919730910405081,
+        "fund": -0.1671336109244025,
+        "model": -0.1407801016012047,
+        "mom": -0.1931105624504903,
+        "return": -0.09125156534872769,
+        "risk_rank": 0.02390043958814725,
+        "spy": 0.04490923926407131,
+        "start": "2019-07-01",
+        "tri": 0.058256035385187754
+      },
+      {
+        "daily": 0.10357568561452335,
+        "end": "2020-09-29",
+        "fixed": 0.5137769313390448,
+        "fund": -0.18987434702235417,
+        "model": -0.25025414641482435,
+        "mom": 0.11822880080387543,
+        "return": -0.12390905963806664,
+        "risk_rank": 0.1024618194744249,
+        "spy": 0.13559956965206799,
+        "start": "2019-10-01",
+        "tri": 0.0926974416974542
+      },
+      {
+        "daily": 0.23228415714752915,
+        "end": "2020-12-30",
+        "fixed": 0.4352500185429047,
+        "fund": 0.008577708659021965,
+        "model": -0.021694771816961778,
+        "mom": 0.25850590905822424,
+        "return": 0.046931648772975176,
+        "risk_rank": 0.1430897441431236,
+        "spy": 0.1684025808236267,
+        "start": "2020-01-02",
+        "tri": 0.12220487203920061
+      },
+      {
+        "daily": 0.42786671527793874,
+        "end": "2021-03-31",
+        "fixed": 0.5245039450107696,
+        "fund": 0.518215480061897,
+        "model": 0.26466214773922747,
+        "mom": 0.605296926028493,
+        "return": 0.5040600278428691,
+        "risk_rank": 0.24488340197957692,
+        "spy": 0.6199116594201621,
+        "start": "2020-04-01",
+        "tri": 0.1835069441056143
+      },
+      {
+        "daily": 0.3390198960111106,
+        "end": "2021-06-30",
+        "fixed": 0.46323572477741903,
+        "fund": 0.3154460267201349,
+        "model": 0.2926232111866005,
+        "mom": 0.28549553915324544,
+        "return": 0.41743995204363427,
+        "risk_rank": 0.23318542055043823,
+        "spy": 0.3991173731833184,
+        "start": "2020-07-01",
+        "tri": 0.19423999032656192
+      },
+      {
+        "daily": 0.3064151850568728,
+        "end": "2021-09-30",
+        "fixed": 0.15174746940626416,
+        "fund": 0.1459304562777426,
+        "model": 0.4627725566720684,
+        "mom": 0.16427178987919722,
+        "return": 0.18118228825354632,
+        "risk_rank": -0.10397881339822956,
+        "spy": 0.28551985835395377,
+        "start": "2020-10-01",
+        "tri": -0.041533178444331686
+      },
+      {
+        "daily": 0.10021058959988127,
+        "end": "2021-12-31",
+        "fixed": 0.18800185448806617,
+        "fund": -0.1558043392241094,
+        "model": 0.22437449212703475,
+        "mom": 0.1507512008049181,
+        "return": -0.18326818186384708,
+        "risk_rank": -0.09170042164549841,
+        "spy": 0.2785666050489617,
+        "start": "2021-01-04",
+        "tri": -0.03781685684789937
+      },
+      {
+        "daily": -0.012170606753967306,
+        "end": "2022-03-30",
+        "fixed": 0.06315540864751146,
+        "fund": -0.28194522941938394,
+        "model": 0.12978141810425114,
+        "mom": -0.12326184016542208,
+        "return": -0.3947279718056871,
+        "risk_rank": -0.25365810390557975,
+        "spy": 0.16311301663265332,
+        "start": "2021-04-01",
+        "tri": -0.21303345465711898
+      },
+      {
+        "daily": -0.05014580460841911,
+        "end": "2022-06-30",
+        "fixed": 0.04676385903357416,
+        "fund": -0.1479188004834956,
+        "model": 0.11046739172587117,
+        "mom": -0.16389958213960798,
+        "return": -0.18440472630986182,
+        "risk_rank": -0.09811919022076787,
+        "spy": -0.10878390936830884,
+        "start": "2021-07-01",
+        "tri": -0.058102978143492634
+      },
+      {
+        "daily": -0.129748218260069,
+        "end": "2022-09-30",
+        "fixed": -0.017246574667846737,
+        "fund": -0.06885263211834902,
+        "model": 0.0337264089879985,
+        "mom": -0.23193704018150718,
+        "return": -0.17487240664612458,
+        "risk_rank": -0.023013758385500127,
+        "spy": -0.15914585039829154,
+        "start": "2021-10-01",
+        "tri": -0.016017405976461285
+      },
+      {
+        "daily": -0.07616714465542074,
+        "end": "2023-01-03",
+        "fixed": -0.16091774716503238,
+        "fund": -0.1229384107558058,
+        "model": -0.1933177887012666,
+        "mom": -0.26417746054840896,
+        "return": -0.14010163014838373,
+        "risk_rank": -0.08545349809145086,
+        "spy": -0.18781710295770648,
+        "start": "2022-01-03",
+        "tri": -0.08723906711039964
+      },
+      {
+        "daily": 0.01961563489437168,
+        "end": "2023-04-03",
+        "fixed": -0.01082112093943699,
+        "fund": -0.15625158964368946,
+        "model": -0.20660624272465067,
+        "mom": -0.04756442235234093,
+        "return": -0.1578744427847868,
+        "risk_rank": -0.106345279243524,
+        "spy": -0.07978024320671262,
+        "start": "2022-04-01",
+        "tri": -0.11040259636555949
+      },
+      {
+        "daily": 0.07312837731927524,
+        "end": "2023-07-03",
+        "fixed": 0.06974139411006997,
+        "fund": -0.1129617730183261,
+        "model": -0.10941918496032066,
+        "mom": 0.12440235562068258,
+        "return": -0.11970491686764162,
+        "risk_rank": -0.1885051960482873,
+        "spy": 0.19513426711986925,
+        "start": "2022-07-01",
+        "tri": -0.18338371413228194
+      },
+      {
+        "daily": 0.005619190106554539,
+        "end": "2023-10-03",
+        "fixed": 0.10618118497621531,
+        "fund": -0.12208534862895337,
+        "model": -0.03788578371152951,
+        "mom": 0.06929376869434933,
+        "return": -0.10858304527762408,
+        "risk_rank": -0.24281985618216317,
+        "spy": 0.18286917978377537,
+        "start": "2022-10-03",
+        "tri": -0.2075569023198226
+      },
+      {
+        "daily": 0.07635445198918656,
+        "end": "2024-01-03",
+        "fixed": 0.15295195088043978,
+        "fund": 0.05294320483807846,
+        "model": 0.01279518669255375,
+        "mom": 0.1793307246741509,
+        "return": 0.031602435849965804,
+        "risk_rank": -0.13145731236584168,
+        "spy": 0.23538512814682222,
+        "start": "2023-01-03",
+        "tri": -0.0999326450294169
+      },
+      {
+        "daily": 0.055277290782691946,
+        "end": "2024-04-03",
+        "fixed": 0.21476505584202354,
+        "fund": 0.07335758301663398,
+        "model": 0.03561746871516447,
+        "mom": 0.13204426529382163,
+        "return": 0.16288704124611475,
+        "risk_rank": 0.0498497068627759,
+        "spy": 0.2849900252280999,
+        "start": "2023-04-03",
+        "tri": 0.0581124397793098
+      },
+      {
+        "daily": -0.0043868230341884695,
+        "end": "2024-07-02",
+        "fixed": 0.11679858751039784,
+        "fund": 0.03718584791057156,
+        "model": -0.06796890051969273,
+        "mom": -0.13358823024768163,
+        "return": 0.037606544878873605,
+        "risk_rank": 0.005787341507364374,
+        "spy": 0.2536826724570074,
+        "start": "2023-07-03",
+        "tri": 0.04725449025637185
+      },
+      {
+        "daily": 0.08999953402171035,
+        "end": "2024-10-01",
+        "fixed": 0.16635343002330139,
+        "fund": -0.015976085506653193,
+        "model": 0.007432485743648742,
+        "mom": -0.019813319326112633,
+        "return": 0.02035612103400264,
+        "risk_rank": 0.10141733401256303,
+        "spy": 0.34707160264017944,
+        "start": "2023-10-02",
+        "tri": 0.11842258331185418
+      },
+      {
+        "daily": -0.06895209014674619,
+        "end": "2024-12-31",
+        "fixed": 0.16285565785805556,
+        "fund": -0.02425085984482478,
+        "model": -0.10043295674546648,
+        "mom": -0.0493219449243808,
+        "return": 0.030919578764901257,
+        "risk_rank": 0.14147682983808707,
+        "spy": 0.25409322770551857,
+        "start": "2024-01-02",
+        "tri": 0.12603467660829937
+      },
+      {
+        "daily": 0.005078695354554519,
+        "end": "2025-04-01",
+        "fixed": 0.024493796260300016,
+        "fund": -0.15450869290572433,
+        "model": -0.20304477871073645,
+        "mom": 0.21862003329660995,
+        "return": -0.08453396817276804,
+        "risk_rank": 0.06761754594527014,
+        "spy": 0.08219112474260415,
+        "start": "2024-04-01",
+        "tri": 0.09067639058749943
+      },
+      {
+        "daily": 0.11055475228502543,
+        "end": "2025-07-02",
+        "fixed": 0.15379444828955902,
+        "fund": 0.021996192568723538,
+        "model": -0.07327919887711032,
+        "mom": 0.26869038376512333,
+        "return": 0.08495305157219346,
+        "risk_rank": 0.057808433086907085,
+        "spy": 0.1474652857847616,
+        "start": "2024-07-01",
+        "tri": 0.0690045821519687
+      },
+      {
+        "daily": 0.15727726530001473,
+        "end": "2025-10-02",
+        "fixed": 0.14934184629199088,
+        "fund": 0.17491483334435287,
+        "model": -0.08592281676092828,
+        "mom": 0.3275107685506413,
+        "return": 0.08523549036400135,
+        "risk_rank": 0.06963962790938627,
+        "spy": 0.17864714330102904,
+        "start": "2024-10-01",
+        "tri": 0.048729184022503036
+      },
+      {
+        "daily": 0.24705517707773073,
+        "end": "2026-01-05",
+        "fixed": 0.28072909628732723,
+        "fund": 0.17979887044421528,
+        "model": 0.03803054594000632,
+        "mom": 0.1003959123987117,
+        "return": 0.10793723275959288,
+        "risk_rank": 0.016793204485347157,
+        "spy": 0.1772883443773443,
+        "start": "2025-01-02",
+        "tri": 0.010220137387636052
+      },
+      {
+        "daily": 0.05865594339778246,
+        "end": "2026-04-01",
+        "fixed": 0.3739996066986595,
+        "fund": 0.25905983313755887,
+        "model": 0.06669865804465691,
+        "mom": 0.25984367983413015,
+        "return": 0.1874507660725031,
+        "risk_rank": -0.006240002970735903,
+        "spy": 0.1863487998367681,
+        "start": "2025-04-01",
+        "tri": -0.02210094709533017
+      },
+      {
+        "daily": -0.11460940059329139,
+        "end": "2026-07-01",
+        "fixed": 0.4762746548243184,
+        "fund": 0.3473401591008145,
+        "model": -0.13284994519779003,
+        "mom": 1.1549845204597422,
+        "return": 0.3803376744848661,
+        "risk_rank": 0.03446693083470653,
+        "spy": 0.22049700735180022,
+        "start": "2025-07-01",
+        "tri": 0.019851217186854342
+      },
+      {
+        "daily": -0.14084835893394743,
+        "end": "2026-10-01",
+        "fixed": 0.35729977824361714,
+        "fund": 0.08252546272306827,
+        "model": -0.2603726982576575,
+        "mom": 0.648129726451852,
+        "return": 0.22320464966956677,
+        "risk_rank": 0.012165062337441412,
+        "spy": 0.16183051708955642,
+        "start": "2025-10-01",
+        "tri": 0.022854927480599363
+      }
+    ],
+    "wins": {
+      "rolling": {
+        "both": 5,
+        "n": 32,
+        "positive": 20,
+        "vs": {
+          "daily": 15,
+          "fixed": 6,
+          "fund": 19,
+          "model": 20,
+          "mom": 13,
+          "return": 19,
+          "risk_rank": 20,
+          "spy": 7
+        }
+      },
+      "years": {
+        "both": 0,
+        "n": 8,
+        "positive": 4,
+        "vs": {
+          "daily": 3,
+          "fixed": 1,
+          "fund": 4,
+          "model": 5,
+          "mom": 4,
+          "return": 5,
+          "risk_rank": 5,
+          "spy": 1
+        }
+      }
+    },
+    "years": {
+      "2018": {
+        "daily": -0.2266529862425246,
+        "fixed": 0.09566282598897091,
+        "fund": -0.054985984887525374,
+        "model": -0.2281003887219094,
+        "mom": -0.2365185723301052,
+        "return": -0.0744894098928085,
+        "risk_rank": -0.05485315654785872,
+        "spy": -0.04998613256291884,
+        "tri": -0.05909355524208182
+      },
+      "2019": {
+        "daily": -0.0033347373779074596,
+        "fixed": -0.021085895005965916,
+        "fund": -0.0679049662438298,
+        "model": -0.05383446224824495,
+        "mom": -0.08329319945215918,
+        "return": -0.04496138369837488,
+        "risk_rank": 0.12420214117069572,
+        "spy": 0.3120570093191679,
+        "tri": 0.17044968277395744
+      },
+      "2020": {
+        "daily": 0.31869571685255993,
+        "fixed": 0.44883423281956736,
+        "fund": 0.08549864282677655,
+        "model": -0.08364528107014002,
+        "mom": 0.3141894678513051,
+        "return": 0.08434986274122935,
+        "risk_rank": 0.13584262308275985,
+        "spy": 0.1836594759159682,
+        "tri": 0.087331255548601
+      },
+      "2021": {
+        "daily": 0.11467068555691595,
+        "fixed": 0.12551244230579317,
+        "fund": -0.006582021681218575,
+        "model": 0.4569959868151201,
+        "mom": -0.0682630952159412,
+        "return": -0.022582883313817526,
+        "risk_rank": -0.05206739595182697,
+        "spy": 0.2873449426307557,
+        "tri": -0.03251121796174361
+      },
+      "2022": {
+        "daily": -0.07390825953226554,
+        "fixed": -0.09076608032644728,
+        "fund": -0.17343795464148637,
+        "model": -0.18955111888622278,
+        "mom": -0.2848186450347,
+        "return": -0.22010494778079748,
+        "risk_rank": -0.11592786600338101,
+        "spy": -0.18167075680001765,
+        "tri": -0.10785814534203053
+      },
+      "2023": {
+        "daily": 0.08107888135775076,
+        "fixed": 0.10980832836762255,
+        "fund": 0.1680285826141401,
+        "model": -0.06890220695798654,
+        "mom": 0.3446284776550319,
+        "return": 0.13168069602594734,
+        "risk_rank": -0.1297704460673006,
+        "spy": 0.26180946884481915,
+        "tri": -0.09698250699274302
+      },
+      "2024": {
+        "daily": -0.061745278262022474,
+        "fixed": 0.08864466384072034,
+        "fund": -0.07178117971505793,
+        "model": -0.0934587773985106,
+        "mom": 0.08295725907257956,
+        "return": -0.06521909062063902,
+        "risk_rank": -0.007171346285926861,
+        "spy": 0.2487906076335944,
+        "tri": 0.07455275835880837
+      },
+      "2025": {
+        "daily": 0.23568902738345154,
+        "fixed": 0.1360872633353154,
+        "fund": 0.08116826182241632,
+        "model": 0.19617892456806474,
+        "mom": 0.32492465396806547,
+        "return": 0.1541198859258126,
+        "risk_rank": 0.014197274005874227,
+        "spy": 0.1771144664102675,
+        "tri": 0.005698917094232092
+      },
+      "2026": {
+        "daily": -0.1412614492100489,
+        "fixed": 0.09672209121343323,
+        "fund": 0.15502843884911455,
+        "model": -0.19205082807511398,
+        "mom": 0.40765792635593256,
+        "return": 0.36227227793558603,
+        "risk_rank": 0.08931282542884067,
+        "spy": 0.13212505304728128,
+        "tri": 0.11890339067803013
+      }
+    }
+  },
+  "checks": {
+    "independent_price_path_check": true,
+    "matched_reference_daily_curves": [
+      "model",
+      "fixed",
+      "daily",
+      "mom",
+      "spy"
+    ],
+    "mean_quintile_spread_wins": {
+      "dd": 35,
+      "return": 16
+    },
+    "proxy": 63,
+    "reloaded_models": 27,
+    "second_run_matched": [
+      "training.json",
+      "hist.json",
+      "trades.json",
+      "stats.json",
+      "coverage.json",
+      "statements2026q3.json",
+      "quality2018.txt",
+      "risk2018.txt",
+      "timing2018.txt",
+      "quality2019.txt",
+      "risk2019.txt",
+      "timing2019.txt",
+      "quality2020.txt",
+      "risk2020.txt",
+      "timing2020.txt",
+      "quality2021.txt",
+      "risk2021.txt",
+      "timing2021.txt",
+      "quality2022.txt",
+      "risk2022.txt",
+      "timing2022.txt",
+      "quality2023.txt",
+      "risk2023.txt",
+      "timing2023.txt",
+      "quality2024.txt",
+      "risk2024.txt",
+      "timing2024.txt",
+      "quality2025.txt",
+      "risk2025.txt",
+      "timing2025.txt",
+      "quality2026.txt",
+      "risk2026.txt",
+      "timing2026.txt"
+    ],
+    "verified_forecasts": 18323,
+    "with_gaps": 64
+  },
+  "conclusion": "No stable outperformance. The three-layer strategy beats the old price model but trails both primary references and fails the drawdown gate. Return ranks are weak. Predicted drawdown separates risk groups more reliably. No promotion.",
+  "limitations": [
+    "Retroactively reconstructed membership and vendor-adjusted prices can be revised. Corporate actions, missing delisting payoffs, blended feeds, volume and daily fill assumptions limit fidelity. Absolute price filters and share counts use adjusted prices.",
+    "The original fixed 50 has retrospective selection bias. The fixed budget leaves gains in cash. No actual account performance, broker execution or account-level risk inference. Intraday excursions are excluded from prediction labels, while the stop simulation uses adjusted daily lows.",
+    "Issuer mapping and missing-data exclusions can bias results. 2026 Q4 SEC filings unavailable. Industry code is a proxy. Overlapping training labels and rolling periods, repeated exploration and data revisions preclude treating the result as untouched forward evidence."
+  ],
+  "research_questions": [
+    "Does a pre-specified drawdown filter improve incumbent risk on future unseen sessions?",
+    "Can industry-relative earnings revisions improve return ranks using vintage information?"
+  ]
+}
