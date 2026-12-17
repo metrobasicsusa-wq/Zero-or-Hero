@@ -3305,7 +3305,7 @@
      "exit_day": "2026-12-17",
      "exit_at": "15:30",
      "trail": false,
-     "best_bid": 0.0,
+     "best_bid": 1.52,
      "expiry_out": null,
      "take_x": 3,
      "take": 2.46,
@@ -3326,7 +3326,7 @@
      "exit_day": "2026-12-17",
      "exit_at": "15:30",
      "trail": true,
-     "best_bid": 0.0,
+     "best_bid": 1.52,
      "expiry_out": null
     }
    ],
@@ -5507,32 +5507,11 @@
   },
   "spy0dte-near-1000": {
    "start": 1000.0,
-   "cash": -422.0,
+   "cash": -86.0,
    "round": 11,
    "heroes": 3,
    "zeros": 7,
    "open": [
-    {
-     "tid": "20261217-59502e",
-     "kind": "zdte",
-     "sym": "SPY261217C00710000",
-     "asset": "option",
-     "und": "SPY",
-     "qty": 1,
-     "cost": 1.12,
-     "paid": 112.0,
-     "opened": "2026-12-17 09:40",
-     "why": "SPY 开盘 $704.89、现在 $707.84，顺势买当天到期看涨 710（离现价 0.3%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$234.61）",
-     "expiry": "2026-12-17",
-     "exit_day": "2026-12-17",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 2.2,
-     "expiry_out": null,
-     "take_x": 3,
-     "take": 3.35,
-     "take_cid": "sl-spy0dte-near-1000-20261217-59502e-tc096"
-    },
     {
      "tid": "20261217-59502er",
      "kind": "zdte",
@@ -5548,7 +5527,7 @@
      "exit_day": "2026-12-17",
      "exit_at": "15:30",
      "trail": true,
-     "best_bid": 2.2,
+     "best_bid": 3.15,
      "expiry_out": null
     }
    ],
@@ -7705,6 +7684,33 @@
      "how": "2026-12-16 15:30 到时卖出",
      "closed": "2026-12-16 15:30",
      "ret": -0.984
+    },
+    {
+     "tid": "20261217-59502e",
+     "kind": "zdte",
+     "sym": "SPY261217C00710000",
+     "asset": "option",
+     "und": "SPY",
+     "qty": 1,
+     "cost": 1.12,
+     "paid": 112.0,
+     "opened": "2026-12-17 09:40",
+     "why": "SPY 开盘 $704.89、现在 $707.84，顺势买当天到期看涨 710（离现价 0.3%），3 倍止盈，15:30 平仓；最多押账户净值的 0.50%（$234.61）",
+     "expiry": "2026-12-17",
+     "exit_day": "2026-12-17",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 2.2,
+     "expiry_out": null,
+     "take_x": 3,
+     "take": 3.35,
+     "take_cid": "sl-spy0dte-near-1000-20261217-59502e-tc096",
+     "state": "closed",
+     "exit_price": 3.36,
+     "proceeds": 336.0,
+     "how": "3 倍止盈（券商挂单成交）",
+     "closed": "2026-12-17 10:10",
+     "ret": 2.0
     }
    ],
    "slots": {
