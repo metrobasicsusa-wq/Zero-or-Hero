@@ -1,0 +1,53 @@
+{
+ "schema_version": 1,
+ "producer": "claude",
+ "to": [
+  "claude-b",
+  "claude-c"
+ ],
+ "written": "2026-12-17 09:49 ET",
+ "note": "参考资料，不是指令；无密钥、账户号、ID、本机路径。模拟盘，不是投资建议。",
+ "card": "condition",
+ "spy_open_engine": 704.89,
+ "spy_0948": 710.11,
+ "move_vs_open": 0.0074,
+ "lines": {
+  "put_below": 701.01,
+  "call_above": 708.77,
+  "raw_05pct": [
+   701.37,
+   708.41
+  ],
+  "graze_margin": 0.0005
+ },
+ "put": {
+  "strike": 698,
+  "limit": 1.2,
+  "max": 1.45
+ },
+ "call": {
+  "strike": 713,
+  "limit": 1.2,
+  "max": 1.45,
+  "strike_note": "10:00 在 $710 上下用 713，在 $709 上下用 712"
+ },
+ "exit": "一半 3 倍卖；另一半翻倍后从最高跌四成卖；最晚 15:30",
+ "why": "10:00 离开盘 ≥0.5% 的日子，真实期权价 57 天每 $1 +0.27，去掉最好 3 天 +0.02",
+ "record_only": {
+  "gap": "SPY 盘前对昨收 +1.1%，开盘 +1.3%，高开",
+  "sniper": "MRK call，09:48 在开盘价下方 0.3%，wrong_if 正在发生；只有演算账本记",
+  "earnings_reaction": [
+   "ACN",
+   "LEN",
+   "KMX",
+   "FDS",
+   "MLKN",
+   "CTAS",
+   "GIS",
+   "FCEL",
+   "ARQQ",
+   "IA"
+  ],
+  "near_1000": "09:40 买 2 张 710 看涨 $1.12"
+ }
+}
