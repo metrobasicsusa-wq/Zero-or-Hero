@@ -1,7 +1,7 @@
 {
  "source": "alphavantage+alpaca-news",
- "fetched_at": "2026-12-16T09:01:20-05:00",
- "fetched_on": "2026-12-16",
+ "fetched_at": "2026-12-17T09:02:57-05:00",
+ "fetched_on": "2026-12-17",
  "symbols": [
   "AAPL",
   "ABBV",
@@ -129,642 +129,82 @@
  "series": {
   "us2y": {
    "unit": "%",
-   "date": "2026-12-14",
-   "latest": 4.72,
-   "chg_1d": -0.02,
+   "date": "2026-12-15",
+   "latest": 4.67,
+   "chg_1d": -0.05,
    "chg_20d": -0.16
   },
   "us10y": {
    "unit": "%",
-   "date": "2026-12-14",
-   "latest": 4.86,
+   "date": "2026-12-15",
+   "latest": 4.84,
    "chg_1d": -0.02,
-   "chg_20d": -0.29
+   "chg_20d": -0.28
   },
   "wti": {
    "unit": "$",
-   "date": "2026-12-08",
-   "latest": 84.21,
-   "chg_1d": 0.63,
-   "chg_20d": -6.19
+   "date": "2026-12-15",
+   "latest": 77.73,
+   "chg_1d": -1.46,
+   "chg_20d": -11.51
   }
  },
  "errors": {},
  "gauges": {
   "putcall": {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "total": 1.04,
-   "equity": 0.66,
-   "index": 1.22
+   "equity": 0.69,
+   "index": 1.17
   },
   "aaii": {
-   "date": "2026-12-09",
-   "bullish": 41.5,
-   "neutral": 22.6,
-   "bearish": 35.8,
-   "spread": 5.7
+   "date": "2026-12-16",
+   "bullish": 39.2,
+   "neutral": 20.6,
+   "bearish": 40.2,
+   "spread": -1.0
   }
  },
  "news": {
-  "ACN": {
-   "articles": 3,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Eclipse Foundation Releases Eclipse S-CORE 1.0 Middleware Platform",
-     "source": "fiscal.ai",
-     "url": "https://www.globenewswire.com/news-release/2026/12/15/3421379/0/en/automotive-industry-delivers-landmark-open-source-software-platform-with-eclipse-s-core-1-0.html",
-     "published": "2026-12-15T14:01:55Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Accenture Acquires Indigo Consulting to Expand Identity Cybersecurity Capabilities in Canada",
-     "source": "fiscal.ai",
-     "url": "https://www.businesswire.com/newsroom/subject/merger-acquisition",
-     "published": "2026-12-15T16:31:48Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Accenture Completes Tender Offer for Japanese Cybersecurity Firm GSX",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/accenture-completes-tender-offer-for-japanese-cybersecurity-firm-gsx-ce7850dfde81f221",
-     "published": "2026-12-16T09:32:06Z"
-    }
-   ]
-  },
-  "ASML": {
-   "articles": 1,
-   "sentiment": -0.5,
-   "label": "偏空",
-   "top": [
-    {
-     "score": -0.5,
-     "title": "Bank of America Updates ASML Forecasts Amid Memory Downturn Concerns",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/bofa-updates-asml-forecasts-amid-fy28-memory-downturn-concerns-ce7850ded08cf421",
-     "published": "2026-12-15T14:02:14Z"
-    }
-   ]
-  },
-  "AVGO": {
-   "articles": 3,
-   "sentiment": 0.333,
-   "label": "略偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Bernstein Names Broadcom Its Top Chip Pick",
-     "source": "fiscal.ai",
-     "url": "https://www.barchart.com/story/news/9293620/bernstein-names-broadcom-its-top-chip-pick-as-openai-and-anthropic-drive-75-of-its-ai-revenue-outlook",
-     "published": "2026-12-15T19:01:31Z"
-    },
-    {
-     "score": 0.0,
-     "title": "New Reverse-Engineered Broadcom Linux Driver 'BRCMAX' Released",
-     "source": "fiscal.ai",
-     "url": "https://lxer.com/module/newswire/view/370243/index.html",
-     "published": "2026-12-15T14:31:38Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Broadcom Invests $5 Million in Photonic Chip Startup Hyperlight",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/broadcom-invests-5-million-in-photonic-chip-startup-hyperlight-ce7850dfd18df320",
-     "published": "2026-12-16T11:31:49Z"
-    }
-   ]
-  },
-  "ABBV": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "AbbVie Launches New BOTOX Cosmetic Campaign",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/andy-cohen-and-julia-stiles-put-a-new-spin-on-an-old-rivalry-with-botox-cosmetic-onabotulinumtoxina-302967219.html",
-     "published": "2026-12-15T14:31:39Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Wall Street Analysts Update Ratings and Price Targets for AbbVie",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/ja/news/post/1007645802/a-quick-look-at-today-s-ratings-for-abbvie-abbvus",
-     "published": "2026-12-15T16:01:56Z"
-    }
-   ]
-  },
-  "CVX": {
-   "articles": 2,
-   "sentiment": 0.1,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.2,
-     "title": "Chevron Under Investigation by US Lawmakers Regarding Profit Increases",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hans/news/post/1007635729/market-chatter-exxonmobil-warns-us-senators-windfall-tax-could-increase",
-     "published": "2026-12-15T14:31:45Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Scotiabank Initiates Coverage on Chevron with Sector Perform Rating",
-     "source": "fiscal.ai",
-     "url": "https://www.futunn.com/en/stock/CVX-US/news?chain_id=Name1K9-3FXPhg.1kokt80&global_content=%7B%22promote_id%22%3A13766,%22sub_promote_id%22%3A33,%22f%22%3A%22news.futunn.com%2Fen%2Fpost%2F63492292%2Fst-boying-002047-sz-dahengqin-group-is-planning-a-change%22%7D",
-     "published": "2026-12-15T19:02:25Z"
-    }
-   ]
-  },
-  "DELL": {
-   "articles": 3,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Dell Technologies Joins Open AI Security Alliance (OSAIA)",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/open-secure-ai-alliance-reaches-300-members-to-advance-open-ai-security-302967441.html",
-     "published": "2026-12-15T14:31:50Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Dell Technologies and Infrax Sign MoU for Edge Computing and AI in UAE",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/stock/DELL-US?chain_id=Name1K9-3FXPhg.1li3aig&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FPENG-US%22%7D",
-     "published": "2026-12-16T00:02:20Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Foxconn Unit Purchases AI Computing Cluster and Equipment from Dell",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/foxconn-unit-buys-nt-27-billion-ai-computing-cluster-peripheral-equipment-from-dell-ce7850dfd08eff22",
-     "published": "2026-12-16T13:02:30Z"
-    }
-   ]
-  },
-  "APH": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Goldman Sachs Adjusts Amphenol Price Target to $109 From $122",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-amphenol-price-target-to-109-from-122-ce7850dfd98eff20",
-     "published": "2026-12-15T14:32:09Z"
-    },
-    {
-     "score": 0.0,
-     "title": "PEI-Genesis Opens New Production Facility in Pune, India, Featuring Amphenol Socapex Assembly",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/apac/news-releases/pei-genesis-celebrates-grand-opening-of-pune-india-production-facility-302968040.html",
-     "published": "2026-12-15T20:01:38Z"
-    }
-   ]
-  },
-  "CRWD": {
-   "articles": 3,
-   "sentiment": 0.667,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "CrowdStrike Receives AV-Comparatives Approved Business Product Award",
-     "source": "fiscal.ai",
-     "url": "https://www.newswire.ca/news-releases/beyond-the-claims-business-cybersecurity-tested-all-year-888066496.html",
-     "published": "2026-12-15T14:32:32Z"
-    },
-    {
-     "score": 1.0,
-     "title": "Open Secure AI Alliance Expands to Over 300 Members",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/open-secure-ai-alliance-reaches-300-members-to-advance-open-ai-security-302967441.html",
-     "published": "2026-12-15T16:01:51Z"
-    },
-    {
-     "score": 0.0,
-     "title": "CrowdStrike CEO George Kurtz Sells $4.65 Million in Company Shares",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/crowdstrike-holdings-insider-sold-shares-worth-4-654-806-according-to-a-recent-sec-filing-ce7850dfde81f22d",
-     "published": "2026-12-16T12:31:59Z"
-    }
-   ]
-  },
-  "CRWV": {
-   "articles": 2,
-   "sentiment": 0.5,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "New Street Initiates Coverage on CoreWeave With Buy Rating",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/new-street-initiates-coverage-on-coreweave-with-buy-rating-ce7850dfd988f620",
-     "published": "2026-12-15T14:32:35Z"
-    },
-    {
-     "score": 0.0,
-     "title": "CoreWeave CFO Nitin Agrawal Sells Shares Worth $2.7 Million",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hant/news/post/1007757686/coreweave-insider-sold-shares-worth-2741272-according-to-a-recent",
-     "published": "2026-12-16T12:31:54Z"
-    }
-   ]
-  },
-  "AAPL": {
-   "articles": 3,
-   "sentiment": 0.333,
-   "label": "略偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Apple Expands Siri AI Capabilities and Language Support",
-     "source": "fiscal.ai",
-     "url": "https://www.varindia.com/news/apple-expands-siri-ai-capabilities-across-apps-and-devices-with-27-3-updates",
-     "published": "2026-12-16T13:01:33Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Apple Begins Shipping Mac Mini Assembled in Houston",
-     "source": "fiscal.ai",
-     "url": "https://www.barchart.com/press-releases/9287516/apple-begins-mac-mini-final-assembly-in-houston",
-     "published": "2026-12-15T16:01:39Z"
-    },
-    {
-     "score": 0.0,
-     "title": "UK Regulator Finds Apple Effectively Executing App Store Commitments",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/news/post/1007655528/apple-google-executing-app-store-commitments-effectively-uk-regulator-says",
-     "published": "2026-12-15T19:01:45Z"
-    }
-   ]
-  },
-  "CAT": {
-   "articles": 2,
-   "sentiment": 0.5,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Barclays Upgrades Caterpillar to Overweight",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/barclays-upgrades-caterpillar-to-overweight-from-equalweight-price-target-is-625-ce7850dfd18cf527",
-     "published": "2026-12-16T11:32:20Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Caterpillar Inc. Maintains Quarterly Dividend",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/caterpillar-inc-maintains-dividend-302967897.html",
-     "published": "2026-12-15T16:01:42Z"
-    }
-   ]
-  },
-  "HPE": {
-   "articles": 1,
-   "sentiment": 1.0,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Hewlett Packard Enterprise Participates in Open Secure AI Alliance Growth",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/open-secure-ai-alliance-reaches-300-members-to-advance-open-ai-security-302967441.html",
-     "published": "2026-12-15T16:01:46Z"
-    }
-   ]
-  },
-  "GE": {
+  "HD": {
    "articles": 1,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "GE Aerospace Announces $350 Million Investment in New Ohio Manufacturing Facility",
+     "title": "Klovo Launches Garage Cabinet Sets at The Home Depot",
      "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/ge-aerospace-to-invest-350-million-in-new-southwest-ohio-facility-302968023.html",
-     "published": "2026-12-15T16:01:49Z"
-    }
-   ]
-  },
-  "CSCO": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Cisco Establishes AI Research Consortium and Appoints Chief AI Advisor",
-     "source": "fiscal.ai",
-     "url": "https://www.newswire.ca/news-releases/cisco-names-turing-award-winner-richard-sutton-to-lead-new-9m-agentic-ai-research-consortium-with-the-university-of-alberta-863695630.html",
-     "published": "2026-12-15T16:02:04Z"
-    }
-   ]
-  },
-  "CVS": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "CVS Health Releases Study on Weather-Based Patient Outreach",
-     "source": "fiscal.ai",
-     "url": "https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/cvs-health-study-shows-weather-based-outreach-can-help-reach-vulnerable-pat-1553886",
-     "published": "2026-12-15T16:02:07Z"
-    }
-   ]
-  },
-  "COST": {
-   "articles": 2,
-   "sentiment": 0.5,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Daiwa Securities Raises Costco Wholesale Price Target",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/daiwa-securities-adjusts-costco-wholesale-price-target-to-1-010-from-950-ce7850dfdb89f225",
-     "published": "2026-12-15T16:02:15Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Japanese Haircare Brand &honey Launches New Product Set at Costco",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/japanese-haircare-brand-honeys-melty-moist-collection-debuts-at-costco-following-deep-moist-offering-302967982.html",
-     "published": "2026-12-15T16:02:15Z"
-    }
-   ]
-  },
-  "HOOD": {
-   "articles": 3,
-   "sentiment": 0.333,
-   "label": "略偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "JonesTrading Initiates Coverage of Robinhood Markets With Buy Rating",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/options/HOOD261218P55000-US",
-     "published": "2026-12-15T21:32:00Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Deutsche Bank Adjusts Robinhood Markets Price Target to $85 From $115",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/deutsche-bank-adjusts-robinhood-markets-price-target-to-85-from-115-ce7850dfd88efe22",
-     "published": "2026-12-15T16:02:44Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Robinhood Markets Insider Sold Shares Worth $4.88 Million",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/robinhood-markets-insider-sold-shares-worth-4-878-807-according-to-a-recent-sec-filing-ce7850dfdd8df527",
-     "published": "2026-12-16T03:02:23Z"
-    }
-   ]
-  },
-  "DASH": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "DoorDash and American Airlines Announce Partnership for AAdvantage Miles",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/doordash-american-airlines-sign-deal-allowing-aadvantage-members-to-earn-miles-on-deliveries-ce7850dfd881f624",
-     "published": "2026-12-15T16:02:56Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Democratic Lawmakers Scrutinize DoorDash's Proposed $17 Billion Acquisition of Instacart",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hans/news/post/1007652679/doordash-merger-attracts-scrutiny-from-congressional-democrats",
-     "published": "2026-12-15T19:02:03Z"
-    }
-   ]
-  },
-  "DIS": {
-   "articles": 4,
-   "sentiment": 0.25,
-   "label": "略偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "BofA Securities Raises Price Target on The Walt Disney Company",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-walt-disney-to-195-from-135-maintains-buy-rating-ce7850dfdb8bff21",
-     "published": "2026-12-15T16:03:12Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Disney, Kinepolis, and CJ 4DPLEX Announce Immersive SCREENX Takeovers for 'Avengers: Doomsday'",
-     "source": "fiscal.ai",
-     "url": "https://www.newswire.ca/fr/news-releases/kinepolis-disney-and-cj-4dplex-unveil-avengers-doomsday-screenx-takeovers-across-europe-and-north-america-872620988.html",
-     "published": "2026-12-16T11:31:41Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Hong Kong Disneyland Resort Launches New Pass for Hong Kong Sevens",
-     "source": "fiscal.ai",
-     "url": "https://www.dagangnews.com/article/english/disney-magic-comes-hong-kong-sevens-7-day-flexi-pass-bundle-sale-now-79487",
-     "published": "2026-12-16T12:31:48Z"
-    }
-   ]
-  },
-  "AMZN": {
-   "articles": 6,
-   "sentiment": 0.167,
-   "label": "略偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Amazon Expands Ultra-Fast Delivery Service to Over 300 Communities",
-     "source": "fiscal.ai",
-     "url": "https://www.pymnts.com/news/delivery/2026/amazon-expands-30-minute-delivery-over-300-communities/",
-     "published": "2026-12-15T19:01:42Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Teamsters Union Conducts Coordinated Walkouts at Amazon Facilities",
-     "source": "fiscal.ai",
-     "url": "https://hoodline.com/2026/12/redlands-amazon-workers-walk-out-launch-teamsters-push-across-three-inland-empire-sites/",
-     "published": "2026-12-16T00:01:32Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Amazon signs contract with Relativity Space for 70+ satellite launches",
-     "source": "fiscal.ai",
-     "url": "https://spacemedia.jp/news/21899",
-     "published": "2026-12-16T11:31:24Z"
-    }
-   ]
-  },
-  "ETN": {
-   "articles": 1,
-   "sentiment": -1.0,
-   "label": "偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Wells Fargo Downgrades Eaton to Equal-Weight",
-     "source": "fiscal.ai",
-     "url": "https://www.avanza.se/nyheter.html?a=%2Fnyheter%2Faltor-uppges-forvarva-wellma-2026-12-15",
-     "published": "2026-12-15T19:02:12Z"
-    }
-   ]
-  },
-  "CRDO": {
-   "articles": 1,
-   "sentiment": 1.0,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Piper Sandler Initiates Coverage on Credo Technology with Buy Rating",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hans/news/post/1007637172/piper-sandler-initiates-credo-technology-crdous-with-buy-rating-announces",
-     "published": "2026-12-15T19:02:40Z"
-    }
-   ]
-  },
-  "COIN": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Coinbase Global Launches 57 Stock Perpetual Futures in the US",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/coinbase-global-launches-57-stock-perpetual-futures-in-us-ce7850dfda8bf62d",
-     "published": "2026-12-15T19:03:16Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Deutsche Bank Adjusts Coinbase Global Price Target",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/news/post/1007658739/deutsche-bank-adjusts-coinbase-global-price-target-to-120-from",
-     "published": "2026-12-15T23:01:39Z"
-    }
-   ]
-  },
-  "INTC": {
-   "articles": 2,
-   "sentiment": -1.0,
-   "label": "偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Intel Faces Expanded Securities Class Action Lawsuit",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/intel-intc-faces-expanded-class-period-in-pending-securities-lawsuit-302967446.html",
-     "published": "2026-12-15T21:31:33Z"
-    },
-    {
-     "score": -1.0,
-     "title": "Cantor Fitzgerald Lowers Intel Price Target to $60.00",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hans/news/post/1007779088/intel-price-target-cut-to-60-00-share-from-90",
-     "published": "2026-12-16T12:31:35Z"
+     "url": "https://www.prnewswire.com/news-releases/klovo-launches-modular-garage-cabinets-that-help-families-get-more-out-of-their-garage-302968769.html",
+     "published": "2026-12-16T14:31:32Z"
     }
    ]
   },
   "BAC": {
-   "articles": 2,
-   "sentiment": 0.5,
-   "label": "偏多",
+   "articles": 6,
+   "sentiment": -0.167,
+   "label": "略偏空",
    "top": [
     {
-     "score": 1.0,
-     "title": "Bank of America Raises Estimates for Oracle",
+     "score": -1.0,
+     "title": "Bank of America Cited in DOJ Debanking Investigation",
      "source": "fiscal.ai",
-     "url": "https://www.avanza.se/hall-koll/nyheter.html?a=%2Ftelegram%2Favanza%2F1_832c93e5-7a51-4022-8586-62fcd3bda6e5",
-     "published": "2026-12-16T11:31:42Z"
+     "url": "https://www.marketscreener.com/news/jpmorgan-capital-one-bank-of-america-wells-fargo-td-bank-cited-in-doj-debanking-investigation-ce7850dcd08ff524",
+     "published": "2026-12-17T13:02:10Z"
     },
     {
      "score": 0.0,
-     "title": "Bank of America Names Savannah Technical College 2026 Neighborhood Builders Awardee",
+     "title": "Bank of America Announces New Rewards Partnership with Shell",
      "source": "fiscal.ai",
-     "url": "https://savannahceo.com/news/2026/12/bank-america-invests-workforce-development-savannah-tech-2026-neighborhood-builders-award/",
-     "published": "2026-12-16T01:01:40Z"
-    }
-   ]
-  },
-  "GEV": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
+     "url": "https://www.prnewswire.com/news-releases/bank-of-america-and-shell-deliver-more-savings-at-the-pump-302969289.html",
+     "published": "2026-12-16T14:31:46Z"
+    },
     {
      "score": 0.0,
-     "title": "GE Vernova Doubles Quarterly Dividend and Appoints CEO Scott Strazik as Chair of the Board",
+     "title": "Bank of America Corporation Discloses Change in Vistry Group Holding",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/ge-vernova-doubles-quarterly-dividend-ce7850dfdd80fe2d",
-     "published": "2026-12-16T01:01:42Z"
-    }
-   ]
-  },
-  "AMD": {
-   "articles": 1,
-   "sentiment": -1.0,
-   "label": "偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "AMD Officer Forrest E. Norrod Files Notice of Proposed Sale of Securities",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/news/flash/1007684874/form-144-advanced-micro-devices-amdus-officer-proposes-to-sell",
-     "published": "2026-12-16T03:01:40Z"
-    }
-   ]
-  },
-  "ANET": {
-   "articles": 1,
-   "sentiment": -1.0,
-   "label": "偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Arista Networks Shareholder Andreas Bechtolsheim Files Form 144 for Stock Sale",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hant/news/flash/1007697481/form-144-arista-networks-anetus-10-stockholder-proposes-to-sell",
-     "published": "2026-12-16T03:01:51Z"
-    }
-   ]
-  },
-  "INTU": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Intuit SVP of Finance Adam Meister Appointed CFO of Chime",
-     "source": "fiscal.ai",
-     "url": "https://www.pymnts.com/personnel/2026/chime-recruits-intuit-executive-as-cfo-ahead-of-planned-stride-bank-acquisition/",
-     "published": "2026-12-16T03:02:12Z"
-    }
-   ]
-  },
-  "CRM": {
-   "articles": 1,
-   "sentiment": -1.0,
-   "label": "偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "KeyBanc Downgrades Salesforce to Underweight",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/keybanc-downgrades-salesforce-to-underweight-from-sector-weight-price-target-145-ce7850dfd18bf025",
-     "published": "2026-12-16T11:32:29Z"
+     "url": "https://www.investegate.co.uk/announcement/rns/vistry-group--vty/holding-s-in-company/9928828",
+     "published": "2026-12-16T16:01:49Z"
     }
    ]
   },
@@ -775,367 +215,850 @@
    "top": [
     {
      "score": 0.0,
-     "title": "Susquehanna Initiates Coverage of Ciena with Positive Rating",
+     "title": "Ciena Identified as Leading Vendor in Optical Transport DCI Market",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/susquehanna-initiates-ciena-at-positive-with-350-price-target-ce7850dfd180f126",
-     "published": "2026-12-16T12:31:48Z"
+     "url": "https://www.moomoo.com/hans/news/post/1007786435/scale-across-dci-market-expected-to-hit-1-3-billion",
+     "published": "2026-12-16T14:31:57Z"
     }
    ]
   },
-  "IONQ": {
+  "BA": {
    "articles": 1,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "IonQ Signs Memorandum of Understanding with Indian Institute of Science to Establish Quantum Center of Excellence",
+     "title": "Morgan Stanley Adjusts Boeing Price Target to $185",
      "source": "fiscal.ai",
-     "url": "https://www.businesswire.com/newsroom/industry/technology/semiconductor",
-     "published": "2026-12-16T12:32:02Z"
+     "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-boeing-to-185-from-195-keeps-equalweight-rating-ce7850dcd888f127",
+     "published": "2026-12-16T14:32:03Z"
     }
    ]
   },
-  "DHR": {
-   "articles": 1,
-   "sentiment": 1.0,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Deutsche Bank Raises Price Target on Danaher",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/deutsche-bank-raises-price-target-on-danaher-to-260-from-250-ce7850dfd08ff622",
-     "published": "2026-12-16T13:02:46Z"
-    }
-   ]
-  },
-  "NU": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Nubank Ultravioleta to Sponsor IRONMAN 70.3 Goiânia",
-     "source": "fiscal.ai",
-     "url": "https://endurance.biz/2026/industry-news/ironman-expands-2027-race-calendar-across-south-america-europe-and-north-america/",
-     "published": "2026-12-15T14:02:21Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Nubank Launches 'Nubank for AI'",
-     "source": "fiscal.ai",
-     "url": "https://www.finanznachrichten.de/nachrichten-medien/the-paypers.htm",
-     "published": "2026-12-15T14:02:21Z"
-    }
-   ]
-  },
-  "MSFT": {
-   "articles": 7,
-   "sentiment": -0.143,
-   "label": "中性",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Microsoft President Warns of Potential AI-Related Cyber Disruptions to Critical Infrastructure",
-     "source": "fiscal.ai",
-     "url": "https://goachronicle.com/microsoft-warns-ai-could-disrupt-water-food-and-power-systems-within-60-days/",
-     "published": "2026-12-16T03:01:42Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Vensure Employer Solutions Announces Strategic Collaboration with Microsoft",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/vensure-employer-solutions-announces-collaboration-with-microsoft-to-scale-ai-powered-workflows-across-the-enterprise-302967152.html",
-     "published": "2026-12-15T14:31:29Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Microsoft Recognizes KPI Partners as Fabric Featured Partner",
-     "source": "fiscal.ai",
-     "url": "https://natlawreview.com/press-releases/kpi-partners-earns-microsoft-fabric-featured-partner-status-and-analytics",
-     "published": "2026-12-15T16:01:48Z"
-    }
-   ]
-  },
-  "LRCX": {
+  "CRWD": {
    "articles": 1,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "Lam Research Partners with Arizona State University for Semiconductor Engineering Education",
+     "title": "CrowdStrike to Integrate Falcon Platform Into Perplexity Computer",
      "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/lam-research-teams-up-with-arizona-state-university-to-prepare-future-semiconductor-engineers-for-the-ai-era-302967128.html",
-     "published": "2026-12-15T14:31:39Z"
+     "url": "https://www.marketscreener.com/news/crowdstrike-to-integrate-falcon-platform-into-perplexity-computer-ce7850dcd981f221",
+     "published": "2026-12-16T14:32:18Z"
     }
    ]
   },
-  "NOW": {
-   "articles": 3,
-   "sentiment": 0.111,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.333,
-     "title": "Baird Maintains Buy Rating on ServiceNow, Lowers Price Target",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hans/news/post/1007650016/baird-maintains-servicenow-nowus-with-buy-rating-cuts-target-price",
-     "published": "2026-12-15T14:31:50Z"
-    },
-    {
-     "score": 0.0,
-     "title": "ServiceNow Partners with BT to Launch Sovereign Cloud Services in the UK",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/servicenow-teams-up-with-bt-to-offer-sovereign-cloud-services-in-uk-ce7850dfd180f725",
-     "published": "2026-12-16T11:32:31Z"
-    },
-    {
-     "score": 0.0,
-     "title": "KeyBanc Maintains Underweight Rating and $70 Price Target on ServiceNow",
-     "source": "fiscal.ai",
-     "url": "https://de.marketscreener.com/boerse-nachrichten/servicenow-inc-verkaufsbewertung-von-keybanc-capital-markets-ce7850dfd18ef421",
-     "published": "2026-12-16T11:32:31Z"
-    }
-   ]
-  },
-  "PANW": {
-   "articles": 4,
-   "sentiment": 0.75,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Hydden Expands Partner Ecosystem to Include Palo Alto Networks",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/leading-identity-and-security-platforms-partner-with-hydden-to-secure-ai-agents-and-non-human-identities-302967348.html",
-     "published": "2026-12-15T22:31:37Z"
-    },
-    {
-     "score": 1.0,
-     "title": "Palo Alto Networks Responders Facing Extreme Workload Due to AI-Driven Cyber Threats",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hans/news/post/1007700171",
-     "published": "2026-12-16T03:01:47Z"
-    },
-    {
-     "score": 1.0,
-     "title": "Stifel Raises Palo Alto Networks Price Target to $510",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hans/news/post/1007782555/stifel-maintains-palo-alto-networks-panwus-with-buy-rating-raises",
-     "published": "2026-12-16T13:01:39Z"
-    }
-   ]
-  },
-  "MA": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Prava Payments Integrates Mastercard Agent Pay and Verifiable Intent",
-     "source": "fiscal.ai",
-     "url": "https://www.einnews.com/pr_news/962588944/prava-integrates-mastercard-agent-pay-and-verifiable-intent-to-enable-trusted-user-authorized-payments-with-ai-agents",
-     "published": "2026-12-15T14:31:53Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Mastercard Comments on Rising Debit Card Costs in the Netherlands",
-     "source": "fiscal.ai",
-     "url": "https://glenbrook.com/payments-news/all-payments-news/",
-     "published": "2026-12-15T20:01:44Z"
-    }
-   ]
-  },
-  "PLTR": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/zeta-global-palantir-expand-partnership-to-include-tealium-s-data-infrastructure-ce7850dfd888f526",
-     "published": "2026-12-15T14:32:10Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Mizuho Adjusts Palantir Price Target to $230",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/mizuho-adjusts-price-target-on-palantir-technologies-to-230-from-245-ce7850dfd08df323",
-     "published": "2026-12-16T12:32:01Z"
-    }
-   ]
-  },
-  "MRNA": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "BofA Securities Adjusts Moderna Price Target to $254 From $260",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-moderna-price-target-to-254-from-260-maintains-neutral-rating-ce7850dfd98df02d",
-     "published": "2026-12-15T14:32:12Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Report Details Historical Audit of Moderna's Safety Systems",
-     "source": "fiscal.ai",
-     "url": "https://dailycallernewsfoundation.org/2026/12/15/exclusive-modernas-safety-system-buckled-under-volume-of-covid-vaccine-side-effects-confidential-document-reveals/",
-     "published": "2026-12-15T22:31:53Z"
-    }
-   ]
-  },
-  "SOFI": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "SoFi Announces Monthly Distributions for Enhanced Yield ETF (THTA)",
-     "source": "fiscal.ai",
-     "url": "https://www.globenewswire.com/news-release/2026/12/15/3421509/0/en/sofi-announces-monthly-distributions-on-thta-10-00.html",
-     "published": "2026-12-15T14:32:26Z"
-    }
-   ]
-  },
-  "NET": {
-   "articles": 1,
-   "sentiment": 1.0,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "RBC Capital Markets Raises Cloudflare Price Target to $371",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/rbc-raises-price-target-on-cloudflare-to-371-from-350-keeps-outperform-rating-ce7850ded081f223",
-     "published": "2026-12-15T14:32:40Z"
-    }
-   ]
-  },
-  "MDT": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Medtronic Participates in Financing Round for Nyra Medical",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/nyra-medical-closes-77-million-series-b-financing-to-advance-novel-mitral-valve-repair-technology-302967060.html",
-     "published": "2026-12-15T16:01:56Z"
-    }
-   ]
-  },
-  "JPM": {
-   "articles": 5,
-   "sentiment": 0.2,
-   "label": "略偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "JPMorgan Chase Reports Growth in Latin American Wealth Management Assets",
-     "source": "fiscal.ai",
-     "url": "https://www.euro2day.gr/news/world/article/2385056/jpmorgan-eisroes-18-dis-apo-ploysioys-latinoamerik.html",
-     "published": "2026-12-16T11:31:28Z"
-    },
-    {
-     "score": 0.0,
-     "title": "JPMorgan Chase Bank Co-Originates $90.3 Million Loan for Miami Office Campus",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/canyon-partners-real-estate-provides-90-3m-senior-loan-to-refinance-miami-office-campus-302967196.html",
-     "published": "2026-12-15T16:02:00Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Chase Announces Q1 2027 Rewards Categories for Freedom Credit Cards",
-     "source": "fiscal.ai",
-     "url": "https://www.barchart.com/press-releases/9288683/chase-freedom-offers-5-cash-back-on-grocery-stores-and-top-streaming-services-in-q1-2027",
-     "published": "2026-12-15T19:01:35Z"
-    }
-   ]
-  },
-  "LLY": {
-   "articles": 4,
-   "sentiment": -0.25,
-   "label": "略偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Tampa General Hospital Amends Lawsuit Against Eli Lilly Over 340B Discounts",
-     "source": "fiscal.ai",
-     "url": "https://www.rava.com/noticias?ticker=LLY",
-     "published": "2026-12-15T16:02:29Z"
-    },
-    {
-     "score": -1.0,
-     "title": "Lilly's Zepbound and Foundayo Now Available Through Hims & Hers",
-     "source": "fiscal.ai",
-     "url": "https://www.rava.com/noticias?ticker=LLY",
-     "published": "2026-12-15T19:02:15Z"
-    },
-    {
-     "score": 1.0,
-     "title": "EU Approves Lilly's Foundayo for Obesity and Type 2 Diabetes",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/eu-approves-lilly-s-foundayo-pill-for-obesity-type-2-diabetes-ce7850dfd08cf727",
-     "published": "2026-12-16T12:32:01Z"
-    }
-   ]
-  },
-  "NEE": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Morgan Stanley Adjusts NextEra Energy Price Target to $115",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-nextera-energy-price-target-to-115-from-117-maintains-overweight-rating-ce7850dfd88cf325",
-     "published": "2026-12-15T16:02:48Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Scotiabank Adjusts NextEra Energy Price Target to $110 From $99",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/scotiabank-adjusts-nextera-energy-price-target-to-110-from-99-ce7850dfd08cf222",
-     "published": "2026-12-16T12:31:58Z"
-    }
-   ]
-  },
-  "NBIS": {
+  "APP": {
    "articles": 4,
    "sentiment": 0.25,
    "label": "略偏多",
    "top": [
     {
      "score": 1.0,
-     "title": "AIB Data Centers Advances CLT1 Project with Nebius as Colocation Partner",
+     "title": "Mizuho Initiates Coverage on AppLovin With Outperform Rating",
      "source": "fiscal.ai",
-     "url": "https://www.globenewswire.com/news-release/2026/12/15/3421524/0/en/aib-data-centers-receives-approvals-for-clt1-construction-permits-and-development-agreements-for-three-additional-data-centers-in-spartanburg-county.html",
-     "published": "2026-12-15T17:02:42Z"
+     "url": "https://www.marketscreener.com/news/mizuho-initiates-applovin-at-outperform-with-550-price-target-ce7850dfd08ef122",
+     "published": "2026-12-16T14:32:34Z"
+    },
+    {
+     "score": 0.0,
+     "title": "AppLovin Submits Bid to Acquire Criteo for $27.50 Per Share",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/applovin-submits-bid-to-acquire-criteo-for-27-50-per-share-ce7850dcd98fff2d",
+     "published": "2026-12-16T14:32:34Z"
+    },
+    {
+     "score": 0.0,
+     "title": "AppLovin Announces Binding Offer to Acquire Criteo for $1.5 Billion",
+     "source": "fiscal.ai",
+     "url": "https://www.barchart.com/press-releases/9309089/applovin-submits-binding-offer-to-acquire-criteo-for-27-50-per-share-in-cash-to-accelerate-growth-of-consumer-advertising-business",
+     "published": "2026-12-16T22:32:04Z"
+    }
+   ]
+  },
+  "AAPL": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Apple and Micron Sign $8.5 Billion Agreement for U.S.-Made Memory",
+     "source": "fiscal.ai",
+     "url": "https://stockhouse.com/news/newswire/2026/12/16/micron-and-apple-sign-deals-for-modem-memory-made-virginia",
+     "published": "2026-12-16T16:01:38Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Researchers Identify New iOS Malware Targeting Keychain and Apple Notes",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/17/3423302/0/en/ghostbroker-roots-android-devices-and-darkswordbroker-targets-ios-eset-research-discovers.html",
+     "published": "2026-12-17T12:31:24Z"
+    }
+   ]
+  },
+  "AMZN": {
+   "articles": 3,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Research Highlights Divergent AI Visibility Strategies for Amazon and Walmart",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422630/0/en/brightedge-amazon-s-chatgpt-shopping-citations-fall-96-as-it-restricts-ai-shopping-agents.html",
+     "published": "2026-12-16T16:01:40Z"
+    },
+    {
+     "score": 0.0,
+     "title": "ButterflyMX Integrates with Amazon Key for Secure Property Access",
+     "source": "fiscal.ai",
+     "url": "https://www.morningstar.com/news/pr-newswire/20261216ny21698/butterflymx-announces-amazon-key-integration-available-now-to-streamline-entry-for-authorized-delivery-drivers-to-more-than-25000-eligible-buildings",
+     "published": "2026-12-16T19:01:52Z"
+    },
+    {
+     "score": 0.0,
+     "title": "New York City Council Members and Amazon Teamsters Hold Event",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/r-e-p-e-a-t----teamsters-to-rally-at-new-york-city-hall-ahead-of-delivery-protection-act-vote-302970150.html",
+     "published": "2026-12-17T12:31:30Z"
+    }
+   ]
+  },
+  "DIS": {
+   "articles": 3,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "The Walt Disney Company Ranked No. 1 Global Licensor for 28th Consecutive Year",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422541/0/en/toys-pok%C3%A9mon-and-breakout-fandoms-reshape-the-2027-brand-licensing-landscape-as-disney-holds-the-throne.html",
+     "published": "2026-12-16T16:01:44Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Disney and Marvel Collaborate with Phoenix Malls for Festive Activations in India",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.co.uk/news-releases/phoenix-malls-brought-disney-and-marvel-to-fans-across-india-for-a-thrilling-festive-season-adventure-302970663.html",
+     "published": "2026-12-17T12:31:42Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Public Power Corporation (DEI) Partners with Disney+ in Greece",
+     "source": "fiscal.ai",
+     "url": "https://www.agronews.gr/politismos/koinonia/232551/ton-kosmo-psuhagogias-tou-disney-fernei-stous-oikiakous-pelates-tis-i-dei/",
+     "published": "2026-12-17T13:01:51Z"
+    }
+   ]
+  },
+  "CVS": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "CVS Health Releases Report on Women's Cardiovascular Health",
+     "source": "fiscal.ai",
+     "url": "https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/cvs-health-beyond-the-heart-what-womens-health-can-reveal-about-cardi-1554449",
+     "published": "2026-12-16T16:01:46Z"
+    }
+   ]
+  },
+  "AMD": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Deloitte and AMD Announce Strategic Relationship",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/deloitte-llp-announces-strategic-relationship-with-advanced-micro-devices-inc-to-accelerate-enterp-ce7850dcdb8cf323",
+     "published": "2026-12-16T16:01:47Z"
+    }
+   ]
+  },
+  "COST": {
+   "articles": 3,
+   "sentiment": 0.333,
+   "label": "略偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Like Air® Expands Drizzled Rice Cakes Variety Pack to Additional Costco Regions",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/like-air-gears-up-for-januarys-better-for-you-season-with-light-flavorful-snacks-302969455.html",
+     "published": "2026-12-16T16:01:52Z"
+    },
+    {
+     "score": 0.0,
+     "title": "TRUBAR Launches Dessert-Inspired Protein Bars at Costco",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/trubar-rolls-out-its-dessert-inspired-protein-bars-in-costco-with-nationwide-expansion-coming-302970057.html",
+     "published": "2026-12-17T11:31:27Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Costco Principal Accounting Officer Sells Shares",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/news/post/1007888286/costco-wholesale-insider-sold-shares-worth-1243245-according-to-a",
+     "published": "2026-12-17T11:31:27Z"
+    }
+   ]
+  },
+  "ARM": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Arm and Anthropic Collaborate on AI-Integrated Robotics",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/arm-and-anthropic-partner-to-bring-ai-to-physical-robots-ce7850dcda88f223",
+     "published": "2026-12-16T17:31:28Z"
+    }
+   ]
+  },
+  "DHR": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "IDBS Launches AI-Powered Polar Co-Scientist for Biopharma",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/idbs-launches-polar-co-scientist-with-built-in-ai-to-help-scientists-unlock-the-value-of-connected-knowledge-302969315.html",
+     "published": "2026-12-16T19:01:50Z"
+    }
+   ]
+  },
+  "AVGO": {
+   "articles": 3,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Broadcom Announces New Continuous Security Capabilities for TrueSource Data Services",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422637/19933/en/broadcom-s-truesource-brings-continuous-security-to-the-open-source-data-engines-enterprises-run-in-production.html",
+     "published": "2026-12-16T19:01:52Z"
+    },
+    {
+     "score": 0.0,
+     "title": "SpaceX Developing AI Chip With Broadcom",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/spacex-developing-ai-chip-with-broadcom-ce7850dcd180f723",
+     "published": "2026-12-17T11:31:44Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Reports of SpaceX-Broadcom AI Chip Partnership Denied",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/spacex-developing-ai-chip-with-broadcom-ce7850dcd180f723",
+     "published": "2026-12-17T12:31:55Z"
+    }
+   ]
+  },
+  "CSCO": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Cisco Announces Dividend Increase Following Annual General Meeting",
+     "source": "fiscal.ai",
+     "url": "https://www.finanzen.ch/nachrichten/aktien/dow-jones-30-industrial-wert-cisco-aktie-ueber-diese-dividende-koennen-sich-cisco-anleger-freuen-1036844427",
+     "published": "2026-12-16T19:01:59Z"
+    }
+   ]
+  },
+  "INTC": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Intel Selects Bechtel to Complete Fab 62 Facility in Arizona",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/bechtel-to-complete-intels-arizona-chipmaking-facility-302969397.html",
+     "published": "2026-12-16T19:01:59Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Wells Fargo Adjusts Price Target on Intel",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/wells-fargo-adjusts-price-target-on-intel-to-50-from-80-ce7850ddd980f321",
+     "published": "2026-12-17T13:02:23Z"
+    }
+   ]
+  },
+  "HPE": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "I-NET Corp. Adopts HPE Morpheus Software for EASY Cloud 3.0",
+     "source": "fiscal.ai",
+     "url": "https://www.barchart.com/press-releases/9312946/i-net-corp-adopts-hpe-morpheus-software-to-build-next-generation-cloud-services-and-virtualization-platform",
+     "published": "2026-12-16T19:02:03Z"
+    }
+   ]
+  },
+  "AMAT": {
+   "articles": 2,
+   "sentiment": 1.0,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Cantor Fitzgerald Adjusts Price Target for Applied Materials",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/ja/news/post/1007782947/cantor-fitzgerald-maintains-applied-materials-amatus-with-buy-rating-cuts",
+     "published": "2026-12-16T19:02:04Z"
     },
     {
      "score": 1.0,
-     "title": "New Street Research Initiates Coverage of Nebius Group with Buy Rating",
+     "title": "Wells Fargo Adjusts Price Target on Applied Materials to $380 From $500",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/new-street-initiates-nebius-at-buy-ce7850dfd988f12d",
-     "published": "2026-12-15T17:02:42Z"
+     "url": "https://www.marketscreener.com/news/wells-fargo-adjusts-price-target-on-applied-materials-to-380-from-500-ce7850ddd980f227",
+     "published": "2026-12-17T13:02:19Z"
+    }
+   ]
+  },
+  "CVX": {
+   "articles": 3,
+   "sentiment": 0.333,
+   "label": "略偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Carvolix Advances DRY Pivotal Study of ARTUS® and Expands into Western Europe",
+     "source": "fiscal.ai",
+     "url": "https://www.avanza.se/nyheter.html?a=%2Ftelegram%2Favanza%2F13_ae58ce2a-bb98-4a36-962b-7c8032621dcb",
+     "published": "2026-12-17T08:02:14Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Chevron and Joulent Receive Texas Air Permits for Kilby Power Plant",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/hans/news/post/1007809482/market-chatter-chevron-wins-texas-air-permits-for-power-plant",
+     "published": "2026-12-16T19:02:24Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Chevron Advances Energy Projects in Iraq",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/chevron-making-progress-in-iraq-energy-deals-ce7850dcd989f72c",
+     "published": "2026-12-16T19:02:24Z"
+    }
+   ]
+  },
+  "ACN": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "RBC Analyst Report Projects Inline Q1 Results for Accenture",
+     "source": "fiscal.ai",
+     "url": "https://ch.marketscreener.com/boerse-nachrichten/accenture-duerfte-laut-rbc-ergebnisse-fuer-das-1-quartal-im-rahmen-der-erwartungen-vorlegen-und-progn-ce7850dcda8bf622",
+     "published": "2026-12-16T19:02:24Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Accenture plc Releases Quarterly Financial Results",
+     "source": "fiscal.ai",
+     "url": "https://www.finanzen.at/nachrichten/aktien/boerse-aktuell-17-12-2026-1036844962",
+     "published": "2026-12-17T11:01:29Z"
+    }
+   ]
+  },
+  "HOOD": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Robinhood Markets Seeks US Trust Bank Charter for Crypto Custody",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/robinhood-markets-seeks-us-trust-bank-charter-for-crypto-custody-ce7850dcdd8ef121",
+     "published": "2026-12-16T21:32:08Z"
+    }
+   ]
+  },
+  "ADI": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Analog Devices Insider Sells Shares",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/analog-devices-insider-sold-shares-worth-494-250-according-to-a-recent-sec-filing-ce7850dcdc8af720",
+     "published": "2026-12-16T22:32:25Z"
+    }
+   ]
+  },
+  "ABBV": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "AbbVie and Simcere Zaiming Present Phase I Data for SIM0500 at 2026 ASH Annual Meeting",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/sim0500-phase-i-dose-escalation-data-in-6l-rrmm-presented-in-an-oral-session-at-2026-ash-annual-meeting-demonstrating-an-orr-of-90-302969229.html",
+     "published": "2026-12-17T00:01:37Z"
+    }
+   ]
+  },
+  "GS": {
+   "articles": 7,
+   "sentiment": 0.095,
+   "label": "中性",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Goldman Sachs Maintains Buy Rating on Nucor and Raises Price Target",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/news/post/1007789185/goldman-sachs-maintains-nucor-nueus-with-buy-rating-raises-target",
+     "published": "2026-12-17T03:02:02Z"
+    },
+    {
+     "score": -0.333,
+     "title": "Goldman Sachs Downgrades Bright Horizons Family Solutions to Neutral",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/goldman-sachs-downgrades-bright-horizons-family-solutions-to-neutral-from-buy-price-target-53-ce7850dcd080f027",
+     "published": "2026-12-17T11:32:06Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Goldman Sachs Adjusts Price Target on Pfizer",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-price-target-on-pfizer-to-24-from-28-ce7850dfd08df620",
+     "published": "2026-12-17T00:02:19Z"
+    }
+   ]
+  },
+  "ISRG": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Intuitive Surgical Insider Sold Shares Worth $2,365,881",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/intuitive-surgical-insider-sold-shares-worth-2-365-881-according-to-a-recent-sec-filing-ce7850dcdc8eff2c",
+     "published": "2026-12-17T00:02:22Z"
+    }
+   ]
+  },
+  "DASH": {
+   "articles": 2,
+   "sentiment": -0.5,
+   "label": "偏空",
+   "top": [
+    {
+     "score": -1.0,
+     "title": "Drivers Report Income Loss Due to Background Check Issues",
+     "source": "fiscal.ai",
+     "url": "https://www.einpresswire.com/article/963035058/uber-lyft-and-doordash-drivers-report-losing-income-over-background-check-issues-in-2026",
+     "published": "2026-12-17T03:02:32Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Woolworths Group Partners With DoorDash in New Zealand",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/woolworths-group-partners-with-doordash-in-new-zealand-for-grocery-delivery-ce7850dcdc80f22c",
+     "published": "2026-12-17T03:02:32Z"
+    }
+   ]
+  },
+  "GEV": {
+   "articles": 1,
+   "sentiment": -1.0,
+   "label": "偏空",
+   "top": [
+    {
+     "score": -1.0,
+     "title": "Morgan Stanley Lowers Price Target for GE Vernova",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/ja/news/flash/1007904713/ge-vernova-morgan-stanley-cuts-target-price-to-1250-00",
+     "published": "2026-12-17T11:31:35Z"
+    }
+   ]
+  },
+  "COIN": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "FreeCast Integrates Coinbase Debit Cards for MediaPay Streaming Payments",
+     "source": "fiscal.ai",
+     "url": "https://www.fidelity.com/news/article/technology/202612170400BIZWIRE_USPR_____20261217_BW097195",
+     "published": "2026-12-17T12:31:32Z"
+    }
+   ]
+  },
+  "CRM": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Salesforce Announces Significant Investment in Swiss Operations",
+     "source": "fiscal.ai",
+     "url": "https://www.finanzen.ch/nachrichten/aktien/salesforce-aktie-fester-konzern-investiert-kraftig-in-schweizer-standorte-1036845572",
+     "published": "2026-12-17T12:31:45Z"
+    }
+   ]
+  },
+  "MSFT": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Microsoft and TITAN Haptics Partner to Bring Advanced Haptics to Windows PC Accessories",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/microsoft-and-titan-haptics-partner-to-bring-advanced-haptics-to-more-windows-pc-accessories-302968647.html",
+     "published": "2026-12-16T14:31:32Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Microsoft Discloses Security Incidents Involving Azure AI Agents",
+     "source": "fiscal.ai",
+     "url": "https://www.varindia.com/news/Microsoft%E2%80%99s-60-Day-AI-Warning%3A-Is-the-World-Prepared%3F",
+     "published": "2026-12-16T16:01:39Z"
+    }
+   ]
+  },
+  "LLY": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo",
+     "source": "fiscal.ai",
+     "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70403236-d-i-s-r-e-g-a-r-d-eli-lilly-and-company-008.htm",
+     "published": "2026-12-16T14:31:34Z"
+    }
+   ]
+  },
+  "NET": {
+   "articles": 5,
+   "sentiment": 0.8,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Cloudflare Publishes Annual 'Year in Review' Internet Trends Report",
+     "source": "fiscal.ai",
+     "url": "https://www.businesswire.com/newsroom/industry/technology/internet",
+     "published": "2026-12-16T14:31:35Z"
+    },
+    {
+     "score": 1.0,
+     "title": "Netcall plc Reports First-Half FY27 Trading in Line with Expectations",
+     "source": "fiscal.ai",
+     "url": "https://shareprophets.com/news/89790/netcall-net-current-growth-in-line-with-boards-expectations-confidence-in-continued-progress",
+     "published": "2026-12-16T17:31:40Z"
+    },
+    {
+     "score": 1.0,
+     "title": "RBC Capital Markets Raises Cloudflare Price Target to $400",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/rbc-raises-price-target-on-cloudflare-to-400-from-371-keeps-outperform-rating-ce7850ddd98bf325",
+     "published": "2026-12-17T12:32:25Z"
+    }
+   ]
+  },
+  "MU": {
+   "articles": 3,
+   "sentiment": -0.333,
+   "label": "略偏空",
+   "top": [
+    {
+     "score": -1.0,
+     "title": "Wells Fargo Downgrades Micron Technology to Equalweight",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/wells-fargo-downgrades-micron-technology-to-equalweight-from-overweight-ce7850dcd08cf725",
+     "published": "2026-12-17T13:01:57Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422694/14450/en/micron-and-apple-expand-partnership-with-american-made-memory.html",
+     "published": "2026-12-16T14:31:36Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Micron Commits $90 Million to Accelerate Boise Roadway Projects",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422938/14450/en/micron-commits-90-million-to-accelerate-lake-hazel-road-extension-and-orchard-street-realignment-projects-in-boise.html",
+     "published": "2026-12-16T19:01:56Z"
+    }
+   ]
+  },
+  "LITE": {
+   "articles": 1,
+   "sentiment": 1.0,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Lumentum Expands 200G/lane EML Production Capacity",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/hans/news/post/1007756286/trendforce-ai-drives-significant-growth-in-laser-chip-demand-combined",
+     "published": "2026-12-16T14:31:43Z"
+    }
+   ]
+  },
+  "ORCL": {
+   "articles": 4,
+   "sentiment": 0.25,
+   "label": "略偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "City of Bettendorf Expands Use of Oracle NetSuite for Government",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/oracle-advances-financial-transparency-and-efficiency-for-city-of-bettendorf-302968650.html",
+     "published": "2026-12-16T21:31:37Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Oracle Advances Financial Transparency for the City of Bettendorf",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/oracle-advances-financial-transparency-and-efficiency-for-city-of-bettendorf-302968650.html",
+     "published": "2026-12-16T14:31:45Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Oracle Collaborates with ObvioHealth for Clinical Trial Solutions",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/obviogo-brings-critical-decentralized-trial-capabilities-to-oracle-clinical-one-302967004.html",
+     "published": "2026-12-16T14:31:45Z"
+    }
+   ]
+  },
+  "KO": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "The Coca-Cola Company Commits $1 Million to Easterseals' Workforce Programs",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/policy-public-interest-latest-news/policy-public-interest-latest-news-list/",
+     "published": "2026-12-16T14:31:45Z"
+    },
+    {
+     "score": 0.0,
+     "title": "The Coca-Cola Company and Coca-Cola Europacific Partners Announce Proposed Bottling Rights Transition",
+     "source": "fiscal.ai",
+     "url": "https://www.newswire.com/newsroom/en/food-and-beverage-products/coca-cola-europacific-partners-plc-proposed-denmark-and-finland-franchise-tran-1554944",
+     "published": "2026-12-17T11:31:32Z"
+    }
+   ]
+  },
+  "NVDA": {
+   "articles": 5,
+   "sentiment": -0.2,
+   "label": "略偏空",
+   "top": [
+    {
+     "score": -1.0,
+     "title": "House Judiciary Committee Democrat Demands Briefing on NVIDIA Investigation",
+     "source": "fiscal.ai",
+     "url": "https://michaelwest.com.au/top-democrat-probes-whether-doj-fbi-shielded-huang-aap/",
+     "published": "2026-12-17T12:31:40Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Tech Investor Dan Niles Liquidates NVIDIA Position",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/news/post/1007756165/sell-off-intensifies-wall-street-tech-veteran-liquidates-nvidia-holdings",
+     "published": "2026-12-16T14:31:53Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Rapid7 Integrates NVIDIA Garak into Metasploit Framework",
+     "source": "fiscal.ai",
+     "url": "https://www.morningstar.com/news/globe-newswire/9896696/rapid7-collaborates-with-nvidia-to-bring-ai-security-testing-capability-to-metasploit",
+     "published": "2026-12-16T14:31:53Z"
+    }
+   ]
+  },
+  "TMO": {
+   "articles": 2,
+   "sentiment": 0.5,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Deutsche Bank Raises Price Target on Thermo Fisher Scientific",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/deutsche-bank-raises-price-target-on-thermo-fisher-scientific-to-800-from-750-ce7850dfd08ff426",
+     "published": "2026-12-16T14:32:02Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Surplus Solutions to Auction Manufacturing Assets from Thermo Fisher Scientific's Asheville, North Carolina, Facility",
+     "source": "fiscal.ai",
+     "url": "https://www.einpresswire.com/article/962000742/surplus-solutions-to-auction-manufacturing-assets-from-thermo-fisher-scientific-s-asheville-north-carolina-facility",
+     "published": "2026-12-16T16:01:56Z"
+    }
+   ]
+  },
+  "PG": {
+   "articles": 3,
+   "sentiment": 0.333,
+   "label": "略偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Piper Sandler Upgrades Procter & Gamble to Overweight",
+     "source": "fiscal.ai",
+     "url": "https://www.avanza.se/nyheter.html?a=%2Ftelegram%2Favanza%2F1_a172fc84-12a0-471a-9335-411c3ff9b2c3",
+     "published": "2026-12-17T12:31:46Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Piper Sandler Takes Positive Stance on The Procter & Gamble Company",
+     "source": "fiscal.ai",
+     "url": "https://de.marketscreener.com/boerse-nachrichten/procter-gamble-company-piper-sandler-nimmt-eine-positive-haltung-ein-ce7850dcd988f520",
+     "published": "2026-12-16T14:32:09Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Procter & Gamble Plans Acquisition of DRMTLGY to Expand Skincare Portfolio",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/procter-gamble-plans-acquisition-of-drmtlgy-to-expand-skincare-portfolio-ce7850dcdd8af725",
+     "published": "2026-12-16T19:02:22Z"
+    }
+   ]
+  },
+  "JPM": {
+   "articles": 6,
+   "sentiment": -0.333,
+   "label": "略偏空",
+   "top": [
+    {
+     "score": -1.0,
+     "title": "JPMorgan Chase Issues Sell Rating on M&T Bank Corporation",
+     "source": "fiscal.ai",
+     "url": "https://de.marketscreener.com/boerse-nachrichten/m-t-bank-corporation-jpmorgan-chase-gibt-eine-verkaufsbewertung-ab-ce7850dcd08ef224",
+     "published": "2026-12-17T11:32:06Z"
     },
     {
      "score": -1.0,
-     "title": "Bronstein, Gewirtz & Grossman, LLC Investigates Nebius Group N.V.",
+     "title": "JPMorgan Chase Withdraws Sell Rating for Smartsheet Inc.",
      "source": "fiscal.ai",
-     "url": "https://stockhouse.com/news/press-releases/2026/12/16/bronstein-gewirtz-grossman-llc-announces-an-investigation-against-nebius-group-n",
-     "published": "2026-12-16T13:02:33Z"
+     "url": "https://de.marketscreener.com/boerse-nachrichten/smartsheet-inc-jpmorgan-chase-zieht-seine-verkaufsbewertung-zurueck-ce7850dcd08ef424",
+     "published": "2026-12-17T12:31:35Z"
+    },
+    {
+     "score": 0.0,
+     "title": "JPMorgan Chase Updates Analyst Rating for EssilorLuxottica",
+     "source": "fiscal.ai",
+     "url": "https://www.finanzen.at/nachrichten/aktien/analyse-flash-jpmorgan-senkt-essilorluxottica-ziel-auf-280-euro-overweight-1036843404",
+     "published": "2026-12-16T14:32:11Z"
+    }
+   ]
+  },
+  "SNDK": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Bernstein Adjusts Price Target on Sandisk Corporation to $160 From $375",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/bernstein-adjusts-price-target-on-sandisk-corporation-to-160-from-375-ce7850dcd98df326",
+     "published": "2026-12-16T14:32:33Z"
+    }
+   ]
+  },
+  "MS": {
+   "articles": 7,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": -1.0,
+     "title": "Morgan Stanley Downgrades SolarEdge Technologies to Underweight",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-solaredge-technologies-to-underweight-from-equalweight-price-target-15-ce7850dcd081fe24",
+     "published": "2026-12-17T11:31:58Z"
+    },
+    {
+     "score": 1.0,
+     "title": "Morgan Stanley Upgrades Array Technologies to Overweight",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/morgan-stanley-upgrades-array-technologies-to-overweight-from-equalweight-price-target-is-6-ce7850ddd989f627",
+     "published": "2026-12-17T12:31:47Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Morgan Stanley & Co. LLC Serves as Financial Advisor in Reservoir Media Acquisition",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/reservoir-media-to-be-acquired-by-wesbild-and-richmond-hill-for-1-2-billion-302968719.html",
+     "published": "2026-12-16T14:35:38Z"
+    }
+   ]
+  },
+  "SPOT": {
+   "articles": 4,
+   "sentiment": 0.5,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "DoubleVerify Expands Podcast Brand Suitability Controls to Spotify",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422619/0/en/dv-ushers-in-greater-cross-platform-brand-suitability-precision-and-control-across-podcasts-on-adswizz-audacy-and-spotify.html",
+     "published": "2026-12-16T15:31:42Z"
+    },
+    {
+     "score": 1.0,
+     "title": "UBS Raises Spotify Price Target to $725",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/ja/news/post/1007789488/ubs-maintains-spotify-technology-spotus-with-buy-rating-raises-target",
+     "published": "2026-12-16T19:02:19Z"
+    },
+    {
+     "score": 0.0,
+     "title": "beehiiv Launches Video Podcast Integration for Spotify and YouTube",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422675/0/en/beehiiv-launches-video-podcasts-letting-creators-publish-to-youtube-and-spotify-from-a-single-upload.html",
+     "published": "2026-12-16T15:31:42Z"
     }
    ]
   },
@@ -1146,346 +1069,332 @@
    "top": [
     {
      "score": 0.0,
-     "title": "Mplify Contributes Standards Material to AT&T's OTel 2.5 Telecom AI Model",
+     "title": "AT&T Challenges SpaceX and Grain Management in FCC Filing Regarding 800-MHz Licenses",
      "source": "fiscal.ai",
-     "url": "https://markets.businessinsider.com/news-release/2026/12/15/3421677/0/en/mplify-advances-agentic-lso-with-contribution-to-at-t-s-otel-2-5-part-of-gsma-open-telco-ai-t5knmg",
-     "published": "2026-12-15T19:01:55Z"
-    }
-   ]
-  },
-  "PG": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Jason Muncy of Procter & Gamble Elected to BBB National Programs Board of Directors",
-     "source": "fiscal.ai",
-     "url": "https://www.morningstar.com/news/pr-newswire/20261215dc21010/nonprofit-bbb-national-programs-board-of-directors-elects-two-new-board-members-and-re-elects-four-board-members",
-     "published": "2026-12-15T19:02:05Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Jefferies and Citigroup Adjust Price Targets for Procter & Gamble",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/jefferies-adjusts-price-target-on-procter-gamble-to-196-from-188-ce7850dfd08df725",
-     "published": "2026-12-16T12:31:59Z"
-    }
-   ]
-  },
-  "JNJ": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Morgan Stanley Adjusts Price Target on Johnson & Johnson to $310 From $292",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-johnson-johnson-to-310-from-292-ce7850dfd881f724",
-     "published": "2026-12-15T19:02:20Z"
-    }
-   ]
-  },
-  "RKLB": {
-   "articles": 3,
-   "sentiment": 0.667,
-   "label": "偏多",
-   "top": [
-    {
-     "score": 1.0,
-     "title": "Stifel Analyst Adjusts Rocket Lab Price Target",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/hans/news/post/1007643517/stifel-maintains-rocket-lab-rklbus-with-buy-rating-cuts-target",
-     "published": "2026-12-15T19:02:30Z"
-    },
-    {
-     "score": 1.0,
-     "title": "Rocket Lab Receives FCC Approval for Acquisition of Iridium Communications",
-     "source": "fiscal.ai",
-     "url": "https://www.globenewswire.com/news-release/2026/12/15/3422149/0/en/fcc-approves-rocket-lab-s-acquisition-of-iridium-communications.html",
-     "published": "2026-12-15T23:01:49Z"
-    },
-    {
-     "score": 0.0,
-     "title": "BTIG Maintains Hold Rating on Rocket Lab",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/news/post/1007637331/btig-maintains-rocket-lab-rklbus-with-hold-rating",
-     "published": "2026-12-15T19:02:30Z"
+     "url": "https://www.finanzen.ch/nachrichten/aktien/spacex-aktie-musk-wehrt-sich-gegen-at&t-im-streit-um-milliarden-frequenzen-1036841553",
+     "published": "2026-12-16T16:01:35Z"
     }
    ]
   },
   "NFLX": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Nearly 21 Million Viewers Watch Anthony Joshua vs. Tyson Fury on Netflix",
-     "source": "fiscal.ai",
-     "url": "https://about.netflix.com/newsroom",
-     "published": "2026-12-15T21:31:48Z"
-    }
-   ]
-  },
-  "KLAC": {
    "articles": 2,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "KLA Corporation Insider Executes Stock Sale",
+     "title": "ScribeUp Data Indicates Netflix Maintains Lowest Subscriber Churn Rate Among Major Streamers",
      "source": "fiscal.ai",
-     "url": "https://de.marketscreener.com/boerse-nachrichten/insider-von-kla-verkaufte-laut-aktueller-sec-mitteilung-aktien-im-wert-von-3-168-925-usd-ce7850dfda81fe23",
-     "published": "2026-12-15T21:32:31Z"
+     "url": "https://www.morningstar.com/news/accesswire/1554293msn/scribeup-finds-more-than-1-in-3-streaming-subscribers-dropped-a-service-in-2026-netflix-had-the-lowest-drop-rate",
+     "published": "2026-12-16T16:01:58Z"
     },
     {
      "score": 0.0,
-     "title": "ASE Technology Purchases Equipment from KLA",
+     "title": "JPMorgan Maintains Overweight Rating on Netflix",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/ase-technology-buys-machinery-equipment-worth-nt-1-05-billion-from-kla-ce7850dfde8df722",
-     "published": "2026-12-16T11:32:04Z"
+     "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70404694-jpmorgan-stuft-netflix-com-inc-auf-overweight-322.htm",
+     "published": "2026-12-16T21:31:38Z"
     }
    ]
   },
-  "TMO": {
-   "articles": 1,
+  "META": {
+   "articles": 5,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": -1.0,
+     "title": "Four US States File Lawsuit Against Meta and Other AI Firms",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/four-states-sue-anthropic-meta-other-ai-firms-to-suspend-advanced-model-development-ce7850dcda8bf72c",
+     "published": "2026-12-16T21:32:48Z"
+    },
+    {
+     "score": 1.0,
+     "title": "Meta Platforms Expands Muse AI Capabilities",
+     "source": "fiscal.ai",
+     "url": "https://ch.marketscreener.com/boerse-nachrichten/meta-platforms-erweitert-muse-ai-um-neue-funktionen-zur-bild-und-videoerstellung-ce7850dcd181fe26",
+     "published": "2026-12-17T11:31:59Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Meta Introduces Scroll Break Reminders and Algorithm Controls for Teens in the US",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/meta-introduces-scroll-break-reminders-algorithm-controls-in-us-for-teens-using-instagram-facebook-ce7850dcd88cf52d",
+     "published": "2026-12-16T16:02:13Z"
+    }
+   ]
+  },
+  "PANW": {
+   "articles": 2,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "BofA Securities Reports Recovery in Life Sciences Tools Sector",
+     "title": "Palo Alto Networks Named 2026 Enterprise Software Vendor of the Year",
      "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/news/post/1007667079/thermo-fisher-other-life-science-tools-companies-recovery-gains-traction",
-     "published": "2026-12-15T22:31:49Z"
+     "url": "https://www.moomoo.com/news/post/1007809585/anthropic-palo-alto-networks-adobe-servicenow-and-databricks-lead-top",
+     "published": "2026-12-16T19:01:47Z"
+    },
+    {
+     "score": 0.0,
+     "title": "JPMorgan Adjusts Price Target on Palo Alto Networks",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/jpmorgan-adjusts-price-target-on-palo-alto-networks-to-493-from-415-ce7850dcd88cfe20",
+     "published": "2026-12-16T21:32:08Z"
     }
    ]
   },
-  "MRVL": {
+  "SHOP": {
    "articles": 2,
    "sentiment": 0.5,
    "label": "偏多",
    "top": [
     {
      "score": 1.0,
-     "title": "Marvell Technology Raises Fiscal 2028 Revenue Outlook",
+     "title": "Mizuho Securities Maintains Shopify Buy Rating and Raises Price Target",
      "source": "fiscal.ai",
-     "url": "https://stocknewslive.com/theme/ai-semiconductors/",
-     "published": "2026-12-16T03:01:43Z"
+     "url": "https://www.moomoo.com/news/post/1007814645/mizuho-securities-maintains-shopify-shopus-with-buy-rating-raises-target",
+     "published": "2026-12-17T00:01:43Z"
     },
     {
      "score": 0.0,
-     "title": "Monteverde & Associates PC Investigates Proposed Acquisition of Lumentum Holdings Inc. by Marvell Technology, Inc.",
+     "title": "OpenAI and Shopify Discussing AI Agent Checkout Confirmation Mechanism",
      "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/news-releases/equity-alert---the-ma-class-action-firm-continues-to-investigate-the-merger--artv-fssl-mod-and-lite---is-it-a-fair-deal-for-you-302968049.html",
-     "published": "2026-12-16T00:01:45Z"
+     "url": "https://www.moomoo.com/hans/news/post/1007806594/openai-reports-that-more-websites-are-allowing-chatgpt-agents-access",
+     "published": "2026-12-16T19:02:00Z"
     }
    ]
   },
-  "QCOM": {
+  "TSLA": {
+   "articles": 4,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Tesla Applies for California Permit to Test Driverless Vehicles",
+     "source": "fiscal.ai",
+     "url": "https://nl.marketscreener.com/beursnieuws/tesla-vraagt-californie-vergunning-aan-om-voertuigen-zonder-bestuurder-te-testen-ce7850dcdb81f327",
+     "published": "2026-12-16T19:02:27Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Tesla China Launches Limited-Time FSD Transfer Program",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/hans/stock/TSLA-US/news",
+     "published": "2026-12-17T11:31:23Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Tesla Senior Vice President Sells $12 Million in Shares",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/tesla-insider-sold-shares-worth-12-023-046-according-to-a-recent-sec-filing-ce7850dcd18ffe22",
+     "published": "2026-12-17T12:31:58Z"
+    }
+   ]
+  },
+  "MA": {
    "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
+   "sentiment": 0.5,
+   "label": "偏多",
    "top": [
     {
-     "score": 0.0,
-     "title": "Sabi Collaborates with Qualcomm Technologies on Brain-Computer Interface Wearable",
+     "score": 1.0,
+     "title": "Mastercard Updates Premium Card Benefit Criteria and Expands High-Tier Offerings",
      "source": "fiscal.ai",
-     "url": "https://www.globenewswire.com/news-release/2026/12/15/3422214/0/en/sabi-is-building-consumer-bci-in-a-cap-leveraging-qualcomm-s-snapdragon-start.html",
-     "published": "2026-12-16T01:01:51Z"
+     "url": "https://economia.ig.com.br/colunas/pedemilha/2026-12-16/a-farra-dos-cartoes-black-esta-chegando-ao-fim.html",
+     "published": "2026-12-16T20:01:35Z"
     },
     {
      "score": 0.0,
-     "title": "Qualcomm Completes Acquisition of aiMotive",
+     "title": "Mox Bank and Mastercard Launch 'Mox Four-Dimensional Earning' Rewards Program",
      "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/ja/news/post/1007760044/qualcomm-completes-acquisition-of-aimotive-to-expand-autonomous-driving-platform",
-     "published": "2026-12-16T12:31:46Z"
+     "url": "https://www.moomoo.com/hant/news/post/1007893085",
+     "published": "2026-12-17T11:31:23Z"
     }
    ]
   },
-  "NKE": {
-   "articles": 1,
-   "sentiment": -1.0,
-   "label": "偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Oppenheimer Projects Nike Fiscal Second-Quarter Results May Miss Analyst Expectations",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/news/post/1007676820/nike-fiscal-second-quarter-results-could-miss-street-views-oppenheimer",
-     "published": "2026-12-16T03:02:13Z"
-    }
-   ]
-  },
-  "TSM": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "TSMC Selects Texas Site for $22.6 Billion Chipmaking Campus",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/tsmc-selects-texas-site-for-22-6-billion-chipmaking-campus-ce7850dfde81f724",
-     "published": "2026-12-16T09:31:15Z"
-    }
-   ]
-  },
-  "KO": {
+  "LRCX": {
    "articles": 3,
-   "sentiment": 0.0,
-   "label": "中性",
+   "sentiment": 0.333,
+   "label": "略偏多",
    "top": [
     {
-     "score": 0.0,
-     "title": "The Coca-Cola Company Assigns North American Media Business to Omnicom Media",
+     "score": 1.0,
+     "title": "Analyst CJ Muse Adjusts Lam Research Price Target",
      "source": "fiscal.ai",
-     "url": "https://vir.com.vn/comvergence-report-projects-omnicom-media-near-77-billion-billings-167364.html",
-     "published": "2026-12-16T11:31:42Z"
+     "url": "https://www.moomoo.com/hans/news/post/1007789070/cantor-fitzgerald-maintains-lam-research-lrcxus-with-buy-rating-cuts",
+     "published": "2026-12-16T20:01:36Z"
     },
     {
      "score": 0.0,
-     "title": "The Coca-Cola Company Opposes Proposed Indian School-Zone Food Restrictions",
+     "title": "Cantor Fitzgerald Maintains Overweight Rating on Lam Research",
      "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/news/post/1007778721/market-chatter-mondelez-pepsico-coca-cola-among-firms-opposing-india",
-     "published": "2026-12-16T12:31:59Z"
+     "url": "https://www.moomoo.com/hans/news/post/1007779265/lam-research-is-maintained-at-overweight-by-cantor-fitzgerald",
+     "published": "2026-12-17T03:01:36Z"
     },
     {
      "score": 0.0,
-     "title": "Citigroup Adjusts Price Target on The Coca-Cola Company",
+     "title": "Wells Fargo Adjusts Price Target on Lam Research",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-coca-cola-to-107-from-103-ce7850dfd08df626",
-     "published": "2026-12-16T12:31:59Z"
-    }
-   ]
-  },
-  "ORCL": {
-   "articles": 3,
-   "sentiment": -0.333,
-   "label": "略偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Oracle Releases VirtualBox Security Update Amid Reported Layoffs",
-     "source": "fiscal.ai",
-     "url": "https://lxer.com/module/newswire/view/370301/index.html",
-     "published": "2026-12-16T11:31:54Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Nvidia Extends Favorable Financing Terms to Oracle",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/nvidia-offers-favorable-financing-relaxed-payment-terms-to-oracle-amazon-ce7850dfd188f525",
-     "published": "2026-12-16T11:31:54Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Oracle and Microsoft Deploy Oracle Database@Azure for MBRHE",
-     "source": "fiscal.ai",
-     "url": "https://www.prnewswire.com/il/news-releases/mohammed-bin-rashid-housing-establishment-builds-a-unified-cloud-and-ai-ready-foundation-for-citizen-services-with-cloud4c-part-of-capgemini-302968920.html",
-     "published": "2026-12-16T11:31:54Z"
-    }
-   ]
-  },
-  "NVDA": {
-   "articles": 3,
-   "sentiment": -0.333,
-   "label": "略偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "NVIDIA Faces New York Probe Into CEO Relationships and Business Dealings",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/nvidia-faces-new-york-probe-into-huang-s-relationships-megaspeed-business-dealings-ce7850dfd18bf124",
-     "published": "2026-12-16T11:32:03Z"
-    },
-    {
-     "score": 0.0,
-     "title": "EU Court Annuls Commission Review of NVIDIA's Run:ai Acquisition",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/eu-court-annuls-commission-review-of-nvidia-s-run-ai-acquisition-ce7850dfde8cf02c",
-     "published": "2026-12-16T11:32:03Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Fontana Police Recover Over $200 Million in Stolen NVIDIA Chips",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/nvidia-s-over-200-million-stolen-chips-recovered-by-fontana-police-ce7850dfd180f422",
-     "published": "2026-12-16T12:32:15Z"
-    }
-   ]
-  },
-  "MS": {
-   "articles": 1,
-   "sentiment": -1.0,
-   "label": "偏空",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Morgan Stanley Downgrades General Dynamics to Underweight",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-general-dynamics-to-underweight-from-overweight-price-target-400-ce7850dfd180f72c",
-     "published": "2026-12-16T11:32:10Z"
-    }
-   ]
-  },
-  "META": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Nvidia Grants Meta 90-Day Payment Terms for AI Chips",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/nvidia-allows-amazon-meta-to-delay-payments-on-ai-chips-ce7850dfd18bf722",
-     "published": "2026-12-16T11:32:35Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Meta Platforms Launches Muse AI in India",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/meta-platforms-launches-muse-ai-in-india-ce7850dfde81f421",
-     "published": "2026-12-16T11:32:35Z"
+     "url": "https://www.marketscreener.com/news/wells-fargo-adjusts-price-target-on-lam-research-to-215-from-355-ce7850ddd980f026",
+     "published": "2026-12-17T13:02:01Z"
     }
    ]
   },
   "MRK": {
    "articles": 2,
-   "sentiment": 0.167,
-   "label": "略偏多",
+   "sentiment": 0.0,
+   "label": "中性",
    "top": [
     {
-     "score": 0.333,
-     "title": "Merck Announces European Commission Approval for Expanded Indication of ENFLONSIA® (clesrovimab)",
+     "score": 0.0,
+     "title": "Merck Announces Positive Phase 3 Results for LIPFENDRA Combination Therapy",
      "source": "fiscal.ai",
-     "url": "https://www.businesswire.com/newsroom/industry/health",
-     "published": "2026-12-16T12:31:30Z"
+     "url": "https://www.nasdaq.com/articles/merckmrk-expands-lipfendra-opportunity-phase-3-combination-success-across-four-statin",
+     "published": "2026-12-16T21:01:45Z"
     },
     {
      "score": 0.0,
-     "title": "Merck's LIPFENDRA® Combination Therapy Meets Primary and Secondary Endpoints in Phase 3 Study",
+     "title": "Merck and Moderna Announce Phase 2 INTerpath-005 Trial Expansion",
      "source": "fiscal.ai",
      "url": "https://www.businesswire.com/newsroom/industry/health",
-     "published": "2026-12-16T13:02:17Z"
+     "published": "2026-12-17T12:31:30Z"
     }
    ]
   },
-  "SMCI": {
+  "NOW": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "ServiceNow Recognized in Constellation Research's 2026 Enterprise Awards",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/anthropic-palo-alto-networks-adobe-servicenow-and-databricks-lead-top-honors-in-constellation-researchs-2026-enterprise-awards-302968891.html",
+     "published": "2026-12-16T21:31:50Z"
+    },
+    {
+     "score": 0.0,
+     "title": "RBC Cuts Price Target on ServiceNow to $120 From $165",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/rbc-cuts-price-target-on-servicenow-to-120-from-165-keeps-outperform-rating-ce7850ddd98bf123",
+     "published": "2026-12-17T13:02:31Z"
+    }
+   ]
+  },
+  "JNJ": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Johnson & Johnson to Host Fourth-Quarter 2026 Earnings Conference Call",
+     "source": "fiscal.ai",
+     "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
+     "published": "2026-12-16T22:31:42Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Johnson & Johnson Participates in $285 Million Series A Financing for Airfield Bio",
+     "source": "fiscal.ai",
+     "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
+     "published": "2026-12-17T12:31:24Z"
+    }
+   ]
+  },
+  "SNOW": {
    "articles": 1,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "Supermicro Denies Relationship with Shanghai Chengxin Following Chip Diversion Reports",
+     "title": "Snowflake Names Slalom 2026 Global Services Innovation Partner of the Year",
      "source": "fiscal.ai",
-     "url": "https://news.futunn.com/post/1007540455/update-market-chatter-alibaba-executive-s-firm-accessed-restricted-nvidia",
-     "published": "2026-12-16T12:32:11Z"
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422972/0/en/slalom-closes-2026-with-10-partner-of-the-year-awards-and-more-than-60-recognitions-worldwide.html",
+     "published": "2026-12-16T22:32:04Z"
+    }
+   ]
+  },
+  "SOFI": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "SoFi Market Strategist Comments on AI-Linked Stock Volatility",
+     "source": "fiscal.ai",
+     "url": "https://www.euro2day.gr/markets/usa/article-market/2385141/meikta-proshma-sth-wall-street.html",
+     "published": "2026-12-16T23:01:46Z"
+    }
+   ]
+  },
+  "MRVL": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Marvell Connectivity Group SVP Xi Wang to Speak at OFC 2027",
+     "source": "fiscal.ai",
+     "url": "https://www.manilatimes.net/2026/12/16/tmt-newswire/globenewswire/ofc-2027-plenary-unites-pioneers-across-industry-and-academia-driving-the-next-era-of-connectivity/2492752",
+     "published": "2026-12-17T00:01:50Z"
+    }
+   ]
+  },
+  "MCD": {
+   "articles": 2,
+   "sentiment": 0.5,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Analyst Stephan Lingnau Upgrades McDonald's Rating",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/ja/news/post/1007803454/erste-group-upgrades-mcdonald-s-mcdus-to-buy-rating",
+     "published": "2026-12-17T01:01:37Z"
+    },
+    {
+     "score": 0.0,
+     "title": "McDonald's Named Brand of the Year at SMARTIES™ X Global 2026 Awards",
+     "source": "fiscal.ai",
+     "url": "https://themalaysianreserve.com/2026/12/17/marketing-media-alliance-mma-unveils-smarties-x-global-2026-winners-celebrating-marketing-excellence-and-business-impact/",
+     "published": "2026-12-17T11:31:23Z"
+    }
+   ]
+  },
+  "TJX": {
+   "articles": 1,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Lawmakers Question TJX Companies Over Use of Tariff Refunds",
+     "source": "fiscal.ai",
+     "url": "https://www.commondreams.org/news/tariff-refunds-for-consumers",
+     "published": "2026-12-17T03:01:42Z"
+    }
+   ]
+  },
+  "PLTR": {
+   "articles": 1,
+   "sentiment": -1.0,
+   "label": "偏空",
+   "top": [
+    {
+     "score": -1.0,
+     "title": "Reports of New York Attorney General Investigation into Palantir",
+     "source": "fiscal.ai",
+     "url": "https://www.moomoo.com/stock/PLTR-US?chain_id=Name1K9-3FXPhg.1lhro00&global_content=%7B%22promote_id%22%3A11927%2C%22sub_promote_id%22%3A45%2C%22f%22%3A%22www.moomoo.com%2Fau%2Fhans%2Flearn%2Fdetail-u-s-treasuries-sell-off-is-it-time-to-buy-the-dip-116884-241041438%22%7D",
+     "published": "2026-12-17T03:02:06Z"
     }
    ]
   },
@@ -1496,190 +1405,232 @@
    "top": [
     {
      "score": 0.0,
-     "title": "Wells Fargo Adjusts Price Target on Stryker",
+     "title": "KIMS Hospitals Inaugurates Stryker's MAKO 4 SmartRobotics System",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/wells-fargo-adjusts-price-target-on-stryker-to-372-from-348-ce7850dfd08cf126",
-     "published": "2026-12-16T12:32:28Z"
+     "url": "https://thepharmatimes.in/karnatakas-first-robotic-assisted-joint-replacement-system-unveiled-at-kims-hospitals-mahadevapura/",
+     "published": "2026-12-17T11:31:26Z"
     }
    ]
   },
-  "XOM": {
+  "MDT": {
    "articles": 1,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "SLB OneSubsea Awarded Sixth Consecutive Umbilical Contract by ExxonMobil Guyana Limited",
+     "title": "Medtronic Announces Strategic Investment in Spectrumedics",
      "source": "fiscal.ai",
-     "url": "https://www.businesswire.com/newsroom/industry/energy/oil-gas",
-     "published": "2026-12-15T14:31:31Z"
+     "url": "https://www.prnewswire.com/news-releases/medtronic-expands-coronary-and-peripheral-calcium-management-portfolio-with-investment-in-spectrumedics-302970154.html",
+     "published": "2026-12-17T12:31:29Z"
     }
    ]
   },
-  "V": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Visa's Tap to Phone Surpasses 1 Billion Transactions Globally",
-     "source": "fiscal.ai",
-     "url": "https://www.pymnts.com/mobile/2026/visa-tap-to-phone-tops-1-billion-payments-checkout-goes-mobile/",
-     "published": "2026-12-15T14:31:48Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Visa and Marvel Release Bahasa Malaysia Edition of Avengers: Digital Shadows Comic",
-     "source": "fiscal.ai",
-     "url": "https://techent.tv/2026/12/16/visa-marvel-avengers-digital-shadows-bahasa-malaysia-scam-safety/",
-     "published": "2026-12-16T11:31:28Z"
-    }
-   ]
-  },
-  "VRT": {
+  "MRNA": {
    "articles": 1,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "Analysts Adjust Price Targets for Vertiv Holdings Co.",
+     "title": "Merck and Moderna Announce Phase 2 INTerpath-005 Trial Expansion",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-vertiv-price-target-to-236-from-313-ce7850dfd98ffe27",
-     "published": "2026-12-15T14:32:19Z"
+     "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
+     "published": "2026-12-17T13:01:45Z"
     }
    ]
   },
-  "TXN": {
-   "articles": 2,
+  "KLAC": {
+   "articles": 1,
    "sentiment": 0.0,
    "label": "中性",
    "top": [
     {
      "score": 0.0,
-     "title": "Texas Instruments to Present at CES 2027 Foundry Program",
+     "title": "Susquehanna Adjusts KLA Price Target to $162 From $190",
      "source": "fiscal.ai",
-     "url": "http://www.airtimes.my/pr-newswire/?rkey=20261215MS19915&filter=15583",
-     "published": "2026-12-15T16:02:33Z"
-    },
-    {
-     "score": 0.0,
-     "title": "Mouser Electronics and Texas Instruments Release New eBook on AI Data Center Infrastructure",
-     "source": "fiscal.ai",
-     "url": "https://www.businesswire.com/newsroom/industry/technology/semiconductor",
-     "published": "2026-12-15T19:01:40Z"
+     "url": "https://www.marketscreener.com/news/susquehanna-adjusts-kla-price-target-to-162-from-190-ce7850ddd981ff20",
+     "published": "2026-12-17T13:02:11Z"
     }
    ]
   },
-  "VLO": {
-   "articles": 4,
-   "sentiment": 0.5,
-   "label": "偏多",
+  "VZ": {
+   "articles": 3,
+   "sentiment": 0.333,
+   "label": "略偏多",
    "top": [
     {
      "score": 1.0,
-     "title": "RBC Capital Markets Initiates Coverage on Valero Energy with Outperform Rating",
+     "title": "Telit Cinterion 5G RedCap Module Receives Verizon VoNR Certification",
      "source": "fiscal.ai",
-     "url": "https://news.futunn.com/post/1007434828/valero-energy-is-best-positioned-to-capture-refining-strength-rbc",
-     "published": "2026-12-15T19:01:59Z"
-    },
-    {
-     "score": 1.0,
-     "title": "Evercore ISI Upgrades Valero Energy to Outperform",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/evercore-isi-upgrades-valero-energy-to-outperform-price-target-is-385-ce7850dfd08df720",
-     "published": "2026-12-16T13:02:48Z"
+     "url": "https://www.prnewswire.com/news-releases/telit-cinterion-fe910c04-ww-becomes-first-5g-redcap-module-approved-for-vonr-on-verizon-302969334.html",
+     "published": "2026-12-16T19:01:56Z"
     },
     {
      "score": 0.0,
-     "title": "Morgan Stanley Adjusts Price Target for Valero Energy",
+     "title": "Verizon Business Secures Wireless Infrastructure Contract with Navy Federal Credit Union",
      "source": "fiscal.ai",
-     "url": "https://de.marketscreener.com/boerse-nachrichten/valero-energy-corporation-morgan-stanley-gibt-neutrale-einschaetzung-ce7850dfd880f521",
-     "published": "2026-12-15T16:02:35Z"
+     "url": "https://www.morningstar.com/news/globe-newswire/9896594/verizon-business-secures-multisite-wireless-infrastructure-contract-to-modernize-navy-federal-credit-union-campuses",
+     "published": "2026-12-16T14:31:50Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Verizon Extends Media Intellectual Property License Agreement with Adeia",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422550/0/en/adeia-renews-multi-year-ip-license-agreement-with-verizon.html",
+     "published": "2026-12-16T14:31:50Z"
     }
    ]
   },
   "UNH": {
-   "articles": 2,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": -1.0,
-     "title": "Federal Judge Dismisses Medicare-Fraud Lawsuit Against UnitedHealth Group",
-     "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/judge-sides-with-unitedhealth-group-in-doj-medicare-fraud-suit-ce7850dfdb80f420",
-     "published": "2026-12-15T19:01:40Z"
-    },
-    {
-     "score": 1.0,
-     "title": "UnitedHealth Group Announces 2027 Financial Outlook and Updates 2026 Guidance",
-     "source": "fiscal.ai",
-     "url": "https://www.finanzen.ch/nachrichten/aktien/unitedhealth-aktie-stabil-konzern-stellt-kraftigen-gewinnanstieg-fuer-2027-in-aussicht-1036843051",
-     "published": "2026-12-16T11:31:24Z"
-    }
-   ]
-  },
-  "UBER": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Blackhawk Network Powers Uber's Gift Card Shop",
-     "source": "fiscal.ai",
-     "url": "https://www.businesswire.com/newsroom/industry/automotive",
-     "published": "2026-12-15T19:01:46Z"
-    }
-   ]
-  },
-  "WMT": {
-   "articles": 1,
-   "sentiment": 0.0,
-   "label": "中性",
-   "top": [
-    {
-     "score": 0.0,
-     "title": "Walmart's Myntra Secures Court Relief in India Foreign Investment Case",
-     "source": "fiscal.ai",
-     "url": "https://www.moomoo.com/stock/WMT-US?chain_id=Name1K9-3FXPhg.1li3aig&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FWMT-US%22%7D",
-     "published": "2026-12-16T00:02:00Z"
-    }
-   ]
-  },
-  "WFC": {
    "articles": 3,
    "sentiment": -0.333,
    "label": "略偏空",
    "top": [
     {
      "score": -1.0,
-     "title": "Wells Fargo Downgrades Rhythm Pharmaceuticals",
+     "title": "Deutsche Bank Lowers Price Target on UnitedHealth Group to $415",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/wells-fargo-downgrades-rhythm-pharmaceuticals-to-equalweight-from-overweight-price-target-128-ce7850dfd18ef221",
-     "published": "2026-12-16T11:32:20Z"
+     "url": "https://www.marketscreener.com/news/deutsche-bank-lowers-price-target-on-unitedhealth-group-to-415-from-438-keeps-hold-rating-ce7850ddd980f725",
+     "published": "2026-12-17T13:02:01Z"
     },
     {
      "score": 0.0,
-     "title": "Wells Fargo Initiates Coverage of McCormick & Company",
+     "title": "UnitedHealth Group Announces 2027 Financial Outlook and Restructuring of Pharmacy Care Services",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/wells-fargo-initiates-mccormick-company-at-equalweight-with-52-price-target-ce7850dfd18ef227",
-     "published": "2026-12-16T11:32:20Z"
+     "url": "https://www.marketscreener.com/news/unitedhealth-to-move-pharmacy-care-delivery-services-under-optum-health-and-optum-insight-ce7850dfd081f522",
+     "published": "2026-12-16T14:32:35Z"
     },
     {
      "score": 0.0,
-     "title": "Wells Fargo Initiates Coverage of Unilever",
+     "title": "UnitedHealth Group Announces $5 Billion Share Repurchase Plan for 2027",
      "source": "fiscal.ai",
-     "url": "https://www.marketscreener.com/news/wells-fargo-initiates-unilever-at-overweight-with-80-price-target-ce7850dfd18ef224",
-     "published": "2026-12-16T11:32:20Z"
+     "url": "https://www.finanzen.ch/nachrichten/aktien/unitedhealth-aktie-dennoch-schwacher-konzern-stellt-kraftigen-gewinnanstieg-fuer-2027-in-aussicht-1036843051",
+     "published": "2026-12-16T20:01:42Z"
+    }
+   ]
+  },
+  "WMT": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Wet Brush and Goody Launch Limited-Edition Hair Collection Exclusively at Walmart",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/wet-brush-and-goody-partner-with-vera-bradley-facilitated-by-vera-bradleys-licensing-agency-img-licensing-for-a-limited-edition-walmart-exclusive-hair-collection-302968624.html",
+     "published": "2026-12-16T19:01:38Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Research Highlights Walmart's AI Agent Strategy",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422630/0/en/brightedge-amazon-s-chatgpt-shopping-citations-fall-96-as-it-restricts-ai-shopping-agents.html",
+     "published": "2026-12-16T22:31:44Z"
+    }
+   ]
+  },
+  "V": {
+   "articles": 2,
+   "sentiment": 0.5,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Visa Direct Collaborates on PYMNTS Intelligence Report Regarding Insurance Payouts",
+     "source": "fiscal.ai",
+     "url": "https://www.pymnts.com/insurance/2026/72percent-of-insurers-send-no-real-time-payouts-as-policyholders-wait/",
+     "published": "2026-12-17T11:31:30Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Bitget Wallet and Reap Partner to Launch USD-Denominated Visa Credit Card",
+     "source": "fiscal.ai",
+     "url": "https://www.globenewswire.com/news-release/2026/12/16/3422740/0/en/bitget-wallet-and-reap-partner-to-scale-stablecoin-payments.html",
+     "published": "2026-12-16T19:01:49Z"
+    }
+   ]
+  },
+  "UBER": {
+   "articles": 5,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "Rivian Achieves Second Milestone in Autonomous Vehicle Partnership with Uber",
+     "source": "fiscal.ai",
+     "url": "https://www.prnewswire.com/news-releases/driverless-rideshare-evs-under-50-000-and-a-plants-second-life-headline-a-busy-auto-week-302969708.html",
+     "published": "2026-12-16T19:02:01Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Uber and Illumia Announce Partnership for Campus Dining and Mobility",
+     "source": "fiscal.ai",
+     "url": "https://www.quantisnow.com/insight/uber-and-illumia-partner-to-advance-innovation-in-campus-dining-6831195",
+     "published": "2026-12-16T20:01:50Z"
+    },
+    {
+     "score": 0.0,
+     "title": "Uber Reportedly Considering New Credit Card for Uber One Members",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/uber-weighs-new-credit-card-for-uber-one-members-ce7850dcdc8cf72c",
+     "published": "2026-12-16T22:32:34Z"
+    }
+   ]
+  },
+  "XOM": {
+   "articles": 2,
+   "sentiment": 0.0,
+   "label": "中性",
+   "top": [
+    {
+     "score": 0.0,
+     "title": "ExxonMobil and Chevron Sign Preliminary Agreements to Reestablish Operations in Iraq",
+     "source": "fiscal.ai",
+     "url": "https://www.rigzone.com/news/wire/chevron_exxon_move_closer_to_regaining_iraq_foothold-16-dec-2026-185330-article/",
+     "published": "2026-12-16T22:31:43Z"
+    },
+    {
+     "score": 0.0,
+     "title": "ExxonMobil and Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/exxonmobil-partners-reach-final-investment-decision-on-13-85-billion-papua-lng-project--ce7850dcd180f02d",
+     "published": "2026-12-17T11:31:20Z"
+    }
+   ]
+  },
+  "VLO": {
+   "articles": 1,
+   "sentiment": 1.0,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "Scotiabank Initiates Coverage of Valero Energy with Sector Outperform Rating",
+     "source": "fiscal.ai",
+     "url": "https://finviz.com/news/434034/why-is-valero-energy-stock-gaining-today",
+     "published": "2026-12-17T03:01:43Z"
+    }
+   ]
+  },
+  "WFC": {
+   "articles": 1,
+   "sentiment": 1.0,
+   "label": "偏多",
+   "top": [
+    {
+     "score": 1.0,
+     "title": "JPMorgan Upgrades Wells Fargo to Overweight",
+     "source": "fiscal.ai",
+     "url": "https://www.marketscreener.com/news/jpmorgan-upgrades-wells-fargo-to-overweight-from-neutral-price-target-is-92-ce7850dcd08df42c",
+     "published": "2026-12-17T11:32:01Z"
     }
    ]
   }
  },
- "news_window": "since 2026-12-15T09:01-05:00 (Alpaca/Benzinga, 154 articles, word-list score)",
+ "news_window": "since 2026-12-16T09:02-05:00 (Alpaca/Benzinga, 162 articles, word-list score)",
  "attempts": 1,
  "news_attempts": 1,
  "gauge_attempts": 1
