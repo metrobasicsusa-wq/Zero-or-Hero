@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-17",
+ "generated_at": "2026-12-17T09:02-05:00",
+ "sniper": {
+  "symbol": "MRK",
+  "direction": "call",
+  "order": "first",
+  "confidence": 0.25,
+  "premarket_vs_normal": 2.1,
+  "catalyst": "默沙东今早有两条自己的消息：① 和 Moderna 的个体化癌症疫苗加 Keytruda，在侵袭性膀胱癌的中期试验里有早期的好信号，试验扩大（CNBC 12-17「Stocks making the biggest moves premarket」https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html ；盘前扫描的 Benzinga 标题「Merck and Moderna Announce Phase 2 INTerpath-005 Trial Expansion」）；② 扫描里另一条标题「Merck Announces Positive Phase 3 Results for LIPFENDRA Combination Therapy」（只有标题，原文没核）。09:01 盘前 $138.16，对昨收 $134.27 +2.9%，约平时单日波动（1.4%）的 2.1 倍，没破 20 日高点 $147.53——跳空不到 3 倍、不拿过夜。减分：盘前 06:50 冲到过 $143（+6.5%），到 08:37 回落到 $137.75，第一波已经被卖掉六成；中期试验的早期信号对这么大的公司分量有限；多账本别的账本已经拿着它 12-18 到期的 139、141 看涨。",
+  "catalyst_type": "company news",
+  "wrong_if": "10:00 时 MRK 回到自己开盘价下方；或者盘前的回落接着走、10:00 前跌回昨收 $134.27 附近。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "MRK",
+   "direction": "call",
+   "confidence": 0.25,
+   "order": "first",
+   "premarket_vs_normal": 2.1,
+   "why": "自己的两条消息（和 Moderna 的癌症疫苗中期试验有好信号、另一条三期结果的标题）；盘前 +2.9%，约平时的 2.1 倍，没破 20 日高点，不拿过夜。减分：盘前高点 +6.5% 已回落六成。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价下方。"
+  },
+  {
+   "rank": 2,
+   "symbol": "DHI",
+   "direction": "put",
+   "confidence": 0.15,
+   "order": "second",
+   "premarket_vs_normal": 1.1,
+   "why": "读穿：Lennar 四季度收入 $76.5 亿对一致 $88.2 亿、明年指引偏软，盘前 −7.8%（CNBC）；DHI 盘前 −2.1%，约平时的 1.1 倍，已破 20 日低点 $131.20。但 PHM、TOL 一起跌破 20 日低点，是整组一起动，按规矩不加分、不拿过夜；大盘盘前 +1.2%。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 回到开盘价上方，或 Lennar 自己从开盘价回升 2% 以上。"
+  },
+  {
+   "rank": 3,
+   "symbol": "STLD",
+   "direction": "put",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 0.2,
+   "why": "自己的消息：四季度每股盈利指引 $5.51–5.55，低于一致的 $5.93（只有 CNBC 一处，公告原文没核到）；但比上一季的 $5.26 高，盘前只 −0.5%、成交很稀，同行 Nucor 盘前 +3.7%。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价上方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "MRNA",
+   "direction": "call",
+   "gap": 0.222,
+   "reason": "跳空已吃掉",
+   "why_not": "和默沙东同一条试验消息的主角，盘前 +22%，约平时的 6.3 倍，已经反映。"
+  },
+  {
+   "symbol": "AVGO",
+   "direction": "call",
+   "gap": 0.019,
+   "reason": "消息太弱",
+   "why_not": "路透说 SpaceX 在和它合作造 AI 芯片，马斯克在 X 上回「不是真的」（CNBC）——消息已被否认。"
+  },
+  {
+   "symbol": "WFC",
+   "direction": "call",
+   "gap": 0.027,
+   "reason": "claude-b 已选",
+   "why_not": "摩根大通上调到增持；claude-b 今天选了它。"
+  },
+  {
+   "symbol": "NVDA",
+   "direction": "call",
+   "gap": 0.053,
+   "reason": "消息太弱",
+   "why_not": "标题是台湾一家富士康子公司的芯片失窃、国会议员要求简报；盘前 +5.3% 是跟着芯片整组（SMH +2.7%）连续第 2 天涨。"
+  },
+  {
+   "symbol": "ANT",
+   "direction": "call",
+   "gap": 0.027,
+   "reason": "其他",
+   "why_not": "在谈融资 $170 亿买芯片、因网络攻击暂停和一家供应商的合作：一条是要发钱的事，一条偏负面，方向说不清。"
+  },
+  {
+   "symbol": "TSLA",
+   "direction": "call",
+   "gap": 0.023,
+   "reason": "消息太弱",
+   "why_not": "无人车在迈阿密出了导航事故、高管减持、中国的限时活动，三条都不成分量。"
+  },
+  {
+   "symbol": "ARRY",
+   "direction": "call",
+   "gap": 0.061,
+   "reason": "分析师评级",
+   "why_not": "摩根士丹利上调到增持。"
+  },
+  {
+   "symbol": "SHOP",
+   "direction": "put",
+   "gap": -0.028,
+   "reason": "分析师评级",
+   "why_not": "瑞穗维持买入、上调目标价，股价反而跌，没有别的消息。"
+  },
+  {
+   "symbol": "ORCL",
+   "direction": "call",
+   "gap": 0.031,
+   "reason": "消息太弱",
+   "why_not": "一个市政府扩大使用 NetSuite 的新闻稿。"
+  },
+  {
+   "symbol": "PANW",
+   "direction": "call",
+   "gap": 0.021,
+   "reason": "分析师评级",
+   "why_not": "摩根大通调目标价。"
+  },
+  {
+   "symbol": "INTC",
+   "direction": "call",
+   "gap": 0.021,
+   "reason": "分析师评级",
+   "why_not": "富国调目标价。"
+  },
+  {
+   "symbol": "TSM",
+   "direction": "call",
+   "gap": 0.031,
+   "reason": "其他",
+   "why_not": "得州芯片园区是昨天的消息，连续第 2 天。"
+  },
+  {
+   "symbol": "ACN",
+   "direction": "call",
+   "gap": 0.019,
+   "reason": "财报反应日",
+   "why_not": "今早盘前发财报。"
+  },
+  {
+   "symbol": "LEN",
+   "direction": "put",
+   "gap": -0.078,
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后发财报。"
+  },
+  {
+   "symbol": "KMX",
+   "direction": "call",
+   "gap": 0.081,
+   "reason": "财报反应日",
+   "why_not": "今早盘前发财报。"
+  },
+  {
+   "symbol": "FDS",
+   "direction": "call",
+   "gap": 0.045,
+   "reason": "财报反应日",
+   "why_not": "今早盘前发财报。"
+  },
+  {
+   "symbol": "MLKN",
+   "direction": "put",
+   "gap": -0.169,
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后发财报并下调全年指引。"
+  },
+  {
+   "symbol": "MU",
+   "direction": "call",
+   "gap": 0.005,
+   "reason": "财报临近",
+   "why_not": "今晚盘后发财报。"
+  }
+ ],
+ "claude_b_pick": "WFC call",
+ "notes": "08:35 没写预选（三只候选前因都不够清楚）。09:01 的扫描多出一条默沙东自己的标题（三期结果），加上盘前在 $138 附近停住了回落，所以选它；信心低，照 10-22 的约定每天都填。财报反应日排除：ACN、CTAS、LEN、GIS、FDS、KMX、FCEL、MLKN、ARQQ、IA；MU、NKE 今晚发。狙击两本真单已停，只有演算账本会记这一笔。"
+}
