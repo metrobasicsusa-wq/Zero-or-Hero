@@ -2911,7 +2911,7 @@
     "best_bid": 1.14
    },
    "SPY": {
-    "status": "open",
+    "status": "closed",
     "contract": "SPY261218C00723000",
     "kind": "C",
     "strike": 723.0,
@@ -2921,7 +2921,11 @@
     "ask": 0.55,
     "spread": 0.0183,
     "opened_at": "10:00",
-    "best_bid": 1.26
+    "best_bid": 2.1,
+    "exit": "take",
+    "exit_bid": 2.1,
+    "exit_at": "10:50",
+    "ret": 2
    }
   }
  }
