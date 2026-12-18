@@ -2882,7 +2882,7 @@
     "ask": 1.57,
     "spread": 0.0258,
     "opened_at": "10:00",
-    "best_bid": 1.53
+    "best_bid": 1.75
    },
    "NVDA": {
     "status": "open",
@@ -2898,7 +2898,7 @@
     "best_bid": 1.08
    },
    "AMZN": {
-    "status": "open",
+    "status": "closed",
     "contract": "AMZN261218C00265000",
     "kind": "C",
     "strike": 265.0,
@@ -2908,7 +2908,11 @@
     "ask": 0.39,
     "spread": 0.0526,
     "opened_at": "10:00",
-    "best_bid": 1.14
+    "best_bid": 1.28,
+    "exit": "take",
+    "exit_bid": 1.28,
+    "exit_at": "11:10",
+    "ret": 2
    },
    "SPY": {
     "status": "closed",
