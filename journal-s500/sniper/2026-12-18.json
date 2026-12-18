@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated_at": "2026-12-18T08:37-05:00",
+ "generated_at": "2026-12-18T09:02-05:00",
  "preselected": true,
  "preselected_at": "2026-12-18T08:37-05:00",
  "sniper": {
@@ -8,8 +8,8 @@
   "direction": "put",
   "order": "second",
   "confidence": 0.25,
-  "premarket_vs_normal": 0.9,
-  "catalyst": "读穿：美光昨晚财报后盘前 −6%（下一季收入指引 $680 亿只比一致 $676 亿高一点，毛利率指引和本季持平），存储股跟着跌——闪迪盘前约 −5% 到 −6%，西部数据、希捷各 −2.5%（CNBC 12-18「Stocks making the biggest moves premarket」https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html ：「memory stocks fall after Micron's earnings」）。08:36 闪迪 $90.71，对昨收 $96.55 −6.0%，约平时单日波动（6.9%）的 0.9 倍，没破 20 日低点 $67.02——不拿过夜。减分：是一组三只一起跳空（按 12-11 的规矩行业性跳空不加分）；买的不是消息的主角；美光的数字本身是超预期的，跌的是「好得不够」；今天是季度期权到期日。",
+  "premarket_vs_normal": 1.0,
+  "catalyst": "读穿：美光昨晚财报后盘前 −6%（下一季收入指引 $680 亿只比一致 $676 亿高一点，毛利率指引和本季持平），存储股跟着跌——闪迪盘前约 −5% 到 −6%，西部数据、希捷各 −2.5%（CNBC 12-18「Stocks making the biggest moves premarket」https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html ：「memory stocks fall after Micron's earnings」）。08:36 闪迪 $90.71，对昨收 $96.55 −6.0%，约平时单日波动（6.9%）的 0.9 倍，没破 20 日低点 $67.02——不拿过夜。减分：是一组三只一起跳空（按 12-11 的规矩行业性跳空不加分）；买的不是消息的主角；美光的数字本身是超预期的，跌的是「好得不够」；今天是季度期权到期日。 09:01 确认：闪迪 $89.93，−6.9%，约平时的 1.0 倍；美光 −7.2%。扫描里闪迪另有两条标题（富国下调目标价、币安上线它的永续合约），都不是主因。",
   "catalyst_type": "sector move",
   "wrong_if": "10:00 时 SNDK 回到自己开盘价上方；或者美光 10:00 时比自己的开盘价高 2% 以上（读穿的源头不跌了）。"
  },
@@ -20,8 +20,8 @@
    "direction": "put",
    "confidence": 0.25,
    "order": "second",
-   "premarket_vs_normal": 0.9,
-   "why": "美光财报的读穿：存储一组一起跌，闪迪盘前 −6.0%，约平时的 0.9 倍，没破 20 日低点，不拿过夜。减分：一组三只一起跳空不加分，买的不是主角。",
+   "premarket_vs_normal": 1.0,
+   "why": "美光财报的读穿：存储一组一起跌，闪迪盘前 −6.9%（09:01），约平时的 1.0 倍，没破 20 日低点，不拿过夜。减分：一组三只一起跳空不加分，买的不是主角，跳空已经在「约 6% 常已反映」边上。",
    "catalyst_type": "sector move",
    "wrong_if": "10:00 回到开盘价上方，或美光比开盘价高 2% 以上。"
   },
@@ -83,8 +83,37 @@
    "gap": 0.02,
    "reason": "分析师评级",
    "why_not": "瑞穗上调到跑赢。"
+  },
+  {
+   "symbol": "WFC",
+   "direction": "call",
+   "gap": 0.004,
+   "reason": "claude-b 已选",
+   "why_not": "Oppenheimer 上调评级；claude-b 今天选了它。"
+  },
+  {
+   "symbol": "MSTR",
+   "direction": "put",
+   "gap": -0.063,
+   "reason": "其他",
+   "why_not": "跟着比特币跌（IBIT −4.4%），没有它自己的消息；是整组一起动。"
+  },
+  {
+   "symbol": "INTC",
+   "direction": "put",
+   "gap": -0.033,
+   "reason": "消息太弱",
+   "why_not": "只有产品新闻稿；跟着芯片整组回落（SMH −2.1%）。"
+  },
+  {
+   "symbol": "TSM",
+   "direction": "put",
+   "gap": -0.021,
+   "reason": "消息太弱",
+   "why_not": "风电场投产的新闻稿，和股价无关；跟着芯片整组。"
   }
  ],
- "claude_b_pick": "08:35 未知",
- "notes": "08:35 预选：前因是美光财报留下的读穿，和例程举的例子（龙头财报 → 存储股）是同一种。财报反应日排除：MU、NKE、CCL、DRI、BB、WGO、SCHL。大盘盘前 SPY −0.6%、QQQ −0.7%、SMH −2.2%。狙击两本真单已停，只有演算账本会记。09:01 用更新的价确认、否决或换人。"
+ "claude_b_pick": "WFC call",
+ "notes": "08:35 预选：前因是美光财报留下的读穿，和例程举的例子（龙头财报 → 存储股）是同一种。财报反应日排除：MU、NKE、CCL、DRI、BB、WGO、SCHL。大盘盘前 SPY −0.6%、QQQ −0.7%、SMH −2.2%。狙击两本真单已停，只有演算账本会记。09:01 用更新的价确认、否决或换人。 09:01 确认预选，没有换人：扫描里没有比它更强的非财报消息。claude-b 选的是富国银行看涨（评级上调），不是同一只。",
+ "confirmed_at": "2026-12-18T09:02-05:00"
 }
