@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T08:37-05:00",
+ "preselected": true,
+ "preselected_at": "2026-12-18T08:37-05:00",
+ "sniper": {
+  "symbol": "SNDK",
+  "direction": "put",
+  "order": "second",
+  "confidence": 0.25,
+  "premarket_vs_normal": 0.9,
+  "catalyst": "读穿：美光昨晚财报后盘前 −6%（下一季收入指引 $680 亿只比一致 $676 亿高一点，毛利率指引和本季持平），存储股跟着跌——闪迪盘前约 −5% 到 −6%，西部数据、希捷各 −2.5%（CNBC 12-18「Stocks making the biggest moves premarket」https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html ：「memory stocks fall after Micron's earnings」）。08:36 闪迪 $90.71，对昨收 $96.55 −6.0%，约平时单日波动（6.9%）的 0.9 倍，没破 20 日低点 $67.02——不拿过夜。减分：是一组三只一起跳空（按 12-11 的规矩行业性跳空不加分）；买的不是消息的主角；美光的数字本身是超预期的，跌的是「好得不够」；今天是季度期权到期日。",
+  "catalyst_type": "sector move",
+  "wrong_if": "10:00 时 SNDK 回到自己开盘价上方；或者美光 10:00 时比自己的开盘价高 2% 以上（读穿的源头不跌了）。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "SNDK",
+   "direction": "put",
+   "confidence": 0.25,
+   "order": "second",
+   "premarket_vs_normal": 0.9,
+   "why": "美光财报的读穿：存储一组一起跌，闪迪盘前 −6.0%，约平时的 0.9 倍，没破 20 日低点，不拿过夜。减分：一组三只一起跳空不加分，买的不是主角。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 回到开盘价上方，或美光比开盘价高 2% 以上。"
+  },
+  {
+   "rank": 2,
+   "symbol": "PRGS",
+   "direction": "put",
+   "confidence": 0.2,
+   "order": "first",
+   "premarket_vs_normal": 4.9,
+   "why": "自己的消息：初步业绩里把四季度收入指引从 $2.97–3.05 亿砍到约 $2.88 亿、全年约 $10.35 亿，都低于一致（CNBC）。盘前 −12.5%，约平时的 4.9 倍，已破 20 日低点 $34.71——按回测是加分的一格。不排第一：小盘、只有月度期权（今天到期，下一档在 1 月），那份回测只有 25 只活跃股；跳空这么大多半已经反映。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 回到开盘价上方。"
+  },
+  {
+   "rank": 3,
+   "symbol": "WDC",
+   "direction": "put",
+   "confidence": 0.15,
+   "order": "second",
+   "premarket_vs_normal": 0.4,
+   "why": "同一条读穿，西部数据盘前 −2.5%，约平时的 0.4 倍；做硬盘，离美光的内存价格更远一层。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 回到开盘价上方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "MU",
+   "direction": "put",
+   "gap": -0.062,
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后发财报。"
+  },
+  {
+   "symbol": "NKE",
+   "direction": "put",
+   "gap": -0.03,
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后发财报。"
+  },
+  {
+   "symbol": "DRI",
+   "direction": "call",
+   "gap": 0.075,
+   "reason": "财报反应日",
+   "why_not": "今早盘前发财报。"
+  },
+  {
+   "symbol": "STX",
+   "direction": "put",
+   "gap": -0.024,
+   "reason": "消息太弱",
+   "why_not": "同一条读穿里最远的一只（硬盘），盘前 −2.4%，约平时的 0.4 倍。"
+  },
+  {
+   "symbol": "PNW",
+   "direction": "call",
+   "gap": 0.02,
+   "reason": "分析师评级",
+   "why_not": "瑞穗上调到跑赢。"
+  }
+ ],
+ "claude_b_pick": "08:35 未知",
+ "notes": "08:35 预选：前因是美光财报留下的读穿，和例程举的例子（龙头财报 → 存储股）是同一种。财报反应日排除：MU、NKE、CCL、DRI、BB、WGO、SCHL。大盘盘前 SPY −0.6%、QQQ −0.7%、SMH −2.2%。狙击两本真单已停，只有演算账本会记。09:01 用更新的价确认、否决或换人。"
+}
