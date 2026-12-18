@@ -2872,7 +2872,7 @@
   },
   "2026-12-18": {
    "TSLA": {
-    "status": "open",
+    "status": "closed",
     "contract": "TSLA261218C00392500",
     "kind": "C",
     "strike": 392.5,
@@ -2882,10 +2882,16 @@
     "ask": 1.57,
     "spread": 0.0258,
     "opened_at": "10:00",
-    "best_bid": 1.75
+    "best_bid": 1.75,
+    "exit": "time",
+    "exit_bid": 0.19,
+    "exit_ask": 0.2,
+    "exit_at": "15:30",
+    "exit_spread": 0.0513,
+    "ret": -0.879
    },
    "NVDA": {
-    "status": "open",
+    "status": "closed",
     "contract": "NVDA261218P00135000",
     "kind": "P",
     "strike": 135.0,
@@ -2895,7 +2901,13 @@
     "ask": 0.89,
     "spread": 0.0227,
     "opened_at": "10:00",
-    "best_bid": 1.08
+    "best_bid": 1.08,
+    "exit": "time",
+    "exit_bid": 0.01,
+    "exit_ask": 0.02,
+    "exit_at": "15:30",
+    "exit_spread": 0.6667,
+    "ret": -0.989
    },
    "AMZN": {
     "status": "closed",
