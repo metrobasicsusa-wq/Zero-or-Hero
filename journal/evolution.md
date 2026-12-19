@@ -102,3 +102,13 @@
 - options decision: keep (needs >= 20 validation trades and +0.15)
 - briefing accuracy (record only, 50 days): predictions 67/91 (74%), predictions unverifiable 7, bias vs SPY 21/32 (66%), bias after the open 12/25 (48%), against the gap 7/18 (39%)
 
+## 2026-12-19 — generation 5
+- live return since start: -8.45% over 56 days
+- current score 0.89 (train 0.89, val 1.00, val DD -7.1%)
+- best score 0.89 (train 0.89, val 1.00, val DD -7.1%) 
+- decision: keep
+- stock search is report-only (since 2026-12-13); the old rule, tracked as a shadow since 2026-12-12 (0 switches): holding the live set; it would keep
+- options: current score 0.88 (val 0.88, 24 val trades, options P&L +2,457); best 0.96 (val 0.96, 20 val trades, P&L +5,427) {'stop_loss': '-0.3 -> -0.4'}
+- options decision: keep (needs >= 20 validation trades and +0.15)
+- briefing accuracy (record only, 55 days): predictions 75/101 (74%), predictions unverifiable 7, bias vs SPY 21/32 (66%), bias after the open 12/25 (48%), against the gap 7/20 (35%)
+
