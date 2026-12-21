@@ -1,7 +1,7 @@
 {
  "source": "alphavantage EARNINGS_CALENDAR horizon=3month",
- "fetched_at": "2026-12-18T09:00:41-05:00",
- "fetched_on": "2026-12-18",
+ "fetched_at": "2026-12-21T09:00:28-05:00",
+ "fetched_on": "2026-12-21",
  "horizon_days": 90,
  "symbols": [
   "AAPL",
@@ -160,7 +160,9 @@
     "date": "2027-01-20",
     "time": "unknown",
     "estimate": "2.65",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "confirmed": false,
+    "yahoo_date": "2027-01-26"
    }
   ],
   "GS": [
@@ -674,10 +676,16 @@
   "time_filled": [],
   "disputed": [],
   "yahoo": {
-   "asked": 3,
-   "answered": 3,
-   "confirmed": 3,
-   "conflicts": []
+   "asked": 4,
+   "answered": 4,
+   "confirmed": 4,
+   "conflicts": [
+    [
+     "JNJ",
+     "2027-01-20",
+     "2027-01-26"
+    ]
+   ]
   }
  }
 }
