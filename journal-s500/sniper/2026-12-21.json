@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-21",
+ "generated_at": "2026-12-21T08:39-05:00",
+ "preselected": true,
+ "preselected_at": "2026-12-21T08:39-05:00",
+ "sniper": {
+  "symbol": "GOOGL",
+  "direction": "call",
+  "order": "first",
+  "confidence": 0.25,
+  "premarket_vs_normal": 1.7,
+  "catalyst": "谷歌上周五发布新模型 Gemini Helium（每百万输入 $1.50、输出 $7.50；谷歌说中等推理档写代码的成本低两到三成），周末出来的评测多数是好的，今早盘前跟着涨（The Fly 12-21「Alphabet shares up 3.5% premarket as Gemini Helium receives positive reviews」https://www.tipranks.com/news/the-fly/alphabet-shares-up-3-5-premarket-as-gemini-helium-receives-positive-reviews-thefly-news ；TipRanks、Seeking Alpha「Biggest stock movers Monday: RCAT, GOOG, and more」同）。另有一条美国陆军云合同续约 $3.959 亿（只在 Oninvest 一处看到，没核）。08:37 盘前 $292.85，对周五收盘 $282.49 +3.7%，约平时单日波动（2.2%）的 1.7 倍，没破 20 日高点 $301.68——不到 3 倍、没破高点，不拿过夜。加分：是它自己的消息，买的是主角；盘前从 06:48 的高点 $294.12 只回了 0.4%，同一段时间英伟达从 +3.5% 回到 +1.6%、芯片 ETF 转成 −0.7%，它守住了。减分：发布是上周五的事，周五它只涨 0.9%，今天的跳空是评测带出来的第二波；1.7 倍的跳空多半已经反映了一截；AI 一组今天都在动（甲骨文 +3.7%、Meta +2.0%）；众议院今天表决芯片出口管制，10 年期美债 5.01%，QQQ 的盘前涨幅从 +0.6% 缩到 +0.2%。",
+  "catalyst_type": "company news",
+  "wrong_if": "10:00 时 GOOGL 在自己开盘价下方。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "GOOGL",
+   "direction": "call",
+   "confidence": 0.25,
+   "order": "first",
+   "premarket_vs_normal": 1.7,
+   "why": "自己的消息（Gemini Helium 周五发布、周末评测多数是好的）；盘前 +3.7%，约平时的 1.7 倍，没破 20 日高点 $301.68，不拿过夜；盘前守在高点附近，没有跟着英伟达回落。减分：发布是周五的事，跳空已反映一截；AI 一组一起涨。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 在自己开盘价下方。"
+  },
+  {
+   "rank": 2,
+   "symbol": "NBIS",
+   "direction": "put",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 0.0,
+   "why": "自己的消息：Cantor（Brett Knoblauch）把 Nebius 从增持下调到中性，理由是全年的容量交付会拖、2027 年收入目标 $120–130 亿难达到（The Fly 12-21 https://www.tipranks.com/news/the-fly/nebius-downgraded-to-neutral-from-overweight-at-cantor-fitzgerald-thefly-news ；CNBC 盘前异动）。同一份报告把 CoreWeave 等五只列为 2027 首选——同组里它是被点名的那只。盘前 $106.52，+0.3%，从 04:38 的 $110.42 回了 3.5%，同时 CoreWeave、IREN 各 +2.3%：比同行弱。不排第一：盘前还是涨的，新云一组今天被这份报告整体往上带；上周三天涨了 24%；没破 20 日低点。多账本别的账本拿着它 12-31 到期的 115 看涨。",
+   "catalyst_type": "analyst",
+   "wrong_if": "10:00 时 NBIS 在自己开盘价上方。"
+  },
+  {
+   "rank": 3,
+   "symbol": "DAL",
+   "direction": "call",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 0.8,
+   "why": "自己的消息：伯克希尔上周三天再买约 380 万股（均价 $80.83），持股到约 6,960 万股、过了 10%（周五的 Form 4；Quartz https://qz.com/berkshire-hathaway-delta-air-lines-10-percent-stake-122126 、CNBC 盘前异动）。盘前 $83.12，+1.8%，约平时的 0.8 倍，没破 20 日高点 $87.09。减分：伯克希尔今年一直在买，是已知的事；消息是有人买，不是生意变了；油价 $81、10 年期 5%。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 时 DAL 在自己开盘价下方。"
+  },
+  {
+   "rank": 4,
+   "symbol": "ORCL",
+   "direction": "call",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 0.9,
+   "why": "今天没有它自己的新好消息：周五晚的文件说给 OpenAI 新墨西哥数据中心供气的管道晚三个月（投产目标改到 2027 年 5 月），市场没理，盘前 $124.88，+3.7%，约平时的 0.9 倍，过了 20 日高点 $121.47，已经连涨七天（CNBC 盘前异动）。是惯性不是消息，不加分。",
+   "catalyst_type": "momentum",
+   "wrong_if": "10:00 时 ORCL 在自己开盘价下方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "NVDA",
+   "direction": "call",
+   "gap": 0.016,
+   "reason": "政治消息、整组一起动",
+   "why_not": "众议院今天表决芯片出口管制（要三分之二，钟点没查到），是当天的二选一；盘前从 +3.5% 回到 +1.6%。"
+  },
+  {
+   "symbol": "NKE",
+   "direction": "put",
+   "gap": -0.004,
+   "reason": "消息分量小",
+   "why_not": "Williams Trading 下调到卖出、目标价 $21（CNBC）；盘前只 −0.4%，约平时的 0.2 倍；上周五是它的财报反应日，已跌过一轮。"
+  },
+  {
+   "symbol": "CRWV",
+   "direction": "call",
+   "gap": 0.023,
+   "reason": "已有仓位、整组一起动",
+   "why_not": "Cantor 列为 2027 首选（CNBC）；盘前 +2.3%，只有平时的 0.3 倍；今天调出纳指 100；多账本别的账本已拿着 12-31 到期的 55 看涨 2 张。"
+  },
+  {
+   "symbol": "ANT",
+   "direction": "put",
+   "gap": -0.019,
+   "reason": "指数事件、二手读穿",
+   "why_not": "今天进纳指 100，盘前 −1.9%；谷歌新模型的读穿是二手的，上周一收盘到周五收盘涨了 26%。"
+  },
+  {
+   "symbol": "COF",
+   "direction": "put",
+   "gap": 0.003,
+   "reason": "消息分量小",
+   "why_not": "据华尔街日报接近以 $9.93 亿买 Cars.com，对它的体量太小，盘前几乎没动。"
+  }
+ ],
+ "claude_b_pick": "08:35 未知",
+ "notes": [
+  "08:35 预选：前因是今早的公司消息（谷歌新模型的评测），不是周末研究指出来的；周末写的可能题材是出口管制法案、纳指 100 调整、油和航运，三样都是整组或指数的事，按规矩不加分。财报反应日排除：research/earnings-forecast/2026-12-18.json 里 reaction_day = 今天的没有，data/earnings.json 里候选四只也都不在上周五盘后 / 今早盘前；这一周的财报只有周二的 Paychex、KB Home。大盘盘前（08:37）SPY +0.55%、QQQ +0.22%、SMH −0.71%，VIX 17.36，10 年期 5.01%。狙击两本真单已停，只有演算账本会记。09:01 用更新的价确认、否决或换人：claude-b 常选大型股，它要是也选谷歌，就换第 2 名（Nebius 看跌）或扫描里更强的非财报消息。"
+ ]
+}
