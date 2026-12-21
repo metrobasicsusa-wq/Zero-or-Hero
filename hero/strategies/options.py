@@ -175,12 +175,37 @@ def remark(position: dict, price: float) -> dict:
     return out
 
 
-def fair_marks(client, positions: list[dict]) -> dict[str, tuple[float, str]]:
-    """symbol -> (price, source) for each held option, from one quote fetch (raises the broker's error)."""
+# 12-21: the main account's XLY 114 call was marked 6.40 all session and 4.10 after the close with XLY
+# unchanged (4.10 is 0.23 over intrinsic value on a two-month contract). The mark sits inside the wide
+# after-hours / first-minute bid/ask, so fair_mark keeps it, and a -30% stop read off it sells a healthy
+# contract at the next open's bid. 7 of the 16 option stops to date went out in the 09:30 cycle. With
+# options.stop_needs_quote set, a stop-loss goes out only when a live two-sided quote agrees.
+STOP_QUOTE_SPREAD = 0.5
+
+
+def quote(snap: dict | None) -> dict:
+    """{"bid", "ask", "mid"} of a snapshot; mid is None unless the quote is two-sided and no wider than
+    STOP_QUOTE_SPREAD of itself."""
+    q = (snap or {}).get("latestQuote") or {}
+    return {"bid": float(q.get("bp") or 0), "ask": float(q.get("ap") or 0),
+            "mid": mid(snap, max_spread=STOP_QUOTE_SPREAD) if snap else None}
+
+
+def stop_confirmed(position: dict, q: dict | None, p: dict) -> bool:
+    """Does the live quote's mid put the position at or past the stop line too? No usable quote: no."""
+    m, entry = (q or {}).get("mid"), float(position.get("avg_entry_price") or 0)
+    return bool(m and entry and round(m / entry - 1, 6) <= p["stop_loss"])
+
+
+def fair_marks(client, positions: list[dict], quotes: dict | None = None) -> dict[str, tuple[float, str]]:
+    """symbol -> (price, source) for each held option, from one quote fetch (raises the broker's error).
+    quotes, when given, is filled with symbol -> quote(...) from the same fetch."""
     held = [p for p in positions if p.get("asset_class") == "us_option" or len(p.get("symbol", "")) > 15]
     if not held:
         return {}
     snaps = client.option_snapshots([p["symbol"] for p in held])
+    if quotes is not None:
+        quotes.update({p["symbol"]: quote(snaps.get(p["symbol"])) for p in held})
     unds = sorted({p["symbol"][:-15] for p in held})
     spots = {s: float((v.get("latestTrade") or {}).get("p") or 0)
              for s, v in (client.stock_snapshots(unds) or {}).items()}

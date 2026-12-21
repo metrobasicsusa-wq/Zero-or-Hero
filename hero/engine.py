@@ -963,10 +963,11 @@ class Engine:
 
     def _fair_marks(self, options: dict) -> dict:
         """Held options re-valued where the broker's mark is plainly wrong (see opt.fair_mark)."""
+        self._option_quotes: dict = {}
         if not options:
             return options
         try:
-            marks = opt.fair_marks(self.c, list(options.values()))
+            marks = opt.fair_marks(self.c, list(options.values()), self._option_quotes)
         except AlpacaError as e:
             self.j.event("option_mark", dry_run=self.dry, why=f"期权报价取不到（{str(e)[:80]}），按券商估值判断")
             return options
@@ -1003,6 +1004,19 @@ class Engine:
                 # Small accounts get three day trades per five sessions; don't spend one on a same-day
                 # profit. Stop-loss and expiry exits still go out the same day.
                 continue
+            if reason and reason.startswith("stop_loss") and self.cfg["options"].get("stop_needs_quote"):
+                q = self._option_quotes.get(sym) or {}
+                if not opt.stop_confirmed(pos, q, self.cfg["options"]):
+                    # The mark says stop; the live quote does not (or there is none to ask). Wait a cycle.
+                    entry, m = float(pos.get("avg_entry_price") or 0), q.get("mid")
+                    seen = f"报价中间价 {m:.2f}（{m / entry - 1:+.0%}）没到线" if m and entry else \
+                        "没有可用的买卖报价（没有、只有一边，或买卖价差超过中间价的一半）"
+                    self.j.event("option_stop_wait", dry_run=self.dry, symbol=sym, mark=pos.get("current_price"),
+                                 entry=pos.get("avg_entry_price"), bid=q.get("bid"), ask=q.get("ask"), mid=m,
+                                 why=f"{sym} 估值 {pos.get('current_price')} 过了止损线 "
+                                     f"{self.cfg['options']['stop_loss']:+.0%}，但{seen}，这一轮不卖、下一轮再看"
+                                     f"（原规则这一轮会按市价卖出）")
+                    continue
             if reason:
                 self._close(sym, reason, {k: pos.get(k) for k in
                                           ("avg_entry_price", "current_price", "unrealized_plpc", "qty")},

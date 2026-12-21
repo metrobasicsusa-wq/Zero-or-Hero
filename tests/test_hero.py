@@ -617,6 +617,55 @@ class OptionMarks(unittest.TestCase):
             Engine(c, conf, Journal(Path(d))).run(today=TODAY)
             self.assertIn(self.SYM, c.closed)  # a real -45%: the stop still fires
 
+    def test_stop_waits_for_a_quote_that_agrees(self):
+        """12-21: XLY 114C marked 6.40 all session, 4.10 after the close with XLY unchanged; entry 7.00, stop -30%."""
+        from hero.strategies import options as o
+        p = {"stop_loss": -0.3}
+        pos = {"symbol": "XLY270219C00114000", "avg_entry_price": "7", "current_price": "4.1"}
+        self.assertEqual(o.quote({"latestQuote": {"bp": 6.3, "ap": 6.5}}), {"bid": 6.3, "ask": 6.5, "mid": 6.4})
+        self.assertIsNone(o.quote({"latestQuote": {"bp": 4.0, "ap": 8.0}})["mid"])     # wider than half its mid
+        self.assertIsNone(o.quote({"latestQuote": {"ap": 8.0}})["mid"])                # one-sided
+        self.assertIsNone(o.quote(None)["mid"])
+        self.assertFalse(o.stop_confirmed(pos, o.quote({"latestQuote": {"bp": 6.3, "ap": 6.5}}), p))   # -9%
+        self.assertFalse(o.stop_confirmed(pos, o.quote({"latestQuote": {"bp": 4.0, "ap": 8.0}}), p))   # no usable mid
+        self.assertFalse(o.stop_confirmed(pos, None, p))
+        self.assertTrue(o.stop_confirmed(pos, o.quote({"latestQuote": {"bp": 4.7, "ap": 5.1}}), p))    # 4.90 = -30%
+        closes = {"SPY": series(0.001, seed=5), "XLY": series(0.001, seed=7)}
+
+        class Quoted(FakeClient):
+            quote = (4.0, 8.0)
+
+            def option_snapshots(self, symbols):
+                return {s: {"latestQuote": {"bp": self.quote[0], "ap": self.quote[1]}} for s in symbols}
+
+            def stock_snapshots(self, symbols):
+                return {s: {"latestTrade": {"p": 117.5}} for s in symbols}
+
+        held = {**pos, "asset_class": "us_option", "qty": "2", "unrealized_plpc": "-0.414"}
+
+        def run(quote, **options):
+            conf = cfg(options={"stop_loss": -0.3, "take_profit": 1.0, "exit_dte": 1, **options})
+            conf["universe"] = ["SPY", "XLY"]
+            with tempfile.TemporaryDirectory() as d:
+                c = Quoted(closes, positions=[held])
+                c.quote = quote
+                Engine(c, conf, Journal(Path(d))).run(today=TODAY)
+                events = [json.loads(l) for l in (Path(d) / "trades.jsonl").read_text().splitlines()]
+                return held["symbol"] in c.closed, [e for e in events if e["kind"] == "option_stop_wait"]
+
+        sold, waits = run((4.0, 8.0), stop_needs_quote=True)        # the open: a quote too wide to trust
+        self.assertFalse(sold)
+        self.assertEqual((len(waits), waits[0]["mid"], waits[0]["bid"], waits[0]["ask"]), (1, None, 4.0, 8.0))
+        sold, waits = run((4.0, 5.9), stop_needs_quote=True)        # usable quote, mid 4.95 = -29%: not yet
+        self.assertFalse(sold)
+        self.assertEqual(waits[0]["mid"], 4.95)
+        sold, waits = run((3.9, 4.3), stop_needs_quote=True)        # the quote agrees: -41%
+        self.assertTrue(sold)
+        self.assertEqual(waits, [])
+        sold, waits = run((4.0, 8.0), stop_needs_quote=False)       # switch off: the old rule sells on the mark
+        self.assertTrue(sold)
+        self.assertEqual(waits, [])
+
     def test_review_flags_bad_mark(self):
         with tempfile.TemporaryDirectory() as d:
             j = Journal(Path(d))
@@ -1347,7 +1396,8 @@ class SmallAccount(unittest.TestCase):
                              "symbol": "UP1261009C00300000", "side": "buy", "qty": "1", "price": "0.9"}])
             closes = {"SPY": series(0.001, seed=5), "UP1": series(0.002, seed=1)}
             conf = self.s500_cfg(options={**CFG["options"], "enabled": False, "hold_overnight": True,
-                                          "take_profit": 0.8, "stop_loss": -0.5, "exit_dte": 1})
+                                          "take_profit": 0.8, "stop_loss": -0.5, "exit_dte": 1,
+                                          "stop_needs_quote": False})   # as config/s500.json has it
             win = {"symbol": "UP1261009C00300000", "asset_class": "us_option", "unrealized_plpc": "1.2"}
             c = FakeClient(closes, positions=[win], equity=500, last_equity=500)
             Engine(c, conf, j).run(today=TODAY)
