@@ -3033,7 +3033,7 @@
     "status": "no_expiry"
    },
    "SPY": {
-    "status": "open",
+    "status": "closed",
     "contract": "SPY261222P00722000",
     "kind": "P",
     "strike": 722.0,
@@ -3043,7 +3043,13 @@
     "ask": 0.43,
     "spread": 0.0235,
     "opened_at": "10:00",
-    "best_bid": 0.42
+    "best_bid": 0.42,
+    "exit": "time",
+    "exit_bid": 0.01,
+    "exit_ask": 0.02,
+    "exit_at": "15:30",
+    "exit_spread": 0.6667,
+    "ret": -0.977
    }
   }
  }
