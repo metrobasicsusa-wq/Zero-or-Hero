@@ -11,6 +11,7 @@ from hero import market
 from hero.journal import ET, Journal
 
 CLOSE = time(16, 0)
+SAME_ACCOUNT = 0.25   # broker equity within this share of the book's own row: the account is the book
 
 
 def _f(x) -> float | None:
@@ -119,9 +120,13 @@ def _bench(cfg: dict, day: str, snap: dict, row: dict, prev: dict | None) -> tup
 
 
 def _equity(cfg: dict, acct: dict, fresh: bool, row: dict, prev: dict | None) -> tuple:
-    """(equity, previous, cash, basis). An experiment with its own start capital (attempt) keeps a
-    book inside a larger paper account, so its equity.csv is the truth, not the broker's totals."""
-    if cfg.get("attempt", {}).get("start_capital"):
+    """(equity, previous, cash, basis). An experiment with its own start capital (attempt) may keep a
+    book inside a larger paper account; then its equity.csv is the truth, not the broker's totals.
+    The multi-ledger book has had an account of its own since it moved to $50k: there the broker's close-to-close
+    figures are right, and equity.csv (the 15:50 row) would compare 15:50 with 15:50 (found 2026-12-22)."""
+    broker, book = _f(acct.get("equity")), _f(row["equity"])
+    own_account = bool(broker and book) and abs(broker / book - 1) <= SAME_ACCOUNT
+    if cfg.get("attempt", {}).get("start_capital") and not own_account:
         return (_f(row["equity"]), _f(prev["equity"]) if prev else None, _f(row["cash"]),
                 "experiment book (journal equity.csv), not the shared broker account")
     if fresh:

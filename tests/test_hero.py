@@ -767,6 +767,15 @@ class Publication(unittest.TestCase):
         self.assertEqual((eq, last, cash), (278.35, 500.0, 278.35))
         self.assertIn("experiment book", basis)
         self.assertEqual(rv._equity({}, acct, True, row, prev)[:2], (50000.0, 50000.0))  # main account: broker
+        # The same setting on a book that is the whole account: the broker's close to close, not 15:50 to 15:50.
+        acct = {"equity": "47337.46", "last_equity": "48588.70", "cash": "45342.46"}
+        row, prev = {**row, "equity": "47032.46", "cash": "45342.46"}, {**prev, "equity": "48451.00"}
+        eq, last, _, basis = rv._equity({"attempt": {"start_capital": 500}}, acct, True, row, prev)
+        self.assertEqual((eq, last), (47337.46, 48588.70))
+        self.assertIn("broker", basis)
+        # Without that day's snapshot there is only the book's own row.
+        self.assertEqual(rv._equity({"attempt": {"start_capital": 500}}, acct, False, row, prev)[:2], (47032.46, 48451.0))
+        row, prev = {**row, "benchmark": "624.69"}, {**prev, "benchmark": "632.05"}
         cfg = {"regime_symbol": "SPY"}
         snap = {"benchmark": {"symbol": "SPY", "date": "2026-10-07", "close": 777.1, "prev_close": 779.09}}
         self.assertEqual(rv._bench(cfg, "2026-10-07", snap, row, prev)[:2], (777.1, 779.09))
