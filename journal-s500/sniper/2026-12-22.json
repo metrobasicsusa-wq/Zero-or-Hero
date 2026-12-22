@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22T08:37-05:00",
+ "preselected": true,
+ "preselected_at": "2026-12-22T08:37-05:00",
+ "sniper": {
+  "symbol": "AMRZ",
+  "direction": "call",
+  "order": "first",
+  "confidence": 0.25,
+  "premarket_vs_normal": 2.8,
+  "catalyst": "激进投资者 Elliott 今早披露持有 Amrize（北美水泥和建材，芝加哥）3.26% 的股份，说公司的长处没有反映在股价里、会和董事会及管理层接触（CNBC 12-22「Stocks making the biggest moves premarket」08:28 更新 https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html ；另一处德语行情快讯同）。08:36 盘前 $45.65，对昨收 $43.34 +5.3%，约平时单日波动（1.9%）的 2.8 倍，过了 20 日高点 $44.59。是它自己的消息、买的是主角，和今天芯片那一组的下跌不相干（道指期指是涨的）。不拿过夜：跳空 2.8 倍，没到「3 倍以上」那条线，按对自己不利的一边办。减分：5.3% 已经贴着「中盘股跳空约 6% 常已反映」；持股只有 3.3%，还只是表态，没有具体方案；昨天三只高开的看涨（谷歌、达美、甲骨文）10:00 都在开盘价下方；它有没有本周到期的期权我没查到（Yahoo 的期权接口没给）。",
+  "catalyst_type": "company news",
+  "wrong_if": "10:00 时 AMRZ 在自己开盘价下方。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "AMRZ",
+   "direction": "call",
+   "confidence": 0.25,
+   "order": "first",
+   "premarket_vs_normal": 2.8,
+   "why": "自己的消息：Elliott 披露 3.26% 持股；盘前 +5.3%，约平时的 2.8 倍，过了 20 日高点 $44.59；不到 3 倍，不拿过夜。减分：贴着 6% 的线，只是表态，有没有本周到期的期权没查到。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 在自己开盘价下方。"
+  },
+  {
+   "rank": 2,
+   "symbol": "LRCX",
+   "direction": "put",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 1.5,
+   "why": "众议院昨天收盘后 331 比 0 通过芯片出口管制一揽子，里面有限制向中国卖芯片制造设备的那一块，设备股跌得最多：Lam 盘前 $177.26，−7.3%，约平时的 1.5 倍，没破 20 日低点 $171.21（CNBC 盘前异动）。不排第一：是一整组一起跳空（应用材料 −6.7%、KLA −6.9%、英伟达 −5.1%），按规矩行业性跳空不加分；昨天已经先跌了 3.1%，今天是连着第二天；跳空过了 6%。",
+   "catalyst_type": "legal-regulatory",
+   "wrong_if": "10:00 时 LRCX 在自己开盘价上方，或者芯片 ETF（SMH）10:00 比自己的开盘价高 1% 以上。"
+  },
+  {
+   "rank": 3,
+   "symbol": "NVDA",
+   "direction": "put",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 1.0,
+   "why": "同一条法案的主角（最先进的 AI 芯片不许卖给中国）：盘前 $134.26，−5.1%，约平时的 1.0 倍，没破 20 日低点。总统签不签还没说；整组一起动，不加分。",
+   "catalyst_type": "legal-regulatory",
+   "wrong_if": "10:00 时 NVDA 在自己开盘价上方。"
+  },
+  {
+   "rank": 4,
+   "symbol": "COHR",
+   "direction": "put",
+   "confidence": 0.1,
+   "order": "second",
+   "premarket_vs_normal": 1.5,
+   "why": "数据中心相关的一起跌（CNBC：美国要堵住中国公司租用美国境内 AI 数据中心的口子）：盘前 $260.93，−8.3%，约平时的 1.5 倍。跳空超过 6%，多半已反映；不是法案的主角。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 时 COHR 在自己开盘价上方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "PAYX",
+   "direction": "put",
+   "gap": -0.008,
+   "reason": "财报反应日",
+   "why_not": "今早盘前发财报。"
+  },
+  {
+   "symbol": "FMC",
+   "direction": "put",
+   "gap": -0.021,
+   "reason": "其他",
+   "why_not": "自己的消息（暂停季度分红；四季度调整后 EBITDA 指引 $2.1–2.3 亿，一致 $2.139 亿），但股价只有 $3.7，期权太薄。"
+  },
+  {
+   "symbol": "AMD",
+   "direction": "put",
+   "gap": -0.056,
+   "reason": "其他",
+   "why_not": "和英伟达同一条消息、同一组，候选里已经有两只芯片。"
+  },
+  {
+   "symbol": "ETN",
+   "direction": "put",
+   "gap": -0.04,
+   "reason": "消息太弱",
+   "why_not": "数据中心电力设备跟着跌，离法案更远一层。"
+  }
+ ],
+ "claude_b_pick": "08:35 未知",
+ "notes": [
+  "08:35 预选：前因是今早的公司消息（Elliott 披露持有 Amrize）。今天最大的消息是芯片出口管制过了国会，但那是一整组一起跳空，按规矩不加分，放在第 2、3 名。财报反应日排除：Paychex（今早盘前）；KB Home 今晚盘后才发。大盘盘前（08:36）SPY −0.44%、QQQ −1.36%、SMH −5.0%，VIX 18.1，10 年期 5.02%，美油 $84.4（+3%，原因没查到）。狙击两本真单已停，只有演算账本会记。09:01 用更新的价确认、否决或换人；Amrize 如果没有本周到期的期权，规则会买最近的一档。"
+ ]
+}
