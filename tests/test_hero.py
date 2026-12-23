@@ -7367,9 +7367,9 @@ class HeroPlanConfig(unittest.TestCase):
         for sid in ("bottom-500", "bottom-1000", "bottom-2000", "green-2000"):            # these had plan ledgers of their kind already
             self.assertTrue(by[sid].get("stop_entries"), sid)
         self.assertTrue(all(by[sid].get("plan_only") for sid in ("bottom-plan-500", "bottom-plan-1000", "bottom-plan-2000", "green-plan-2000")))
-        for sid in ("wk-news-500", "wk-news-1000", "spy0dte-near-500", "spy0dte-near-1000", "bounce-500", "bounce-1000",
+        for sid in ("wk-news-500", "wk-news-1000", "spy0dte-near-500", "spy0dte-near-1000",
                     "pead-500", "pullback-500", "pullback-1000"):
-            self.assertFalse(by[sid].get("stop_entries"), sid)                           # still opening real tickets after 12-16
+            self.assertFalse(by[sid].get("stop_entries"), sid)                           # still opening real tickets after 12-23
 
     def test_the_loss_line_of_12_16_stops_the_old_ledgers_and_keeps_a_twin(self):
         """Owner, 12-16 (「老账本加止损线」): a 做法 whose real orders have lost $1,000 in total opens no new real tickets
@@ -7384,6 +7384,10 @@ class HeroPlanConfig(unittest.TestCase):
                 self.assertTrue(live.get("stop_entries"), live["id"])
                 self.assertTrue(twin.get("plan_only") and not twin.get("stop_entries") and "carry" not in twin, twin["id"])
                 self.assertEqual(rule(live), rule(twin), twin["id"])                      # the same rule, to the last setting
+        for size in ("500", "1000"):                                                      # 12-23: bounce went over the line (-$1,363);
+            live, twin = by[f"bounce-{size}"], by[f"bounce-hold-plan-{size}"]             # bounce-plan-* are its two older variants
+            self.assertTrue(live.get("stop_entries") and twin.get("plan_only") and not twin.get("stop_entries"), live["id"])
+            self.assertEqual(rule(live), rule(twin), twin["id"])
         for sid in ("sniper-500", "sniper-1000"):                                         # stopped by their own line since November
             self.assertTrue(by[sid].get("stop_entries") and by[sid].get("stop_if_losing"), sid)
         from hero import loss_line
