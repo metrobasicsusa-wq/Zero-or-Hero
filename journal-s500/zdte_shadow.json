@@ -3067,7 +3067,7 @@
     "best_bid": 0.55
    },
    "NVDA": {
-    "status": "open",
+    "status": "closed",
     "contract": "NVDA261223C00137000",
     "kind": "C",
     "strike": 137.0,
@@ -3077,7 +3077,11 @@
     "ask": 0.45,
     "spread": 0.0225,
     "opened_at": "10:00",
-    "best_bid": 1.09
+    "best_bid": 1.35,
+    "exit": "take",
+    "exit_bid": 1.35,
+    "exit_at": "13:00",
+    "ret": 2
    },
    "AMZN": {
     "status": "open",
