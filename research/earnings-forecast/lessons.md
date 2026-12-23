@@ -1,6 +1,6 @@
 # 财报复盘：为什么涨、为什么跌
 
-每批财报记分后，查主要几只的业绩、指引和原因，记在 reasons.jsonl（394 条，已记分 389 条）。「开盘涨」按反应日开盘对财报前最后一笔。「财报前就知道的」可以用来下次判断；「财报后才知道的」只解释涨跌。一个迹象要有 15 次以上、开盘涨（或跌）的比例到 65% 才算可用。只记录，不交易。
+每批财报记分后，查主要几只的业绩、指引和原因，记在 reasons.jsonl（395 条，已记分 389 条）。「开盘涨」按反应日开盘对财报前最后一笔。「财报前就知道的」可以用来下次判断；「财报后才知道的」只解释涨跌。一个迹象要有 15 次以上、开盘涨（或跌）的比例到 65% 才算可用。只记录，不交易。
 
 ## 可用规则
 
@@ -917,6 +917,7 @@
 
 | 日期 | 股票 | 我们判 | 开盘 | 收盘 | 业绩 / 指引 | 原因 |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | PAYX | — | 待记分 | — | 超预期 + 指引上调、指引符合 | 简版：第二财季调整后每股 $1.30（一致 $1.28），收入约 $16.3 亿（+4%，一致约 $16.2 亿）。全年调整后每股增速从 7%–9% 抬到 8%–9%，收入增速 5%–6% 不变；二手报道说 PEO 和保险那块上调、管理方案那块收窄到偏低一端，没对公司原文的分部表。全年每股中值约多 0.5 个点，和本季超出的 2 美分差不多，按规矩记符合。12-22 开盘 +2.9%（期权定价 8.3%，没超过），09:30 就是全天高点，收盘 +1.9%。来源：公司新闻稿 https://www.globenewswire.com/news-release/2026/12/22/3425943/0/en/paychex-reports-second-quarter-fiscal-2027-results.html ；Investing.com https://www.investing.com/news/earnings/paychex-beats-q2-estimates-raises-adjusted-eps-outlook-5100342 |
 | 2026-12-17 | NKE | 跌 ✓ | -2.9% | -6.7% | 不及 + 指引维持、指引符合 | 第二财季收入 $110.2 亿（−11%，一致约 $111.0–111.5 亿）、每股 $0.37（一致 $0.37–0.39），毛利率 40.8%（+20 个基点）；大中华区 −29%（不算汇率 −32%，上一季 −26%），渠道重整要持续到财年末，北美港口拥堵拖发货；全年原样重申（收入下滑高个位数、每股 $1.15–1.35），没找到单独的第三财季指引。12-18 开盘 −2.9%（定价 7.5%），收盘 −6.6%（没超过）。「什么算错」（第三财季收入降幅小于 5% 或说大中华区企稳）没发生。来源：Zacks https://www.zacks.com/stock/news/3047937/nike-q2-earnings-call-highlights-china-reset-and-cost-cuts ；Benzinga https://www.benzinga.com/markets/earnings/26/12/64278283/nike-posts-q2-double-miss-affirms-fy27-outlook ；实录 https://www.fool.com/earnings/call-transcripts/2026/12/18/nike-nke-q2-2027-earnings-call-transcript/ |
 | 2026-12-17 | MU | 涨 ✗ | -7.2% | -6.2% | 超预期 + 指引上调、指引高于预期 | 第一财季收入 $636.1 亿（一致约 $618 亿）、调整后每股 $39.93（一致约 $38.3）、毛利率 86.7%；第二财季收入指引 $680 亿 ±15 亿，中值比一致约 $674 亿只高 0.9%，毛利率指引约 87%（对这一季实际等于走平），营业费用环比 +11%，回购加 $360 亿；首席执行官提到出口管制等影响需求前景的因素。12-18 开盘 −7.2%（定价 6.9%），收盘 −6.2%（没超过）；芯片 ETF 当天 +0.5%，没被带下来。「什么算错」（指引中值低于 $674 亿或毛利率指引低于 86.25%）都没发生——线划在了三个月前的指引上，市场比的是这一季的实际数。进财报前 20 天已涨 21.9%。来源：Investing.com / Yahoo https://finance.yahoo.com/markets/stocks/articles/micron-shares-slip-5-despite-214425369.html ；Benzinga https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64299407/micron-posts-seventh-straight-revenue-record-but-near-term-demand-headwinds-persist ；公司新闻稿转载 https://www.stocktitan.net/news/MU/micron-technology-inc-reports-record-results-for-the-first-quarter-qjlfmydl3gzl.html |
 | 2026-12-17 | DRI | — | +6.6% | +6.0% | 不及 + 指引上调 | 简版：第二财季销售 $32.9 亿（+6%），同店 +3.0%（按可比日历 +3.6%），调整后每股 $2.21（一致 $2.26，略低）。全年同店指引从 2.5%–3.5% 抬到约 3.5%（隐含下半年约 4%），销售约 $137.5 亿、每股 $11.20–11.35；另有和 Uber Eats 的独家合作。全年对一致是高是低没查到，那一格不填。12-18 开盘 +6.6%（定价 4.5%，超过），收盘 +6.0%。来源：CNBC https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html ；公司新闻稿 https://www.prnewswire.com/news-releases/darden-restaurants-reports-fiscal-2027-second-quarter-results-declares-quarterly-dividend-and-updates-fiscal-2027-outlook-302971276.html |
