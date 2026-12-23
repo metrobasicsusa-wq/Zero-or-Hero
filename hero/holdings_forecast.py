@@ -22,7 +22,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from hero import blackbox as bb
-from hero import session
+from hero import session, yahoo_days
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "research" / "holdings-forecast"
@@ -66,17 +66,17 @@ def fetch(sym: str, start: int = 1420070400) -> bb.Series:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     r = json.loads(urllib.request.urlopen(req, timeout=30).read())["chart"]["result"][0]
     off = r["meta"].get("gmtoffset", -18000)
-    d, c = [], []
-    for t, a in zip(r["timestamp"], r["indicators"]["adjclose"][0]["adjclose"]):
+    rows: list[tuple] = []                                    # (day, close, adjusted close)
+    for t, c, a in zip(r["timestamp"], r["indicators"]["quote"][0]["close"], r["indicators"]["adjclose"][0]["adjclose"]):
         if a is None:
             continue
-        day = datetime.fromtimestamp(t + off, timezone.utc).date().isoformat()
-        if d and d[-1] == day:
-            c[-1] = float(a)
-            continue
-        d.append(day)
-        c.append(float(a))
-    return bb.Series(d, c)
+        row = (datetime.fromtimestamp(t + off, timezone.utc).date().isoformat(), float(c or a), float(a))
+        if rows and rows[-1][0] == row[0]:
+            rows[-1] = row
+        else:
+            rows.append(row)
+    rows = yahoo_days.fill(rows, sym.replace("^", "%5E"), lambda day, b, nxt: (day, b[3], b[3] * nxt[2] / nxt[1]))
+    return bb.Series([x[0] for x in rows], [x[2] for x in rows])
 
 
 def _ncdf(x: float) -> float:

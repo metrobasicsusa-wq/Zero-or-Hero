@@ -39,6 +39,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from hero import yahoo_days
+
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / "data" / "daybook" / "spy.json"
 SYNTH = ROOT / "research" / "2026-11-05-zdte-synth.json"
@@ -266,6 +268,8 @@ def fetch(today: date | None = None) -> tuple[list[tuple], dict[str, dict]]:
              yahoo("SPY", "1d", datetime(2015, 11, 1, tzinfo=ET), now + timedelta(days=1))]
     if daily and daily[-1][0] == today.isoformat() and now.hour < 16:
         daily = daily[:-1]                                           # today's bar is not finished
+    kept = {c["day"]: (c["day"], c["o"], c["h"], c["l"], c["c"]) for c in load()} if STORE.exists() else {}
+    daily = yahoo_days.fill(daily, "SPY", lambda day, b, nxt: kept.get(day) or (day, *b[:4]))   # a day Yahoo sent empty
     intraday = {r["day"]: {"m10": r["move"], "p1000": r["spot"], "p1530": r["p1530"]}
                 for r in json.loads(SYNTH.read_text())["rows"] if r.get("p1530")}
     first = date.fromisoformat(max(intraday)) + timedelta(days=1)

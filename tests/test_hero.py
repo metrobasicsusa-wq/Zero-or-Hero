@@ -9552,6 +9552,33 @@ class Scout(unittest.TestCase):
         self.assertIn("- 一周内发财报：SOON（1 只）", drop)
 
 
+class YahooDays(unittest.TestCase):
+    """hero/yahoo_days.py: on 12-23 Yahoo sent 12-22 without prices, two days read as one, and the scout called a big drop day."""
+
+    BARS = {"2026-12-22": (480.0, 481.0, 442.0, 444.0, 9e6), "2026-12-18": (470.0, 475.0, 468.0, 472.0, 5e6)}
+
+    def test_which_recent_sessions_are_not_there(self):
+        from hero import yahoo_days as yd
+        self.assertEqual(yd.missing(["2026-12-17", "2026-12-18", "2026-12-21", "2026-12-23"]), ["2026-12-22"])
+        self.assertEqual(yd.missing(["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28"]), [])                # Christmas is no hole
+        self.assertEqual(yd.missing(["2026-12-14", "2026-12-23"]), ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22"])
+        self.assertEqual(yd.missing(["2026-12-23"]), [])                                                            # nothing before it to miss
+
+    def test_a_missing_day_is_put_back_and_the_move_is_one_day_again(self):
+        from hero import yahoo_days as yd
+        rows = [("2026-12-17", 465.0, 460.0, 1.0), ("2026-12-21", 469.0, 464.0, 1.0), ("2026-12-23", 452.0, 451.0, 1.0)]
+        got = yd.fill(rows, "SMH", lambda day, b, nxt: (day, b[3], b[3] * nxt[2] / nxt[1], b[4]), bar=lambda s, d: self.BARS.get(d))
+        self.assertEqual([r[0] for r in got], ["2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"])
+        self.assertAlmostEqual(got[-1][2] / got[-2][2] - 1, 452 / 444 - 1)                                           # up 1.8%, not down 3.6%
+        self.assertEqual(got[1][:2], ("2026-12-18", 472.0))
+        self.assertEqual(yd.fill(got, "SMH", None, bar=None), got)                                                  # whole: nothing is asked for
+
+    def test_a_day_that_cannot_be_rebuilt_stops_the_reading(self):
+        from hero import yahoo_days as yd
+        with self.assertRaises(RuntimeError):
+            yd.fill([("2026-12-21", 1.0), ("2026-12-23", 1.0)], "SMH", lambda *a: a, bar=lambda s, d: None)
+
+
 class ScoutLedger(unittest.TestCase):
     """The scout's structures at real quotes and its plan ledger: what is recorded, what is refused, how it is settled."""
 

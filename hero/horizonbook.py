@@ -54,6 +54,7 @@ from pathlib import Path
 
 from hero import daybook as db
 from hero import weekbook as wb
+from hero import yahoo_days
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "research" / "horizonbook"
@@ -497,7 +498,14 @@ def load(symbols=SYMBOLS, now: datetime | None = None, fetch=None) -> tuple[dict
         by = {}
         for t, o, h, l, c in bars:
             by[t.strftime("%Y-%m-%d")] = (round(o, 4), round(h or max(o, c), 4), round(l or min(o, c), 4), round(c, 4))
-        data[sym] = [(d, *v) for d, v in sorted(by.items())]
+        rows = [(d, *v) for d, v in sorted(by.items())]
+        if fetch is db.yahoo:                                        # a session Yahoo sent without prices is put back
+            try:
+                rows = yahoo_days.fill(rows, sym, lambda d, b, nxt: (d, *(round(x, 4) for x in b[:4])))
+            except Exception as e:                                   # noqa: BLE001
+                notes.append(f"{sym}：最近少一天的价补不上（{e}），这次跳过。")
+                continue
+        data[sym] = rows
     return data, notes
 
 

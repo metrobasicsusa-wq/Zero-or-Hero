@@ -30,6 +30,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from hero import yahoo_days
+
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "research" / "scout"
@@ -54,7 +56,8 @@ ENVS = {"up": "上升", "rebound": "反弹中", "pullback": "回调", "down": "�
 
 # ---------- prices ----------
 def fetch(sym: str, since: str = "1999-01-01") -> list[tuple[str, float, float, float]]:
-    """(day, close, close with dividends put back, shares traded) from Yahoo; days without a price are left out."""
+    """(day, close, close with dividends put back, shares traded) from Yahoo; a recent session without a price is rebuilt
+    from five-minute bars, an old one is left out."""
     start = int(datetime.fromisoformat(since).replace(tzinfo=ET).timestamp())
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{sym.replace('.', '-')}?interval=1d"
            f"&period1={start}&period2={int(time.time()) + 86400}")
@@ -73,7 +76,8 @@ def fetch(sym: str, since: str = "1999-01-01") -> list[tuple[str, float, float, 
         if c:
             a = adj[i] if adj and adj[i] else c
             out.append((datetime.fromtimestamp(t, ET).strftime("%Y-%m-%d"), float(c), float(a), float(q["volume"][i] or 0)))
-    return out
+    # 12-23: Yahoo sent 12-22 without prices, and two days' moves read as one made a big drop day (hero/yahoo_days.py)
+    return yahoo_days.fill(out, sym.replace(".", "-"), lambda day, b, nxt: (day, b[3], b[3] * nxt[2] / nxt[1], b[4]))
 
 
 def state(closes: list[float], i: int) -> dict | None:
