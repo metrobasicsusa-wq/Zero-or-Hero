@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-23",
+ "generated_at": "2026-12-23T09:04-05:00",
+ "sniper": {
+  "symbol": "UAL",
+  "direction": "call",
+  "order": "second",
+  "confidence": 0.25,
+  "premarket_vs_normal": 0.8,
+  "catalyst": "油价盘前跌约 3%（USO −3.1%，09:02）：特朗普说没有马上打伊朗的计划（路透 https://www.investing.com/news/commodities-news/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-5101838 ）。航空公司是油价下跌的受益者：美联航盘前 $107.00，+1.9%，约平时单日波动（2.5%）的 0.8 倍，没过 20 日高点 $114，还没被跳空吃掉。写之前当场数了一遍：过去五年 USO 低开 2.5% 以上的 87 天，美联航从开盘到收盘平均 +0.96%、63% 收高（同一批日子 SPY +0.29%、59%）。减分：是整个行业的事，按规矩不加分；油价昨天刚涨了约 3%，今天只是还回去；圣诞周有大范围风暴，几家航空公司都发了改签通知（本周早就知道的消息）。",
+  "catalyst_type": "sector move",
+  "wrong_if": "10:00 时 UAL 在自己开盘价下方，或者油价基金 USO 比自己的开盘价高 1% 以上（油价收回去，理由就没了）。最近的到期是明天 12-24，会拿过夜，再加一句：当天收盘在开盘价下方。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "UAL",
+   "direction": "call",
+   "confidence": 0.25,
+   "order": "second",
+   "premarket_vs_normal": 0.8,
+   "why": "油价因为「没有马上打伊朗的计划」跌约 3%，航空受益；盘前 +1.9%，约平时的 0.8 倍，没过 20 日高点。五年里油价这样低开的 87 天，它开盘到收盘 63% 收高、平均 +0.96%。减分：行业性的，圣诞周有风暴。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 在自己开盘价下方，或者 USO 比自己开盘价高 1% 以上。"
+  },
+  {
+   "rank": 2,
+   "symbol": "MP",
+   "direction": "put",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 1.6,
+   "why": "今天消息最重的一只，但选的是反着做：路透说中国在考虑限制甚至禁止稀土出口（匿名信源，没定），MP 昨天已经 +14%，盘前又 +6.5% 到 $43.49，过了 20 日高点 $42.44，两天约 +21%，过了「中盘股 6% 常已反映」那条线，又是连续第二天。当场数的：稀土、关键矿和核电 12 只，前一天涨 8% 以上、第二天又高开 3% 以上的 173 次，只有 34% 收在开盘价上方；换成我们股票池的 100 只是 47%，MP 自己 7 次里 4 次收高，所以证据弱，不排第一。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 在自己开盘价上方，或者中国正式宣布限制。"
+  },
+  {
+   "rank": 3,
+   "symbol": "SPCX",
+   "direction": "call",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 0.7,
+   "why": "纽约时报今早说 SpaceX 明年要买约 $2,500 亿的英伟达芯片，还拿到比别家都大的折扣（匿名信源）；盘前 $152.91，+1.7%，约平时的 0.7 倍，没过 20 日高点 $156.97。买家花钱，算不算好消息说不准。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 在自己开盘价下方。"
+  },
+  {
+   "rank": 4,
+   "symbol": "TSM",
+   "direction": "put",
+   "confidence": 0.1,
+   "order": "second",
+   "premarket_vs_normal": 0.7,
+   "why": "芯片出口管制的后续：总统还没说签不签，芯片基金盘前 −1.2%；台积电 $339.49，−2.2%，约平时的 0.7 倍，没破 20 日低点。没查到它今天自己的消息，是昨天那条的第二天。",
+   "catalyst_type": "legal-regulatory",
+   "wrong_if": "10:00 在自己开盘价上方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "NVDA",
+   "direction": "put",
+   "gap": -0.004,
+   "reason": "消息太弱",
+   "why_not": "同一条 SpaceX 采购的消息（约占它明年预计收入的三分之一），股价没有反应；另一头是出口管制和昨天标普下调它的信用评级。"
+  },
+  {
+   "symbol": "USAR",
+   "direction": "call",
+   "gap": 0.086,
+   "reason": "跳空已吃掉",
+   "why_not": "和 MP 同一条稀土消息、同一组，$6 的小票，连着第二天。"
+  },
+  {
+   "symbol": "STLA",
+   "direction": "call",
+   "gap": 0.026,
+   "reason": "消息太弱",
+   "why_not": "卖掉阿根廷一个铜矿项目的股份，金额没查；股价 $3。"
+  },
+  {
+   "symbol": "FTNT",
+   "direction": "call",
+   "gap": 0.0,
+   "reason": "分析师评级",
+   "why_not": "TD Cowen 看好，盘前已经回到平。"
+  },
+  {
+   "symbol": "AVGO",
+   "direction": "put",
+   "gap": -0.013,
+   "reason": "分析师评级",
+   "why_not": "Erste 上调到买入，股价跟着芯片那一组跌。"
+  },
+  {
+   "symbol": "COST",
+   "direction": "call",
+   "gap": 0.005,
+   "reason": "分析师评级",
+   "why_not": "德意志银行上调目标价，几乎没动。"
+  },
+  {
+   "symbol": "XOM",
+   "direction": "put",
+   "gap": -0.009,
+   "reason": "其他",
+   "why_not": "油价下跌的正主，但 12-11 做过同一类：方向对，跌幅全在开盘那一下；五年里同类日子它开盘到收盘还是涨的多。"
+  },
+  {
+   "symbol": "DAL",
+   "direction": "call",
+   "gap": 0.015,
+   "reason": "其他",
+   "why_not": "和美联航同一条消息、同一组，选了弹性大的那只。"
+  },
+  {
+   "symbol": "AMZN",
+   "direction": "call",
+   "gap": 0.004,
+   "reason": "claude-b 已选",
+   "why_not": "claude-b 今天选了它。"
+  },
+  {
+   "symbol": "KBH",
+   "direction": "put",
+   "gap": -0.028,
+   "reason": "财报反应日",
+   "why_not": "昨晚盘后发的财报。"
+  }
+ ],
+ "claude_b_pick": "AMZN call（Rosenblatt 上调目标价，信心 0.15，只做影子记录）",
+ "notes": [
+  "08:35 没写预选：当时最像样的是 MP 看涨，价格已经吃掉大半。",
+  "全市场扫描（09:02，227 只）只出来 10 只，除了 Stellantis 都没有新闻标题；候选多数来自 CNBC、路透和 claude-b 的文件。",
+  "08:30 的数据：11 月核心 PCE 环比 +0.2%、同比 3.4%，三季度 GDP +4.3%（经济分析局），和预期差不多，SPY 盘前 +0.0%。10:00 还有新屋销售。",
+  "两个「当场数」都是写判断前用雅虎日线临时数的，没有事先写线，只当参考。",
+  "狙击两本真单已停，只有演算账本会记。"
+ ]
+}
