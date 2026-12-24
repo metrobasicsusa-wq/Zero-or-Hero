@@ -830,6 +830,10 @@ class Runner:
                     self.filled(o, filled, float(st.get("filled_avg_price") or o["limit"]))
                 elif attempt == 1:
                     retry.append(o)
+                else:   # 12-24: both tries went unfilled and the log said nothing, so the day looked as if the rule never fired
+                    self.j.event("sleeve_skip", dry_run=False, sleeve=o["spec"]["id"], symbol=o["pk"]["sym"], reason="unfilled",
+                                 limit=o["limit"],
+                                 why=f"{o['spec']['id']}：{o['pk']['sym']} 两次挂单都没成交（最后一次限价 ${o['limit']:.2f}）、已撤单，这次不做")
             if attempt == 2 or not retry:
                 return
             quotes = self.bids([o["pk"]["sym"] for o in retry])

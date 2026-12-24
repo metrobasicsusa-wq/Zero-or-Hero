@@ -3583,6 +3583,24 @@ class Sleeves(unittest.TestCase):
         self.assertEqual((book.s("spy0dte-near-500")["cash"], book.s("spy0dte-near-500")["round"]), (500.0, 1))
         self.assertIn("只少不多", next(e["why"] for e in log if e["kind"] == "sleeve_skip"))
 
+    def test_two_unfilled_tries_leave_a_record(self):
+        """12-24: near-500 bid twice at 10:00, neither filled, and nothing in the log said the day had no bet."""
+        specs = [{"id": "spy0dte-near-500", "kind": "zdte", "start": 500, "und": "SPY", "offset": 0.003, "take": 3,
+                  "half_take": True, "equity_stake": 0.005}]
+        b = SleeveBroker(lambda s: (0.98, 1.00), fill=lambda o: False, cash=56_000)
+        book, log = self.cycle(b, 10, 0, specs)
+        self.assertEqual([o["status"] for o in b.orders.values()], ["canceled", "canceled"])
+        self.assertEqual((book.s("spy0dte-near-500")["cash"], book.s("spy0dte-near-500")["open"]), (500.0, []))
+        skip = [e for e in log if e["kind"] == "sleeve_skip"]
+        self.assertEqual([(e["reason"], e["limit"]) for e in skip], [("unfilled", 1.01)])
+        self.assertIn("两次挂单都没成交", skip[0]["why"])
+
+        b = SleeveBroker(lambda s: (0.98, 1.00), fill=lambda o: o["client_order_id"].endswith("b2"), cash=56_000)
+        (self.root / "sleeves.json").unlink()
+        (self.root / "trades.jsonl").unlink()
+        book, log = self.cycle(b, 10, 0, specs)                                          # the second try fills: no skip
+        self.assertEqual([e["kind"] for e in log if e["kind"] in ("sleeve_skip", "sleeve_fill")], ["sleeve_fill"])
+
     def test_a_staked_ledger_has_no_rounds_and_buys_nothing_when_the_account_cannot_be_read(self):
         from hero import sleeves
         specs = [{"id": "spy0dte-near-500", "kind": "zdte", "start": 500, "und": "SPY", "offset": 0.003, "take": 3,
