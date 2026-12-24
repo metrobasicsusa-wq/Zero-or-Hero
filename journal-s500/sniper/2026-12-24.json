@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-24",
+ "generated_at": "2026-12-24T09:03-05:00",
+ "sniper": {
+  "symbol": "MP",
+  "direction": "put",
+  "order": "first",
+  "confidence": 0.2,
+  "premarket_vs_normal": 1.3,
+  "catalyst": "中国商务部今早确认中美贸易休战延到 2027-07-10（路透、美联社、南华早报 https://www.scmp.com/economy/article/3379213/china-confirms-6-month-us-trade-truce-extension-despite-tensions-over-chip-bill ）。MP 是这条消息的主角：12-22 起推它的是「中国考虑限制甚至禁止稀土出口」的匿名报道，股价从 $35.83 冲到盘中 $45.39；昨天 15:51 休战延期的消息一出，一分钟跌 7%，盘前 $37.98，−5.2%，约平时单日波动（4.1%）的 1.3 倍，没破 20 日低点。它比那篇报道之前的价还高 6%，这一截是可能继续吐的。减分：消息昨天收盘前就出来了，从高点算已经跌了 16%，是第二天；中国对最宽那批稀土管制的「暂停」只到 1 月 10 日，还没公告延长，芯片法案也没定，所以这一截不一定全吐。写之前当场数了一遍：稀土、关键矿和核电 13 只，低开 4% 以上、又还比三天前的收盘高 3% 以上的 65 次，51% 收在开盘价下方，平均 −0.26%——就是一半一半。",
+  "catalyst_type": "legal-regulatory",
+  "wrong_if": "10:00 时 MP 在自己开盘价上方，或者中国又提出限制稀土出口。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "MP",
+   "direction": "put",
+   "confidence": 0.2,
+   "order": "first",
+   "premarket_vs_normal": 1.3,
+   "why": "休战延期抽掉了「中国断供稀土」这个上涨理由，盘前 −5.2%，还比那篇报道之前的价高 6%。没破 20 日低点。减分：第二天，跌了一大截；历史上同样的情形一半一半。",
+   "catalyst_type": "legal-regulatory",
+   "wrong_if": "10:00 在自己开盘价上方，或者中国又提出限制稀土出口。"
+  },
+  {
+   "rank": 2,
+   "symbol": "HOOD",
+   "direction": "call",
+   "confidence": 0.15,
+   "order": "second",
+   "premarket_vs_normal": 1.4,
+   "why": "比特币过 $48,000，盘前 +4.4% 到 $79.06，过了 20 日高点 $76.36，约平时的 1.4 倍（不到 3 倍，不算强突破）。不是它自己的消息；Needham 今早还把目标价从 $105 降到 $102。五年里它这样高开又过 20 日高点的 30 次，60% 收在开盘价下方。",
+   "catalyst_type": "sector move",
+   "wrong_if": "10:00 在自己开盘价下方，或者比特币跌回 $47,500 以下。"
+  },
+  {
+   "rank": 3,
+   "symbol": "NVDA",
+   "direction": "put",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 0.2,
+   "why": "新加坡 12-28 要起诉它以前的客户 Megaspeed（芯片转运到中国），哥伦比亚广播公司又数出中国文件里约 $5 亿的相关合同；盘前只 −0.5%，没反映多少。减分：法律类，被起诉的不是它；昨天刚涨 4.4%，休战延期对整组是好消息。",
+   "catalyst_type": "legal-regulatory",
+   "wrong_if": "10:00 在自己开盘价上方。"
+  },
+  {
+   "rank": 4,
+   "symbol": "SPCX",
+   "direction": "call",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 0.3,
+   "why": "星舰第一次把两级都收回来，Erste 上调到买入、Stifel 目标价 $190 → $225；盘前 +0.7%，没过 20 日高点 $159.90。都是昨天的消息，第二天。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 在自己开盘价下方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "USAR",
+   "direction": "put",
+   "gap": -0.084,
+   "reason": "跳空已吃掉",
+   "why_not": "和 MP 同一条消息、同一组，跌得更多，$5 的小票。"
+  },
+  {
+   "symbol": "COIN",
+   "direction": "call",
+   "gap": 0.035,
+   "reason": "其他",
+   "why_not": "和 Robinhood 同一条比特币，选了过 20 日高点的那只。"
+  },
+  {
+   "symbol": "MSTR",
+   "direction": "call",
+   "gap": 0.042,
+   "reason": "其他",
+   "why_not": "同上，基本就是比特币本身。"
+  },
+  {
+   "symbol": "BMNR",
+   "direction": "call",
+   "gap": 0.032,
+   "reason": "其他",
+   "why_not": "同一组，$14 的小票。"
+  },
+  {
+   "symbol": "ORCL",
+   "direction": "call",
+   "gap": 0.017,
+   "reason": "消息太弱",
+   "why_not": "盘前涨约 2%，找不到今天的原因；加入白宫 AI 培训计划是周一的消息。"
+  },
+  {
+   "symbol": "MSFT",
+   "direction": "call",
+   "gap": 0.009,
+   "reason": "消息太弱",
+   "why_not": "没查到消息。"
+  },
+  {
+   "symbol": "XIFR",
+   "direction": "call",
+   "gap": 0.94,
+   "reason": "跳空已吃掉",
+   "why_not": "Ares 每份 $11 现金收购，开盘就到价。"
+  },
+  {
+   "symbol": "CMRC",
+   "direction": "call",
+   "gap": 0.25,
+   "reason": "跳空已吃掉",
+   "why_not": "Haveli 每股 $4.15 现金收购。"
+  },
+  {
+   "symbol": "META",
+   "direction": "put",
+   "gap": 0.002,
+   "reason": "消息太弱",
+   "why_not": "荷兰法院禁售智能眼镜，罚款上限 €1,000 万，对它太小，股价没动。"
+  },
+  {
+   "symbol": "TSLA",
+   "direction": "call",
+   "gap": 0.009,
+   "reason": "消息太弱",
+   "why_not": "第一辆 Cybercab 交给私人客户，是早就说好的。"
+  },
+  {
+   "symbol": "ANT",
+   "direction": "call",
+   "gap": 0.012,
+   "reason": "消息太弱",
+   "why_not": "昨天已涨 10.9%，今早没有它自己的新消息。"
+  },
+  {
+   "symbol": "SKHY",
+   "direction": "put",
+   "gap": -0.011,
+   "reason": "消息太弱",
+   "why_not": "SK 海力士说要投 $100 亿到一只新的 AI 基金，跌约 1%。"
+  },
+  {
+   "symbol": "MAR",
+   "direction": "call",
+   "gap": 0.0,
+   "reason": "分析师评级",
+   "why_not": "TD Cowen 上调万豪、希尔顿、皇家加勒比、嘉年华的目标价，几乎没动。"
+  },
+  {
+   "symbol": "CRWD",
+   "direction": "call",
+   "gap": 0.005,
+   "reason": "分析师评级",
+   "why_not": "美银首次覆盖给买入。"
+  },
+  {
+   "symbol": "AXON",
+   "direction": "put",
+   "gap": 0.002,
+   "reason": "分析师评级",
+   "why_not": "高盛下调目标价，没动。"
+  }
+ ],
+ "claude_b_pick": "没有（今早没有落在它名单上的评级变动，不选）",
+ "notes": [
+  "08:35 没写预选：最大的消息（休战延期）价格里已经有一大半。",
+  "今天半天市，13:00 收盘；选的是今天到期的期权，演算账本按提前收盘的钟点最晚 12:30 卖。没写 overnight。",
+  "昨天的第 2 名也是 MP 看跌（演算账本 $0.92 的 41.5 看跌还拿着，今天到期），今天是第二天追，按规矩减分。",
+  "今天没有财报反应日的股票。扫描 225 只，只出来 8 只，有新闻标题的只有 Robinhood。",
+  "「当场数」都是写判断前用雅虎日线临时数的，没有事先写线，只当参考。",
+  "狙击两本真单已停，只有演算账本会记。"
+ ]
+}
