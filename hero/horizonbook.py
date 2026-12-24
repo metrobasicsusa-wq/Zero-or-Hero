@@ -501,7 +501,7 @@ def load(symbols=SYMBOLS, now: datetime | None = None, fetch=None) -> tuple[dict
         rows = [(d, *v) for d, v in sorted(by.items())]
         if fetch is db.yahoo:                                        # a session Yahoo sent without prices is put back
             try:
-                rows = yahoo_days.fill(rows, sym, lambda d, b, nxt: (d, *(round(x, 4) for x in b[:4])))
+                rows = yahoo_days.fill(rows, sym, lambda d, b, nxt: (d, *(round(x, 4) for x in b[:4])), through=yahoo_days.last_due(now))
             except Exception as e:                                   # noqa: BLE001
                 notes.append(f"{sym}：最近少一天的价补不上（{e}），这次跳过。")
                 continue

@@ -77,7 +77,8 @@ def fetch(sym: str, since: str = "1999-01-01") -> list[tuple[str, float, float, 
             a = adj[i] if adj and adj[i] else c
             out.append((datetime.fromtimestamp(t, ET).strftime("%Y-%m-%d"), float(c), float(a), float(q["volume"][i] or 0)))
     # 12-23: Yahoo sent 12-22 without prices, and two days' moves read as one made a big drop day (hero/yahoo_days.py)
-    return yahoo_days.fill(out, sym.replace(".", "-"), lambda day, b, nxt: (day, b[3], b[3] * nxt[2] / nxt[1], b[4]))
+    return yahoo_days.fill(out, sym.replace(".", "-"), lambda day, b, nxt: (day, b[3], b[3] * yahoo_days.ratio(nxt), b[4]),
+                           through=yahoo_days.last_due(closed=False))
 
 
 def state(closes: list[float], i: int) -> dict | None:

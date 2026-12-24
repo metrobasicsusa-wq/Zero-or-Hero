@@ -9573,6 +9573,20 @@ class YahooDays(unittest.TestCase):
         self.assertEqual(got[1][:2], ("2026-12-18", 472.0))
         self.assertEqual(yd.fill(got, "SMH", None, bar=None), got)                                                  # whole: nothing is asked for
 
+    def test_the_newest_day_can_be_the_empty_one(self):
+        from hero import yahoo_days as yd
+        at = lambda s: datetime.fromisoformat(s).replace(tzinfo=yd.ET)   # noqa: E731
+        self.assertEqual(yd.last_due(at("2026-12-23 20:40")), "2026-12-23")
+        self.assertEqual((yd.last_due(at("2026-12-23 15:40")), yd.last_due(at("2026-12-23 15:40"), closed=False)), ("2026-12-22", "2026-12-23"))
+        self.assertEqual((yd.last_due(at("2026-12-23 08:35"), closed=False), yd.last_due(at("2026-12-26 11:19"))), ("2026-12-22", "2026-12-24"))
+        days = ["2026-12-21", "2026-12-22"]
+        self.assertEqual(yd.missing(days, through="2026-12-23"), ["2026-12-23"])
+        self.assertEqual(yd.missing(days, through="2026-12-22"), [])
+        self.assertEqual(yd.missing(["2020-03-02", "2020-03-03"], through="2026-12-23"), [])                          # delisted, not a hole
+        got = yd.fill([("2026-12-18", 472.0, 470.0), ("2026-12-21", 469.0, 469.0)], "SMH", lambda d, b, n: (d, b[3], b[3] * yd.ratio(n)),
+                      bar=lambda s, d: self.BARS.get(d), through="2026-12-22")
+        self.assertEqual(got[-1], ("2026-12-22", 444.0, 444.0))
+
     def test_a_day_that_cannot_be_rebuilt_stops_the_reading(self):
         from hero import yahoo_days as yd
         with self.assertRaises(RuntimeError):

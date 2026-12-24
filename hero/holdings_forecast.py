@@ -75,7 +75,8 @@ def fetch(sym: str, start: int = 1420070400) -> bb.Series:
             rows[-1] = row
         else:
             rows.append(row)
-    rows = yahoo_days.fill(rows, sym.replace("^", "%5E"), lambda day, b, nxt: (day, b[3], b[3] * nxt[2] / nxt[1]))
+    rows = yahoo_days.fill(rows, sym.replace("^", "%5E"), lambda day, b, nxt: (day, b[3], b[3] * yahoo_days.ratio(nxt)),
+                           through=yahoo_days.last_due())
     return bb.Series([x[0] for x in rows], [x[2] for x in rows])
 
 
