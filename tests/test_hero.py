@@ -7129,6 +7129,44 @@ class AfterEarnings(unittest.TestCase):
         self.assertAlmostEqual(s["mean"], ((0.10 - 0.06) + (0.0 - 0.0)) / 2)
 
 
+class MainUnfilled(unittest.TestCase):
+    """hero.research_main_unfilled: which of the main account's option buys lapsed, and what their underlyings did."""
+
+    def test_an_order_without_a_fill_that_day_counts_as_lapsed(self):
+        from hero import research_main_unfilled as U
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            order = lambda ts, sym, side="buy", **kw: json.dumps({"ts": ts, "kind": "order", "side": side, "symbol": sym, "qty": "2",
+                                                                  "limit_price": "4.40", **kw})
+            (root / "trades.jsonl").write_text("\n".join([
+                order("2026-12-21T14:30:00+00:00", "XLE270331C00057000"),
+                order("2026-12-21T15:30:00+00:00", "XLE270331C00057000"),              # asked for again the same day: one contract, once
+                order("2026-12-21T14:30:00+00:00", "XLY270219C00114000"),
+                order("2026-12-21T14:30:00+00:00", "XLF", qty2="1"),                    # a stock
+                order("2026-12-21T14:30:00+00:00", "XLY270219C00114000", side="sell"),
+                order("2026-12-22T14:30:00+00:00", "XLY270219C00114000", dry_run=True)]) + "\n")
+            (root / "fills.jsonl").write_text(json.dumps({"side": "buy", "symbol": "XLY270219C00114000", "qty": "2",
+                                                          "transaction_time": "2026-12-21T18:15:13.032873Z"}) + "\n")
+            rows = U.orders(root)
+        self.assertEqual([(o["und"], o["day"], o["filled"]) for o in rows], [("XLE", "2026-12-21", 0.0), ("XLY", "2026-12-21", 2.0)])
+
+    def test_moves_start_at_the_open_and_wait_for_the_session(self):
+        from hero import research_main_unfilled as U
+        bars = {f"2026-11-{d:02d}": (100.0, 100.0 + d) for d in range(2, 9)}
+        got = U.moves({"day": "2026-11-02"}, bars)
+        self.assertAlmostEqual(got[0], 0.02)
+        self.assertAlmostEqual(got[1], 0.07)
+        self.assertIsNone(got[2])                                                       # the 10th session is not there yet
+        self.assertEqual(U.moves({"day": "2026-10-01"}, bars), [None, None, None])
+
+    def test_the_line_needs_thirty_lapsed_orders_and_both_horizons(self):
+        from hero import research_main_unfilled as U
+        rows = lambda n, five, ten: [{"filled": 1.0, "moves": [0.0, 0.0, 0.0]}] + [{"filled": 0.0, "moves": [0.0, five, ten]}] * n
+        self.assertIn("还不够", U.verdict(U.table(rows(29, 0.05, 0.05))))
+        self.assertIn("没过线", U.verdict(U.table(rows(30, 0.05, 0.005))))
+        self.assertTrue(U.verdict(U.table(rows(30, 0.02, 0.011))).startswith("过线"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
