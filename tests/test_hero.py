@@ -7090,6 +7090,45 @@ class ResearchZdteConfirm(unittest.TestCase):
         self.assertEqual(zc.verdict((0.3, 40), (-0.1, 10), (0.0, 400), (0.0, 100), 0.1), "只在 2024–25 更好，2026 没重现")
 
 
+class AfterEarnings(unittest.TestCase):
+    """hero.research_after_earnings: the arithmetic the 12-24 answer rests on."""
+    DAYS = [f"2026-11-{d:02d}" for d in (2, 3, 4, 5, 6, 9, 10)]
+
+    def test_ahead_is_the_stock_less_the_market_over_the_same_sessions(self):
+        from hero import research_after_earnings as R
+        spy = {d: 100.0 for d in self.DAYS} | {"2026-11-05": 110.0}
+        px = {d: 50.0 for d in self.DAYS} | {"2026-11-05": 60.0}
+        self.assertAlmostEqual(R.ahead(px, spy, self.DAYS, "2026-11-02", 0, 3), 0.20 - 0.10)
+        self.assertIsNone(R.ahead(px, spy, self.DAYS, "2026-11-02", 0, 7))                 # not that many sessions yet
+        self.assertIsNone(R.ahead({"2026-11-02": 50.0}, spy, self.DAYS, "2026-11-02", 0, 3))   # no price: counted as lost, not as zero
+        self.assertIsNone(R.ahead(px, spy, self.DAYS, "2026-11-01", 0, 3))                 # not a session
+
+    def test_the_error_counts_days_not_names(self):
+        from hero import research_after_earnings as R
+        one = R.stats([("d1", 0.1), ("d2", -0.1), ("d3", 0.1), ("d4", -0.1)])
+        crowd = R.stats([(d, v) for d, v in (("d1", 0.1), ("d2", -0.1), ("d3", 0.1), ("d4", -0.1)) for _ in range(25)])
+        self.assertAlmostEqual(one["se"], crowd["se"])                                    # 100 names on 4 days say no more than 4 names
+        self.assertAlmostEqual(R.stats([("a", 0.5), ("b", 0.5), ("c", 0.5), ("d", 0.01), ("e", 0.03)])["trim3"], 0.02)
+
+    def test_a_close_beyond_the_open_is_signed_by_the_jump(self):
+        from hero import research_after_earnings as R
+        up = {"day": "d1", "gap_pre": 0.06, "gap": 0.06, "move": 0.10}                       # opened +6%, closed +10%: went further
+        down = {"day": "d2", "gap_pre": -0.06, "gap": -0.06, "move": -0.02}                  # opened -6%, closed -2%: came back
+        s = R.further([up, down])
+        self.assertEqual((s["n"], s["further"]), (2, 0.5))
+        self.assertAlmostEqual(s["mean"], ((1.10 / 1.06 - 1) - (0.98 / 0.94 - 1)) / 2)
+
+    def test_same_day_takes_the_day_out(self):
+        from hero import research_after_earnings as R
+        px = {"SPY": {d: 100.0 for d in self.DAYS}, "UP": {d: 10.0 for d in self.DAYS} | {"2026-11-03": 11.0, "2026-11-04": 11.0},
+              "FLAT": {d: 10.0 for d in self.DAYS} | {"2026-11-03": 10.6, "2026-11-04": 10.6}}
+        rs = [{"symbol": "UP", "day": d, "gap": 0.07} for d in ("2026-11-02", "2026-11-03")] + \
+             [{"symbol": "FLAT", "day": d, "gap": 0.0} for d in ("2026-11-02", "2026-11-03")]
+        s = R.same_day(rs, lambda r: r["gap"] >= 0.05, px, "SPY", 1)
+        self.assertEqual((s["n"], s["days"]), (2, 2))
+        self.assertAlmostEqual(s["mean"], ((0.10 - 0.06) + (0.0 - 0.0)) / 2)
+
+
 if __name__ == "__main__":
     unittest.main()
 

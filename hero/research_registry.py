@@ -53,6 +53,7 @@ KEYS = {   # data_key -> what "the same batch of data" means
     "today100-2016on": "今年选的 100 只，2016 年起",
     "spy-index-1950on": "标普 500 指数日线，1950 年起",
     "s500-ledger-2026": "多账本账户的实盘成交和各做法上线前的长历史",
+    "earnings-2026q4": "2026 年 10-20 起这一个财报季的反应和之后的正股日线",
     "transfer-breakout": "转来的「个股突破以后」，数据没查到",
 }
 SIX = ("codex-dynamic-pools", "codex-l150-cash", "codex-l150-efgh", "codex-l150-ijkl", "codex-l150-mnop",
