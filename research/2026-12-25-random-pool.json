@@ -1,0 +1,2344 @@
+{
+ "codex": {
+  "all": {
+   "best_cagr": {
+    "cagr": 0.213164,
+    "case": "index_leaders150_E",
+    "dd": 0.337332,
+    "excess": 0.069997,
+    "excess_ahead": 0.02695,
+    "excess_ahead_n": 539,
+    "excess_pass": false,
+    "exclude": false,
+    "file": "leaders150-b0-efgh",
+    "sharpe": 0.8818,
+    "sharpe_ahead": 0.05085,
+    "sharpe_ahead_n": 1017,
+    "sharpe_gap_ahead": 0.0512,
+    "sharpe_gap_own_spy": 0.078181,
+    "sharpe_pass": false,
+    "total": 4.5196,
+    "verdict": "运气就能给出来",
+    "vs_spy": 2.255759
+   },
+   "best_sharpe": {
+    "cagr": 0.116995,
+    "case": "index_size100_D",
+    "dd": 0.152027,
+    "excess": -0.026172,
+    "excess_ahead": 0.49225,
+    "excess_ahead_n": 9845,
+    "excess_pass": false,
+    "exclude": false,
+    "file": "dynamic-pools",
+    "sharpe": 0.941401,
+    "sharpe_ahead": 0.02445,
+    "sharpe_ahead_n": 489,
+    "sharpe_gap_ahead": 0.02465,
+    "sharpe_gap_own_spy": 0.137782,
+    "sharpe_pass": false,
+    "total": 1.65953,
+    "verdict": "运气就能给出来",
+    "vs_spy": -0.60431
+   },
+   "cut": {
+    "excess": {
+     "above": 10,
+     "best_median_quantile": 0.101621,
+     "best_median_resampled": 0.101773,
+     "cut": 0.151952,
+     "high": 0.167275,
+     "low": 0.144506,
+     "max": 0.197732
+    },
+    "expected_above": 9.259259,
+    "rank_high": 4,
+    "rank_low": 17,
+    "sharpe": {
+     "above": 10,
+     "best_median_quantile": 1.036715,
+     "best_median_resampled": 1.038288,
+     "cut": 1.218835,
+     "high": 1.281669,
+     "low": 1.173119,
+     "max": 1.312771
+    },
+    "tail": 0.000463
+   },
+   "n": 84
+  },
+  "candidates": 168,
+  "candidates_leaders150": 102,
+  "ex3": {
+   "best_cagr": {
+    "cagr": 0.178969,
+    "case": "index3_leaders150_E",
+    "dd": 0.352449,
+    "excess": 0.035802,
+    "excess_ahead": 0.0798,
+    "excess_ahead_n": 1596,
+    "excess_pass": false,
+    "exclude": true,
+    "file": "leaders150-b0-efgh",
+    "sharpe": 0.793434,
+    "sharpe_ahead": 0.10135,
+    "sharpe_ahead_n": 2027,
+    "sharpe_gap_ahead": 0.1019,
+    "sharpe_gap_own_spy": -0.010185,
+    "sharpe_pass": false,
+    "total": 3.28678,
+    "verdict": "运气就能给出来",
+    "vs_spy": 1.02294
+   },
+   "best_sharpe": {
+    "cagr": 0.11203,
+    "case": "index3_leaders150_G_R",
+    "dd": 0.191435,
+    "excess": -0.031137,
+    "excess_ahead": 0.48745,
+    "excess_ahead_n": 9749,
+    "excess_pass": false,
+    "exclude": true,
+    "file": "leaders150-b0-qrst",
+    "sharpe": 0.867826,
+    "sharpe_ahead": 0.0482,
+    "sharpe_ahead_n": 964,
+    "sharpe_gap_ahead": 0.049,
+    "sharpe_gap_own_spy": 0.064207,
+    "sharpe_pass": false,
+    "total": 1.556831,
+    "verdict": "运气就能给出来",
+    "vs_spy": -0.70701
+   },
+   "cut": {
+    "excess": {
+     "above": 10,
+     "best_median_quantile": 0.093001,
+     "best_median_resampled": 0.093457,
+     "cut": 0.141387,
+     "high": 0.160336,
+     "low": 0.131684,
+     "max": 0.187307
+    },
+    "expected_above": 9.259259,
+    "rank_high": 4,
+    "rank_low": 17,
+    "sharpe": {
+     "above": 10,
+     "best_median_quantile": 1.013379,
+     "best_median_resampled": 1.015716,
+     "cut": 1.206666,
+     "high": 1.26742,
+     "low": 1.153781,
+     "max": 1.287519
+    },
+    "tail": 0.000463
+   },
+   "n": 84
+  },
+  "our_spy": {
+   "ann": 0.143333,
+   "mdd": -0.337173,
+   "sharpe": 0.802418,
+   "total": 2.257895
+  },
+  "spy": {
+   "cagr": 0.143167,
+   "dd": 0.33687,
+   "sharpe": 0.803619,
+   "total": 2.263841
+  },
+  "stretch": {
+   "days": 2223,
+   "first": "2018-01-02",
+   "last": "2026-11-04"
+  },
+  "trials": 108
+ },
+ "codex_end": {
+  "beat": {
+   "ann": 0.28875,
+   "both": 0.1104,
+   "sharpe": 0.1104
+  },
+  "beat_ex": {
+   "ann": 0.2434,
+   "both": 0.093,
+   "sharpe": 0.093
+  },
+  "days": 2222,
+  "dist": {
+   "ann": {
+    "0.01": 0.009385,
+    "0.05": 0.039578,
+    "0.25": 0.083984,
+    "0.5": 0.11616,
+    "0.75": 0.149336,
+    "0.95": 0.198485,
+    "0.99": 0.235602,
+    "0.999": 0.282356,
+    "mean": 0.117247
+   },
+   "mdd": {
+    "0.01": -0.540677,
+    "0.05": -0.491014,
+    "0.25": -0.426396,
+    "0.5": -0.385553,
+    "0.75": -0.349351,
+    "0.95": -0.302195,
+    "0.99": -0.273508,
+    "0.999": -0.246197,
+    "mean": -0.389958
+   },
+   "sharpe": {
+    "0.01": 0.159751,
+    "0.05": 0.282027,
+    "0.25": 0.456056,
+    "0.5": 0.578703,
+    "0.75": 0.702333,
+    "0.95": 0.883762,
+    "0.99": 1.007067,
+    "0.999": 1.161283,
+    "mean": 0.579656
+   },
+   "vol": {
+    "0.01": 0.217232,
+    "0.05": 0.223589,
+    "0.25": 0.232862,
+    "0.5": 0.239634,
+    "0.75": 0.24695,
+    "0.95": 0.258066,
+    "0.99": 0.26633,
+    "0.999": 0.276769,
+    "mean": 0.240132
+   }
+  },
+  "dist_ex": {
+   "ann": {
+    "0.01": 0.003758,
+    "0.05": 0.036326,
+    "0.25": 0.079306,
+    "0.5": 0.110674,
+    "0.75": 0.142234,
+    "0.95": 0.191324,
+    "0.99": 0.225958,
+    "0.999": 0.270527,
+    "mean": 0.111629
+   },
+   "mdd": {
+    "0.01": -0.540548,
+    "0.05": -0.490671,
+    "0.25": -0.426267,
+    "0.5": -0.385407,
+    "0.75": -0.348628,
+    "0.95": -0.300445,
+    "0.99": -0.272161,
+    "0.999": -0.245001,
+    "mean": -0.389528
+   },
+   "sharpe": {
+    "0.01": 0.135651,
+    "0.05": 0.269667,
+    "0.25": 0.439238,
+    "0.5": 0.560929,
+    "0.75": 0.681664,
+    "0.95": 0.864549,
+    "0.99": 0.991502,
+    "0.999": 1.132192,
+    "mean": 0.562489
+   },
+   "vol": {
+    "0.01": 0.214999,
+    "0.05": 0.22111,
+    "0.25": 0.230258,
+    "0.5": 0.23702,
+    "0.75": 0.244131,
+    "0.95": 0.255452,
+    "0.99": 0.263358,
+    "0.999": 0.273116,
+    "mean": 0.237463
+   }
+  },
+  "ew": {
+   "ann": 0.133333,
+   "days": 2222,
+   "mdd": -0.35937,
+   "sharpe": 0.735731,
+   "total": 2.015059,
+   "vol": 0.19651,
+   "years": {
+    "2018": -0.069181,
+    "2019": 0.305664,
+    "2020": 0.165887,
+    "2021": 0.266014,
+    "2022": -0.101341,
+    "2023": 0.199105,
+    "2024": 0.143778,
+    "2025": 0.191869,
+    "2026": 0.144148
+   }
+  },
+  "first": "2018-01-03",
+  "four": {
+   "all": 0.034,
+   "beat": 0.28875,
+   "ex_beat": 0.2434,
+   "halves": 0.1184,
+   "shallower": 0.17845
+  },
+  "last": "2026-11-04",
+  "rank": {
+   "ew": {
+    "ann": 0.36095,
+    "sharpe": 0.1953
+   },
+   "spy": {
+    "ann": 0.28875,
+    "sharpe": 0.1104
+   }
+  },
+  "spy": {
+   "ann": 0.143333,
+   "days": 2222,
+   "mdd": -0.337173,
+   "sharpe": 0.802418,
+   "total": 2.257895,
+   "vol": 0.189375,
+   "years": {
+    "2018": -0.052471,
+    "2019": 0.312238,
+    "2020": 0.183316,
+    "2021": 0.287288,
+    "2022": -0.181754,
+    "2023": 0.261758,
+    "2024": 0.248865,
+    "2025": 0.177191,
+    "2026": 0.13327
+   }
+  },
+  "thresholds": {
+   "1": {
+    "excess": {
+     "above": 1000,
+     "best_median_quantile": -0.027174,
+     "best_median_resampled": -0.027199,
+     "cut": 0.055152,
+     "high": 0.056938,
+     "low": 0.053861,
+     "max": 0.197732
+    },
+    "expected_above": 1000.0,
+    "rank_high": 940,
+    "rank_low": 1062,
+    "sharpe": {
+     "above": 1000,
+     "best_median_quantile": 0.578703,
+     "best_median_resampled": 0.577487,
+     "cut": 0.883762,
+     "high": 0.889914,
+     "low": 0.87734,
+     "max": 1.312771
+    },
+    "tail": 0.05
+   },
+   "108": {
+    "excess": {
+     "above": 10,
+     "best_median_quantile": 0.101621,
+     "best_median_resampled": 0.101773,
+     "cut": 0.151952,
+     "high": 0.167275,
+     "low": 0.144506,
+     "max": 0.197732
+    },
+    "expected_above": 9.259259,
+    "rank_high": 4,
+    "rank_low": 17,
+    "sharpe": {
+     "above": 10,
+     "best_median_quantile": 1.036715,
+     "best_median_resampled": 1.038288,
+     "cut": 1.218835,
+     "high": 1.281669,
+     "low": 1.173119,
+     "max": 1.312771
+    },
+    "tail": 0.000463
+   },
+   "20": {
+    "excess": {
+     "above": 50,
+     "best_median_quantile": 0.064909,
+     "best_median_resampled": 0.064688,
+     "cut": 0.120883,
+     "high": 0.127293,
+     "low": 0.117187,
+     "max": 0.197732
+    },
+    "expected_above": 50.0,
+    "rank_high": 37,
+    "rank_low": 65,
+    "sharpe": {
+     "above": 50,
+     "best_median_quantile": 0.914612,
+     "best_median_resampled": 0.914533,
+     "cut": 1.100744,
+     "high": 1.123834,
+     "low": 1.088092,
+     "max": 1.312771
+    },
+    "tail": 0.0025
+   },
+   "324": {
+    "excess": {
+     "above": 4,
+     "best_median_quantile": 0.124294,
+     "best_median_resampled": 0.124267,
+     "cut": 0.167023,
+     "high": null,
+     "low": 0.157675,
+     "max": 0.197732
+    },
+    "expected_above": 3.08642,
+    "rank_high": null,
+    "rank_low": 8,
+    "sharpe": {
+     "above": 4,
+     "best_median_quantile": 1.107832,
+     "best_median_resampled": 1.113242,
+     "cut": 1.28119,
+     "high": null,
+     "low": 1.23527,
+     "max": 1.312771
+    },
+    "tail": 0.000154
+   },
+   "5": {
+    "excess": {
+     "above": 200,
+     "best_median_quantile": 0.029011,
+     "best_median_resampled": 0.02909,
+     "cut": 0.092268,
+     "high": 0.094859,
+     "low": 0.088202,
+     "max": 0.197732
+    },
+    "expected_above": 200.0,
+    "rank_high": 173,
+    "rank_low": 229,
+    "sharpe": {
+     "above": 200,
+     "best_median_quantile": 0.784926,
+     "best_median_resampled": 0.784019,
+     "cut": 1.007067,
+     "high": 1.015743,
+     "low": 0.997779,
+     "max": 1.312771
+    },
+    "tail": 0.01
+   },
+   "80": {
+    "excess": {
+     "above": 13,
+     "best_median_quantile": 0.094707,
+     "best_median_resampled": 0.094535,
+     "cut": 0.149292,
+     "high": 0.162545,
+     "low": 0.139022,
+     "max": 0.197732
+    },
+    "expected_above": 12.5,
+    "rank_high": 6,
+    "rank_low": 21,
+    "sharpe": {
+     "above": 13,
+     "best_median_quantile": 1.015696,
+     "best_median_resampled": 1.014494,
+     "cut": 1.182055,
+     "high": 1.269977,
+     "low": 1.161282,
+     "max": 1.312771
+    },
+    "tail": 0.000625
+   }
+  },
+  "thresholds_ex": {
+   "1": {
+    "excess": {
+     "above": 1000,
+     "best_median_quantile": -0.03266,
+     "best_median_resampled": -0.032307,
+     "cut": 0.047991,
+     "high": 0.049654,
+     "low": 0.046721,
+     "max": 0.187307
+    },
+    "expected_above": 1000.0,
+    "rank_high": 940,
+    "rank_low": 1062,
+    "sharpe": {
+     "above": 1000,
+     "best_median_quantile": 0.560929,
+     "best_median_resampled": 0.560601,
+     "cut": 0.864549,
+     "high": 0.869473,
+     "low": 0.858315,
+     "max": 1.287519
+    },
+    "tail": 0.05
+   },
+   "108": {
+    "excess": {
+     "above": 10,
+     "best_median_quantile": 0.093001,
+     "best_median_resampled": 0.093457,
+     "cut": 0.141387,
+     "high": 0.160336,
+     "low": 0.131684,
+     "max": 0.187307
+    },
+    "expected_above": 9.259259,
+    "rank_high": 4,
+    "rank_low": 17,
+    "sharpe": {
+     "above": 10,
+     "best_median_quantile": 1.013379,
+     "best_median_resampled": 1.015716,
+     "cut": 1.206666,
+     "high": 1.26742,
+     "low": 1.153781,
+     "max": 1.287519
+    },
+    "tail": 0.000463
+   },
+   "20": {
+    "excess": {
+     "above": 50,
+     "best_median_quantile": 0.057193,
+     "best_median_resampled": 0.05666,
+     "cut": 0.112576,
+     "high": 0.11904,
+     "low": 0.109125,
+     "max": 0.187307
+    },
+    "expected_above": 50.0,
+    "rank_high": 37,
+    "rank_low": 65,
+    "sharpe": {
+     "above": 50,
+     "best_median_quantile": 0.896457,
+     "best_median_resampled": 0.896012,
+     "cut": 1.09052,
+     "high": 1.103322,
+     "low": 1.071079,
+     "max": 1.287519
+    },
+    "tail": 0.0025
+   },
+   "324": {
+    "excess": {
+     "above": 4,
+     "best_median_quantile": 0.115358,
+     "best_median_resampled": 0.115496,
+     "cut": 0.159651,
+     "high": null,
+     "low": 0.142856,
+     "max": 0.187307
+    },
+    "expected_above": 3.08642,
+    "rank_high": null,
+    "rank_low": 8,
+    "sharpe": {
+     "above": 4,
+     "best_median_quantile": 1.095703,
+     "best_median_resampled": 1.09558,
+     "cut": 1.266644,
+     "high": null,
+     "low": 1.221438,
+     "max": 1.287519
+    },
+    "tail": 0.000154
+   },
+   "5": {
+    "excess": {
+     "above": 200,
+     "best_median_quantile": 0.022017,
+     "best_median_resampled": 0.022204,
+     "cut": 0.082625,
+     "high": 0.086851,
+     "low": 0.080613,
+     "max": 0.187307
+    },
+    "expected_above": 200.0,
+    "rank_high": 173,
+    "rank_low": 229,
+    "sharpe": {
+     "above": 200,
+     "best_median_quantile": 0.76758,
+     "best_median_resampled": 0.766145,
+     "cut": 0.991502,
+     "high": 0.998949,
+     "low": 0.981747,
+     "max": 1.287519
+    },
+    "tail": 0.01
+   },
+   "80": {
+    "excess": {
+     "above": 13,
+     "best_median_quantile": 0.086756,
+     "best_median_resampled": 0.085061,
+     "cut": 0.137622,
+     "high": 0.146797,
+     "low": 0.127193,
+     "max": 0.187307
+    },
+    "expected_above": 12.5,
+    "rank_high": 6,
+    "rank_low": 21,
+    "sharpe": {
+     "above": 13,
+     "best_median_quantile": 0.99888,
+     "best_median_resampled": 0.998128,
+     "cut": 1.164244,
+     "high": 1.242276,
+     "low": 1.132191,
+     "max": 1.287519
+    },
+    "tail": 0.000625
+   }
+  },
+  "years": {
+   "2018": {
+    "beat": 0.38,
+    "days": 250,
+    "ew": -0.069181,
+    "ew_gap": -0.01671,
+    "median": -0.080709,
+    "median_gap": -0.028238,
+    "spy": -0.052471
+   },
+   "2019": {
+    "beat": 0.435,
+    "days": 252,
+    "ew": 0.305664,
+    "ew_gap": -0.006575,
+    "median": 0.29213,
+    "median_gap": -0.020109,
+    "spy": 0.312238
+   },
+   "2020": {
+    "beat": 0.4173,
+    "days": 253,
+    "ew": 0.165887,
+    "ew_gap": -0.017428,
+    "median": 0.152869,
+    "median_gap": -0.030447,
+    "spy": 0.183316
+   },
+   "2021": {
+    "beat": 0.3912,
+    "days": 252,
+    "ew": 0.266014,
+    "ew_gap": -0.021274,
+    "median": 0.248215,
+    "median_gap": -0.039073,
+    "spy": 0.287288
+   },
+   "2022": {
+    "beat": 0.71495,
+    "days": 251,
+    "ew": -0.101341,
+    "ew_gap": 0.080413,
+    "median": -0.115927,
+    "median_gap": 0.065826,
+    "spy": -0.181754
+   },
+   "2023": {
+    "beat": 0.2765,
+    "days": 250,
+    "ew": 0.199105,
+    "ew_gap": -0.062653,
+    "median": 0.177741,
+    "median_gap": -0.084017,
+    "spy": 0.261758
+   },
+   "2024": {
+    "beat": 0.214,
+    "days": 252,
+    "ew": 0.143778,
+    "ew_gap": -0.105087,
+    "median": 0.12659,
+    "median_gap": -0.122275,
+    "spy": 0.248865
+   },
+   "2025": {
+    "beat": 0.48275,
+    "days": 250,
+    "ew": 0.191869,
+    "ew_gap": 0.014679,
+    "median": 0.169993,
+    "median_gap": -0.007198,
+    "spy": 0.177191
+   },
+   "2026": {
+    "beat": 0.463,
+    "days": 212,
+    "ew": 0.144148,
+    "ew_gap": 0.010878,
+    "median": 0.114956,
+    "median_gap": -0.018314,
+    "spy": 0.13327
+   }
+  }
+ },
+ "day": "2026-12-25",
+ "dead": {
+  "name_slots": 0,
+  "names": [],
+  "pool": [],
+  "pool_series_ending_before_end": 0,
+  "portfolio_periods": 0,
+  "share_of_portfolio_periods": 0.0
+ },
+ "ex3": {
+  "portfolio_periods_changed": 65750,
+  "portfolios_changed": 19369,
+  "share": 0.086513
+ },
+ "forwarded": [
+  {
+   "key": "spy_ann",
+   "name": "SPY 年化",
+   "ours": 0.135635,
+   "ours_codex_end": 0.143333,
+   "theirs": 0.136,
+   "tol": 0.005,
+   "verdict": "对得上"
+  },
+  {
+   "key": "spy_mdd",
+   "name": "SPY 最深回撤",
+   "ours": 0.337173,
+   "ours_codex_end": 0.337173,
+   "theirs": 0.34,
+   "tol": 0.01,
+   "verdict": "对得上"
+  },
+  {
+   "key": "ew_ann",
+   "name": "150 只等权的年化",
+   "ours": 0.126404,
+   "ours_codex_end": 0.133333,
+   "theirs": 0.123,
+   "tol": 0.01,
+   "verdict": "对得上"
+  },
+  {
+   "key": "beat",
+   "name": "跑赢 SPY 的占比",
+   "ours": 0.29355,
+   "ours_codex_end": 0.28875,
+   "theirs": 0.32,
+   "tol": 0.05,
+   "verdict": "对得上"
+  },
+  {
+   "key": "four",
+   "name": "四条全过的占比",
+   "ours": 0.0344,
+   "ours_codex_end": 0.034,
+   "theirs": 0.041,
+   "tol": 0.02,
+   "verdict": "对得上"
+  },
+  {
+   "key": "best80",
+   "name": "80 个里最好那个的中位数比 SPY 多",
+   "ours": 0.094462,
+   "ours_by_quantile": 0.094742,
+   "ours_codex_end": 0.094535,
+   "theirs": 0.101,
+   "tol": 0.015,
+   "verdict": "对得上"
+  },
+  {
+   "key": "missing",
+   "name": "拿不到价的最差占比",
+   "ours": 0.146535,
+   "ours_codex_end": 0.146535,
+   "theirs": 0.17,
+   "tol": 0.02,
+   "verdict": "对不上"
+  }
+ ],
+ "main": {
+  "beat": {
+   "ann": 0.29355,
+   "both": 0.12165,
+   "sharpe": 0.12165
+  },
+  "beat_ex": {
+   "ann": 0.2502,
+   "both": 0.10355,
+   "sharpe": 0.10355
+  },
+  "days": 2238,
+  "dist": {
+   "ann": {
+    "0.01": 0.001785,
+    "0.05": 0.033173,
+    "0.25": 0.077244,
+    "0.5": 0.109278,
+    "0.75": 0.142109,
+    "0.95": 0.190866,
+    "0.99": 0.22809,
+    "0.999": 0.269989,
+    "mean": 0.110327
+   },
+   "mdd": {
+    "0.01": -0.540987,
+    "0.05": -0.491663,
+    "0.25": -0.427193,
+    "0.5": -0.386328,
+    "0.75": -0.350633,
+    "0.95": -0.304265,
+    "0.99": -0.276287,
+    "0.999": -0.247712,
+    "mean": -0.39096
+   },
+   "sharpe": {
+    "0.01": 0.128851,
+    "0.05": 0.256193,
+    "0.25": 0.428459,
+    "0.5": 0.549815,
+    "0.75": 0.671752,
+    "0.95": 0.850796,
+    "0.99": 0.973654,
+    "0.999": 1.118752,
+    "mean": 0.550997
+   },
+   "vol": {
+    "0.01": 0.219308,
+    "0.05": 0.225651,
+    "0.25": 0.235023,
+    "0.5": 0.241924,
+    "0.75": 0.249248,
+    "0.95": 0.260366,
+    "0.99": 0.268621,
+    "0.999": 0.278885,
+    "mean": 0.242328
+   }
+  },
+  "dist_ex": {
+   "ann": {
+    "0.01": -0.001671,
+    "0.05": 0.030207,
+    "0.25": 0.072784,
+    "0.5": 0.103886,
+    "0.75": 0.135664,
+    "0.95": 0.183876,
+    "0.99": 0.219771,
+    "0.999": 0.262996,
+    "mean": 0.10502
+   },
+   "mdd": {
+    "0.01": -0.541094,
+    "0.05": -0.491344,
+    "0.25": -0.427064,
+    "0.5": -0.386153,
+    "0.75": -0.349697,
+    "0.95": -0.302194,
+    "0.99": -0.274347,
+    "0.999": -0.246392,
+    "mean": -0.390482
+   },
+   "sharpe": {
+    "0.01": 0.114213,
+    "0.05": 0.24471,
+    "0.25": 0.412676,
+    "0.5": 0.533551,
+    "0.75": 0.653563,
+    "0.95": 0.832099,
+    "0.99": 0.958413,
+    "0.999": 1.100039,
+    "mean": 0.534832
+   },
+   "vol": {
+    "0.01": 0.216923,
+    "0.05": 0.223147,
+    "0.25": 0.232335,
+    "0.5": 0.239087,
+    "0.75": 0.24626,
+    "0.95": 0.257532,
+    "0.99": 0.265793,
+    "0.999": 0.275617,
+    "mean": 0.239535
+   }
+  },
+  "ew": {
+   "ann": 0.126404,
+   "days": 2238,
+   "mdd": -0.35937,
+   "sharpe": 0.699422,
+   "total": 1.878027,
+   "vol": 0.198504,
+   "years": {
+    "2018": -0.069181,
+    "2019": 0.305664,
+    "2020": 0.165887,
+    "2021": 0.266014,
+    "2022": -0.101341,
+    "2023": 0.199105,
+    "2024": 0.143778,
+    "2025": 0.191869,
+    "2026": 0.092147
+   }
+  },
+  "first": "2018-01-03",
+  "four": {
+   "all": 0.0344,
+   "beat": 0.29355,
+   "ex_beat": 0.2502,
+   "halves": 0.12115,
+   "shallower": 0.1716
+  },
+  "last": "2026-11-27",
+  "rank": {
+   "ew": {
+    "ann": 0.36005,
+    "sharpe": 0.20565
+   },
+   "spy": {
+    "ann": 0.29355,
+    "sharpe": 0.12165
+   }
+  },
+  "spy": {
+   "ann": 0.135635,
+   "days": 2238,
+   "mdd": -0.337173,
+   "sharpe": 0.762063,
+   "total": 2.094365,
+   "vol": 0.190919,
+   "years": {
+    "2018": -0.052471,
+    "2019": 0.312238,
+    "2020": 0.183316,
+    "2021": 0.287288,
+    "2022": -0.181754,
+    "2023": 0.261758,
+    "2024": 0.248865,
+    "2025": 0.177191,
+    "2026": 0.076385
+   }
+  },
+  "thresholds": {
+   "1": {
+    "excess": {
+     "above": 1000,
+     "best_median_quantile": -0.026357,
+     "best_median_resampled": -0.026123,
+     "cut": 0.055232,
+     "high": 0.056481,
+     "low": 0.054042,
+     "max": 0.198572
+    },
+    "expected_above": 1000.0,
+    "rank_high": 940,
+    "rank_low": 1062,
+    "sharpe": {
+     "above": 1000,
+     "best_median_quantile": 0.549815,
+     "best_median_resampled": 0.549918,
+     "cut": 0.850796,
+     "high": 0.856226,
+     "low": 0.84644,
+     "max": 1.29026
+    },
+    "tail": 0.05
+   },
+   "108": {
+    "excess": {
+     "above": 10,
+     "best_median_quantile": 0.101328,
+     "best_median_resampled": 0.102182,
+     "cut": 0.151705,
+     "high": 0.168219,
+     "low": 0.139575,
+     "max": 0.198572
+    },
+    "expected_above": 9.259259,
+    "rank_high": 4,
+    "rank_low": 17,
+    "sharpe": {
+     "above": 10,
+     "best_median_quantile": 1.007962,
+     "best_median_resampled": 1.010417,
+     "cut": 1.179388,
+     "high": 1.219668,
+     "low": 1.13158,
+     "max": 1.29026
+    },
+    "tail": 0.000463
+   },
+   "20": {
+    "excess": {
+     "above": 50,
+     "best_median_quantile": 0.064688,
+     "best_median_resampled": 0.064858,
+     "cut": 0.121018,
+     "high": 0.128046,
+     "low": 0.116152,
+     "max": 0.198572
+    },
+    "expected_above": 50.0,
+    "rank_high": 37,
+    "rank_low": 65,
+    "sharpe": {
+     "above": 50,
+     "best_median_quantile": 0.882853,
+     "best_median_resampled": 0.882908,
+     "cut": 1.068854,
+     "high": 1.084347,
+     "low": 1.056638,
+     "max": 1.29026
+    },
+    "tail": 0.0025
+   },
+   "324": {
+    "excess": {
+     "above": 4,
+     "best_median_quantile": 0.124568,
+     "best_median_resampled": 0.124464,
+     "cut": 0.167413,
+     "high": null,
+     "low": 0.155651,
+     "max": 0.198572
+    },
+    "expected_above": 3.08642,
+    "rank_high": null,
+    "rank_low": 8,
+    "sharpe": {
+     "above": 4,
+     "best_median_quantile": 1.078259,
+     "best_median_resampled": 1.079091,
+     "cut": 1.218792,
+     "high": null,
+     "low": 1.196107,
+     "max": 1.29026
+    },
+    "tail": 0.000154
+   },
+   "5": {
+    "excess": {
+     "above": 200,
+     "best_median_quantile": 0.029386,
+     "best_median_resampled": 0.029563,
+     "cut": 0.092455,
+     "high": 0.094767,
+     "low": 0.088731,
+     "max": 0.198572
+    },
+    "expected_above": 200.0,
+    "rank_high": 173,
+    "rank_low": 229,
+    "sharpe": {
+     "above": 200,
+     "best_median_quantile": 0.754626,
+     "best_median_resampled": 0.754234,
+     "cut": 0.973654,
+     "high": 0.98734,
+     "low": 0.967145,
+     "max": 1.29026
+    },
+    "tail": 0.01
+   },
+   "80": {
+    "excess": {
+     "above": 13,
+     "best_median_quantile": 0.094742,
+     "best_median_resampled": 0.094462,
+     "cut": 0.147056,
+     "high": 0.157384,
+     "low": 0.134353,
+     "max": 0.198572
+    },
+    "expected_above": 12.5,
+    "rank_high": 6,
+    "rank_low": 21,
+    "sharpe": {
+     "above": 13,
+     "best_median_quantile": 0.987119,
+     "best_median_resampled": 0.985483,
+     "cut": 1.14939,
+     "high": 1.207425,
+     "low": 1.118745,
+     "max": 1.29026
+    },
+    "tail": 0.000625
+   }
+  },
+  "thresholds_ex": {
+   "1": {
+    "excess": {
+     "above": 1000,
+     "best_median_quantile": -0.031749,
+     "best_median_resampled": -0.031788,
+     "cut": 0.048241,
+     "high": 0.04966,
+     "low": 0.046893,
+     "max": 0.188274
+    },
+    "expected_above": 1000.0,
+    "rank_high": 940,
+    "rank_low": 1062,
+    "sharpe": {
+     "above": 1000,
+     "best_median_quantile": 0.533551,
+     "best_median_resampled": 0.533682,
+     "cut": 0.832099,
+     "high": 0.838163,
+     "low": 0.82581,
+     "max": 1.274418
+    },
+    "tail": 0.05
+   },
+   "108": {
+    "excess": {
+     "above": 10,
+     "best_median_quantile": 0.094301,
+     "best_median_resampled": 0.095096,
+     "cut": 0.137919,
+     "high": 0.1556,
+     "low": 0.133697,
+     "max": 0.188274
+    },
+    "expected_above": 9.259259,
+    "rank_high": 4,
+    "rank_low": 17,
+    "sharpe": {
+     "above": 10,
+     "best_median_quantile": 0.988829,
+     "best_median_resampled": 0.991115,
+     "cut": 1.143986,
+     "high": 1.217615,
+     "low": 1.12055,
+     "max": 1.274418
+    },
+    "tail": 0.000463
+   },
+   "20": {
+    "excess": {
+     "above": 50,
+     "best_median_quantile": 0.057627,
+     "best_median_resampled": 0.056979,
+     "cut": 0.11383,
+     "high": 0.11866,
+     "low": 0.109734,
+     "max": 0.188274
+    },
+    "expected_above": 50.0,
+    "rank_high": 37,
+    "rank_low": 65,
+    "sharpe": {
+     "above": 50,
+     "best_median_quantile": 0.86535,
+     "best_median_resampled": 0.864085,
+     "cut": 1.055158,
+     "high": 1.07727,
+     "low": 1.040369,
+     "max": 1.274418
+    },
+    "tail": 0.0025
+   },
+   "324": {
+    "excess": {
+     "above": 4,
+     "best_median_quantile": 0.116095,
+     "best_median_resampled": 0.116871,
+     "cut": 0.155406,
+     "high": null,
+     "low": 0.142484,
+     "max": 0.188274
+    },
+    "expected_above": 3.08642,
+    "rank_high": null,
+    "rank_low": 8,
+    "sharpe": {
+     "above": 4,
+     "best_median_quantile": 1.066187,
+     "best_median_resampled": 1.067066,
+     "cut": 1.216184,
+     "high": null,
+     "low": 1.16396,
+     "max": 1.274418
+    },
+    "tail": 0.000154
+   },
+   "5": {
+    "excess": {
+     "above": 200,
+     "best_median_quantile": 0.022832,
+     "best_median_resampled": 0.023139,
+     "cut": 0.084137,
+     "high": 0.088137,
+     "low": 0.081163,
+     "max": 0.188274
+    },
+    "expected_above": 200.0,
+    "rank_high": 173,
+    "rank_low": 229,
+    "sharpe": {
+     "above": 200,
+     "best_median_quantile": 0.737386,
+     "best_median_resampled": 0.738751,
+     "cut": 0.958413,
+     "high": 0.969797,
+     "low": 0.948944,
+     "max": 1.274418
+    },
+    "tail": 0.01
+   },
+   "80": {
+    "excess": {
+     "above": 13,
+     "best_median_quantile": 0.088122,
+     "best_median_resampled": 0.087407,
+     "cut": 0.134704,
+     "high": 0.147619,
+     "low": 0.12736,
+     "max": 0.188274
+    },
+    "expected_above": 12.5,
+    "rank_high": 6,
+    "rank_low": 21,
+    "sharpe": {
+     "above": 13,
+     "best_median_quantile": 0.969768,
+     "best_median_resampled": 0.964804,
+     "cut": 1.134089,
+     "high": 1.199871,
+     "low": 1.100036,
+     "max": 1.274418
+    },
+    "tail": 0.000625
+   }
+  },
+  "years": {
+   "2018": {
+    "beat": 0.38,
+    "days": 250,
+    "ew": -0.069181,
+    "ew_gap": -0.01671,
+    "median": -0.080709,
+    "median_gap": -0.028238,
+    "spy": -0.052471
+   },
+   "2019": {
+    "beat": 0.435,
+    "days": 252,
+    "ew": 0.305664,
+    "ew_gap": -0.006575,
+    "median": 0.29213,
+    "median_gap": -0.020109,
+    "spy": 0.312238
+   },
+   "2020": {
+    "beat": 0.4173,
+    "days": 253,
+    "ew": 0.165887,
+    "ew_gap": -0.017428,
+    "median": 0.152869,
+    "median_gap": -0.030447,
+    "spy": 0.183316
+   },
+   "2021": {
+    "beat": 0.3912,
+    "days": 252,
+    "ew": 0.266014,
+    "ew_gap": -0.021274,
+    "median": 0.248215,
+    "median_gap": -0.039073,
+    "spy": 0.287288
+   },
+   "2022": {
+    "beat": 0.71495,
+    "days": 251,
+    "ew": -0.101341,
+    "ew_gap": 0.080413,
+    "median": -0.115927,
+    "median_gap": 0.065826,
+    "spy": -0.181754
+   },
+   "2023": {
+    "beat": 0.2765,
+    "days": 250,
+    "ew": 0.199105,
+    "ew_gap": -0.062653,
+    "median": 0.177741,
+    "median_gap": -0.084017,
+    "spy": 0.261758
+   },
+   "2024": {
+    "beat": 0.214,
+    "days": 252,
+    "ew": 0.143778,
+    "ew_gap": -0.105087,
+    "median": 0.12659,
+    "median_gap": -0.122275,
+    "spy": 0.248865
+   },
+   "2025": {
+    "beat": 0.48275,
+    "days": 250,
+    "ew": 0.191869,
+    "ew_gap": 0.014679,
+    "median": 0.169993,
+    "median_gap": -0.007198,
+    "spy": 0.177191
+   },
+   "2026": {
+    "beat": 0.47335,
+    "days": 228,
+    "ew": 0.092147,
+    "ew_gap": 0.015761,
+    "median": 0.061438,
+    "median_gap": -0.014947,
+    "spy": 0.076385
+   }
+  }
+ },
+ "method": "随便选五只股票，跑赢标普的机会有多大；一个选股方案要好到什么程度，才不像是试多了碰出来的（待做 31；起因：Codex 在「当时成交额最大的 150 只」这一条线上试了 108 个版本，最好的每年比标普多 7 个点；我们自己的选股放到当时的名单上跑不赢标普。两件事都缺一把「什么都不会的人能选成什么样」的尺子）。**做法写死**：名单和价格用实验 15 的（`hero/research_pit_pool.py` 的 `real_world`，不取新价格）。2018-01-02 起每 60 个交易日重建一次：用前一天为止的数据，当天名单里前 63 根日线日均成交额最大的 150 只（至少 63 根真实收盘，同一家公司只留一只，不设价格下限）；等概率抽 5 只等权，重建那天收盘换仓，中间不动，每边成本 0.1%；中途没有价了就停在最后的价、到下次重建换掉，数出来。2 万个组合，随机种子 20261224。结束在 2026-11-27（手上价格到这天）；和 Codex 比的那一份截到 2026-11-04（它的最后一天）。每个组合算：年化、日波动年化、收益 ÷ 波动（`hero.indicators.sharpe`）、最深回撤、逐年收益；对照是 SPY 复权价一直拿着，和这 150 只等权（同样日子重建、同样成本）。另抽一份剔掉 MU、TSLA、NVDA 的",
+ "missing": {
+  "by_rebuild": [
+   {
+    "day": "2018-01-02",
+    "list_day": "2017-12-29",
+    "members": 505,
+    "no_close": 74,
+    "pool": 150,
+    "ranked": 430,
+    "share": 0.146535,
+    "share_not_eligible": 0.146535,
+    "short": 0
+   },
+   {
+    "day": "2018-03-29",
+    "list_day": "2018-03-28",
+    "members": 506,
+    "no_close": 72,
+    "pool": 150,
+    "ranked": 433,
+    "share": 0.142292,
+    "share_not_eligible": 0.142292,
+    "short": 0
+   },
+   {
+    "day": "2018-06-25",
+    "list_day": "2018-06-22",
+    "members": 506,
+    "no_close": 71,
+    "pool": 150,
+    "ranked": 434,
+    "share": 0.140316,
+    "share_not_eligible": 0.140316,
+    "short": 0
+   },
+   {
+    "day": "2018-09-19",
+    "list_day": "2018-09-18",
+    "members": 506,
+    "no_close": 70,
+    "pool": 150,
+    "ranked": 435,
+    "share": 0.13834,
+    "share_not_eligible": 0.13834,
+    "short": 0
+   },
+   {
+    "day": "2018-12-14",
+    "list_day": "2018-12-13",
+    "members": 505,
+    "no_close": 64,
+    "pool": 150,
+    "ranked": 441,
+    "share": 0.126733,
+    "share_not_eligible": 0.126733,
+    "short": 0
+   },
+   {
+    "day": "2019-03-14",
+    "list_day": "2019-03-13",
+    "members": 505,
+    "no_close": 60,
+    "pool": 150,
+    "ranked": 443,
+    "share": 0.118812,
+    "share_not_eligible": 0.122772,
+    "short": 2
+   },
+   {
+    "day": "2019-06-10",
+    "list_day": "2019-06-07",
+    "members": 505,
+    "no_close": 60,
+    "pool": 150,
+    "ranked": 441,
+    "share": 0.118812,
+    "share_not_eligible": 0.126733,
+    "short": 4
+   },
+   {
+    "day": "2019-09-04",
+    "list_day": "2019-09-03",
+    "members": 505,
+    "no_close": 56,
+    "pool": 150,
+    "ranked": 449,
+    "share": 0.110891,
+    "share_not_eligible": 0.110891,
+    "short": 0
+   },
+   {
+    "day": "2019-11-27",
+    "list_day": "2019-11-26",
+    "members": 505,
+    "no_close": 54,
+    "pool": 150,
+    "ranked": 451,
+    "share": 0.106931,
+    "share_not_eligible": 0.106931,
+    "short": 0
+   },
+   {
+    "day": "2020-02-26",
+    "list_day": "2020-02-25",
+    "members": 505,
+    "no_close": 51,
+    "pool": 150,
+    "ranked": 454,
+    "share": 0.10099,
+    "share_not_eligible": 0.10099,
+    "short": 0
+   },
+   {
+    "day": "2020-05-21",
+    "list_day": "2020-05-20",
+    "members": 505,
+    "no_close": 48,
+    "pool": 150,
+    "ranked": 455,
+    "share": 0.09505,
+    "share_not_eligible": 0.09901,
+    "short": 2
+   },
+   {
+    "day": "2020-08-17",
+    "list_day": "2020-08-14",
+    "members": 505,
+    "no_close": 47,
+    "pool": 150,
+    "ranked": 458,
+    "share": 0.093069,
+    "share_not_eligible": 0.093069,
+    "short": 0
+   },
+   {
+    "day": "2020-11-10",
+    "list_day": "2020-11-09",
+    "members": 505,
+    "no_close": 46,
+    "pool": 150,
+    "ranked": 458,
+    "share": 0.091089,
+    "share_not_eligible": 0.093069,
+    "short": 1
+   },
+   {
+    "day": "2021-02-08",
+    "list_day": "2021-02-05",
+    "members": 505,
+    "no_close": 43,
+    "pool": 150,
+    "ranked": 462,
+    "share": 0.085149,
+    "share_not_eligible": 0.085149,
+    "short": 0
+   },
+   {
+    "day": "2021-05-05",
+    "list_day": "2021-05-04",
+    "members": 505,
+    "no_close": 42,
+    "pool": 150,
+    "ranked": 463,
+    "share": 0.083168,
+    "share_not_eligible": 0.083168,
+    "short": 0
+   },
+   {
+    "day": "2021-07-30",
+    "list_day": "2021-07-29",
+    "members": 505,
+    "no_close": 41,
+    "pool": 150,
+    "ranked": 464,
+    "share": 0.081188,
+    "share_not_eligible": 0.081188,
+    "short": 0
+   },
+   {
+    "day": "2021-10-25",
+    "list_day": "2021-10-22",
+    "members": 505,
+    "no_close": 42,
+    "pool": 150,
+    "ranked": 463,
+    "share": 0.083168,
+    "share_not_eligible": 0.083168,
+    "short": 0
+   },
+   {
+    "day": "2022-01-20",
+    "list_day": "2022-01-19",
+    "members": 505,
+    "no_close": 40,
+    "pool": 150,
+    "ranked": 465,
+    "share": 0.079208,
+    "share_not_eligible": 0.079208,
+    "short": 0
+   },
+   {
+    "day": "2022-04-18",
+    "list_day": "2022-04-14",
+    "members": 504,
+    "no_close": 36,
+    "pool": 150,
+    "ranked": 467,
+    "share": 0.071429,
+    "share_not_eligible": 0.073413,
+    "short": 1
+   },
+   {
+    "day": "2022-07-14",
+    "list_day": "2022-07-13",
+    "members": 503,
+    "no_close": 35,
+    "pool": 150,
+    "ranked": 468,
+    "share": 0.069583,
+    "share_not_eligible": 0.069583,
+    "short": 0
+   },
+   {
+    "day": "2022-10-07",
+    "list_day": "2022-10-06",
+    "members": 503,
+    "no_close": 33,
+    "pool": 150,
+    "ranked": 470,
+    "share": 0.065606,
+    "share_not_eligible": 0.065606,
+    "short": 0
+   },
+   {
+    "day": "2023-01-04",
+    "list_day": "2023-01-03",
+    "members": 503,
+    "no_close": 30,
+    "pool": 150,
+    "ranked": 473,
+    "share": 0.059642,
+    "share_not_eligible": 0.059642,
+    "short": 0
+   },
+   {
+    "day": "2023-03-31",
+    "list_day": "2023-03-30",
+    "members": 503,
+    "no_close": 28,
+    "pool": 150,
+    "ranked": 475,
+    "share": 0.055666,
+    "share_not_eligible": 0.055666,
+    "short": 0
+   },
+   {
+    "day": "2023-06-28",
+    "list_day": "2023-06-27",
+    "members": 503,
+    "no_close": 26,
+    "pool": 150,
+    "ranked": 477,
+    "share": 0.05169,
+    "share_not_eligible": 0.05169,
+    "short": 0
+   },
+   {
+    "day": "2023-09-22",
+    "list_day": "2023-09-21",
+    "members": 503,
+    "no_close": 27,
+    "pool": 150,
+    "ranked": 476,
+    "share": 0.053678,
+    "share_not_eligible": 0.053678,
+    "short": 0
+   },
+   {
+    "day": "2023-12-18",
+    "list_day": "2023-12-15",
+    "members": 503,
+    "no_close": 25,
+    "pool": 150,
+    "ranked": 477,
+    "share": 0.049702,
+    "share_not_eligible": 0.05169,
+    "short": 1
+   },
+   {
+    "day": "2024-03-15",
+    "list_day": "2024-03-14",
+    "members": 503,
+    "no_close": 24,
+    "pool": 150,
+    "ranked": 479,
+    "share": 0.047714,
+    "share_not_eligible": 0.047714,
+    "short": 0
+   },
+   {
+    "day": "2024-06-11",
+    "list_day": "2024-06-10",
+    "members": 503,
+    "no_close": 23,
+    "pool": 150,
+    "ranked": 478,
+    "share": 0.045726,
+    "share_not_eligible": 0.049702,
+    "short": 2
+   },
+   {
+    "day": "2024-09-06",
+    "list_day": "2024-09-05",
+    "members": 503,
+    "no_close": 21,
+    "pool": 150,
+    "ranked": 482,
+    "share": 0.04175,
+    "share_not_eligible": 0.04175,
+    "short": 0
+   },
+   {
+    "day": "2024-12-02",
+    "list_day": "2024-11-29",
+    "members": 503,
+    "no_close": 20,
+    "pool": 150,
+    "ranked": 482,
+    "share": 0.039761,
+    "share_not_eligible": 0.04175,
+    "short": 1
+   },
+   {
+    "day": "2025-03-03",
+    "list_day": "2025-02-28",
+    "members": 503,
+    "no_close": 18,
+    "pool": 150,
+    "ranked": 485,
+    "share": 0.035785,
+    "share_not_eligible": 0.035785,
+    "short": 0
+   },
+   {
+    "day": "2025-05-28",
+    "list_day": "2025-05-27",
+    "members": 503,
+    "no_close": 17,
+    "pool": 150,
+    "ranked": 486,
+    "share": 0.033797,
+    "share_not_eligible": 0.033797,
+    "short": 0
+   },
+   {
+    "day": "2025-08-22",
+    "list_day": "2025-08-21",
+    "members": 503,
+    "no_close": 14,
+    "pool": 150,
+    "ranked": 489,
+    "share": 0.027833,
+    "share_not_eligible": 0.027833,
+    "short": 0
+   },
+   {
+    "day": "2025-11-17",
+    "list_day": "2025-11-14",
+    "members": 503,
+    "no_close": 13,
+    "pool": 150,
+    "ranked": 488,
+    "share": 0.025845,
+    "share_not_eligible": 0.029821,
+    "short": 2
+   },
+   {
+    "day": "2026-02-13",
+    "list_day": "2026-02-12",
+    "members": 503,
+    "no_close": 10,
+    "pool": 150,
+    "ranked": 493,
+    "share": 0.019881,
+    "share_not_eligible": 0.019881,
+    "short": 0
+   },
+   {
+    "day": "2026-05-12",
+    "list_day": "2026-05-11",
+    "members": 503,
+    "no_close": 9,
+    "pool": 150,
+    "ranked": 494,
+    "share": 0.017893,
+    "share_not_eligible": 0.017893,
+    "short": 0
+   },
+   {
+    "day": "2026-08-07",
+    "list_day": "2026-08-06",
+    "members": 503,
+    "no_close": 7,
+    "pool": 150,
+    "ranked": 494,
+    "share": 0.013917,
+    "share_not_eligible": 0.017893,
+    "short": 2
+   },
+   {
+    "day": "2026-11-02",
+    "list_day": "2026-10-30",
+    "members": 503,
+    "no_close": 5,
+    "pool": 150,
+    "ranked": 498,
+    "share": 0.00994,
+    "share_not_eligible": 0.00994,
+    "short": 0
+   }
+  ],
+  "mean": 0.07312,
+  "mean_not_eligible": 0.07406,
+  "worst": {
+   "day": "2018-01-02",
+   "list_day": "2017-12-29",
+   "members": 505,
+   "no_close": 74,
+   "pool": 150,
+   "ranked": 430,
+   "share": 0.146535,
+   "share_not_eligible": 0.146535,
+   "short": 0
+  },
+  "worst_not_eligible": 0.146535
+ },
+ "ours": {
+  "rows": [
+   {
+    "ahead_read": 0.67625,
+    "late": {
+     "ahead": 0.5845,
+     "sharpe": 0.504289
+    },
+    "line": "jia",
+    "line_name": "设闸",
+    "name": "池二（当时的标普 500）",
+    "pool": "p2",
+    "same": {
+     "ahead": 0.67625,
+     "sharpe": 0.459193
+    },
+    "verdict": "不如随便选"
+   },
+   {
+    "ahead_read": 0.607,
+    "late": {
+     "ahead": 0.43295,
+     "sharpe": 0.571271
+    },
+    "line": "yi",
+    "line_name": "不设闸",
+    "name": "池二（当时的标普 500）",
+    "pool": "p2",
+    "same": {
+     "ahead": 0.607,
+     "sharpe": 0.494035
+    },
+    "verdict": "不如随便选"
+   },
+   {
+    "ahead_read": 0.83895,
+    "late": {
+     "ahead": 0.83895,
+     "sharpe": 0.363639
+    },
+    "line": "jia",
+    "line_name": "设闸",
+    "name": "池三（当时成交额最大的 100 只）",
+    "pool": "p3",
+    "same": {
+     "ahead": 0.64335,
+     "sharpe": 0.476378
+    },
+    "verdict": "不如随便选"
+   },
+   {
+    "ahead_read": 0.6115,
+    "late": {
+     "ahead": 0.6115,
+     "sharpe": 0.492292
+    },
+    "line": "yi",
+    "line_name": "不设闸",
+    "name": "池三（当时成交额最大的 100 只）",
+    "pool": "p3",
+    "same": {
+     "ahead": 0.52025,
+     "sharpe": 0.533587
+    },
+    "verdict": "不如随便选"
+   },
+   {
+    "ahead_read": 0.4056,
+    "late": {
+     "ahead": 0.4056,
+     "sharpe": 0.584469
+    },
+    "line": "jia",
+    "line_name": "设闸",
+    "name": "池四（10 只 ETF 加当时成交额最大的 10 只）",
+    "pool": "p4",
+    "same": {
+     "ahead": 0.3581,
+     "sharpe": 0.606981
+    },
+    "verdict": "比随便选好一点，分不开"
+   },
+   {
+    "ahead_read": 0.37755,
+    "late": {
+     "ahead": 0.20755,
+     "sharpe": 0.690628
+    },
+    "line": "yi",
+    "line_name": "不设闸",
+    "name": "池四（10 只 ETF 加当时成交额最大的 10 只）",
+    "pool": "p4",
+    "same": {
+     "ahead": 0.37755,
+     "sharpe": 0.596956
+    },
+    "verdict": "比随便选好一点，分不开"
+   }
+  ],
+  "shift": {
+   "beat_sharpe_from_exp15": 0.123,
+   "beat_sharpe_from_start": 0.12165,
+   "first_days_dropped": 3,
+   "median_sharpe_from_exp15": 0.542076,
+   "median_sharpe_from_start": 0.549815
+  },
+  "spy": {
+   "ahead": 0.123,
+   "sharpe": 0.752517
+  }
+ },
+ "params": {
+  "codex_trials": 108,
+  "cost_per_side": 0.001,
+  "end": "2026-11-27",
+  "end_codex": "2026-11-04",
+  "exclude": [
+   "MU",
+   "TSLA",
+   "NVDA"
+  ],
+  "exp15_from": "2018-01-08",
+  "lookback": 63,
+  "min_bars": 63,
+  "picks": 5,
+  "portfolios": 20000,
+  "resample_seed": 20261225,
+  "resamples": 4000,
+  "seed": 20261224,
+  "size": 150,
+  "split": "2023-12-22",
+  "start": "2018-01-02",
+  "step": 60,
+  "trials": [
+   1,
+   5,
+   20,
+   80,
+   108,
+   324
+  ]
+ },
+ "reading": "**① 对数**：转来的七个数逐个核（SPY 年化 13.6% ±0.5 个点、最深回撤 34% ±1、150 只等权 12.3% ±1、跑赢 SPY 的占 32% ±5、四条全过的占 4.1% ±2、80 个里最好那个的中位数多 10.1 个点 ±1.5、拿不到价的最差 17% ±2），对不上的以我们的为准。四条 = 跑赢 SPY、回撤更浅、剔掉那三只仍赢、前后两段（2023-12-22 切开）都赢；剔三只的那一条 = 同一次抽签里抽到那三只的位置换成同一天名单里没抽到的下一只。**② 门槛**：试过 N 个版本，要排进随机结果的前 1/(20×N)；N = 1、5、20、80、108、324 各给一个「每年比 SPY 多几个点」和「收益 ÷ 波动」的数，带误差。**③ Codex 最好的那个**（全部的、剔三只的各一个，按它自己报的年化减它自己的 SPY，N = 108）：超额和「收益 ÷ 波动」都过门槛 →「运气解释不了」；都没过 →「运气就能给出来」；过一样 →「说不准」。**④ 我们自己的**（实验 15 存的池二、池三、池四，设闸和不设闸各一行）：只按「收益 ÷ 波动」排名次（仓位不一样，这一项不受影响）：前 5% →「选股里可能有东西」；5%–50% →「比随便选好一点，分不开」；后一半 →「不如随便选」。只描述，不当 p 值。**⑤ 逐年**：每年随机组合跑赢 SPY 的比例、中位数差几个点。不许看了结果再调",
+ "rebuilds": {
+  "days": [
+   "2018-01-02",
+   "2018-03-29",
+   "2018-06-25",
+   "2018-09-19",
+   "2018-12-14",
+   "2019-03-14",
+   "2019-06-10",
+   "2019-09-04",
+   "2019-11-27",
+   "2020-02-26",
+   "2020-05-21",
+   "2020-08-17",
+   "2020-11-10",
+   "2021-02-08",
+   "2021-05-05",
+   "2021-07-30",
+   "2021-10-25",
+   "2022-01-20",
+   "2022-04-18",
+   "2022-07-14",
+   "2022-10-07",
+   "2023-01-04",
+   "2023-03-31",
+   "2023-06-28",
+   "2023-09-22",
+   "2023-12-18",
+   "2024-03-15",
+   "2024-06-11",
+   "2024-09-06",
+   "2024-12-02",
+   "2025-03-03",
+   "2025-05-28",
+   "2025-08-22",
+   "2025-11-17",
+   "2026-02-13",
+   "2026-05-12",
+   "2026-08-07",
+   "2026-11-02"
+  ],
+  "digest": "9ee864ee6f0c73fa",
+  "excluded_in_pool": {
+   "MU": 38,
+   "NVDA": 38,
+   "TSLA": 25
+  },
+  "list_of_t0_differs": [
+   {
+    "day": "2023-12-18",
+    "names": [
+     "MMM",
+     "UBER"
+    ]
+   }
+  ],
+  "n": 38,
+  "names_ever": 301,
+  "pool_min": 150,
+  "top5": {
+   "2018-01-02": [
+    "AAPL",
+    "AMZN",
+    "META",
+    "NVDA",
+    "BAC"
+   ],
+   "2018-03-29": [
+    "AMZN",
+    "AAPL",
+    "META",
+    "NVDA",
+    "NFLX"
+   ],
+   "2018-06-25": [
+    "AMZN",
+    "AAPL",
+    "META",
+    "NFLX",
+    "NVDA"
+   ],
+   "2018-09-19": [
+    "AMZN",
+    "AAPL",
+    "META",
+    "NFLX",
+    "MSFT"
+   ],
+   "2018-12-14": [
+    "AMZN",
+    "AAPL",
+    "NFLX",
+    "MSFT",
+    "META"
+   ],
+   "2019-03-14": [
+    "AMZN",
+    "AAPL",
+    "MSFT",
+    "NFLX",
+    "META"
+   ],
+   "2019-06-10": [
+    "AMZN",
+    "AAPL",
+    "META",
+    "MSFT",
+    "BA"
+   ],
+   "2019-09-04": [
+    "AMZN",
+    "AAPL",
+    "MSFT",
+    "META",
+    "NFLX"
+   ],
+   "2019-11-27": [
+    "AAPL",
+    "AMZN",
+    "MSFT",
+    "META",
+    "NFLX"
+   ],
+   "2020-02-26": [
+    "AAPL",
+    "AMZN",
+    "MSFT",
+    "META",
+    "AMD"
+   ],
+   "2020-05-21": [
+    "AAPL",
+    "AMZN",
+    "MSFT",
+    "BA",
+    "META"
+   ],
+   "2020-08-17": [
+    "AAPL",
+    "AMZN",
+    "BA",
+    "MSFT",
+    "META"
+   ],
+   "2020-11-10": [
+    "AAPL",
+    "AMZN",
+    "NVDA",
+    "MSFT",
+    "META"
+   ],
+   "2021-02-08": [
+    "TSLA",
+    "AAPL",
+    "AMZN",
+    "MSFT",
+    "META"
+   ],
+   "2021-05-05": [
+    "TSLA",
+    "AAPL",
+    "AMZN",
+    "MSFT",
+    "META"
+   ],
+   "2021-07-30": [
+    "TSLA",
+    "AMZN",
+    "AAPL",
+    "NVDA",
+    "MSFT"
+   ],
+   "2021-10-25": [
+    "TSLA",
+    "AAPL",
+    "AMZN",
+    "AMD",
+    "MSFT"
+   ],
+   "2022-01-20": [
+    "TSLA",
+    "AAPL",
+    "NVDA",
+    "AMZN",
+    "MSFT"
+   ],
+   "2022-04-18": [
+    "TSLA",
+    "AAPL",
+    "NVDA",
+    "AMD",
+    "AMZN"
+   ],
+   "2022-07-14": [
+    "TSLA",
+    "AAPL",
+    "AMZN",
+    "NVDA",
+    "AMD"
+   ],
+   "2022-10-07": [
+    "TSLA",
+    "AAPL",
+    "NVDA",
+    "AMZN",
+    "AMD"
+   ],
+   "2023-01-04": [
+    "TSLA",
+    "AAPL",
+    "AMZN",
+    "NVDA",
+    "MSFT"
+   ],
+   "2023-03-31": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN"
+   ],
+   "2023-06-28": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMD"
+   ],
+   "2023-09-22": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN"
+   ],
+   "2023-12-18": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN"
+   ],
+   "2024-03-15": [
+    "NVDA",
+    "TSLA",
+    "AMD",
+    "AAPL",
+    "MSFT"
+   ],
+   "2024-06-11": [
+    "NVDA",
+    "TSLA",
+    "AAPL",
+    "AMD",
+    "MSFT"
+   ],
+   "2024-09-06": [
+    "NVDA",
+    "TSLA",
+    "AAPL",
+    "MSFT",
+    "AMD"
+   ],
+   "2024-12-02": [
+    "NVDA",
+    "TSLA",
+    "AAPL",
+    "MSFT",
+    "AMZN"
+   ],
+   "2025-03-03": [
+    "NVDA",
+    "TSLA",
+    "AAPL",
+    "MSFT",
+    "META"
+   ],
+   "2025-05-28": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "META",
+    "PLTR"
+   ],
+   "2025-08-22": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "PLTR",
+    "MSFT"
+   ],
+   "2025-11-17": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "AMD",
+    "PLTR"
+   ],
+   "2026-02-13": [
+    "NVDA",
+    "TSLA",
+    "MSFT",
+    "AAPL",
+    "GOOGL"
+   ],
+   "2026-05-12": [
+    "NVDA",
+    "TSLA",
+    "MU",
+    "SNDK",
+    "MSFT"
+   ],
+   "2026-08-07": [
+    "MU",
+    "NVDA",
+    "SNDK",
+    "TSLA",
+    "AAPL"
+   ],
+   "2026-11-02": [
+    "MU",
+    "NVDA",
+    "SNDK",
+    "AAPL",
+    "META"
+   ]
+  },
+  "with_excluded_name": 38
+ },
+ "selfcheck": {
+  "audit": {
+   "late_starts": {
+    "FOX": "2019-03-13",
+    "FOXA": "2019-03-12",
+    "IR": "2017-05-12"
+   },
+   "renames_refused": {}
+  },
+  "digest": {
+   "ann": "f12801235a6fa204",
+   "ann_ex": "09b2fc9593043b5d",
+   "sharpe": "e741f81f67afd843"
+  },
+  "method_in_notes": true,
+  "reading_in_notes": true,
+  "slow_recompute": {
+   "portfolios": [
+    0,
+    10000,
+    19999
+   ],
+   "samples": [
+    {
+     "ann": 0.116768,
+     "first": [
+      "QCOM",
+      "GOOGL",
+      "GS",
+      "PNC",
+      "MDLZ"
+     ],
+     "last": [
+      "UNP",
+      "COF",
+      "TXN",
+      "XOM",
+      "GILD"
+     ],
+     "mdd": -0.345034,
+     "portfolio": 0,
+     "sharpe": 0.58957
+    },
+    {
+     "ann": 0.09092,
+     "first": [
+      "DAL",
+      "HD",
+      "MCK",
+      "MO",
+      "CSX"
+     ],
+     "last": [
+      "TER",
+      "COHR",
+      "GE",
+      "HON",
+      "AMD"
+     ],
+     "mdd": -0.357582,
+     "portfolio": 10000,
+     "sharpe": 0.47315
+    },
+    {
+     "ann": 0.085279,
+     "first": [
+      "IBM",
+      "GOOGL",
+      "SCHW",
+      "M",
+      "SBUX"
+     ],
+     "last": [
+      "BRK.B",
+      "MS",
+      "ABNB",
+      "CAT",
+      "HOOD"
+     ],
+     "mdd": -0.552208,
+     "portfolio": 19999,
+     "sharpe": 0.44078
+    }
+   ],
+   "within": 0.0
+  },
+  "spy_is_exp15": true
+ },
+ "sources": {
+  "codex": [
+   "leaders150-b0-cash-v1.json",
+   "leaders150-b0-efgh-v1.json",
+   "leaders150-b0-ijkl-v1.json",
+   "leaders150-b0-mnop-v1.json",
+   "leaders150-b0-qrst-v1.json",
+   "dynamic-pools-v1.json"
+  ],
+  "exp15": "2026-12-20-pit-pool.json",
+  "members": {
+   "commit": "a2430f2a",
+   "last_row": "2026-08-18",
+   "licence": "MIT",
+   "repo": "fja05680/sp500",
+   "sha256": "36326709d46d6cd2"
+  },
+  "numpy": "2.5.3",
+  "prices_json": {
+   "file": "research/blackbox/prices.json",
+   "from": "2015-01-02",
+   "to": "2026-11-30"
+  },
+  "yahoo_cache": {
+   "files": 727,
+   "folder": "research/pit-cache/yahoo",
+   "sha256": "5da6194b73f39264"
+  }
+ },
+ "turnover": {
+  "cost_per_year": 0.008202,
+  "ew_cost_per_year": 0.001204,
+  "ew_mean": 0.261944,
+  "mean": 1.941758
+ }
+}
