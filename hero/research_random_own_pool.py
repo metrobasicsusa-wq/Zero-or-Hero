@@ -176,7 +176,9 @@ def slow(pool: P.Pool, start: int, held: list[dict], cost: float = backtest.COST
 
 
 def lazy_schedule(dates: list[str], start: int, days: int, gross: float = P.GEN5["gross_exposure"], names: int = P.GEN5["top_n"]) -> dict:
-    """A recorded run without a rule: `names` new slots at the start and on the first trading day of every month."""
+    """A recorded run without a rule: `names` new slots at the start and on the first trading day of every month.
+    A new draw leaves out last month's names, so the pool must be well above 2 x `names`: with exactly ten names it
+    only swaps a set for its complement (12-25, experiment 22's ten ETFs), and the spread means nothing."""
     weights, tag = [], dates[start][:7]
     for t in range(start, start + days):
         tag = dates[t][:7]
