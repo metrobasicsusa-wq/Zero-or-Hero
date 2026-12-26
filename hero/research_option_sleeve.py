@@ -113,13 +113,14 @@ def main() -> int:
     found = broker_read.splits(broker_read.corporate(client, pool, reo.HISTORY_START, END))
     second = replay(client, cfg, pool, chains, reports,
                     {s: sorted({x["day"] for x in found if x["symbol"] == s} | set(known.get(s, []))) for s in pool})
-    rep = {"generated": date.today().isoformat(), "end": END, "options": cfg["options"], "stocks": cfg["stocks"],
+    rep = {"generated": date.today().isoformat(), "end": END, "prices_to": chains.newest(), "chains": len(chains.data),
+           "failed": chains.failed, "options": cfg["options"], "stocks": cfg["stocks"],
            "reasons": REASONS, "pools": {"as_run": as_run, "main": first, "second": second}}
     with gzip.open(DATA, "wt", compresslevel=9) as f:
         json.dump(rep, f, separators=(",", ":"))
     print("second pool:", " ".join(second["universe"]), "| splits", {s: d for s, d in second["splits"].items() if d})
     print("days", begin, "to", first["days"][-1], "| settings", len(first["sets"]), len(second["sets"]),
-          "| bytes", DATA.stat().st_size)
+          "| bytes", DATA.stat().st_size, "| option prices to", chains.newest(), "| chains", len(chains.data), "failed", chains.failed)
     return 0
 
 

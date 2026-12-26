@@ -37,7 +37,7 @@ from hero.indicators import sharpe
 from hero.strategies import momentum
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE = ROOT / "research" / "evolve-cache" / "option-chains.json.gz"
+CACHE = ROOT / "research" / "evolve-cache" / "option-chains-2.json.gz"   # "option-chains" (to 12-26) held prices frozen on 11-06
 EVENTS = ROOT / "research" / "2026-10-02-earnings-reactions.json"
 HISTORY_START = "2024-01-02"      # stock closes from here (warm-up); Alpaca option bars begin 2024-02
 OPTIONS_START = "2024-03-15"      # first entry day
@@ -47,6 +47,7 @@ RATE = 0.045
 SPLITS = {"NVDA": ["2024-06-10"], "AVGO": ["2024-07-15"]}   # on top of these: every split in data/broker/corporate.json
 CORPORATE = ROOT / "data" / "broker" / "corporate.json"
 STALE = 5                          # sessions without a trade in the contract: the price it was sold at is a guess
+FRESH = 3                          # the newest option price has to be within this many sessions of the end, or nothing is adopted
 ETFS = {"SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLI", "XLP", "XLB", "XLU", "XLC", "SMH", "IGV"}
 TRAIN_FRACTION = 0.7
 MIN_IMPROVEMENT = 0.15
@@ -175,29 +176,33 @@ def crosses_split(splits: dict[str, list[str]], und: str, day: str, expiry: str)
 
 # ---------------------------------------------------------------- option chains, cached
 class Chains:
-    """(underlying, expiry, kind) -> {strike: {"sym", "bars": {day: close}}}, fetched once from Alpaca (contracts, then
-    daily bars from 130 days before the expiry) and kept in a gzip file so the weekly search only pays for new weeks."""
+    """(underlying, expiry, kind) -> {strike: {"sym", "bars": {day: close}}}, fetched from Alpaca (contracts, then daily
+    bars from 130 days before the expiry) and kept in a gzip file so the weekly search only pays for new weeks. A chain
+    that was still trading when it was fetched, or whose fetch failed, is marked "_partial" and fetched again by the
+    next run, once per run. (Until 12-26 a chain whose expiry was still ahead was never fetched again: every search
+    from 11-14 on ran on option prices that stopped on 11-06.)"""
 
     def __init__(self, client, path: Path = CACHE, pace=None):
         self.c, self.path, self.pace = client, path, pace
         self.data: dict[str, dict] = {}
-        self.dirty = 0
+        self.fresh: set[str] = set()     # fetched by this run
+        self.dirty = self.failed = 0
         if path.exists():
             with gzip.open(path, "rt") as f:
                 self.data = json.load(f)
 
     def chain(self, und: str, expiry: str, kind: str, spot: float) -> dict[str, dict]:
         key = f"{und}|{expiry}|{kind}"
-        if key in self.data and ("_partial" not in self.data[key] or expiry > date.today().isoformat()):
+        if key in self.data and ("_partial" not in self.data[key] or key in self.fresh):
             return self.data[key]
         band = 0.12 if und in ETFS else 0.22   # where a 0.3-0.7 delta lives at 30-120 days: index ETFs ~15% vol, single names ~50%
-        cs = []
+        cs, broken = [], False
         for status in ("inactive", "active"):
             try:
                 cs += self.c.option_contracts(und, status=status, type=kind, expiration_date_gte=expiry, expiration_date_lte=expiry,
                                               strike_price_gte=f"{spot * (1 - band):.2f}", strike_price_lte=f"{spot * (1 + band):.2f}")
             except Exception:
-                pass
+                broken = True
             if self.pace:
                 self.pace.wait()
         out: dict[str, dict] = {}
@@ -212,19 +217,25 @@ class Chains:
             try:
                 bars = self.c.option_bars(syms, start, end, timeframe="1Day")
             except Exception:
-                bars = {}
+                broken = True
             if self.pace:
                 self.pace.wait()
         for c in cs:
             k = f"{float(c['strike_price']):g}"
             out[k] = {"sym": c["symbol"], "bars": {b["t"][:10]: float(b["c"]) for b in bars.get(c["symbol"], [])}}
-        if syms and until < date.fromisoformat(expiry):
-            out["_partial"] = {"sym": "", "bars": {}}   # still trading: a later run fetches it again
+        if broken or (syms and until < date.fromisoformat(expiry)):
+            out["_partial"] = {"sym": "", "bars": {}}   # still trading, or a failed request: a later run fetches it again
+        self.failed += broken
+        self.fresh.add(key)
         self.data[key] = out
         self.dirty += 1
         if self.dirty % 25 == 0:
             self.save()
         return out
+
+    def newest(self) -> str:
+        """The last day any contract in here has a price for."""
+        return max((day for ch in self.data.values() for c in ch.values() for day in c["bars"]), default="")
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -387,6 +398,13 @@ def score(res: dict, split: int) -> dict:
             "win": round(sum(x["pnl"] > 0 for x in res["trades"]) / len(res["trades"]), 3) if res["trades"] else None}
 
 
+def decide(cur: dict, best: dict, qualified: bool, newest: str, days: list[str], failed: int = 0, chains: int = 1) -> tuple[bool, bool]:
+    """(adopt, prices usable): the gate on the scores, and only when the option prices reach the end of the sample and
+    at most one chain in fifty could not be fetched."""
+    fresh = newest >= days[-1 - FRESH] and failed * 50 <= chains
+    return fresh and qualified and best["score"] >= cur["score"] + MIN_IMPROVEMENT, fresh
+
+
 def run(client, cfg: dict, pace=None) -> dict:
     syms = list(cfg["universe"])
     adj_bars = client.daily_bars(syms, HISTORY_START, adjustment="all")
@@ -420,13 +438,14 @@ def run(client, cfg: dict, pace=None) -> dict:
     cur = results[0]
     qual = [r for r in results[1:] if r["val_trades"] >= MIN_VAL_TRADES]   # a set has to have traded enough to be judged
     best = max(qual or results[1:], key=lambda r: r["score"])
-    adopt = bool(qual) and best["score"] >= cur["score"] + MIN_IMPROVEMENT
+    newest = chains.newest()
+    adopt, fresh = decide(cur, best, bool(qual), newest, days, chains.failed, len(chains.data))
     return {"generated": date.today().isoformat(), "days": [days[start], days[n - 1]], "val_from": val_from,
             "sessions": n - start, "current": cur, "best": best, "would_adopt": adopt,
             "best_any": max(results[1:], key=lambda r: r["score"]),
             "top": sorted(results[1:], key=lambda r: -r["score"])[:15],
             "results": [{k: v for k, v in r.items() if k not in ("trades_list", "pnl")} for r in results],
-            "chains_cached": len(chains.data)}
+            "chains_cached": len(chains.data), "chains_failed": chains.failed, "prices_to": newest, "prices_fresh": fresh}
 
 
 def markdown(rep: dict) -> str:
@@ -442,6 +461,8 @@ def markdown(rep: dict) -> str:
           f"每边付权利金的 {SLIP:.0%}；当天没成交的行权价不选、持仓按最近一次收盘记；仓位按固定 $100k 算；到期跨过标的拆股日的不买"
           "（12-26 起照券商的拆股记录；之前只认 NVDA、AVGO，漏了 2025-12-05 五只行业 ETF 的一拆二）。"
           "只研究，不改配置。", "",
+          *([f"期权价格最新到 {rep['prices_to']}" + ("。" if rep["prices_fresh"] else "——**价格太旧或没取全，这一次什么都不换**。")
+             + (f"有 {rep['chains_failed']} 条期权链没取到，下次再取。" if rep["chains_failed"] else ""), ""] if "prices_to" in rep else []),
           "## 现在的参数 vs 最好的一组", "",
           "| | 参数 | 分数 | 训练夏普 | 验证夏普 | 只有正股：训练 / 验证 | 期权盈亏 $ | 验证期期权盈亏 $ | 笔数（验证期） | 胜率 |",
           "|---|---|---|---|---|---|---|---|---|---|"]

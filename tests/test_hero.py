@@ -6935,6 +6935,54 @@ class ResearchEvolveOptions(unittest.TestCase):
         self.assertFalse(eo.crosses_split(sp, "XLF", "2025-11-20", "2025-12-26"))
         self.assertIn("2025-12-05", eo.split_days()["XLE"])                         # the real file
 
+    def test_a_chain_still_trading_is_fetched_again_by_the_next_run(self):
+        from hero import research_evolve_options as eo
+        from datetime import timedelta
+        today = date.today()
+        ahead, past = (today + timedelta(days=30)).isoformat(), (today - timedelta(days=30)).isoformat()
+
+        class Fake:
+            calls, prices, down = 0, {}, False
+
+            def option_contracts(self, und, **kw):
+                return [{"symbol": f"{und}C10", "strike_price": "10"}] if kw["status"] == "active" else []
+
+            def option_bars(self, syms, start, end, timeframe="1Day"):
+                self.calls += 1
+                if self.down:
+                    raise RuntimeError("429")
+                return {s: [{"t": d, "c": c} for d, c in self.prices.items()] for s in syms}
+
+        c = Fake()
+        c.prices = {"2026-11-05": 1.0, "2026-11-06": 1.1}
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "c.json.gz"
+            one = eo.Chains(c, path=f)
+            one.chain("AAA", ahead, "call", 10.0), one.chain("AAA", ahead, "call", 10.0), one.chain("AAA", past, "call", 10.0)
+            self.assertEqual((c.calls, one.newest()), (2, "2026-11-06"))                 # once per run
+            one.save()
+            c.prices["2026-12-24"] = 2.0
+            two = eo.Chains(c, path=f)                                                    # the next Saturday
+            self.assertEqual(two.chain("AAA", ahead, "call", 10.0)["10"]["bars"]["2026-12-24"], 2.0)
+            self.assertNotIn("2026-12-24", two.chain("AAA", past, "call", 10.0)["10"]["bars"])   # expired: kept
+            self.assertEqual((c.calls, two.newest()), (3, "2026-12-24"))
+            c.down = True                                                                 # a failed request is not kept as "no trades"
+            two.chain("BBB", past, "call", 10.0)
+            two.save()
+            c.down = False
+            three = eo.Chains(c, path=f)
+            self.assertTrue(three.chain("BBB", past, "call", 10.0)["10"]["bars"])
+            self.assertEqual((two.failed, three.failed), (1, 0))
+        # old option prices decide nothing, whatever the scores say
+        days = ["2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"]
+        cur, best = {"score": 0.5}, {"score": 0.9}
+        self.assertEqual(eo.decide(cur, best, True, "2026-12-24", days), (True, True))
+        self.assertEqual(eo.decide(cur, best, True, "2026-11-06", days), (False, False))
+        self.assertEqual(eo.decide(cur, best, False, "2026-12-24", days), (False, True))
+        self.assertEqual(eo.decide(cur, {"score": 0.6}, True, "2026-12-24", days), (False, True))
+        self.assertEqual(eo.decide(cur, best, True, "2026-12-24", days, failed=3, chains=100), (False, False))
+        self.assertEqual(eo.decide(cur, best, True, "2026-12-24", days, failed=2, chains=100), (True, True))
+
     def test_replay_buys_the_target_delta_call_and_takes_profit(self):
         from hero import research_evolve_options as eo
         from datetime import timedelta
