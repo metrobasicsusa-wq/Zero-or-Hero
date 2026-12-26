@@ -18,6 +18,11 @@ Built the way hero/daybook.py is, with everything fixed on 11-23 before any week
             halves of the scored weeks and by 1% or more overall (the daybook's line). A question that does not pass
             is a description of the past, not a forecast, and the page says so.
 
+  the rival (12-26) the 60 earlier weeks whose VIX before the week was closest, nothing else. On SPY 1993-2015, years the
+            book had not used, it was the better reader of the two size questions in every half
+            (research/2026-12-26-week-vix.md), so the page puts it first there. The labels stay as they were; both
+            reads are written down and scored for 20 weeks (from 2026-12-28), then the book stays or goes.
+
 Each run also writes the read of the week down before (or, when run late, during) the week in research/weekbook/
 ledger.json, so the forward record can be scored against what the history walk said. Record only: nothing here
 places or changes an order. Prices: the daybook's cards (data/daybook/spy.json, refreshed at every close) and the VIX
@@ -49,6 +54,7 @@ KEYS = ("vol", "last", "vix", "trend", "short", "opex", "high", "trend50")
 NAMES = {"vol": "波动", "last": "上一周", "vix": "VIX", "trend": "20 日均线", "short": "短周", "opex": "期权到期周",
          "high": "离一年高点", "trend50": "50 日均线"}
 BIG, RANGE, TOUCH = 0.02, 0.03, 0.02
+NEAR, SIZE = 60, ("big", "range")            # the rival's weeks; the questions where it is read first
 
 
 def bucket(x: float, edges) -> str:
@@ -202,6 +208,19 @@ class Book:
         return {"kept": list(kept), "weeks": len(idx), "idx": idx, "q": qs}
 
 
+def by_vix(ws: list[dict], q: str, vix: float | None, before: int) -> float | None:
+    """The rival: how often `q` happened in the NEAR earlier weeks whose VIX before the week was closest to `vix` (by the
+    difference of the logarithms), pulled toward the share on all earlier weeks like the book's own read."""
+    ask = OUTCOMES[q][1]
+    past = [(abs(math.log(w["vix_pre"] / vix)), ask(w)) for w in ws[:before]
+            if vix and w["complete"] and w.get("vix_pre") and ask(w) is not None]
+    if not past:
+        return None
+    base = sum(y for _, y in past) / len(past)
+    near = sorted(past, key=lambda x: x[0])[:NEAR]
+    return round((sum(y for _, y in near) + PRIOR * base) / (len(near) + PRIOR), 4)
+
+
 def score(book: Book) -> dict:
     """Every week after the first WARM read with only the weeks before it, against the plain share of all earlier weeks."""
     run = {q: [0, 0] for q in OUTCOMES}
@@ -257,7 +276,8 @@ def pct(x: float, digits: int = 0) -> str:
     return f"{x:.{digits}%}"
 
 
-def page(book: Book, sc: dict, w: dict, lab: dict, r: dict, ledger: list[dict]) -> str:
+def page(book: Book, sc: dict, w: dict, lab: dict, r: dict, ledger: list[dict], near: dict | None = None) -> str:
+    near = near or {}
     mon = date.fromisoformat(w["week"])
     days = sessions(mon)
     dropped = [NAMES[k] for k in KEYS if k in lab and k not in r["kept"]]
@@ -270,13 +290,18 @@ def page(book: Book, sc: dict, w: dict, lab: dict, r: dict, ledger: list[dict]) 
            f"（SPY {w['pc']:.2f}；20 日波动 {pct(w['rv20'], 1)}；上一周 {w['last']:+.2%}；VIX {w['vix_pre']}；离一年高点 {w['dd']:+.1%}。）", "",
            f"过去同样的周 {r['weeks']} 周" + (f"（{ws[0]['week'][:4]}–{ws[-1]['week'][:4]}）" if ws else "") + f"，按「{'、'.join(lab[k] for k in r['kept'])}」找的"
            + (f"；「{'、'.join(dropped)}」放宽了，因为全对上的不到 {MIN_WEEKS} 周" if dropped else "") + "。", "",
-           "| 问题 | 这些周里发生的 | 所有周的底数 | 档案的读数 | 这一问历史上档案比底数准吗 |", "|---|---|---|---|---|"]
+           "| 问题 | 只看 VIX 的读数 | 档案的读数 | 这些周里发生的 | 所有周的底数 | 这一问历史上档案比底数准吗 |", "|---|---|---|---|---|---|"]
     for q, v in r["q"].items():
         if not v["n"]:
             continue
         s = sc.get(q)
         verdict = "—" if not s else ("准" if s["pass"] else "不准") + f"（{s['skill']:+.1%}）"
-        out.append(f"| {OUTCOMES[q][0]} | {v['k']} / {v['n']}（{pct(v['k'] / v['n'])}） | {pct(v['base'])} | **{pct(v['p'])}** | {verdict} |")
+        star = lambda x, on: "—" if x is None else f"**{pct(x)}**" if on else pct(x)                         # noqa: E731
+        out.append(f"| {OUTCOMES[q][0]} | {star(near.get(q), q in SIZE)} | {star(v['p'], q not in SIZE or near.get(q) is None)} | "
+                   f"{v['k']} / {v['n']}（{pct(v['k'] / v['n'])}） | {pct(v['base'])} | {verdict} |")
+    if near:
+        out += ["", f"「只看 VIX」= 过去 VIX 和上周五（{w['vix_pre']}）最像的 {NEAR} 周。前两问（动多大）以它为准：在档案没用过的 1993–2015 年，"
+                "这两问前后两半都是它更准（`research/2026-12-26-week-vix.md`）。两栏都事先记下、都打分，12-28 那一周起满 20 周再定档案留不留。"]
     full = [x for x in ws if x["complete"]]
     if full:
         moves = [abs(x["c"] / x["pc"] - 1) for x in full]
@@ -295,13 +320,15 @@ def page(book: Book, sc: dict, w: dict, lab: dict, r: dict, ledger: list[dict]) 
     out += ["", f"**{len(sc)} 个问题过了 {len(passed)} 个" + (f"：{'；'.join(passed)}" if passed else "") + "。**"]
     done = [x for x in ledger if x["week"] < w["week"]]
     if done:
-        out += ["", "## 事先记下的读数和实际", "", "| 周 | 记的时候 | 问题 | 读数 | 实际 |", "|---|---|---|---|---|"]
+        out += ["", "## 事先记下的读数和实际", "", "| 周 | 记的时候 | 问题 | 档案 | 只看 VIX | 实际 |", "|---|---|---|---|---|---|"]
         by = {x["week"]: x for x in book.weeks}
         for x in done[-8:]:
             real = by.get(x["week"])
             for q, p in x["p"].items():
                 y = OUTCOMES[q][1](real) if real and real["complete"] else None
-                out.append(f"| {x['week']} | {x['written'][:16]} | {OUTCOMES[q][0]} | {pct(p)} | {'—' if y is None else ('发生了' if y else '没有')} |")
+                v = (x.get("p_vix") or {}).get(q)
+                out.append(f"| {x['week']} | {x['written'][:16]} | {OUTCOMES[q][0]} | {pct(p)} | {'—' if v is None else pct(v)} | "
+                           f"{'—' if y is None else ('发生了' if y else '没有')} |")
     return "\n".join(out) + "\n"
 
 
@@ -321,14 +348,18 @@ def run(today: date | None = None, cards: list[dict] | None = None, vix: dict[st
     w = probe(cards, ws, vix, mon)
     lab = labels(w)
     r = book.read(lab, len(ws))
+    near = {q: p for q in OUTCOMES if (p := by_vix(ws, q, w["vix_pre"], len(ws))) is not None}
     lpath = out_dir / "ledger.json"
     ledger = json.loads(lpath.read_text())["reads"] if lpath.exists() else []
     if not any(x["week"] == w["week"] for x in ledger):
         ledger.append({"week": w["week"], "written": datetime.now(db.ET).isoformat(timespec="minutes"),
                        "labels": lab, "p": {q: v["p"] for q, v in r["q"].items() if v["n"]}})
-    text = page(book, sc, w, lab, r, ledger)
+    entry = next(x for x in ledger if x["week"] == w["week"])
+    if near and "p_vix" not in entry and today < mon:                         # written down before the week, or not at all
+        entry["p_vix"] = near
+    text = page(book, sc, w, lab, r, ledger, near)
     rep = {"week": w["week"], "labels": lab, "inputs": {k: v for k, v in w.items() if k != "week"}, "kept": r["kept"], "alike": r["weeks"],
-           "read": r["q"], "score": sc}
+           "read": r["q"], "read_vix": near, "score": sc}
     if write:
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / f"{w['week']}.md").write_text(text)

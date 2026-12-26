@@ -10818,6 +10818,25 @@ class Weekbook(unittest.TestCase):
             reads = json.loads((out / "ledger.json").read_text())["reads"]
             self.assertEqual([x["week"] for x in reads], [mon])        # the second run does not write the week down again
             self.assertEqual(set(reads[0]["p"]), set(wb.OUTCOMES))
+            self.assertEqual(set(reads[0]["p_vix"]), set(wb.OUTCOMES))   # the rival's read is written down with it
+            self.assertIn("只看 VIX 的读数", got["page"])
+            # an entry from before 12-26 has no rival's read: it is added before the week, never once the week runs
+            old = {k: v for k, v in reads[0].items() if k != "p_vix"}
+            (out / "ledger.json").write_text(json.dumps({"reads": [old]}))
+            wb.run(sat + timedelta(days=2), cs, vix, out_dir=out)
+            self.assertNotIn("p_vix", json.loads((out / "ledger.json").read_text())["reads"][0])
+            wb.run(sat, cs, vix, out_dir=out)
+            self.assertEqual(json.loads((out / "ledger.json").read_text())["reads"][0], reads[0])
+
+    def test_the_rival_reads_the_weeks_with_the_closest_vix(self):
+        from hero import weekbook as wb
+        w = lambda v, big, done=True: {"vix_pre": v, "complete": done, "pc": 100.0, "c": 103.0 if big else 100.0}   # noqa: E731
+        ws = [w(12, False)] * 60 + [w(40, True)] * 60 + [w(None, True), w(12, True, done=False)]
+        self.assertAlmostEqual(wb.by_vix(ws, "big", 13.0, len(ws)), (0 + 10 * 0.5) / 70, places=4)
+        self.assertAlmostEqual(wb.by_vix(ws, "big", 35.0, len(ws)), (60 + 10 * 0.5) / 70, places=4)
+        self.assertAlmostEqual(wb.by_vix(ws, "big", 35.0, 60), 0.0)      # only the weeks before: none of the wild ones yet
+        self.assertIsNone(wb.by_vix(ws, "big", None, len(ws)))
+        self.assertIsNone(wb.by_vix(ws, "big", 20.0, 0))
 
 
 # Feature tests kept in their own files (built in parallel on 11-23) run with this suite, so the pre-push hook sees them.
