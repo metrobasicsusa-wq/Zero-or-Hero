@@ -23,12 +23,14 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests
-      - name: Option chains from earlier runs (research/evolve-cache is not committed; a cold fetch takes ~25 min)
+      - name: Option chains from earlier runs (research/evolve-cache is not committed; a cold fetch takes ~40 min)
         uses: actions/cache@v4
         with:
           path: research/evolve-cache
-          key: evolve-cache-${{ github.run_id }}
-          restore-keys: evolve-cache-
+          key: evolve2-cache-${{ github.run_id }}
+          restore-keys: |
+            evolve2-cache-
+            sleeve-cache-
       - name: Evolve
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
