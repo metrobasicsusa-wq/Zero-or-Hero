@@ -6880,6 +6880,28 @@ class EarningsReasonsEvolve(unittest.TestCase):
             self.assertIn("2 次里猜对 1 次（50%）", md)
 
 
+class ResearchOptionSleeve(unittest.TestCase):
+    def test_pool_and_packing(self):
+        from hero import research_option_sleeve as os_
+        day = lambda i: f"2024-{1 + i // 28:02d}-{1 + i % 28:02d}"                                      # noqa: E731
+        bar = lambda i, c, v: {"t": day(i) + "T05:00:00Z", "c": c, "v": v}                                # noqa: E731
+        bars = {"BIG": [bar(i, 10, 100) for i in range(300)], "LATE": [bar(i, 10, 900) for i in range(200, 300)],
+                "OURS": [bar(i, 10, 999) for i in range(300)], "SMALL": [bar(i, 1, 5) for i in range(300)],
+                "AFTER": [bar(i, 10, 1 if i < 250 else 9999) for i in range(300)]}                         # busy only later on
+        self.assertEqual(os_.busiest(bars, day(250), {"OURS"}, n=3), ["BIG", "AFTER", "SMALL"])
+        self.assertEqual(os_.busiest(bars, day(250), {"OURS"}, n=1), ["BIG"])
+        days = ["2025-01-02", "2025-01-03", "2025-01-06"]
+        res = {"pnl": [1.234, -5.0], "open": [{}], "skips": {"over_budget": 2},
+               "trades": [{"in": days[0], "out": days[2], "und": "XLE", "call": True, "strike": 45.0, "qty": 3, "entry": 2.0,
+                           "exit": 3.0, "pnl": 280.0, "reason": "stop_loss", "delta": 0.7, "stale": 1}]}
+        got = os_.pack(res, days, ["SPY", "XLE"])
+        self.assertEqual(got["pnl"], [123, -500])
+        self.assertEqual(got["trades"], [[0, 2, 1, 1, 45.0, 3, 2.0, 3.0, 280.0, 1, 0.7, 1]])
+        cfg = json.loads(Path("config/strategy.json").read_text())
+        self.assertEqual(len(os_.settings(cfg)), 487)
+        self.assertEqual({len(s) for s in os_.settings(cfg)[1:]}, {7})
+
+
 class ResearchEvolveOptions(unittest.TestCase):
     def test_black_scholes_round_trip_and_calendar_helpers(self):
         from hero import research_evolve_options as eo
@@ -6899,6 +6921,19 @@ class ResearchEvolveOptions(unittest.TestCase):
         self.assertEqual(eo.last_safe_expiry(reps, "2024-04-01"), "2024-04-25")
         self.assertEqual(eo.last_safe_expiry(reps, "2024-05-01"), "2024-07-29")
         self.assertIsNone(eo.last_safe_expiry([], "2024-05-01"))
+        # splits: the broker's file on top of the two kept in the module (12-26: the sector ETFs of 2025-12-05 were missing)
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "corporate.json"
+            f.write_text(json.dumps({"splits": [{"symbol": "XLE", "day": "2025-12-05", "ratio": 2.0}, {"symbol": "NVDA", "day": "2021-07-20", "ratio": 4.0}]}))
+            sp = eo.split_days(f)
+            self.assertEqual((sp["XLE"], sp["NVDA"], sp["AVGO"]), (["2025-12-05"], ["2021-07-20", "2024-06-10"], ["2024-07-15"]))
+            self.assertEqual(eo.split_days(Path(tmp) / "none.json"), eo.SPLITS)
+        self.assertTrue(eo.crosses_split(sp, "XLE", "2025-11-20", "2025-12-26"))
+        self.assertTrue(eo.crosses_split(sp, "XLE", "2025-12-04", "2025-12-05"))
+        self.assertFalse(eo.crosses_split(sp, "XLE", "2025-12-05", "2026-01-16"))   # bought after the split
+        self.assertFalse(eo.crosses_split(sp, "XLE", "2025-11-20", "2025-11-28"))
+        self.assertFalse(eo.crosses_split(sp, "XLF", "2025-11-20", "2025-12-26"))
+        self.assertIn("2025-12-05", eo.split_days()["XLE"])                         # the real file
 
     def test_replay_buys_the_target_delta_call_and_takes_profit(self):
         from hero import research_evolve_options as eo
@@ -6945,12 +6980,24 @@ class ResearchEvolveOptions(unittest.TestCase):
             first = res["trades"][0]
             self.assertEqual((first["und"], first["call"], first["reason"]), ("AAA", True, "take_profit"))
             self.assertGreater(first["pnl"], 0)
-            self.assertEqual(len(res["combined"]), len(days) - 1 - 210)
+            # a day's stock return (close to the next close) goes with the option book's change on that next day
+            stock = eo.stock_returns(adj, cfg["stocks"], cfg, 210, len(days))
+            self.assertEqual(len(res["combined"]), len(days) - 2 - 210)
+            for i in (0, 7, len(res["combined"]) - 1):
+                self.assertAlmostEqual(res["combined"][i], stock[i] + res["pnl"][i + 1] / eo.EQUITY)
+            self.assertEqual(res["stock_rets"], stock[:len(res["combined"])])
             closed = sum(x["pnl"] for x in res["trades"])
             self.assertGreater(sum(res["pnl"]), 0)                                   # closed wins plus whatever is still open
             self.assertLess(abs(sum(res["pnl"]) - closed), max(50.0, 0.5 * abs(closed)) + 20_000)   # open marks may remain
             sc = eo.score({**res, "val_from": days[270]}, 60)
             self.assertIn("score", sc)
+            self.assertEqual({x["stale"] for x in res["trades"]}, {0})               # every sale priced on that day's trade
+            # the stock splits in the middle: nothing bought before that day is still alive on it
+            cut = days[250]
+            split = eo.simulate(opt, cfg, days, adj, adj, chains, {}, 210, len(days), splits={"AAA": [cut]})
+            self.assertTrue(any(x["in"] < cut for x in res["trades"] if x["expiry"] >= cut))
+            self.assertFalse([x for x in split["trades"] if x["in"] < cut <= x["expiry"]])
+            self.assertTrue([x for x in split["trades"] if x["in"] >= cut])
             # a report inside every window: no entry at all
             reps = {"AAA": [(d, "pre") for d in days[211::5]]}
             self.assertEqual(eo.simulate(opt, cfg, days, adj, adj, chains, reps, 210, len(days))["trades"], [])

@@ -14,9 +14,10 @@ The rule replayed (hero/engine.py _option_entries / _option_exits, hero/strategi
   whole contracts; out at `take_profit`, `stop_loss`, or `exit_dte` days before expiry, or the day before a report.
 Simplifications, all written into the report: fills at the day's close, not 09:40 mids; delta from Black-Scholes
 implied by that close (no greeks in history); 2% of the premium paid each way; a strike with no trade that day is
-skipped at entry and carries its last close as a mark; equity for sizing is fixed at $100k; NVDA / AVGO entries
-whose expiry crosses their 2024 splits are skipped (the adjusted contracts change symbol). Record only: nothing is
-adopted here. Run: python -m hero.research_evolve_options  (the chain cache lives in research/evolve-cache/).
+skipped at entry and carries its last close as a mark; equity for sizing is fixed at $100k; an entry whose expiry
+crosses a split of its underlying is skipped (the adjusted contracts change symbol, so the old one's price would
+stand still from that day on). Until 12-26 only the 2024 splits of NVDA and AVGO were known here; the five sector
+ETFs that split on 2025-12-05 (XLB, XLE, XLK, XLU, XLY) were not. Record only: nothing is adopted here. Run: python -m hero.research_evolve_options  (the chain cache lives in research/evolve-cache/).
 """
 
 from __future__ import annotations
@@ -43,7 +44,9 @@ OPTIONS_START = "2024-03-15"      # first entry day
 EQUITY = 100_000.0
 SLIP = 0.02                        # of the premium, each way
 RATE = 0.045
-SPLITS = {"NVDA": "2024-06-10", "AVGO": "2024-07-15"}
+SPLITS = {"NVDA": ["2024-06-10"], "AVGO": ["2024-07-15"]}   # on top of these: every split in data/broker/corporate.json
+CORPORATE = ROOT / "data" / "broker" / "corporate.json"
+STALE = 5                          # sessions without a trade in the contract: the price it was sold at is a guess
 ETFS = {"SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLI", "XLP", "XLB", "XLU", "XLC", "SMH", "IGV"}
 TRAIN_FRACTION = 0.7
 MIN_IMPROVEMENT = 0.15
@@ -154,6 +157,22 @@ def last_safe_expiry(reports: list[tuple[str, str]], day: str) -> str | None:
     return (d - timedelta(days=1) if nxt[1] == "pre" else d).isoformat()
 
 
+def split_days(path: Path = CORPORATE) -> dict[str, list[str]]:
+    """symbol -> the days its shares split: the broker's corporate-action file (refreshed every session) plus SPLITS."""
+    out = {s: set(ds) for s, ds in SPLITS.items()}
+    try:
+        for x in json.loads(path.read_text()).get("splits", []):
+            out.setdefault(x["symbol"], set()).add(x["day"])
+    except Exception:
+        pass
+    return {s: sorted(ds) for s, ds in out.items()}
+
+
+def crosses_split(splits: dict[str, list[str]], und: str, day: str, expiry: str) -> bool:
+    """A contract bought on `day` would still be alive when its underlying splits."""
+    return any(day < s <= expiry for s in splits.get(und, ()))
+
+
 # ---------------------------------------------------------------- option chains, cached
 class Chains:
     """(underlying, expiry, kind) -> {strike: {"sym", "bars": {day: close}}}, fetched once from Alpaca (contracts, then
@@ -251,10 +270,11 @@ def pick_strike(chain: dict[str, dict], day: str, spot: float, expiry: str, call
 
 def simulate(opt: dict, cfg: dict, days: list[str], adj: dict[str, list[float]], raw: dict[str, list[float]],
              chains: Chains, reports: dict, start: int, end: int, macro_closes: dict | None = None,
-             stock: list[float] | None = None) -> dict:
+             stock: list[float] | None = None, splits: dict[str, list[str]] | None = None) -> dict:
     """One parameter set over sessions days[start:end]: daily option P&L in dollars on a fixed $100k, the trades,
     and the combined daily returns with the live stock parameters."""
     regime, p = cfg["regime_symbol"], cfg["stocks"]
+    splits = split_days() if splits is None else splits
     lo_dte, hi_dte = opt["dte"]
     budget = opt["allocation"] * EQUITY / opt["max_positions"]
     open_pos: dict[str, dict] = {}   # und -> position
@@ -286,12 +306,14 @@ def simulate(opt: dict, cfg: dict, days: list[str], adj: dict[str, list[float]],
                 elif safe and pos["expiry"] > safe and nxt and (date.fromisoformat(nxt[0]) - date.fromisoformat(day)).days <= 1:
                     reason = "earnings"
             pos["mark"] = mark
+            if day in bars:
+                pos["seen"] = t
             if reason:
                 out_px = mark if reason == "expiry" else mark * (1 - SLIP)   # settlement costs nothing; a sale pays the spread
                 day_pnl += (out_px - prev) * 100 * pos["qty"]
                 trades.append({"und": und, "call": pos["call"], "in": pos["day"], "out": day, "expiry": pos["expiry"],
                                "strike": pos["strike"], "qty": pos["qty"], "entry": pos["entry"], "exit": round(mark, 4),
-                               "reason": reason, "per_dollar": round(out_px / (pos["entry"] * (1 + SLIP)) - 1, 4),
+                               "reason": reason, "delta": pos["delta"], "stale": 0 if reason == "expiry" else t - pos["seen"], "per_dollar": round(out_px / (pos["entry"] * (1 + SLIP)) - 1, 4),
                                "pnl": round((out_px - pos["entry"] * (1 + SLIP)) * 100 * pos["qty"], 2)})
                 del open_pos[und]
             else:
@@ -318,7 +340,7 @@ def simulate(opt: dict, cfg: dict, days: list[str], adj: dict[str, list[float]],
                         skips["earnings_guard"] = skips.get("earnings_guard", 0) + 1
                         continue
                 exps = [e for e in friday_expiries(days, today + timedelta(days=lo_dte), latest)
-                        if not (und in SPLITS and day < SPLITS[und] <= e)][:4]
+                        if not crosses_split(splits, und, day, e)][:4]
                 if not exps:
                     skips["no_expiry"] = skips.get("no_expiry", 0) + 1
                     continue
@@ -339,15 +361,18 @@ def simulate(opt: dict, cfg: dict, days: list[str], adj: dict[str, list[float]],
                     skips["over_budget"] = skips.get("over_budget", 0) + 1
                     continue
                 open_pos[und] = {"day": day, "expiry": exp, "strike": float(k), "call": call, "qty": qty, "entry": px,
-                                 "mark": px, "bars": chain[k]["bars"], "delta": round(d, 2)}
+                                 "mark": px, "bars": chain[k]["bars"], "delta": round(d, 2), "seen": t}
                 day_pnl -= px * SLIP * 100 * qty
                 slots -= 1
         pnl.append(day_pnl)
     stock = stock if stock is not None else stock_returns(adj, p, cfg, start, end, macro_closes)
-    combined = [s + o / EQUITY for s, o in zip(stock, pnl)]
+    # stock[i] runs from the close of day start + i to the next close; pnl[i] is the option book's change up to the
+    # close of day start + i. What belongs to stock[i] is pnl[i + 1]. (Until 12-26 stock[i] was added to pnl[i], a day
+    # apart: the two move together, so the sum looked calmer than it is.)
+    combined = [s + o / EQUITY for s, o in zip(stock, pnl[1:])]
     still = [{"und": u, "call": x["call"], "in": x["day"], "expiry": x["expiry"], "strike": x["strike"], "qty": x["qty"],
               "entry": x["entry"], "mark": round(x["mark"], 4), "per_dollar": round(x["mark"] / x["entry"] - 1, 4)} for u, x in open_pos.items()]
-    return {"pnl": pnl, "trades": trades, "stock_rets": stock, "combined": combined, "skips": skips, "open": still}
+    return {"pnl": pnl, "trades": trades, "stock_rets": stock[:len(combined)], "combined": combined, "skips": skips, "open": still}
 
 
 def score(res: dict, split: int) -> dict:
@@ -358,7 +383,7 @@ def score(res: dict, split: int) -> dict:
     return {"train": sharpe(tr), "val": sharpe(va), "score": min(sharpe(tr), sharpe(va)),
             "stock_only_train": sharpe(st_tr), "stock_only_val": sharpe(st_va),
             "opt_pnl": round(sum(res["pnl"]), 2), "opt_pnl_val": round(sum(res["pnl"][split:]), 2),
-            "trades": len(res["trades"]), "val_trades": n_val,
+            "trades": len(res["trades"]), "val_trades": n_val, "stale": sum(x.get("stale", 0) >= STALE for x in res["trades"]),
             "win": round(sum(x["pnl"] > 0 for x in res["trades"]) / len(res["trades"]), 3) if res["trades"] else None}
 
 
@@ -370,6 +395,7 @@ def run(client, cfg: dict, pace=None) -> dict:
     _, raw = backtest.align(raw_bars, cfg["regime_symbol"])
     adj = {s: xs for s, xs in adj.items() if s in raw}
     reports = report_calendar()
+    splits = split_days()
     chains = Chains(client, pace=pace)
     n = len(days)
     first = next(i for i, d in enumerate(days) if d >= OPTIONS_START)
@@ -381,7 +407,7 @@ def run(client, cfg: dict, pace=None) -> dict:
     stock = stock_returns(adj, cfg["stocks"], cfg, start, n)   # the same for every combo: the stock side is fixed
     combos = [dict(zip(GRID, c), max_positions=cfg["options"]["max_positions"]) for c in itertools.product(*GRID.values())]
     for i, opt in enumerate([live] + combos):
-        res = simulate(opt, cfg, days, adj, raw, chains, reports, start, n, stock=stock)
+        res = simulate(opt, cfg, days, adj, raw, chains, reports, start, n, stock=stock, splits=splits)
         res["val_from"] = val_from
         sc = score(res, split - start)
         results.append({"params": {k: opt[k] for k in GRID}, "live": i == 0, **sc, "skips": res["skips"],
@@ -413,7 +439,8 @@ def markdown(rep: dict) -> str:
           f"打分和每周进化一样：训练期（前 70%）和验证期（{rep['val_from']} 起）各算一次正股 + 期权合计的日收益夏普比，取较差的那个；"
           f"要比现在的参数高 {MIN_IMPROVEMENT} 以上、验证期至少 {MIN_VAL_TRADES} 笔才算可换。",
           "简化（都会让回测比实盘乐观或悲观，看方向）：按当天收盘成交而不是 09:40 的中间价；delta 用收盘价反推的 Black-Scholes（历史没有 greeks）；"
-          f"每边付权利金的 {SLIP:.0%}；当天没成交的行权价不选、持仓按最近一次收盘记；仓位按固定 $100k 算；NVDA / AVGO 到期跨过 2024 年拆股的不买。"
+          f"每边付权利金的 {SLIP:.0%}；当天没成交的行权价不选、持仓按最近一次收盘记；仓位按固定 $100k 算；到期跨过标的拆股日的不买"
+          "（12-26 起照券商的拆股记录；之前只认 NVDA、AVGO，漏了 2025-12-05 五只行业 ETF 的一拆二）。"
           "只研究，不改配置。", "",
           "## 现在的参数 vs 最好的一组", "",
           "| | 参数 | 分数 | 训练夏普 | 验证夏普 | 只有正股：训练 / 验证 | 期权盈亏 $ | 验证期期权盈亏 $ | 笔数（验证期） | 胜率 |",
@@ -426,7 +453,8 @@ def markdown(rep: dict) -> str:
     md += ["", f"**结论：{'最好的一组够格换' if rep['would_adopt'] else '没有一组够格换'}**（验证期 ≥{MIN_VAL_TRADES} 笔的里面最好 {best['score']:.2f} 对现在 {cur['score']:.2f}，"
            f"差 {best['score'] - cur['score']:+.2f}；验证期 {best['val_trades']} 笔"
            + (f"；不限笔数的最高分是 {rep['best_any']['score']:.2f}（{f(rep['best_any'])}，验证期 {rep['best_any']['val_trades']} 笔）" if rep.get("best_any") and rep["best_any"] is not best else "")
-           + "）。这是 486 组里挑出来的，有选择偏差；验证期只有 2026-03 起的一段行情。", "", "## 前 15 组", "",
+           + f"）。这是 {len(rep['results']) - 1} 组里挑出来的，有选择偏差；验证期只有 {rep['val_from'][:7]} 起的一段行情。"
+           + (f"卖出那天合约已经 {STALE} 天以上没成交、价格是旧的：现在 {cur['stale']} 笔，最好 {best['stale']} 笔。" if "stale" in cur and "stale" in best else ""), "", "## 前 15 组", "",
            "| 参数 | 分数 | 训练 | 验证 | 期权盈亏 $ | 笔数 | 胜率 |", "|---|---|---|---|---|---|---|"]
     for r in rep["top"]:
         md.append(f"| {f(r)} | {r['score']:.2f} | {r['train']:.2f} | {r['val']:.2f} | {r['opt_pnl']:+,.0f} | {r['trades']} | {r['win']:.0%} |" if r['win'] is not None
@@ -445,7 +473,7 @@ def markdown(rep: dict) -> str:
         last = [(d, x) for d, x in zip(pd, pl)][-22:]
         md += ["", "## 对照实盘（现在的参数，最近 22 个交易日）", "",
                f"重放里这段期权盈亏合计 {sum(x for _, x in last):+,.0f}，{sum(1 for _, x in last if abs(x) > 0.5)} 天有仓位变动；"
-               f"重放结束时还拿着 {cur.get('open_at_end', 0)} 个仓位。实盘 10-01 起约 10 笔期权、合计约 +$10,400，两边对不上就说明重放哪里和引擎不一样（优先怀疑：到期选择、成交价、停损用的收盘价）。",
+               f"重放结束时还拿着 {cur.get('open_at_end', 0)} 个仓位。实盘的数看 journal/trades.jsonl 里期权的平仓记录，两边对不上就说明重放哪里和引擎不一样（优先怀疑：到期选择、成交价、停损用的收盘价）。",
                "", "没买成的原因（现在的参数，整段合计）：" + "、".join(f"{k} {v}" for k, v in sorted((cur.get("skips") or {}).items(), key=lambda kv: -kv[1])) + "。"]
         if cur.get("open_list"):
             md += ["", "| 还拿着 | 买入 | 到期 | 行权价 | 张 | 买价 | 现价 | 每 $1 |", "|---|---|---|---|---|---|---|---|"]
