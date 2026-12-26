@@ -6934,6 +6934,16 @@ class ResearchEvolveOptions(unittest.TestCase):
         self.assertFalse(eo.crosses_split(sp, "XLE", "2025-11-20", "2025-11-28"))
         self.assertFalse(eo.crosses_split(sp, "XLF", "2025-11-20", "2025-12-26"))
         self.assertIn("2025-12-05", eo.split_days()["XLE"])                         # the real file
+        # reports: the old file, the calendar kept shortly before each report, the scored ones, and what is ahead
+        with tempfile.TemporaryDirectory() as tmp:
+            t_, w = Path(tmp), lambda f, x: (f.parent.mkdir(exist_ok=True), f.write_text(json.dumps(x)))   # noqa: E731
+            w(t_ / "events.json", {"events": [{"symbol": "AAPL", "accepted": "2026-07-30T16:30:00"}]})
+            w(t_ / "kept" / "2026-10-28.json", {"fetched_on": "2026-10-28", "reports": {"AAPL": [{"date": "2026-10-30", "time": "post-market"}, {"date": "2027-01-28", "time": "unknown"}]}})
+            w(t_ / "scored" / "2026-12-09.json", {"reports": [{"symbol": "ADBE", "report_date": "2026-12-09", "time": "post-market", "result": {"gap": 0.01}},
+                                                             {"symbol": "XYZ", "report_date": "2026-12-09", "time": "pre-market"}]})
+            w(t_ / "ahead.json", {"reports": {"AAPL": [{"date": "2027-02-04", "time": "post-market"}]}})
+            rc = eo.report_calendar(t_ / "events.json", t_ / "ahead.json", t_ / "kept", t_ / "scored")
+            self.assertEqual(rc, {"AAPL": [("2026-07-30", "post"), ("2026-10-30", "post"), ("2027-02-04", "post")], "ADBE": [("2026-12-09", "post")]})
 
     def test_a_chain_still_trading_is_fetched_again_by_the_next_run(self):
         from hero import research_evolve_options as eo
@@ -6973,6 +6983,39 @@ class ResearchEvolveOptions(unittest.TestCase):
             three = eo.Chains(c, path=f)
             self.assertTrue(three.chain("BBB", past, "call", 10.0)["10"]["bars"])
             self.assertEqual((two.failed, three.failed), (1, 0))
+        # which strikes a day can choose from depends on that day's price, not on who asked for the chain first
+        class Wide(Fake):
+            asked = []
+
+            def option_contracts(self, und, **kw):
+                if kw["status"] != "active":
+                    return []
+                lo, hi = float(kw["strike_price_gte"]), float(kw["strike_price_lte"])
+                self.asked.append((lo, hi))
+                return [{"symbol": f"{und}C{k}", "strike_price": str(k)} for k in range(50, 200, 5) if lo <= k <= hi]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            w = Wide()
+            w.prices, w.asked = {"2026-10-01": 9.0}, []
+            strikes = lambda ch: sorted(float(k) for k in ch if not k.startswith("_"))                    # noqa: E731
+            four = eo.Chains(w, path=Path(tmp) / "w.json.gz")
+            first = strikes(four.chain("AAA", past, "call", 100.0))
+            self.assertTrue(first[0] <= 80 and first[-1] >= 120)
+            four.chain("AAA", past, "call", 101.0)
+            self.assertEqual(len(w.asked), 1)                                                          # still inside: not asked again
+            later = strikes(four.chain("AAA", past, "call", 140.0))
+            self.assertTrue(later[0] == first[0] and later[-1] >= 165)                                  # wider, nothing lost
+            four.chain("AAA", past, "call", 100.0)
+            self.assertEqual(len(w.asked), 2)
+            four.save()
+            five = eo.Chains(w, path=Path(tmp) / "w.json.gz")
+            five.chain("AAA", past, "call", 120.0)
+            self.assertEqual(len(w.asked), 2)                                                          # the range is kept with the chain
+        px = lambda k: round(eo.bs_price(100.0, k, 60 / 365, 0.3, True), 4)                              # noqa: E731
+        near = {f"{k}": {"bars": {"2026-10-01": px(k)}} for k in (95, 100, 105)}
+        far = {**near, "70": {"bars": {"2026-10-01": px(70)}}, "_range": {"bars": {}}}
+        self.assertEqual(eo.pick_strike(far, "2026-10-01", 100.0, "2026-11-30", True, 0.95, 0.12), eo.pick_strike(near, "2026-10-01", 100.0, "2026-11-30", True, 0.95, 0.12))
+        self.assertEqual((eo.band_of("XLE"), eo.band_of("NVDA")), (0.12, 0.22))
         # old option prices decide nothing, whatever the scores say
         days = ["2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"]
         cur, best = {"score": 0.5}, {"score": 0.9}

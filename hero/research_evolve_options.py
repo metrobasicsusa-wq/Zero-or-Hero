@@ -47,6 +47,8 @@ RATE = 0.045
 SPLITS = {"NVDA": ["2024-06-10"], "AVGO": ["2024-07-15"]}   # on top of these: every split in data/broker/corporate.json
 CORPORATE = ROOT / "data" / "broker" / "corporate.json"
 STALE = 5                          # sessions without a trade in the contract: the price it was sold at is a guess
+WIDER = 0.06                       # extra room on each side when a chain is fetched
+NEAR_REPORT = 4                    # days: a calendar this close to a report is taken for its date
 FRESH = 3                          # the newest option price has to be within this many sessions of the end, or nothing is adopted
 ETFS = {"SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLI", "XLP", "XLB", "XLU", "XLC", "SMH", "IGV"}
 TRAIN_FRACTION = 0.7
@@ -130,9 +132,31 @@ def friday_expiry(sessions: list[str], earliest: date, latest: date) -> str | No
     return xs[0] if xs else None
 
 
-def report_calendar(events_path: Path = EVENTS, upcoming: Path | None = None) -> dict[str, list[tuple[str, str]]]:
-    """symbol -> sorted (report date, 'pre' | 'post') from the five-year reactions file plus data/earnings.json."""
+def report_calendar(events_path: Path = EVENTS, upcoming: Path | None = None, kept: Path | None = None,
+                    scored: Path | None = None) -> dict[str, list[tuple[str, str]]]:
+    """symbol -> sorted (report date, 'pre' | 'post'): the five-year reactions file (it ends on 2026-10-02), the days
+    after it from the calendar as it stood shortly before each report (data/earnings/<day>.json, kept every session)
+    and from the reports scored since (research/earnings-forecast/<day>.json), and what is still ahead
+    (data/earnings.json). Until 12-26 the middle part was missing: from October on the replay
+    did not know the reports had happened and held options through them, which the live rule never does."""
     out: dict[str, set] = {}
+    for f in sorted((kept or ROOT / "data" / "earnings").glob("20*.json")):
+        try:
+            x = json.loads(f.read_text())
+            seen = date.fromisoformat(x["fetched_on"])
+            for s, rs in (x.get("reports") or {}).items():
+                for r in rs:
+                    if 0 <= (date.fromisoformat(r["date"]) - seen).days <= NEAR_REPORT:
+                        out.setdefault(s, set()).add((r["date"], "pre" if "pre" in str(r.get("time") or "") else "post"))
+        except Exception:
+            continue
+    for f in sorted((scored or ROOT / "research" / "earnings-forecast").glob("20??-??-??.json")):
+        try:
+            for r in json.loads(f.read_text()).get("reports") or []:
+                if r.get("result"):
+                    out.setdefault(r["symbol"], set()).add((r["report_date"], "pre" if "pre" in str(r.get("time") or "") else "post"))
+        except Exception:
+            continue
     try:
         for e in json.loads(events_path.read_text()).get("events", []):
             acc = datetime.fromisoformat(e["accepted"])
@@ -175,12 +199,22 @@ def crosses_split(splits: dict[str, list[str]], und: str, day: str, expiry: str)
 
 
 # ---------------------------------------------------------------- option chains, cached
+def band_of(und: str) -> float:
+    """How far from the price the strikes go: where a 0.3-0.7 delta lives at 30-120 days (index ETFs ~15% volatility,
+    single names ~50%)."""
+    return 0.12 if und in ETFS else 0.22
+
+
 class Chains:
     """(underlying, expiry, kind) -> {strike: {"sym", "bars": {day: close}}}, fetched from Alpaca (contracts, then daily
-    bars from 130 days before the expiry) and kept in a gzip file so the weekly search only pays for new weeks. A chain
-    that was still trading when it was fetched, or whose fetch failed, is marked "_partial" and fetched again by the
-    next run, once per run. (Until 12-26 a chain whose expiry was still ahead was never fetched again: every search
-    from 11-14 on ran on option prices that stopped on 11-06.)"""
+    bars from 130 days before the expiry) and kept in a gzip file so the weekly search only pays for new weeks.
+
+    "_partial" marks a chain whose expiry was still ahead when it was fetched (its contracts trade on, new ones get
+    listed) or whose fetch failed: the next run fetches it again, once per run. "_range" is the strikes that were asked
+    for: a day whose band around the price is not inside it fetches the chain again, wider. (Until 12-26 neither was so.
+    A chain whose expiry was ahead was never fetched again, and every search from 11-14 on ran on option prices that
+    stopped on 11-06; and a chain only ever held the strikes near the price on the day it was first asked for, so the
+    same settings gave different trades depending on who had asked first.)"""
 
     def __init__(self, client, path: Path = CACHE, pace=None):
         self.c, self.path, self.pace = client, path, pace
@@ -192,15 +226,19 @@ class Chains:
                 self.data = json.load(f)
 
     def chain(self, und: str, expiry: str, kind: str, spot: float) -> dict[str, dict]:
-        key = f"{und}|{expiry}|{kind}"
-        if key in self.data and ("_partial" not in self.data[key] or key in self.fresh):
-            return self.data[key]
-        band = 0.12 if und in ETFS else 0.22   # where a 0.3-0.7 delta lives at 30-120 days: index ETFs ~15% vol, single names ~50%
+        key, band, have = f"{und}|{expiry}|{kind}", band_of(und), self.data.get(f"{und}|{expiry}|{kind}") or {}
+        lo, hi = spot * (1 - band), spot * (1 + band)
+        had = have.get("_range")
+        if had and had["lo"] <= lo and hi <= had["hi"] and ("_partial" not in have or key in self.fresh):
+            return have
+        lo, hi = lo * (1 - WIDER), hi * (1 + WIDER)                              # some room, so that a drift asks once
+        if had:
+            lo, hi = min(lo, had["lo"]), max(hi, had["hi"])
         cs, broken = [], False
         for status in ("inactive", "active"):
             try:
                 cs += self.c.option_contracts(und, status=status, type=kind, expiration_date_gte=expiry, expiration_date_lte=expiry,
-                                              strike_price_gte=f"{spot * (1 - band):.2f}", strike_price_lte=f"{spot * (1 + band):.2f}")
+                                              strike_price_gte=f"{lo:.2f}", strike_price_lte=f"{hi:.2f}")
             except Exception:
                 broken = True
             if self.pace:
@@ -223,8 +261,9 @@ class Chains:
         for c in cs:
             k = f"{float(c['strike_price']):g}"
             out[k] = {"sym": c["symbol"], "bars": {b["t"][:10]: float(b["c"]) for b in bars.get(c["symbol"], [])}}
-        if broken or (syms and until < date.fromisoformat(expiry)):
-            out["_partial"] = {"sym": "", "bars": {}}   # still trading, or a failed request: a later run fetches it again
+        out["_range"] = {"sym": "", "bars": {}, "lo": round(lo, 4), "hi": round(hi, 4)}
+        if broken or date.today() <= date.fromisoformat(expiry):
+            out["_partial"] = {"sym": "", "bars": {}}   # still trading (or not listed yet), or a failed request
         self.failed += broken
         self.fresh.add(key)
         self.data[key] = out
@@ -258,12 +297,14 @@ def stock_returns(closes: dict[str, list[float]], p: dict, cfg: dict, start: int
     return rets
 
 
-def pick_strike(chain: dict[str, dict], day: str, spot: float, expiry: str, call: bool, target: float) -> tuple[str, float, float] | None:
-    """(strike, close, |delta|) of the strike traded on `day` whose Black-Scholes |delta| is nearest the target."""
+def pick_strike(chain: dict[str, dict], day: str, spot: float, expiry: str, call: bool, target: float,
+                band: float | None = None) -> tuple[str, float, float] | None:
+    """(strike, close, |delta|) of the strike traded on `day` whose Black-Scholes |delta| is nearest the target, among
+    those within `band` of the price: what else the chain happens to hold must not matter."""
     t = (date.fromisoformat(expiry) - date.fromisoformat(day)).days / 365
     best = None
     for k, c in chain.items():
-        if k.startswith("_"):
+        if k.startswith("_") or (band is not None and abs(float(k) / spot - 1) > band):
             continue
         px = c["bars"].get(day)
         if not px or px <= 0:
@@ -359,7 +400,7 @@ def simulate(opt: dict, cfg: dict, days: list[str], adj: dict[str, list[float]],
                 pick, exp, chain = None, None, None
                 for e in exps:   # the first expiry in the window with a strike that traded today
                     chain = chains.chain(und, e, "call" if call else "put", spot)
-                    pick = pick_strike(chain, day, spot, e, call, opt["target_delta"])
+                    pick = pick_strike(chain, day, spot, e, call, opt["target_delta"], band_of(und))
                     if pick:
                         exp = e
                         break
