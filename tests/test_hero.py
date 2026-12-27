@@ -966,8 +966,10 @@ class LiveConfig(unittest.TestCase):
     def test_live_config_has_every_fixture_key(self):
         live = json.loads((Path(__file__).resolve().parent.parent / "config" / "strategy.json").read_text())
         for section in ("stocks", "options", "risk"):
-            self.assertEqual(set(CFG[section]), set(live[section]), section)
+            self.assertEqual(set(CFG[section]), set(live[section]) - {"paused_since"}, section)
         self.assertIsInstance(live["generation"], int)
+        # an option sleeve that is off says since when: the weekly search goes on and counts its paper trades from there
+        self.assertTrue(live["options"]["enabled"] or date.fromisoformat(live["options"]["paused_since"]))
 
     def test_s500_config_is_complete_and_disjoint(self):
         root = Path(__file__).resolve().parent.parent

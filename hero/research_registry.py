@@ -48,6 +48,7 @@ KEYS = {   # data_key -> what "the same batch of data" means
     "stock-weekly-options-2024on": "个股一周左右到期期权的真实价（新闻、财报后、回调、抄底），2024-02 起",
     "main20-2018on": "主账户股票池 20 只和同一份文件里另外 19 只加 SPY 的日线（每周进化用最近三年）",
     "main-options-2024on": "主账户期权规则在真实期权日线上的重放，2024 年起",
+    "second-options-2024on": "同一个重放放到另外 20 只标的上（SPY、九只 ETF、十只股票；实验 23），2024-10-31 起",
     "sp500-then-2018on": "当时的标普 500 成分股，2018 年起（Codex 的 index 池，实验 15、18）",
     "fixed50-2018on": "Codex 原来固定的 50 只，2018 年起",
     "today100-2016on": "今年选的 100 只，2016 年起",
@@ -294,12 +295,16 @@ def t_pullback(leg: str) -> dict:
 
 
 def t_main_options() -> dict:
-    """The 11-21 search stored trades only for the set then live; the 11-28 file is the first with the adopted
-    set's own trades (one more week of data)."""
-    trades = _json("2026-11-28-evolve-options.json")["current"]["trades_list"]
-    m, t, n = tstat(_groups((x["in"], x["per_dollar"]) for x in trades))
+    """The setting in the config since 12-26, on the replay repaired that day (experiment 23's file). Until then this
+    read the 11-28 search, whose option prices stopped on 11-06 (t = +1.31 there)."""
+    from hero import research_option_sleeve as sleeve
+    pool = sleeve.load()["pools"]["main"]
+    s = pool["sets"][sleeve.find(pool["sets"], sleeve.CHOSEN)]
+    paid = [t[sleeve.T_ENTRY] * (1 + sleeve.reo.SLIP) * 100 * t[sleeve.T_QTY] for t in s["trades"]]
+    m, t, n = tstat(_groups((pool["days"][x[sleeve.T_IN]], x[sleeve.T_PROFIT] / c) for x, c in zip(s["trades"], paid)))
     return {"mean": m, "t": t, "n": n, "unit": "每个进场日一个数", "cost": "权利金每边 2%（研究原样；真实成本没量过）",
-            "how": f"换上之后第一份存了逐笔的文件（11-28，{len(trades)} 笔）；持仓几周到几个月，彼此重叠，t 偏高"}
+            "how": f"12-26 修好五处毛病以后的重放，现在那组的 {len(s['trades'])} 笔；修之前（11-28 那份，价格停在 11-06）算出来是 +1.31；"
+                   "持仓几周到几个月，彼此重叠，t 偏高"}
 
 
 def t_main_stocks() -> dict:
@@ -317,7 +322,7 @@ def t_main_stocks() -> dict:
 
 RULES = [  # rule, data_key, day it went live in its present form, study it was adopted from, t-value
     ("主账户正股（第 5 代）", "main20-2018on", "2026-12-12", "evolve-stocks", t_main_stocks),
-    ("主账户期权参数", "main-options-2024on", "2026-11-21", "evolve-options", t_main_options),
+    ("主账户期权参数（12-26 那组；12-28 起停开新仓，只演算）", "main-options-2024on", "2026-12-26", "evolve-options", t_main_options),
     ("spy0dte-near-500（10:00 进）", "spy0dte-real-2024on", "2026-12-09", "exp03-near-sizing", lambda: t_near("10:00")),
     ("spy0dte-near-1000（09:35 进，回放用 09:45）", "spy0dte-real-2024on", "2026-12-09", "exp03-near-sizing", lambda: t_near("09:45")),
     ("wk-news", "stock-weekly-options-2024on", "2026-10-12", "weekly-news", t_wk_news),
@@ -391,7 +396,7 @@ def markdown(rep: dict) -> str:
         f"照我们事先写的数法，文件里另有 {extra} 个没列进候选的也算版本（换一档参数或加一条小规则的 {cx['other_values']} 个、"
         f"同样的规则放在固定 50 只上的 {cx['fixed50']} 个），合计 {cx['ours']} 个——按读法这一条是「**{rep['codex_label']}**」，"
         f"以 {cx['ours']} 为准。事后换门槛的 {cx['posthoc']} 个另算。",
-        f"- 还在下真单的 {len(rules)} 条规则，对着「N 个没本事的版本里最好那个」：{said('label')}。"
+        f"- 在用的 {len(rules)} 条规则（主账户期权那条 12-28 起只演算，不再下真单），对着「N 个没本事的版本里最好那个」：{said('label')}。"
         f"就算当成只试过 1 个版本（线是 0 和 1.64）：{said('label_n1')}——"
         f"{sum(r['t'] >= 1.64 for r in rules) or '没有一'}条过得了 1.64 这条最松的线。",
         "- 这不等于说它们是亏的，只等于说：现有的记录分不出是本事还是运气。所以每次押多大，比选哪一条更要紧。", "",
@@ -443,11 +448,11 @@ def markdown(rep: dict) -> str:
            "- pullback 的配置备注说是「约 30 种切法里最稳的一格」，那 30 种没有逐个存下来；pead、wk-news、pullback 共用一个 N，"
            "因为它们是同一段个股期权数据上先后试出来、留下来的。",
            "- near-1000 实盘是 09:35 进，回放没有这个时刻，用的是 09:45。",
-           "- 主账户期权的 t 值来自换上之后一周的文件，而且持仓重叠；真实成交成本没量过。",
+           "- 主账户期权的 t 值来自 12-26 修好以后的重放，持仓重叠；真实成交成本没量过。",
            "- t 值看的是平均。靠少数几天的规则（near、pead 的中位数都是亏的），平均本身就不稳。",
            "- 转来的三行（个股突破以后）只有结论，数据、区间、及格线都没查到。", "",
            "## 接下来", "",
-           "按事先写的：标成「运气就能给出来」的，列给周日（12-27）第二遍决定要不要停或减小，今晚不改。以后每个新题先查登记表，做完补一行，"
+           "按事先写的：标成「运气就能给出来」的，列给周日（12-27）第二遍决定要不要停或减小（主账户期权那条 12-26 晚的实验 23 先查了，停）。以后每个新题先查登记表，做完补一行，"
            "再跑一遍 `python3 -m hero.research_registry`。"]
     return "\n".join(md) + "\n"
 

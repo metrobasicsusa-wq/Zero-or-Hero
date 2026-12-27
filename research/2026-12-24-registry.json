@@ -1,6 +1,6 @@
 {
  "name": "2026-12-24-registry",
- "rows": 73,
+ "rows": 76,
  "by_key": {
   "sp500-then-2018on": {
    "studies": 13,
@@ -58,18 +58,32 @@
    "sharpe_mean": 1.79,
    "sharpe_p95": 2.19
   },
-  "main-options-2024on": {
+  "second-options-2024on": {
    "studies": 1,
-   "versions": 448,
+   "versions": 461,
+   "posthoc": 0,
+   "repeats": 486,
+   "start": "2024-10-31",
+   "end": "2026-12-24",
+   "n": 461,
+   "years": 2.1,
+   "best_mean": 3.01,
+   "best_p95": 3.69,
+   "sharpe_mean": 2.06,
+   "sharpe_p95": 2.52
+  },
+  "main-options-2024on": {
+   "studies": 2,
+   "versions": 449,
    "posthoc": 0,
    "repeats": 0,
    "start": "2024-10-31",
-   "end": "2026-12-19",
-   "n": 448,
+   "end": "2026-12-24",
+   "n": 449,
    "years": 2.1,
    "best_mean": 3.0,
-   "best_p95": 3.68,
-   "sharpe_mean": 2.06,
+   "best_p95": 3.69,
+   "sharpe_mean": 2.05,
    "sharpe_p95": 2.52
   },
   "main20-2018on": {
@@ -167,7 +181,7 @@
    "sharpe_p95": 0.53
   },
   "spy-index-1950on": {
-   "studies": 1,
+   "studies": 2,
    "versions": 1,
    "posthoc": 0,
    "repeats": 0,
@@ -192,15 +206,15 @@
   }
  },
  "all": {
-  "studies": 73,
-  "versions": 3307,
+  "studies": 76,
+  "versions": 3769,
   "posthoc": 63,
-  "repeats": 1190
+  "repeats": 1676
  },
  "by_who": {
   "Codex": 1284,
   "周六进化": 736,
-  "每日实验": 241,
+  "每日实验": 703,
   "白天研究": 1095,
   "转来的": 14
  },
@@ -310,21 +324,21 @@
    "how": "第 5 代在今天这 20 只上每年的收益减一直拿着 SPY 的（实验 15 存的）；换上那一次没有存对照。换成「当时的 20 只」是每年 -2.2%、t = -0.47"
   },
   {
-   "rule": "主账户期权参数",
+   "rule": "主账户期权参数（12-26 那组；12-28 起停开新仓，只演算）",
    "data_key": "main-options-2024on",
-   "live": "2026-11-21",
+   "live": "2026-12-26",
    "study": "evolve-options",
    "n": 448,
-   "mean": 0.113,
-   "t": 1.31,
-   "obs": 59,
+   "mean": -0.002,
+   "t": -0.02,
+   "obs": 50,
    "unit": "每个进场日一个数",
    "best_mean": 3.0,
    "best_p95": 3.68,
    "label": "运气就能给出来",
-   "label_n1": "说不准",
+   "label_n1": "运气就能给出来",
    "cost": "权利金每边 2%（研究原样；真实成本没量过）",
-   "how": "换上之后第一份存了逐笔的文件（11-28，67 笔）；持仓几周到几个月，彼此重叠，t 偏高"
+   "how": "12-26 修好五处毛病以后的重放，现在那组的 62 笔；修之前（11-28 那份，价格停在 11-06）算出来是 +1.31；持仓几周到几个月，彼此重叠，t 偏高"
   },
   {
    "rule": "spy0dte-near-500（10:00 进）",

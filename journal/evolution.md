@@ -122,3 +122,7 @@
 - options decision: ADOPT
 - briefing accuracy (record only, 59 days): predictions 80/109 (73%), predictions unverifiable 7, bias vs SPY 21/32 (66%), bias after the open 12/25 (48%), against the gap 7/20 (35%)
 
+## 2026-12-26, evening (by hand) — generation 6
+- options: the ADOPT above was decided on option prices that had stopped on 2026-11-06; with the search repaired the same rule gives the same set (0.23 -> 0.59)
+- options: no new positions from 2026-12-28 (`options.enabled` false, `paused_since`), the search reports only from now on (AUTO_ADOPT_OPTIONS False): daily experiment 23, research/2026-12-27-option-sleeve.md
+
