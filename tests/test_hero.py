@@ -7097,6 +7097,89 @@ class ResearchEvolveOptions(unittest.TestCase):
             self.assertEqual(len(eo.Chains(Fake(), path=Path(tmp) / "c.json.gz").data), len(chains.data))
 
 
+    def test_the_replay_decides_the_same_with_the_future_cut_off(self):
+        """Run the replay again on data that ends on some day: everything it did before that day must come out the same.
+        (12-26, after freqtrade's lookahead-analysis; it needs no knowledge of the code, so it finds what reading misses.)"""
+        import random
+        import zlib
+        from datetime import timedelta
+        from hero import daybook
+        from hero import research_evolve_options as eo
+        # the expiry list, on every real session of the replay
+        real = [c["day"] for c in daybook.load()]
+        for t in range(real.index("2024-10-31"), len(real)):
+            d = date.fromisoformat(real[t])
+            for lo, hi in ((30, 60), (45, 90), (60, 120)):
+                w = (d + timedelta(days=lo), d + timedelta(days=hi))
+                self.assertEqual(eo.friday_expiries(real[:t + 1], *w), eo.friday_expiries(real, *w), (real[t], lo, hi))
+        # the replay itself, on made-up prices: a contract skips a day in five, and lists only the strikes asked for
+        d0, days = date(2024, 1, 2), []
+        while len(days) < 302:
+            if d0.weekday() < 5:
+                days.append(d0.isoformat())
+            d0 += timedelta(days=1)
+        rnd, adj = random.Random(7), {"SPY": [400.0], "AAA": [100.0], "XLE": [90.0]}
+        for i in range(len(days) - 1):
+            dip = -0.016 if 272 <= i < 288 else 0.0                 # the regime turns late on: a put as well
+            for s, up, vol in (("SPY", 0.0008, 0.007), ("AAA", 0.006, 0.018), ("XLE", 0.006, 0.012)):
+                adj[s].append(adj[s][-1] * (1 + up + dip + vol * rnd.gauss(0, 1)))
+        price = {s: dict(zip(days, xs)) for s, xs in adj.items()}
+        step = {"SPY": 10, "AAA": 8, "XLE": 5}
+
+        class Fake:
+            def __init__(self, end):
+                self.end = end
+
+            def option_contracts(self, und, **kw):
+                lo, hi = float(kw["strike_price_gte"]), float(kw["strike_price_lte"])
+                return [{"symbol": f"{und}|{kw['expiration_date_gte']}|{kw['type']}|{k}", "strike_price": str(k)}
+                        for k in range(step[und] * 4, 1200, step[und]) if lo <= k <= hi] if kw["status"] == "inactive" else []
+
+            def option_bars(self, syms, start, end, timeframe="1Day"):
+                out = {}
+                for s in syms:
+                    und, exp, kind, k = s.split("|")
+                    out[s] = [{"t": d, "c": round(eo.bs_price(price[und][d], float(k), (date.fromisoformat(exp) - date.fromisoformat(d)).days / 365, 0.3, kind == "call"), 2)}
+                              for d in days if start <= d <= min(exp, self.end) and zlib.crc32((s + d).encode()) % 5]
+                return out
+
+        cfg = {"regime_symbol": "SPY", "risk": {"max_position_pct": 0.2},
+               "stocks": {"momentum_lookback": 63, "trend_sma": 50, "top_n": 8, "rsi_max": 95, "gross_exposure": 0.8,
+                          "rebalance_drift": 0.25, "rsi_applies_to_holdings": False, "macro_scale": 1.0}}
+        sets = [{"target_delta": 0.5, "dte": (30, 60), "take_profit": 0.6, "stop_loss": -0.4, "exit_dte": 7, "allocation": 0.15, "max_positions": 2},
+                {"target_delta": 0.7, "dte": (90, 125), "take_profit": 0.4, "stop_loss": -0.3, "exit_dte": 14, "allocation": 0.3, "max_positions": 3}]
+        reports = {"AAA": [(days[214], "post"), (days[262], "pre"), (days[301], "pre")]}
+        same = ("und", "call", "in", "expiry", "strike", "qty", "entry")
+        with tempfile.TemporaryDirectory() as tmp:
+            def play(opt, last, cache):
+                """Act up to and including days[last]; no option price after that day, and nonsense for the shares' next close."""
+                chains = eo.Chains(Fake(days[last]), path=Path(tmp) / cache)
+                px = {s: [*xs[:last + 1], 1e9] for s, xs in adj.items()}
+                res = eo.simulate(opt, cfg, days[:last + 2], px, px, chains, reports, 210, last + 2, stock=[0.0] * (last + 1 - 210), splits={})
+                chains.save()
+                return res
+            end, puts = len(days) - 2, 0
+            for n, opt in enumerate(sets):
+                whole = play(opt, end, f"whole{n}.gz")
+                self.assertGreater(len(whole["trades"]), 3)
+                puts += sum(not x["call"] for x in whole["trades"])
+                # the strikes the other set has already asked for change nothing
+                play(sets[1 - n], end, f"shared{n}.gz")
+                shared = play(opt, end, f"shared{n}.gz")
+                both = set(eo.Chains(None, path=Path(tmp) / f"whole{n}.gz").data) & set(eo.Chains(None, path=Path(tmp) / f"whole{1 - n}.gz").data) if n else {1}
+                self.assertTrue(both, "the two settings never look at the same chain: nothing is tested")
+                self.assertEqual((shared["trades"], shared["pnl"]), (whole["trades"], whole["pnl"]))
+                # days something was bought or sold, with nothing after them
+                acted = sorted({d for x in whole["trades"] for d in (x["in"], x["out"])})
+                for day in acted[::max(1, len(acted) // 5)]:
+                    part = play(opt, days.index(day), f"cut{n}{day}.gz")
+                    self.assertEqual(part["trades"], [x for x in whole["trades"] if x["out"] <= day], day)
+                    self.assertEqual(part["pnl"], whole["pnl"][:len(part["pnl"])], day)
+                    alive = [x for x in whole["trades"] + whole["open"] if x["in"] <= day < x.get("out", "9")]
+                    self.assertEqual(sorted([x[k] for k in same] for x in part["open"]), sorted([x[k] for k in same] for x in alive), day)
+            self.assertGreater(puts, 0)
+
+
 class EarningsFillMissing(unittest.TestCase):
     def test_yahoo_adds_what_both_calendars_missed(self):
         from hero import earnings as earn

@@ -34,6 +34,7 @@ from pathlib import Path
 
 from hero import backtest, robust
 from hero.indicators import sharpe
+from hero.session import is_session, prev_session
 from hero.strategies import momentum
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -99,24 +100,22 @@ def bs_delta(s: float, k: float, t: float, sigma: float, call: bool, r: float = 
 
 
 # ---------------------------------------------------------------- calendar and earnings
-FRIDAY_HOLIDAYS = {"2024-03-29", "2025-04-18", "2025-07-04", "2026-04-03", "2026-07-03", "2026-12-25", "2027-01-01",
-                   "2027-03-26"}   # Fridays the market is shut: the expiry moves to Thursday
-
-
 def friday_expiries(sessions: list[str], earliest: date, latest: date) -> list[str]:
     """The weekly expiries between the two dates, nearest first: each Friday on or after `earliest`, or the session
-    before it when that Friday is a holiday (Good Friday, 2025-07-04). Past the last session in `sessions` (an entry
-    near the end of the sample, whose expiry is still in the future) the Fridays come from the calendar and the
-    holiday list. The caller tries them in turn: a sector ETF's near weekly often has no trades while its monthly
-    (the third Friday) does, and the live engine scans the whole window and takes whatever has quotes."""
+    before it when that Friday is a holiday (Good Friday, 2025-07-04) and that session is not before `earliest`. Past the
+    last session in `sessions` (an entry near the end of the sample, whose expiry is still in the future) the same comes
+    from hero.session's holiday rules. (Until 12-26 it came from a list kept here by hand, without Juneteenth: 2026-06-19
+    was, and 2027-06-18 would have been, asked for on a day the market is shut.) The caller tries them in turn: a sector
+    ETF's near weekly often has no trades while its monthly (the third Friday) does, and the live engine scans the whole
+    window and takes whatever has quotes."""
     out, last = [], sessions[-1] if sessions else ""
     d = earliest + timedelta(days=(4 - earliest.weekday()) % 7)
     while d <= latest:
         iso = d.isoformat()
         if iso > last:
-            pick = (d - timedelta(days=1)).isoformat() if iso in FRIDAY_HOLIDAYS else iso
-            if pick not in out:
-                out.append(pick)
+            pick = d if is_session(d) else prev_session(d)
+            if pick >= earliest and pick.isoformat() not in out:
+                out.append(pick.isoformat())
         elif iso in sessions:
             out.append(iso)
         else:
