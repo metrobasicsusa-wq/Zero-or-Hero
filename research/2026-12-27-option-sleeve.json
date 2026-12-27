@@ -1,0 +1,3917 @@
+{
+ "experiment": 23,
+ "data": {
+  "file": "2026-12-27-option-sleeve-data.json.gz",
+  "fetched": "2026-12-26",
+  "prices_to": "2026-12-24",
+  "chains": 2557,
+  "chains_failed": 2,
+  "days": [
+   "2024-10-31",
+   "2026-12-24"
+  ],
+  "last_option_day": "2026-12-23",
+  "sessions": 538,
+  "settings": 487,
+  "universe": {
+   "main": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "DIA",
+    "XLK",
+    "XLF",
+    "XLE",
+    "XLV",
+    "XLY",
+    "XLI",
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "TSLA",
+    "AMD",
+    "AVGO",
+    "JPM"
+   ],
+   "second": [
+    "SPY",
+    "XLP",
+    "XLU",
+    "XLB",
+    "XLC",
+    "SMH",
+    "IGV",
+    "XBI",
+    "KRE",
+    "EEM",
+    "LLY",
+    "UNH",
+    "NFLX",
+    "V",
+    "ADBE",
+    "BKNG",
+    "CRM",
+    "SMCI",
+    "BAC",
+    "MA"
+   ]
+  }
+ },
+ "lines": {
+  "keep_wins": 12,
+  "stop_wins": 6,
+  "drop_best": 3,
+  "warm": 252,
+  "edge": 0.1,
+  "beaten": 0.6,
+  "min_improvement": 0.15,
+  "min_val_trades": 20,
+  "train_fraction": 0.7
+ },
+ "chosen": {
+  "target_delta": 0.7,
+  "dte": [
+   60,
+   120
+  ],
+  "take_profit": 0.6,
+  "stop_loss": -0.6,
+  "exit_dte": 7,
+  "allocation": 0.05
+ },
+ "previous": {
+  "target_delta": 0.7,
+  "dte": [
+   60,
+   120
+  ],
+  "take_profit": 1.0,
+  "stop_loss": -0.3,
+  "exit_dte": 14,
+  "allocation": 0.05
+ },
+ "original": {
+  "target_delta": 0.5,
+  "dte": [
+   30,
+   60
+  ],
+  "take_profit": 0.6,
+  "stop_loss": -0.4,
+  "exit_dte": 7,
+  "allocation": 0.1
+ },
+ "jia": {
+  "second": {
+   "rows": [
+    {
+     "set": 433,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -9567.44,
+     "first": -5823.76,
+     "second": -3743.68,
+     "trades": 125,
+     "won": 53,
+     "closed": -9779.04,
+     "trimmed": -13318.26,
+     "trimmed_marked": -13106.66,
+     "open": 3,
+     "under": 1,
+     "under_stale": 0,
+     "total_intrinsic": -9534.12,
+     "total_intrinsic_stale": -9567.44,
+     "skips": {
+      "over_budget": 215,
+      "no_traded_strike": 208,
+      "earnings_guard": 247,
+      "no_expiry": 35
+     }
+    },
+    {
+     "set": 436,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -9493.92,
+     "first": -5823.76,
+     "second": -3670.16,
+     "trades": 124,
+     "won": 52,
+     "closed": -9705.52,
+     "trimmed": -13244.74,
+     "trimmed_marked": -13033.14,
+     "open": 3,
+     "under": 2,
+     "under_stale": 1,
+     "total_intrinsic": -9125.93,
+     "total_intrinsic_stale": -9159.25,
+     "skips": {
+      "over_budget": 215,
+      "no_traded_strike": 214,
+      "earnings_guard": 245,
+      "no_expiry": 35
+     }
+    },
+    {
+     "set": 439,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -9360.28,
+     "first": -4866.94,
+     "second": -4493.34,
+     "trades": 95,
+     "won": 43,
+     "closed": -9547.66,
+     "trimmed": -13117.52,
+     "trimmed_marked": -12930.14,
+     "open": 3,
+     "under": 2,
+     "under_stale": 1,
+     "total_intrinsic": -8505.72,
+     "total_intrinsic_stale": -8539.04,
+     "skips": {
+      "over_budget": 182,
+      "no_traded_strike": 154,
+      "earnings_guard": 219,
+      "no_expiry": 26
+     }
+    },
+    {
+     "set": 442,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -7336.84,
+     "first": -3269.64,
+     "second": -4067.2,
+     "trades": 96,
+     "won": 44,
+     "closed": -7548.44,
+     "trimmed": -11118.3,
+     "trimmed_marked": -10906.7,
+     "open": 3,
+     "under": 3,
+     "under_stale": 2,
+     "total_intrinsic": -6646.43,
+     "total_intrinsic_stale": -6679.75,
+     "skips": {
+      "over_budget": 182,
+      "no_traded_strike": 147,
+      "earnings_guard": 193,
+      "no_expiry": 37
+     }
+    },
+    {
+     "set": 445,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": 947.42,
+     "first": -438.9,
+     "second": 1386.32,
+     "trades": 77,
+     "won": 45,
+     "closed": 1174.12,
+     "trimmed": -3023.62,
+     "trimmed_marked": -3250.32,
+     "open": 3,
+     "under": 2,
+     "under_stale": 1,
+     "total_intrinsic": 1348.73,
+     "total_intrinsic_stale": 1304.63,
+     "skips": {
+      "over_budget": 143,
+      "no_traded_strike": 147,
+      "earnings_guard": 180,
+      "no_expiry": 21
+     }
+    },
+    {
+     "set": 448,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": 941.96,
+     "first": 1513.14,
+     "second": -571.18,
+     "trades": 75,
+     "won": 42,
+     "closed": 760.66,
+     "trimmed": -3437.08,
+     "trimmed_marked": -3255.78,
+     "open": 3,
+     "under": 5,
+     "under_stale": 4,
+     "total_intrinsic": 1416.77,
+     "total_intrinsic_stale": 1391.29,
+     "skips": {
+      "over_budget": 132,
+      "no_traded_strike": 113,
+      "earnings_guard": 163,
+      "no_expiry": 17
+     }
+    },
+    {
+     "set": 451,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -1652.98,
+     "first": -2339.72,
+     "second": 686.74,
+     "trades": 89,
+     "won": 30,
+     "closed": -1858.5,
+     "trimmed": -7326.58,
+     "trimmed_marked": -7121.06,
+     "open": 3,
+     "under": 3,
+     "under_stale": 0,
+     "total_intrinsic": -1438.36,
+     "total_intrinsic_stale": -1652.98,
+     "skips": {
+      "over_budget": 167,
+      "no_traded_strike": 224,
+      "earnings_guard": 204,
+      "no_expiry": 30
+     }
+    },
+    {
+     "set": 454,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -2669.6,
+     "first": -1712.72,
+     "second": -956.88,
+     "trades": 91,
+     "won": 30,
+     "closed": -2875.12,
+     "trimmed": -8831.68,
+     "trimmed_marked": -8626.16,
+     "open": 3,
+     "under": 4,
+     "under_stale": 2,
+     "total_intrinsic": -2272.7,
+     "total_intrinsic_stale": -2475.56,
+     "skips": {
+      "over_budget": 172,
+      "no_traded_strike": 205,
+      "earnings_guard": 210,
+      "no_expiry": 30
+     }
+    },
+    {
+     "set": 457,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -7862.52,
+     "first": -1880.18,
+     "second": -5982.34,
+     "trades": 79,
+     "won": 30,
+     "closed": -8043.82,
+     "trimmed": -12275.18,
+     "trimmed_marked": -12093.88,
+     "open": 3,
+     "under": 4,
+     "under_stale": 3,
+     "total_intrinsic": -6478.76,
+     "total_intrinsic_stale": -6640.46,
+     "skips": {
+      "over_budget": 170,
+      "no_traded_strike": 157,
+      "earnings_guard": 183,
+      "no_expiry": 26
+     }
+    },
+    {
+     "set": 460,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -4632.64,
+     "first": 276.52,
+     "second": -4909.16,
+     "trades": 78,
+     "won": 31,
+     "closed": -4838.16,
+     "trimmed": -9398.5,
+     "trimmed_marked": -9192.98,
+     "open": 3,
+     "under": 4,
+     "under_stale": 3,
+     "total_intrinsic": -3579.63,
+     "total_intrinsic_stale": -3741.33,
+     "skips": {
+      "over_budget": 169,
+      "no_traded_strike": 189,
+      "earnings_guard": 155,
+      "no_expiry": 33
+     }
+    },
+    {
+     "set": 463,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -5979.48,
+     "first": -5758.0,
+     "second": -221.48,
+     "trades": 66,
+     "won": 28,
+     "closed": -6185.0,
+     "trimmed": -11205.84,
+     "trimmed_marked": -11000.32,
+     "open": 3,
+     "under": 4,
+     "under_stale": 2,
+     "total_intrinsic": -5493.4,
+     "total_intrinsic_stale": -5689.4,
+     "skips": {
+      "over_budget": 117,
+      "no_traded_strike": 70,
+      "earnings_guard": 106,
+      "no_expiry": 16
+     }
+    },
+    {
+     "set": 466,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -8979.34,
+     "first": -4978.4,
+     "second": -4000.94,
+     "trades": 64,
+     "won": 24,
+     "closed": -8950.94,
+     "trimmed": -13558.16,
+     "trimmed_marked": -13586.56,
+     "open": 3,
+     "under": 2,
+     "under_stale": 2,
+     "total_intrinsic": -8403.1,
+     "total_intrinsic_stale": -8403.1,
+     "skips": {
+      "over_budget": 109,
+      "no_traded_strike": 41,
+      "earnings_guard": 111,
+      "no_expiry": 10
+     }
+    },
+    {
+     "set": 469,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -7666.7,
+     "first": -1392.56,
+     "second": -6274.14,
+     "trades": 77,
+     "won": 20,
+     "closed": -7872.22,
+     "trimmed": -14078.12,
+     "trimmed_marked": -13872.6,
+     "open": 3,
+     "under": 6,
+     "under_stale": 2,
+     "total_intrinsic": -7139.95,
+     "total_intrinsic_stale": -7510.88,
+     "skips": {
+      "over_budget": 174,
+      "no_traded_strike": 242,
+      "earnings_guard": 168,
+      "no_expiry": 24
+     }
+    },
+    {
+     "set": 472,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -270.26,
+     "first": 688.24,
+     "second": -958.5,
+     "trades": 79,
+     "won": 24,
+     "closed": -475.78,
+     "trimmed": -6681.68,
+     "trimmed_marked": -6476.16,
+     "open": 3,
+     "under": 3,
+     "under_stale": 1,
+     "total_intrinsic": -52.21,
+     "total_intrinsic_stale": -233.02,
+     "skips": {
+      "over_budget": 171,
+      "no_traded_strike": 247,
+      "earnings_guard": 174,
+      "no_expiry": 25
+     }
+    },
+    {
+     "set": 475,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -3143.1,
+     "first": -638.46,
+     "second": -2504.64,
+     "trades": 59,
+     "won": 19,
+     "closed": -3324.4,
+     "trimmed": -8830.46,
+     "trimmed_marked": -8649.16,
+     "open": 3,
+     "under": 4,
+     "under_stale": 3,
+     "total_intrinsic": -2452.2,
+     "total_intrinsic_stale": -2613.9,
+     "skips": {
+      "over_budget": 146,
+      "earnings_guard": 130,
+      "no_traded_strike": 134,
+      "no_expiry": 20
+     }
+    },
+    {
+     "set": 478,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -82.44,
+     "first": 781.58,
+     "second": -864.02,
+     "trades": 62,
+     "won": 22,
+     "closed": -287.96,
+     "trimmed": -8059.18,
+     "trimmed_marked": -7853.66,
+     "open": 3,
+     "under": 4,
+     "under_stale": 1,
+     "total_intrinsic": 510.95,
+     "total_intrinsic_stale": 196.37,
+     "skips": {
+      "over_budget": 142,
+      "earnings_guard": 141,
+      "no_traded_strike": 159,
+      "no_expiry": 29
+     }
+    },
+    {
+     "set": 481,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -2440.66,
+     "first": 688.2,
+     "second": -3128.86,
+     "trades": 56,
+     "won": 24,
+     "closed": -2220.04,
+     "trimmed": -7561.16,
+     "trimmed_marked": -7781.78,
+     "open": 3,
+     "under": 7,
+     "under_stale": 4,
+     "total_intrinsic": 1252.47,
+     "total_intrinsic_stale": 1099.1,
+     "skips": {
+      "over_budget": 113,
+      "earnings_guard": 99,
+      "no_traded_strike": 101,
+      "no_expiry": 12
+     }
+    },
+    {
+     "set": 484,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -4983.8,
+     "first": -1392.5,
+     "second": -3591.3,
+     "trades": 51,
+     "won": 19,
+     "closed": -5171.18,
+     "trimmed": -10405.64,
+     "trimmed_marked": -10218.26,
+     "open": 3,
+     "under": 5,
+     "under_stale": 2,
+     "total_intrinsic": -4244.39,
+     "total_intrinsic_stale": -4554.07,
+     "skips": {
+      "over_budget": 110,
+      "earnings_guard": 100,
+      "no_traded_strike": 94,
+      "no_expiry": 7
+     }
+    }
+   ],
+   "wins": 2,
+   "chosen": 463,
+   "half_from": "2025-11-28",
+   "both_halves": 0,
+   "wins_intrinsic": 4,
+   "wins_intrinsic_stale": 4,
+   "verdict": "stop"
+  },
+  "main": {
+   "rows": [
+    {
+     "set": 433,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -7270.96,
+     "first": -1392.8,
+     "second": -5878.16,
+     "trades": 130,
+     "won": 58,
+     "closed": -7191.9,
+     "trimmed": -10622.82,
+     "trimmed_marked": -10701.88,
+     "open": 3,
+     "under": 1,
+     "under_stale": 1,
+     "total_intrinsic": -6923.06,
+     "total_intrinsic_stale": -6923.06,
+     "skips": {
+      "earnings_guard": 459,
+      "no_expiry": 77,
+      "over_budget": 420,
+      "no_traded_strike": 221
+     }
+    },
+    {
+     "set": 436,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -6477.96,
+     "first": -497.56,
+     "second": -5980.4,
+     "trades": 131,
+     "won": 58,
+     "closed": -6398.9,
+     "trimmed": -9829.82,
+     "trimmed_marked": -9908.88,
+     "open": 3,
+     "under": 2,
+     "under_stale": 2,
+     "total_intrinsic": -6125.16,
+     "total_intrinsic_stale": -6125.16,
+     "skips": {
+      "earnings_guard": 479,
+      "no_expiry": 88,
+      "over_budget": 439,
+      "no_traded_strike": 245
+     }
+    },
+    {
+     "set": 439,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -731.34,
+     "first": 1674.84,
+     "second": -2406.18,
+     "trades": 108,
+     "won": 57,
+     "closed": -652.28,
+     "trimmed": -4083.2,
+     "trimmed_marked": -4162.26,
+     "open": 3,
+     "under": 0,
+     "under_stale": 0,
+     "total_intrinsic": -731.34,
+     "total_intrinsic_stale": -731.34,
+     "skips": {
+      "earnings_guard": 416,
+      "no_expiry": 67,
+      "over_budget": 345,
+      "no_traded_strike": 191
+     }
+    },
+    {
+     "set": 442,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -3801.76,
+     "first": -159.0,
+     "second": -3642.76,
+     "trades": 109,
+     "won": 54,
+     "closed": -3722.7,
+     "trimmed": -7153.62,
+     "trimmed_marked": -7232.68,
+     "open": 3,
+     "under": 3,
+     "under_stale": 3,
+     "total_intrinsic": -3326.46,
+     "total_intrinsic_stale": -3326.46,
+     "skips": {
+      "earnings_guard": 431,
+      "no_expiry": 72,
+      "over_budget": 359,
+      "no_traded_strike": 194
+     }
+    },
+    {
+     "set": 445,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -7291.28,
+     "first": -4312.28,
+     "second": -2979.0,
+     "trades": 76,
+     "won": 41,
+     "closed": -7212.22,
+     "trimmed": -10415.78,
+     "trimmed_marked": -10494.84,
+     "open": 3,
+     "under": 1,
+     "under_stale": 1,
+     "total_intrinsic": -6943.38,
+     "total_intrinsic_stale": -6943.38,
+     "skips": {
+      "earnings_guard": 318,
+      "no_expiry": 60,
+      "over_budget": 256,
+      "no_traded_strike": 153
+     }
+    },
+    {
+     "set": 448,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -6817.92,
+     "first": -2144.36,
+     "second": -4673.56,
+     "trades": 78,
+     "won": 42,
+     "closed": -6738.86,
+     "trimmed": -9942.42,
+     "trimmed_marked": -10021.48,
+     "open": 3,
+     "under": 2,
+     "under_stale": 2,
+     "total_intrinsic": -6451.4,
+     "total_intrinsic_stale": -6451.4,
+     "skips": {
+      "earnings_guard": 296,
+      "no_expiry": 69,
+      "over_budget": 254,
+      "no_traded_strike": 145
+     }
+    },
+    {
+     "set": 451,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -13730.02,
+     "first": -3971.28,
+     "second": -9758.74,
+     "trades": 96,
+     "won": 31,
+     "closed": -13650.96,
+     "trimmed": -17005.2,
+     "trimmed_marked": -17084.26,
+     "open": 3,
+     "under": 2,
+     "under_stale": 2,
+     "total_intrinsic": -13048.92,
+     "total_intrinsic_stale": -13048.92,
+     "skips": {
+      "earnings_guard": 307,
+      "no_expiry": 41,
+      "over_budget": 278,
+      "no_traded_strike": 159
+     }
+    },
+    {
+     "set": 454,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -13066.82,
+     "first": -4725.06,
+     "second": -8341.76,
+     "trades": 102,
+     "won": 31,
+     "closed": -12987.76,
+     "trimmed": -17340.98,
+     "trimmed_marked": -17420.04,
+     "open": 3,
+     "under": 3,
+     "under_stale": 3,
+     "total_intrinsic": -12601.32,
+     "total_intrinsic_stale": -12601.32,
+     "skips": {
+      "earnings_guard": 351,
+      "no_expiry": 60,
+      "over_budget": 322,
+      "no_traded_strike": 206
+     }
+    },
+    {
+     "set": 457,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -6915.68,
+     "first": -2671.54,
+     "second": -4244.14,
+     "trades": 81,
+     "won": 33,
+     "closed": -6836.62,
+     "trimmed": -10510.5,
+     "trimmed_marked": -10589.56,
+     "open": 3,
+     "under": 2,
+     "under_stale": 2,
+     "total_intrinsic": -6234.58,
+     "total_intrinsic_stale": -6234.58,
+     "skips": {
+      "earnings_guard": 271,
+      "no_expiry": 40,
+      "over_budget": 246,
+      "no_traded_strike": 153
+     }
+    },
+    {
+     "set": 460,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -5445.48,
+     "first": 383.96,
+     "second": -5829.44,
+     "trades": 87,
+     "won": 35,
+     "closed": -5366.42,
+     "trimmed": -9651.36,
+     "trimmed_marked": -9730.42,
+     "open": 3,
+     "under": 4,
+     "under_stale": 3,
+     "total_intrinsic": -4681.08,
+     "total_intrinsic_stale": -4979.98,
+     "skips": {
+      "earnings_guard": 311,
+      "no_expiry": 54,
+      "over_budget": 279,
+      "no_traded_strike": 157
+     }
+    },
+    {
+     "set": 463,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": -1357.46,
+     "first": -589.58,
+     "second": -767.88,
+     "trades": 62,
+     "won": 34,
+     "closed": -1278.4,
+     "trimmed": -4743.14,
+     "trimmed_marked": -4822.2,
+     "open": 3,
+     "under": 0,
+     "under_stale": 0,
+     "total_intrinsic": -1357.46,
+     "total_intrinsic_stale": -1357.46,
+     "skips": {
+      "earnings_guard": 243,
+      "no_expiry": 46,
+      "over_budget": 241,
+      "no_traded_strike": 82
+     }
+    },
+    {
+     "set": 466,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": -4612.74,
+     "first": -3789.52,
+     "second": -823.22,
+     "trades": 59,
+     "won": 27,
+     "closed": -4057.76,
+     "trimmed": -8062.64,
+     "trimmed_marked": -8617.62,
+     "open": 3,
+     "under": 4,
+     "under_stale": 4,
+     "total_intrinsic": -3648.42,
+     "total_intrinsic_stale": -3648.42,
+     "skips": {
+      "earnings_guard": 219,
+      "no_expiry": 51,
+      "over_budget": 212,
+      "no_traded_strike": 101
+     }
+    },
+    {
+     "set": 469,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": 1212.04,
+     "first": 5136.68,
+     "second": -3924.64,
+     "trades": 74,
+     "won": 27,
+     "closed": 1291.1,
+     "trimmed": -3943.6,
+     "trimmed_marked": -4022.66,
+     "open": 3,
+     "under": 2,
+     "under_stale": 2,
+     "total_intrinsic": 2289.06,
+     "total_intrinsic_stale": 2289.06,
+     "skips": {
+      "earnings_guard": 250,
+      "no_expiry": 38,
+      "over_budget": 219,
+      "no_traded_strike": 145
+     }
+    },
+    {
+     "set": 472,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": 1097.24,
+     "first": 3151.18,
+     "second": -2053.94,
+     "trades": 77,
+     "won": 25,
+     "closed": 1176.3,
+     "trimmed": -4329.52,
+     "trimmed_marked": -4408.58,
+     "open": 3,
+     "under": 5,
+     "under_stale": 3,
+     "total_intrinsic": 1740.12,
+     "total_intrinsic_stale": 1686.22,
+     "skips": {
+      "earnings_guard": 288,
+      "no_expiry": 53,
+      "over_budget": 261,
+      "no_traded_strike": 188
+     }
+    },
+    {
+     "set": 475,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": 2202.46,
+     "first": 1552.62,
+     "second": 649.84,
+     "trades": 64,
+     "won": 25,
+     "closed": 2281.52,
+     "trimmed": -4250.82,
+     "trimmed_marked": -4329.88,
+     "open": 3,
+     "under": 0,
+     "under_stale": 0,
+     "total_intrinsic": 2202.46,
+     "total_intrinsic_stale": 2202.46,
+     "skips": {
+      "earnings_guard": 240,
+      "no_expiry": 34,
+      "over_budget": 193,
+      "no_traded_strike": 157
+     }
+    },
+    {
+     "set": 478,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": 1071.72,
+     "first": -487.62,
+     "second": 1559.34,
+     "trades": 73,
+     "won": 26,
+     "closed": 1150.78,
+     "trimmed": -4467.96,
+     "trimmed_marked": -4547.02,
+     "open": 3,
+     "under": 2,
+     "under_stale": 1,
+     "total_intrinsic": 1423.54,
+     "total_intrinsic_stale": 1412.76,
+     "skips": {
+      "earnings_guard": 305,
+      "no_expiry": 50,
+      "over_budget": 265,
+      "no_traded_strike": 191
+     }
+    },
+    {
+     "set": 481,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     },
+     "total": 303.64,
+     "first": -22.16,
+     "second": 325.8,
+     "trades": 54,
+     "won": 26,
+     "closed": 382.7,
+     "trimmed": -6035.84,
+     "trimmed_marked": -6114.9,
+     "open": 3,
+     "under": 3,
+     "under_stale": 3,
+     "total_intrinsic": 632.92,
+     "total_intrinsic_stale": 632.92,
+     "skips": {
+      "earnings_guard": 172,
+      "no_expiry": 30,
+      "over_budget": 154,
+      "no_traded_strike": 119
+     }
+    },
+    {
+     "set": 484,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     },
+     "total": 4565.26,
+     "first": 1365.74,
+     "second": 3199.52,
+     "trades": 54,
+     "won": 25,
+     "closed": 4644.32,
+     "trimmed": -625.78,
+     "trimmed_marked": -704.84,
+     "open": 3,
+     "under": 5,
+     "under_stale": 4,
+     "total_intrinsic": 5962.74,
+     "total_intrinsic_stale": 5951.96,
+     "skips": {
+      "earnings_guard": 181,
+      "no_expiry": 28,
+      "over_budget": 176,
+      "no_traded_strike": 122
+     }
+    }
+   ],
+   "wins": 6,
+   "chosen": 463,
+   "half_from": "2025-11-28",
+   "both_halves": 2,
+   "wins_intrinsic": 6,
+   "wins_intrinsic_stale": 6,
+   "verdict": "stop"
+  },
+  "verdict": "stop"
+ },
+ "yi": {
+  "main": {
+   "from": "2025-11-10",
+   "to": "2026-12-23",
+   "days": 282,
+   "rule": 0.122508,
+   "median": -0.101785,
+   "edge": 0.224292,
+   "beaten": 0.661191,
+   "pass": true,
+   "best": 1.315794,
+   "worst": -1.402833,
+   "stock_only": 1.16681,
+   "above_stock_only": 1,
+   "rule_money": -17004.42,
+   "median_money": -23507.5,
+   "money_made": 8,
+   "settings": 487,
+   "beaten_n": 322,
+   "switches": 11,
+   "weeks": 60,
+   "original": -0.216158,
+   "chosen": 1.013929,
+   "previous": 0.891137,
+   "ends_on": 463,
+   "ends_on_chosen": true,
+   "first_saturday": "2025-11-08",
+   "first_saturday_other_count": "2025-11-08",
+   "named": [
+    {
+     "set": 142,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 188,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 197,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 198,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 200,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 208,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 209,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 212,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 265,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 268,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 398,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 403,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 439,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 463,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 469,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 475,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.05
+     }
+    }
+   ],
+   "log": [
+    {
+     "saturday": "2025-11-08",
+     "n": 466,
+     "seen_to": "2025-11-07",
+     "val_from": "2025-07-23",
+     "held": 188,
+     "held_score": 0.280274,
+     "best": 212,
+     "best_score": 0.475553,
+     "best_val_trades": 21,
+     "enough_trades": 277,
+     "switch": true,
+     "counts_from": "2025-11-10"
+    },
+    {
+     "saturday": "2025-11-15",
+     "n": 471,
+     "seen_to": "2025-11-14",
+     "val_from": "2025-07-28",
+     "held": 212,
+     "held_score": 0.611186,
+     "best": 212,
+     "best_score": 0.611186,
+     "best_val_trades": 21,
+     "enough_trades": 290,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-11-22",
+     "n": 476,
+     "seen_to": "2025-11-21",
+     "val_from": "2025-08-01",
+     "held": 212,
+     "held_score": 0.52066,
+     "best": 212,
+     "best_score": 0.52066,
+     "best_val_trades": 21,
+     "enough_trades": 311,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-11-29",
+     "n": 480,
+     "seen_to": "2025-11-28",
+     "val_from": "2025-08-06",
+     "held": 212,
+     "held_score": 0.64689,
+     "best": 212,
+     "best_score": 0.64689,
+     "best_val_trades": 23,
+     "enough_trades": 326,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-12-06",
+     "n": 485,
+     "seen_to": "2025-12-05",
+     "val_from": "2025-08-11",
+     "held": 212,
+     "held_score": 0.638982,
+     "best": 212,
+     "best_score": 0.638982,
+     "best_val_trades": 23,
+     "enough_trades": 319,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-12-13",
+     "n": 490,
+     "seen_to": "2025-12-12",
+     "val_from": "2025-08-15",
+     "held": 212,
+     "held_score": 0.602194,
+     "best": 212,
+     "best_score": 0.602194,
+     "best_val_trades": 23,
+     "enough_trades": 318,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-12-20",
+     "n": 495,
+     "seen_to": "2025-12-19",
+     "val_from": "2025-08-20",
+     "held": 212,
+     "held_score": 0.386881,
+     "best": 212,
+     "best_score": 0.386881,
+     "best_val_trades": 25,
+     "enough_trades": 344,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-12-27",
+     "n": 499,
+     "seen_to": "2025-12-26",
+     "val_from": "2025-08-25",
+     "held": 212,
+     "held_score": 0.372714,
+     "best": 212,
+     "best_score": 0.372714,
+     "best_val_trades": 25,
+     "enough_trades": 340,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-03",
+     "n": 503,
+     "seen_to": "2026-01-02",
+     "val_from": "2025-08-28",
+     "held": 212,
+     "held_score": 0.475636,
+     "best": 212,
+     "best_score": 0.475636,
+     "best_val_trades": 25,
+     "enough_trades": 345,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-10",
+     "n": 508,
+     "seen_to": "2026-01-09",
+     "val_from": "2025-09-03",
+     "held": 212,
+     "held_score": 0.247242,
+     "best": 200,
+     "best_score": 0.425059,
+     "best_val_trades": 48,
+     "enough_trades": 352,
+     "switch": true,
+     "counts_from": "2026-01-12"
+    },
+    {
+     "saturday": "2026-01-17",
+     "n": 513,
+     "seen_to": "2026-01-16",
+     "val_from": "2025-09-09",
+     "held": 200,
+     "held_score": 0.41761,
+     "best": 198,
+     "best_score": 0.499011,
+     "best_val_trades": 33,
+     "enough_trades": 347,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-24",
+     "n": 517,
+     "seen_to": "2026-01-23",
+     "val_from": "2025-09-11",
+     "held": 200,
+     "held_score": 0.666984,
+     "best": 200,
+     "best_score": 0.666984,
+     "best_val_trades": 45,
+     "enough_trades": 353,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-31",
+     "n": 522,
+     "seen_to": "2026-01-30",
+     "val_from": "2025-09-17",
+     "held": 200,
+     "held_score": 0.491787,
+     "best": 197,
+     "best_score": 0.660412,
+     "best_val_trades": 35,
+     "enough_trades": 362,
+     "switch": true,
+     "counts_from": "2026-02-02"
+    },
+    {
+     "saturday": "2026-02-07",
+     "n": 527,
+     "seen_to": "2026-02-06",
+     "val_from": "2025-09-22",
+     "held": 197,
+     "held_score": -0.084897,
+     "best": 142,
+     "best_score": 0.768826,
+     "best_val_trades": 21,
+     "enough_trades": 378,
+     "switch": true,
+     "counts_from": "2026-02-09"
+    },
+    {
+     "saturday": "2026-02-14",
+     "n": 532,
+     "seen_to": "2026-02-13",
+     "val_from": "2025-09-26",
+     "held": 142,
+     "held_score": 0.762528,
+     "best": 142,
+     "best_score": 0.762528,
+     "best_val_trades": 23,
+     "enough_trades": 383,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-02-21",
+     "n": 536,
+     "seen_to": "2026-02-20",
+     "val_from": "2025-10-01",
+     "held": 142,
+     "held_score": 0.6479,
+     "best": 268,
+     "best_score": 0.747976,
+     "best_val_trades": 20,
+     "enough_trades": 387,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-02-28",
+     "n": 541,
+     "seen_to": "2026-02-27",
+     "val_from": "2025-10-06",
+     "held": 142,
+     "held_score": 0.219351,
+     "best": 403,
+     "best_score": 0.751595,
+     "best_val_trades": 22,
+     "enough_trades": 383,
+     "switch": true,
+     "counts_from": "2026-03-02"
+    },
+    {
+     "saturday": "2026-03-07",
+     "n": 546,
+     "seen_to": "2026-03-06",
+     "val_from": "2025-10-10",
+     "held": 403,
+     "held_score": 0.561064,
+     "best": 398,
+     "best_score": 0.717515,
+     "best_val_trades": 24,
+     "enough_trades": 390,
+     "switch": true,
+     "counts_from": "2026-03-09"
+    },
+    {
+     "saturday": "2026-03-14",
+     "n": 551,
+     "seen_to": "2026-03-13",
+     "val_from": "2025-10-15",
+     "held": 398,
+     "held_score": 0.295497,
+     "best": 439,
+     "best_score": 0.639329,
+     "best_val_trades": 20,
+     "enough_trades": 390,
+     "switch": true,
+     "counts_from": "2026-03-16"
+    },
+    {
+     "saturday": "2026-03-21",
+     "n": 556,
+     "seen_to": "2026-03-20",
+     "val_from": "2025-10-21",
+     "held": 439,
+     "held_score": 0.594954,
+     "best": 268,
+     "best_score": 0.773818,
+     "best_val_trades": 20,
+     "enough_trades": 408,
+     "switch": true,
+     "counts_from": "2026-03-23"
+    },
+    {
+     "saturday": "2026-03-28",
+     "n": 561,
+     "seen_to": "2026-03-27",
+     "val_from": "2025-10-24",
+     "held": 268,
+     "held_score": 0.637625,
+     "best": 265,
+     "best_score": 0.833738,
+     "best_val_trades": 20,
+     "enough_trades": 414,
+     "switch": true,
+     "counts_from": "2026-03-30"
+    },
+    {
+     "saturday": "2026-04-04",
+     "n": 565,
+     "seen_to": "2026-04-02",
+     "val_from": "2025-10-29",
+     "held": 265,
+     "held_score": 0.419015,
+     "best": 268,
+     "best_score": 0.323489,
+     "best_val_trades": 20,
+     "enough_trades": 416,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-04-11",
+     "n": 570,
+     "seen_to": "2026-04-10",
+     "val_from": "2025-11-03",
+     "held": 265,
+     "held_score": 0.682089,
+     "best": 268,
+     "best_score": 0.540807,
+     "best_val_trades": 20,
+     "enough_trades": 416,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-04-18",
+     "n": 575,
+     "seen_to": "2026-04-17",
+     "val_from": "2025-11-07",
+     "held": 265,
+     "held_score": 1.058828,
+     "best": 268,
+     "best_score": 0.892985,
+     "best_val_trades": 20,
+     "enough_trades": 423,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-04-25",
+     "n": 580,
+     "seen_to": "2026-04-24",
+     "val_from": "2025-11-13",
+     "held": 265,
+     "held_score": 1.037082,
+     "best": 208,
+     "best_score": 0.942081,
+     "best_val_trades": 42,
+     "enough_trades": 423,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-02",
+     "n": 585,
+     "seen_to": "2026-05-01",
+     "val_from": "2025-11-18",
+     "held": 265,
+     "held_score": 0.93114,
+     "best": 209,
+     "best_score": 0.850046,
+     "best_val_trades": 45,
+     "enough_trades": 419,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-09",
+     "n": 590,
+     "seen_to": "2026-05-08",
+     "val_from": "2025-11-24",
+     "held": 265,
+     "held_score": 1.040514,
+     "best": 265,
+     "best_score": 1.040514,
+     "best_val_trades": 20,
+     "enough_trades": 414,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-16",
+     "n": 595,
+     "seen_to": "2026-05-15",
+     "val_from": "2025-11-28",
+     "held": 265,
+     "held_score": 1.160227,
+     "best": 265,
+     "best_score": 1.160227,
+     "best_val_trades": 21,
+     "enough_trades": 414,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-23",
+     "n": 600,
+     "seen_to": "2026-05-22",
+     "val_from": "2025-12-04",
+     "held": 265,
+     "held_score": 1.117828,
+     "best": 265,
+     "best_score": 1.117828,
+     "best_val_trades": 23,
+     "enough_trades": 425,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-30",
+     "n": 604,
+     "seen_to": "2026-05-29",
+     "val_from": "2025-12-08",
+     "held": 265,
+     "held_score": 1.136866,
+     "best": 265,
+     "best_score": 1.136866,
+     "best_val_trades": 24,
+     "enough_trades": 428,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-06-06",
+     "n": 609,
+     "seen_to": "2026-06-05",
+     "val_from": "2025-12-12",
+     "held": 265,
+     "held_score": 0.991812,
+     "best": 265,
+     "best_score": 0.991812,
+     "best_val_trades": 25,
+     "enough_trades": 437,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-06-13",
+     "n": 614,
+     "seen_to": "2026-06-12",
+     "val_from": "2025-12-17",
+     "held": 265,
+     "held_score": 0.818525,
+     "best": 265,
+     "best_score": 0.818525,
+     "best_val_trades": 27,
+     "enough_trades": 443,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-06-20",
+     "n": 618,
+     "seen_to": "2026-06-18",
+     "val_from": "2025-12-22",
+     "held": 265,
+     "held_score": 0.950283,
+     "best": 265,
+     "best_score": 0.950283,
+     "best_val_trades": 25,
+     "enough_trades": 446,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-06-27",
+     "n": 623,
+     "seen_to": "2026-06-26",
+     "val_from": "2025-12-29",
+     "held": 265,
+     "held_score": 0.945263,
+     "best": 265,
+     "best_score": 0.945263,
+     "best_val_trades": 24,
+     "enough_trades": 452,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-07-04",
+     "n": 627,
+     "seen_to": "2026-07-02",
+     "val_from": "2025-12-31",
+     "held": 265,
+     "held_score": 0.897674,
+     "best": 265,
+     "best_score": 0.897674,
+     "best_val_trades": 24,
+     "enough_trades": 452,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-07-11",
+     "n": 632,
+     "seen_to": "2026-07-10",
+     "val_from": "2026-01-07",
+     "held": 265,
+     "held_score": 0.993837,
+     "best": 265,
+     "best_score": 0.993837,
+     "best_val_trades": 24,
+     "enough_trades": 454,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-07-18",
+     "n": 637,
+     "seen_to": "2026-07-17",
+     "val_from": "2026-01-12",
+     "held": 265,
+     "held_score": 0.990594,
+     "best": 265,
+     "best_score": 0.990594,
+     "best_val_trades": 25,
+     "enough_trades": 458,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-07-25",
+     "n": 642,
+     "seen_to": "2026-07-24",
+     "val_from": "2026-01-16",
+     "held": 265,
+     "held_score": 1.0043,
+     "best": 265,
+     "best_score": 1.0043,
+     "best_val_trades": 26,
+     "enough_trades": 464,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-01",
+     "n": 647,
+     "seen_to": "2026-07-31",
+     "val_from": "2026-01-22",
+     "held": 265,
+     "held_score": 1.087575,
+     "best": 265,
+     "best_score": 1.087575,
+     "best_val_trades": 26,
+     "enough_trades": 467,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-08",
+     "n": 652,
+     "seen_to": "2026-08-07",
+     "val_from": "2026-01-28",
+     "held": 265,
+     "held_score": 1.039585,
+     "best": 265,
+     "best_score": 1.039585,
+     "best_val_trades": 27,
+     "enough_trades": 465,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-15",
+     "n": 657,
+     "seen_to": "2026-08-14",
+     "val_from": "2026-02-02",
+     "held": 265,
+     "held_score": 1.083766,
+     "best": 265,
+     "best_score": 1.083766,
+     "best_val_trades": 26,
+     "enough_trades": 465,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-22",
+     "n": 662,
+     "seen_to": "2026-08-21",
+     "val_from": "2026-02-06",
+     "held": 265,
+     "held_score": 1.099027,
+     "best": 265,
+     "best_score": 1.099027,
+     "best_val_trades": 27,
+     "enough_trades": 462,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-29",
+     "n": 667,
+     "seen_to": "2026-08-28",
+     "val_from": "2026-02-11",
+     "held": 265,
+     "held_score": 1.06914,
+     "best": 265,
+     "best_score": 1.06914,
+     "best_val_trades": 27,
+     "enough_trades": 461,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-09-05",
+     "n": 672,
+     "seen_to": "2026-09-04",
+     "val_from": "2026-02-18",
+     "held": 265,
+     "held_score": 1.009057,
+     "best": 265,
+     "best_score": 1.009057,
+     "best_val_trades": 25,
+     "enough_trades": 458,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-09-12",
+     "n": 676,
+     "seen_to": "2026-09-11",
+     "val_from": "2026-02-23",
+     "held": 265,
+     "held_score": 1.020705,
+     "best": 265,
+     "best_score": 1.020705,
+     "best_val_trades": 27,
+     "enough_trades": 460,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-09-19",
+     "n": 681,
+     "seen_to": "2026-09-18",
+     "val_from": "2026-02-26",
+     "held": 265,
+     "held_score": 1.01932,
+     "best": 265,
+     "best_score": 1.01932,
+     "best_val_trades": 27,
+     "enough_trades": 468,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-09-26",
+     "n": 686,
+     "seen_to": "2026-09-25",
+     "val_from": "2026-03-04",
+     "held": 265,
+     "held_score": 1.005931,
+     "best": 265,
+     "best_score": 1.005931,
+     "best_val_trades": 26,
+     "enough_trades": 466,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-03",
+     "n": 691,
+     "seen_to": "2026-10-02",
+     "val_from": "2026-03-09",
+     "held": 265,
+     "held_score": 0.996965,
+     "best": 265,
+     "best_score": 0.996965,
+     "best_val_trades": 26,
+     "enough_trades": 467,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-10",
+     "n": 696,
+     "seen_to": "2026-10-09",
+     "val_from": "2026-03-13",
+     "held": 265,
+     "held_score": 0.930244,
+     "best": 265,
+     "best_score": 0.930244,
+     "best_val_trades": 26,
+     "enough_trades": 472,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-17",
+     "n": 701,
+     "seen_to": "2026-10-16",
+     "val_from": "2026-03-18",
+     "held": 265,
+     "held_score": 0.957748,
+     "best": 265,
+     "best_score": 0.957748,
+     "best_val_trades": 26,
+     "enough_trades": 470,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-24",
+     "n": 706,
+     "seen_to": "2026-10-23",
+     "val_from": "2026-03-24",
+     "held": 265,
+     "held_score": 0.971886,
+     "best": 265,
+     "best_score": 0.971886,
+     "best_val_trades": 26,
+     "enough_trades": 467,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-31",
+     "n": 711,
+     "seen_to": "2026-10-30",
+     "val_from": "2026-03-27",
+     "held": 265,
+     "held_score": 0.990275,
+     "best": 265,
+     "best_score": 0.990275,
+     "best_val_trades": 26,
+     "enough_trades": 465,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-11-07",
+     "n": 716,
+     "seen_to": "2026-11-06",
+     "val_from": "2026-04-02",
+     "held": 265,
+     "held_score": 1.023108,
+     "best": 265,
+     "best_score": 1.023108,
+     "best_val_trades": 29,
+     "enough_trades": 475,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-11-14",
+     "n": 721,
+     "seen_to": "2026-11-13",
+     "val_from": "2026-04-08",
+     "held": 265,
+     "held_score": 1.042223,
+     "best": 265,
+     "best_score": 1.042223,
+     "best_val_trades": 29,
+     "enough_trades": 476,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-11-21",
+     "n": 726,
+     "seen_to": "2026-11-20",
+     "val_from": "2026-04-14",
+     "held": 265,
+     "held_score": 0.934838,
+     "best": 268,
+     "best_score": 0.984048,
+     "best_val_trades": 35,
+     "enough_trades": 477,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-11-28",
+     "n": 730,
+     "seen_to": "2026-11-27",
+     "val_from": "2026-04-17",
+     "held": 265,
+     "held_score": 0.784119,
+     "best": 268,
+     "best_score": 0.884148,
+     "best_val_trades": 35,
+     "enough_trades": 478,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-12-05",
+     "n": 735,
+     "seen_to": "2026-12-04",
+     "val_from": "2026-04-22",
+     "held": 265,
+     "held_score": 0.607572,
+     "best": 469,
+     "best_score": 0.828778,
+     "best_val_trades": 24,
+     "enough_trades": 477,
+     "switch": true,
+     "counts_from": "2026-12-07"
+    },
+    {
+     "saturday": "2026-12-12",
+     "n": 740,
+     "seen_to": "2026-12-11",
+     "val_from": "2026-04-28",
+     "held": 469,
+     "held_score": 0.815769,
+     "best": 475,
+     "best_score": 0.821486,
+     "best_val_trades": 22,
+     "enough_trades": 477,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-12-19",
+     "n": 745,
+     "seen_to": "2026-12-18",
+     "val_from": "2026-05-01",
+     "held": 469,
+     "held_score": 0.453498,
+     "best": 463,
+     "best_score": 0.6889,
+     "best_val_trades": 25,
+     "enough_trades": 480,
+     "switch": true,
+     "counts_from": "2026-12-21"
+    },
+    {
+     "saturday": "2026-12-26",
+     "n": 749,
+     "seen_to": "2026-12-24",
+     "val_from": "2026-05-06",
+     "held": 463,
+     "held_score": 0.591586,
+     "best": 463,
+     "best_score": 0.591586,
+     "best_val_trades": 25,
+     "enough_trades": 480,
+     "switch": false,
+     "counts_from": null
+    }
+   ]
+  },
+  "second": {
+   "from": "2025-11-10",
+   "to": "2026-12-23",
+   "days": 282,
+   "rule": -1.45584,
+   "median": -0.949044,
+   "edge": -0.506796,
+   "beaten": 0.049281,
+   "pass": false,
+   "best": 0.022513,
+   "worst": -1.963311,
+   "stock_only": -0.754678,
+   "above_stock_only": 145,
+   "rule_money": -49020.26,
+   "median_money": -16754.9,
+   "money_made": 40,
+   "settings": 487,
+   "beaten_n": 24,
+   "switches": 12,
+   "weeks": 60,
+   "original": -1.233622,
+   "chosen": -0.613133,
+   "previous": -0.671454,
+   "ends_on": 390,
+   "ends_on_chosen": false,
+   "first_saturday": "2025-11-08",
+   "first_saturday_other_count": "2025-11-08",
+   "named": [
+    {
+     "set": 1,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 13,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 57,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 60,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 75,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 78,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 90,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 93,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 1.0,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 124,
+     "params": {
+      "target_delta": 0.3,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.05
+     }
+    },
+    {
+     "set": 188,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.4,
+      "exit_dte": 7,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 236,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 249,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 302,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 7,
+      "allocation": 0.1
+     }
+    },
+    {
+     "set": 306,
+     "params": {
+      "target_delta": 0.5,
+      "dte": [
+       60,
+       120
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.6,
+      "exit_dte": 14,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 327,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       30,
+       60
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 390,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.4,
+      "stop_loss": -0.4,
+      "exit_dte": 14,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 399,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 7,
+      "allocation": 0.15
+     }
+    },
+    {
+     "set": 402,
+     "params": {
+      "target_delta": 0.7,
+      "dte": [
+       45,
+       90
+      ],
+      "take_profit": 0.6,
+      "stop_loss": -0.3,
+      "exit_dte": 14,
+      "allocation": 0.15
+     }
+    }
+   ],
+   "log": [
+    {
+     "saturday": "2025-11-08",
+     "n": 466,
+     "seen_to": "2025-11-07",
+     "val_from": "2025-07-23",
+     "held": 188,
+     "held_score": 0.36842,
+     "best": 57,
+     "best_score": 0.857425,
+     "best_val_trades": 56,
+     "enough_trades": 278,
+     "switch": true,
+     "counts_from": "2025-11-10"
+    },
+    {
+     "saturday": "2025-11-15",
+     "n": 471,
+     "seen_to": "2025-11-14",
+     "val_from": "2025-07-28",
+     "held": 57,
+     "held_score": 0.797119,
+     "best": 1,
+     "best_score": 0.868302,
+     "best_val_trades": 56,
+     "enough_trades": 277,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-11-22",
+     "n": 476,
+     "seen_to": "2025-11-21",
+     "val_from": "2025-08-01",
+     "held": 57,
+     "held_score": 0.680021,
+     "best": 60,
+     "best_score": 0.747913,
+     "best_val_trades": 58,
+     "enough_trades": 308,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-11-29",
+     "n": 480,
+     "seen_to": "2025-11-28",
+     "val_from": "2025-08-06",
+     "held": 57,
+     "held_score": 0.597867,
+     "best": 13,
+     "best_score": 0.687061,
+     "best_val_trades": 42,
+     "enough_trades": 305,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-12-06",
+     "n": 485,
+     "seen_to": "2025-12-05",
+     "val_from": "2025-08-11",
+     "held": 57,
+     "held_score": 0.602417,
+     "best": 13,
+     "best_score": 0.697842,
+     "best_val_trades": 43,
+     "enough_trades": 306,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-12-13",
+     "n": 490,
+     "seen_to": "2025-12-12",
+     "val_from": "2025-08-15",
+     "held": 57,
+     "held_score": 0.632391,
+     "best": 13,
+     "best_score": 0.859323,
+     "best_val_trades": 41,
+     "enough_trades": 307,
+     "switch": true,
+     "counts_from": "2025-12-15"
+    },
+    {
+     "saturday": "2025-12-20",
+     "n": 495,
+     "seen_to": "2025-12-19",
+     "val_from": "2025-08-20",
+     "held": 13,
+     "held_score": 0.740046,
+     "best": 13,
+     "best_score": 0.740046,
+     "best_val_trades": 44,
+     "enough_trades": 328,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2025-12-27",
+     "n": 499,
+     "seen_to": "2025-12-26",
+     "val_from": "2025-08-25",
+     "held": 13,
+     "held_score": 0.844109,
+     "best": 13,
+     "best_score": 0.844109,
+     "best_val_trades": 44,
+     "enough_trades": 323,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-03",
+     "n": 503,
+     "seen_to": "2026-01-02",
+     "val_from": "2025-08-28",
+     "held": 13,
+     "held_score": 0.822703,
+     "best": 13,
+     "best_score": 0.822703,
+     "best_val_trades": 46,
+     "enough_trades": 335,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-10",
+     "n": 508,
+     "seen_to": "2026-01-09",
+     "val_from": "2025-09-03",
+     "held": 13,
+     "held_score": 0.620833,
+     "best": 13,
+     "best_score": 0.620833,
+     "best_val_trades": 47,
+     "enough_trades": 352,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-17",
+     "n": 513,
+     "seen_to": "2026-01-16",
+     "val_from": "2025-09-09",
+     "held": 13,
+     "held_score": 0.817529,
+     "best": 13,
+     "best_score": 0.817529,
+     "best_val_trades": 47,
+     "enough_trades": 362,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-24",
+     "n": 517,
+     "seen_to": "2026-01-23",
+     "val_from": "2025-09-11",
+     "held": 13,
+     "held_score": 0.816835,
+     "best": 306,
+     "best_score": 0.849122,
+     "best_val_trades": 24,
+     "enough_trades": 366,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-01-31",
+     "n": 522,
+     "seen_to": "2026-01-30",
+     "val_from": "2025-09-17",
+     "held": 13,
+     "held_score": 0.861855,
+     "best": 306,
+     "best_score": 0.945546,
+     "best_val_trades": 22,
+     "enough_trades": 363,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-02-07",
+     "n": 527,
+     "seen_to": "2026-02-06",
+     "val_from": "2025-09-22",
+     "held": 13,
+     "held_score": 0.663077,
+     "best": 78,
+     "best_score": 1.02894,
+     "best_val_trades": 47,
+     "enough_trades": 363,
+     "switch": true,
+     "counts_from": "2026-02-09"
+    },
+    {
+     "saturday": "2026-02-14",
+     "n": 532,
+     "seen_to": "2026-02-13",
+     "val_from": "2025-09-26",
+     "held": 78,
+     "held_score": 1.004429,
+     "best": 306,
+     "best_score": 1.027312,
+     "best_val_trades": 22,
+     "enough_trades": 370,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-02-21",
+     "n": 536,
+     "seen_to": "2026-02-20",
+     "val_from": "2025-10-01",
+     "held": 78,
+     "held_score": 1.089958,
+     "best": 306,
+     "best_score": 1.104063,
+     "best_val_trades": 22,
+     "enough_trades": 368,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-02-28",
+     "n": 541,
+     "seen_to": "2026-02-27",
+     "val_from": "2025-10-06",
+     "held": 78,
+     "held_score": 1.171203,
+     "best": 306,
+     "best_score": 1.17695,
+     "best_val_trades": 22,
+     "enough_trades": 377,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-03-07",
+     "n": 546,
+     "seen_to": "2026-03-06",
+     "val_from": "2025-10-10",
+     "held": 78,
+     "held_score": 1.001782,
+     "best": 78,
+     "best_score": 1.001782,
+     "best_val_trades": 47,
+     "enough_trades": 394,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-03-14",
+     "n": 551,
+     "seen_to": "2026-03-13",
+     "val_from": "2025-10-15",
+     "held": 78,
+     "held_score": 0.596388,
+     "best": 75,
+     "best_score": 0.935229,
+     "best_val_trades": 45,
+     "enough_trades": 389,
+     "switch": true,
+     "counts_from": "2026-03-16"
+    },
+    {
+     "saturday": "2026-03-21",
+     "n": 556,
+     "seen_to": "2026-03-20",
+     "val_from": "2025-10-21",
+     "held": 75,
+     "held_score": 0.83561,
+     "best": 75,
+     "best_score": 0.83561,
+     "best_val_trades": 44,
+     "enough_trades": 393,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-03-28",
+     "n": 561,
+     "seen_to": "2026-03-27",
+     "val_from": "2025-10-24",
+     "held": 75,
+     "held_score": 0.566105,
+     "best": 236,
+     "best_score": 0.677746,
+     "best_val_trades": 34,
+     "enough_trades": 409,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-04-04",
+     "n": 565,
+     "seen_to": "2026-04-02",
+     "val_from": "2025-10-29",
+     "held": 75,
+     "held_score": 0.144984,
+     "best": 327,
+     "best_score": 0.517536,
+     "best_val_trades": 41,
+     "enough_trades": 408,
+     "switch": true,
+     "counts_from": "2026-04-06"
+    },
+    {
+     "saturday": "2026-04-11",
+     "n": 570,
+     "seen_to": "2026-04-10",
+     "val_from": "2025-11-03",
+     "held": 327,
+     "held_score": 0.523647,
+     "best": 327,
+     "best_score": 0.523647,
+     "best_val_trades": 42,
+     "enough_trades": 413,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-04-18",
+     "n": 575,
+     "seen_to": "2026-04-17",
+     "val_from": "2025-11-07",
+     "held": 327,
+     "held_score": 0.356869,
+     "best": 75,
+     "best_score": 0.942971,
+     "best_val_trades": 45,
+     "enough_trades": 404,
+     "switch": true,
+     "counts_from": "2026-04-20"
+    },
+    {
+     "saturday": "2026-04-25",
+     "n": 580,
+     "seen_to": "2026-04-24",
+     "val_from": "2025-11-13",
+     "held": 75,
+     "held_score": 1.023288,
+     "best": 75,
+     "best_score": 1.023288,
+     "best_val_trades": 45,
+     "enough_trades": 414,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-02",
+     "n": 585,
+     "seen_to": "2026-05-01",
+     "val_from": "2025-11-18",
+     "held": 75,
+     "held_score": 0.879117,
+     "best": 75,
+     "best_score": 0.879117,
+     "best_val_trades": 49,
+     "enough_trades": 410,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-09",
+     "n": 590,
+     "seen_to": "2026-05-08",
+     "val_from": "2025-11-24",
+     "held": 75,
+     "held_score": 1.067397,
+     "best": 75,
+     "best_score": 1.067397,
+     "best_val_trades": 52,
+     "enough_trades": 408,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-16",
+     "n": 595,
+     "seen_to": "2026-05-15",
+     "val_from": "2025-11-28",
+     "held": 75,
+     "held_score": 0.807016,
+     "best": 124,
+     "best_score": 0.820029,
+     "best_val_trades": 33,
+     "enough_trades": 401,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-05-23",
+     "n": 600,
+     "seen_to": "2026-05-22",
+     "val_from": "2025-12-04",
+     "held": 75,
+     "held_score": 0.557679,
+     "best": 236,
+     "best_score": 0.754596,
+     "best_val_trades": 39,
+     "enough_trades": 424,
+     "switch": true,
+     "counts_from": "2026-05-26"
+    },
+    {
+     "saturday": "2026-05-30",
+     "n": 604,
+     "seen_to": "2026-05-29",
+     "val_from": "2025-12-08",
+     "held": 236,
+     "held_score": 0.806761,
+     "best": 75,
+     "best_score": 0.970647,
+     "best_val_trades": 56,
+     "enough_trades": 429,
+     "switch": true,
+     "counts_from": "2026-06-01"
+    },
+    {
+     "saturday": "2026-06-06",
+     "n": 609,
+     "seen_to": "2026-06-05",
+     "val_from": "2025-12-12",
+     "held": 75,
+     "held_score": 1.103733,
+     "best": 78,
+     "best_score": 1.135407,
+     "best_val_trades": 59,
+     "enough_trades": 436,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-06-13",
+     "n": 614,
+     "seen_to": "2026-06-12",
+     "val_from": "2025-12-17",
+     "held": 75,
+     "held_score": 0.863276,
+     "best": 75,
+     "best_score": 0.863276,
+     "best_val_trades": 60,
+     "enough_trades": 432,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-06-20",
+     "n": 618,
+     "seen_to": "2026-06-18",
+     "val_from": "2025-12-22",
+     "held": 75,
+     "held_score": 0.661606,
+     "best": 93,
+     "best_score": 0.72137,
+     "best_val_trades": 48,
+     "enough_trades": 432,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-06-27",
+     "n": 623,
+     "seen_to": "2026-06-26",
+     "val_from": "2025-12-29",
+     "held": 75,
+     "held_score": 0.776449,
+     "best": 90,
+     "best_score": 0.836057,
+     "best_val_trades": 42,
+     "enough_trades": 434,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-07-04",
+     "n": 627,
+     "seen_to": "2026-07-02",
+     "val_from": "2025-12-31",
+     "held": 75,
+     "held_score": 0.787459,
+     "best": 302,
+     "best_score": 0.808403,
+     "best_val_trades": 22,
+     "enough_trades": 437,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-07-11",
+     "n": 632,
+     "seen_to": "2026-07-10",
+     "val_from": "2026-01-07",
+     "held": 75,
+     "held_score": -0.268263,
+     "best": 249,
+     "best_score": 0.838416,
+     "best_val_trades": 26,
+     "enough_trades": 440,
+     "switch": true,
+     "counts_from": "2026-07-13"
+    },
+    {
+     "saturday": "2026-07-18",
+     "n": 637,
+     "seen_to": "2026-07-17",
+     "val_from": "2026-01-12",
+     "held": 249,
+     "held_score": 0.621189,
+     "best": 399,
+     "best_score": 0.807323,
+     "best_val_trades": 30,
+     "enough_trades": 447,
+     "switch": true,
+     "counts_from": "2026-07-20"
+    },
+    {
+     "saturday": "2026-07-25",
+     "n": 642,
+     "seen_to": "2026-07-24",
+     "val_from": "2026-01-16",
+     "held": 399,
+     "held_score": 0.726048,
+     "best": 399,
+     "best_score": 0.726048,
+     "best_val_trades": 32,
+     "enough_trades": 446,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-01",
+     "n": 647,
+     "seen_to": "2026-07-31",
+     "val_from": "2026-01-22",
+     "held": 399,
+     "held_score": 0.523261,
+     "best": 402,
+     "best_score": 0.550483,
+     "best_val_trades": 32,
+     "enough_trades": 445,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-08",
+     "n": 652,
+     "seen_to": "2026-08-07",
+     "val_from": "2026-01-28",
+     "held": 399,
+     "held_score": 0.419552,
+     "best": 390,
+     "best_score": 0.516482,
+     "best_val_trades": 28,
+     "enough_trades": 440,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-15",
+     "n": 657,
+     "seen_to": "2026-08-14",
+     "val_from": "2026-02-02",
+     "held": 399,
+     "held_score": 0.606373,
+     "best": 402,
+     "best_score": 0.661511,
+     "best_val_trades": 34,
+     "enough_trades": 440,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-22",
+     "n": 662,
+     "seen_to": "2026-08-21",
+     "val_from": "2026-02-06",
+     "held": 399,
+     "held_score": 0.485051,
+     "best": 399,
+     "best_score": 0.485051,
+     "best_val_trades": 34,
+     "enough_trades": 444,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-08-29",
+     "n": 667,
+     "seen_to": "2026-08-28",
+     "val_from": "2026-02-11",
+     "held": 399,
+     "held_score": 0.410009,
+     "best": 402,
+     "best_score": 0.590004,
+     "best_val_trades": 34,
+     "enough_trades": 444,
+     "switch": true,
+     "counts_from": "2026-08-31"
+    },
+    {
+     "saturday": "2026-09-05",
+     "n": 672,
+     "seen_to": "2026-09-04",
+     "val_from": "2026-02-18",
+     "held": 402,
+     "held_score": 0.551882,
+     "best": 402,
+     "best_score": 0.551882,
+     "best_val_trades": 35,
+     "enough_trades": 445,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-09-12",
+     "n": 676,
+     "seen_to": "2026-09-11",
+     "val_from": "2026-02-23",
+     "held": 402,
+     "held_score": 0.445359,
+     "best": 402,
+     "best_score": 0.445359,
+     "best_val_trades": 35,
+     "enough_trades": 448,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-09-19",
+     "n": 681,
+     "seen_to": "2026-09-18",
+     "val_from": "2026-02-26",
+     "held": 402,
+     "held_score": 0.282278,
+     "best": 402,
+     "best_score": 0.282278,
+     "best_val_trades": 35,
+     "enough_trades": 452,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-09-26",
+     "n": 686,
+     "seen_to": "2026-09-25",
+     "val_from": "2026-03-04",
+     "held": 402,
+     "held_score": 0.460086,
+     "best": 390,
+     "best_score": 0.489733,
+     "best_val_trades": 30,
+     "enough_trades": 452,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-03",
+     "n": 691,
+     "seen_to": "2026-10-02",
+     "val_from": "2026-03-09",
+     "held": 402,
+     "held_score": 0.562269,
+     "best": 402,
+     "best_score": 0.562269,
+     "best_val_trades": 34,
+     "enough_trades": 446,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-10",
+     "n": 696,
+     "seen_to": "2026-10-09",
+     "val_from": "2026-03-13",
+     "held": 402,
+     "held_score": 0.492222,
+     "best": 402,
+     "best_score": 0.492222,
+     "best_val_trades": 37,
+     "enough_trades": 448,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-17",
+     "n": 701,
+     "seen_to": "2026-10-16",
+     "val_from": "2026-03-18",
+     "held": 402,
+     "held_score": 0.392109,
+     "best": 402,
+     "best_score": 0.392109,
+     "best_val_trades": 39,
+     "enough_trades": 458,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-24",
+     "n": 706,
+     "seen_to": "2026-10-23",
+     "val_from": "2026-03-24",
+     "held": 402,
+     "held_score": 0.321671,
+     "best": 399,
+     "best_score": 0.421388,
+     "best_val_trades": 41,
+     "enough_trades": 453,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-10-31",
+     "n": 711,
+     "seen_to": "2026-10-30",
+     "val_from": "2026-03-27",
+     "held": 402,
+     "held_score": 0.352564,
+     "best": 402,
+     "best_score": 0.352564,
+     "best_val_trades": 38,
+     "enough_trades": 454,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-11-07",
+     "n": 716,
+     "seen_to": "2026-11-06",
+     "val_from": "2026-04-02",
+     "held": 402,
+     "held_score": 0.292032,
+     "best": 402,
+     "best_score": 0.292032,
+     "best_val_trades": 40,
+     "enough_trades": 460,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-11-14",
+     "n": 721,
+     "seen_to": "2026-11-13",
+     "val_from": "2026-04-08",
+     "held": 402,
+     "held_score": 0.324618,
+     "best": 402,
+     "best_score": 0.324618,
+     "best_val_trades": 41,
+     "enough_trades": 462,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-11-21",
+     "n": 726,
+     "seen_to": "2026-11-20",
+     "val_from": "2026-04-14",
+     "held": 402,
+     "held_score": -0.092134,
+     "best": 390,
+     "best_score": 0.009973,
+     "best_val_trades": 35,
+     "enough_trades": 462,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-11-28",
+     "n": 730,
+     "seen_to": "2026-11-27",
+     "val_from": "2026-04-17",
+     "held": 402,
+     "held_score": -0.301242,
+     "best": 390,
+     "best_score": -0.208061,
+     "best_val_trades": 35,
+     "enough_trades": 463,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-12-05",
+     "n": 735,
+     "seen_to": "2026-12-04",
+     "val_from": "2026-04-22",
+     "held": 402,
+     "held_score": -0.24694,
+     "best": 390,
+     "best_score": -0.221552,
+     "best_val_trades": 34,
+     "enough_trades": 462,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-12-12",
+     "n": 740,
+     "seen_to": "2026-12-11",
+     "val_from": "2026-04-28",
+     "held": 402,
+     "held_score": -0.180348,
+     "best": 390,
+     "best_score": -0.004632,
+     "best_val_trades": 34,
+     "enough_trades": 458,
+     "switch": true,
+     "counts_from": "2026-12-14"
+    },
+    {
+     "saturday": "2026-12-19",
+     "n": 745,
+     "seen_to": "2026-12-18",
+     "val_from": "2026-05-01",
+     "held": 390,
+     "held_score": -0.084148,
+     "best": 390,
+     "best_score": -0.084148,
+     "best_val_trades": 34,
+     "enough_trades": 460,
+     "switch": false,
+     "counts_from": null
+    },
+    {
+     "saturday": "2026-12-26",
+     "n": 749,
+     "seen_to": "2026-12-24",
+     "val_from": "2026-05-06",
+     "held": 390,
+     "held_score": -0.367948,
+     "best": 390,
+     "best_score": -0.367948,
+     "best_val_trades": 35,
+     "enough_trades": 464,
+     "switch": false,
+     "counts_from": null
+    }
+   ]
+  },
+  "verdict": "not"
+ },
+ "described": {
+  "main": {
+   "versus_shares": {
+    "all": {
+     "n": 62,
+     "mean": -63.973226,
+     "se": 40.11602,
+     "option": -20.619355,
+     "shares": 43.353871,
+     "better": 23
+    },
+    "calls": {
+     "n": 62,
+     "mean": -63.973226,
+     "se": 40.11602,
+     "option": -20.619355,
+     "shares": 43.353871,
+     "better": 23
+    },
+    "puts": {
+     "n": 0,
+     "mean": null,
+     "se": null,
+     "option": null,
+     "shares": null,
+     "better": 0
+    }
+   },
+   "versus_shares_family": {
+    "all": {
+     "sets": 18,
+     "trades": 1515,
+     "low": -119.589259,
+     "median": -90.400209,
+     "high": -1.346389,
+     "option_better": 0
+    },
+    "calls": {
+     "sets": 18,
+     "trades": 1515,
+     "low": -119.589259,
+     "median": -90.400209,
+     "high": -1.346389,
+     "option_better": 0
+    },
+    "puts": {
+     "sets": 0,
+     "trades": 0,
+     "low": null,
+     "median": null,
+     "high": null,
+     "option_better": 0
+    }
+   },
+   "versus_shares_grid": {
+    "all": {
+     "sets": 486,
+     "trades": 95282,
+     "low": -472.091058,
+     "median": -147.017567,
+     "high": -1.346389,
+     "option_better": 0
+    },
+    "calls": {
+     "sets": 486,
+     "trades": 89497,
+     "low": -484.266429,
+     "median": -157.558793,
+     "high": -1.346389,
+     "option_better": 0
+    },
+    "puts": {
+     "sets": 426,
+     "trades": 5785,
+     "low": -631.836429,
+     "median": -12.346724,
+     "high": 692.94,
+     "option_better": 191
+    }
+   },
+   "skips": {
+    "earnings_guard": 243,
+    "no_expiry": 46,
+    "over_budget": 241,
+    "no_traded_strike": 82
+   },
+   "family_over_budget": [
+    154,
+    176,
+    193,
+    212,
+    219,
+    241,
+    246,
+    254,
+    256,
+    261,
+    265,
+    278,
+    279,
+    322,
+    345,
+    359,
+    420,
+    439
+   ],
+   "robust": {
+    "n": 62,
+    "mean": 0.007262,
+    "trim": -0.031934,
+    "median": 0.11052,
+    "win": 0.548387,
+    "x2": 0.0,
+    "years": {
+     "2024": [
+      0.306828,
+      8
+     ],
+     "2025": [
+      -0.097817,
+      20
+     ],
+     "2026": [
+      -0.001413,
+      34
+     ]
+    },
+    "recent": [
+     0.030447,
+     11
+    ],
+    "extra_cost": 0.05,
+    "costly": -0.088668,
+    "flags": [
+     "去掉最好 3 笔就不赚（-3%），靠少数几笔",
+     "各年份不一致：2024 +31%、2025 -10%、2026 -0%",
+     "买卖再各多 5% 成本就不赚（-9%）"
+    ]
+   },
+   "same_day": {
+    "next": 0.509248,
+    "same_index": 0.029286,
+    "two_on": 0.052835
+   },
+   "grid_trades": 95282,
+   "under_intrinsic": 1231,
+   "under_intrinsic_stale": 635,
+   "stale_5": 565,
+   "delta_near": 0.932149,
+   "grid_made_money": 27,
+   "grid_median": -22810.96,
+   "grid_made_money_intrinsic": 32,
+   "grid_median_intrinsic": -21863.19
+  },
+  "second": {
+   "versus_shares": {
+    "all": {
+     "n": 66,
+     "mean": -97.106818,
+     "se": 43.742535,
+     "option": -93.712121,
+     "shares": 3.394697,
+     "better": 25
+    },
+    "calls": {
+     "n": 66,
+     "mean": -97.106818,
+     "se": 43.742535,
+     "option": -93.712121,
+     "shares": 3.394697,
+     "better": 25
+    },
+    "puts": {
+     "n": 0,
+     "mean": null,
+     "se": null,
+     "option": null,
+     "shares": null,
+     "better": 0
+    }
+   },
+   "versus_shares_family": {
+    "all": {
+     "sets": 18,
+     "trades": 1443,
+     "low": -151.479608,
+     "median": -105.273384,
+     "high": -72.215886,
+     "option_better": 0
+    },
+    "calls": {
+     "sets": 18,
+     "trades": 1443,
+     "low": -151.479608,
+     "median": -105.273384,
+     "high": -72.215886,
+     "option_better": 0
+    },
+    "puts": {
+     "sets": 0,
+     "trades": 0,
+     "low": null,
+     "median": null,
+     "high": null,
+     "option_better": 0
+    }
+   },
+   "versus_shares_grid": {
+    "all": {
+     "sets": 486,
+     "trades": 86808,
+     "low": -547.860818,
+     "median": -153.290383,
+     "high": 11.400656,
+     "option_better": 3
+    },
+    "calls": {
+     "sets": 486,
+     "trades": 81186,
+     "low": -632.418693,
+     "median": -164.42533,
+     "high": 13.746975,
+     "option_better": 3
+    },
+    "puts": {
+     "sets": 426,
+     "trades": 5622,
+     "low": -452.075,
+     "median": -11.180481,
+     "high": 692.94,
+     "option_better": 185
+    }
+   },
+   "skips": {
+    "over_budget": 117,
+    "no_traded_strike": 70,
+    "earnings_guard": 106,
+    "no_expiry": 16
+   },
+   "family_over_budget": [
+    109,
+    110,
+    113,
+    117,
+    132,
+    142,
+    143,
+    146,
+    167,
+    169,
+    170,
+    171,
+    172,
+    174,
+    182,
+    182,
+    215,
+    215
+   ],
+   "robust": {
+    "n": 66,
+    "mean": -0.085763,
+    "trim": -0.139832,
+    "median": -0.410414,
+    "win": 0.424242,
+    "x2": 0.030303,
+    "years": {
+     "2024": [
+      -0.090559,
+      5
+     ],
+     "2025": [
+      -0.106184,
+      31
+     ],
+     "2026": [
+      -0.063862,
+      30
+     ]
+    },
+    "recent": [
+     -0.343878,
+     8
+    ],
+    "extra_cost": 0.05,
+    "costly": -0.172833,
+    "flags": []
+   },
+   "same_day": {
+    "next": 0.437337,
+    "same_index": -0.008987,
+    "two_on": 0.011554
+   },
+   "grid_trades": 86808,
+   "under_intrinsic": 1614,
+   "under_intrinsic_stale": 946,
+   "stale_5": 1474,
+   "delta_near": 0.845417,
+   "grid_made_money": 77,
+   "grid_median": -15492.26,
+   "grid_made_money_intrinsic": 89,
+   "grid_median_intrinsic": -12366.73
+  },
+  "fixes": [
+   {
+    "set": "previous",
+    "params": {
+     "target_delta": 0.7,
+     "dte": [
+      60,
+      120
+     ],
+     "take_profit": 1.0,
+     "stop_loss": -0.3,
+     "exit_dte": 14,
+     "allocation": 0.05
+    },
+    "before": {
+     "train": 1.131693,
+     "val": 0.562736,
+     "score": 0.562736
+    },
+    "as_run_unaligned": {
+     "train": 1.169955,
+     "val": 0.260911,
+     "score": 0.260911
+    },
+    "main_unaligned": {
+     "train": 1.196144,
+     "val": 0.260911,
+     "score": 0.260911
+    },
+    "main_aligned": {
+     "train": 1.034995,
+     "val": 0.227378,
+     "score": 0.227378
+    }
+   },
+   {
+    "set": "chosen",
+    "params": {
+     "target_delta": 0.7,
+     "dte": [
+      60,
+      120
+     ],
+     "take_profit": 0.6,
+     "stop_loss": -0.6,
+     "exit_dte": 7,
+     "allocation": 0.05
+    },
+    "before": {
+     "train": 0.956966,
+     "val": 0.866376,
+     "score": 0.866376
+    },
+    "as_run_unaligned": {
+     "train": 0.951542,
+     "val": 0.624396,
+     "score": 0.624396
+    },
+    "main_unaligned": {
+     "train": 0.951542,
+     "val": 0.624396,
+     "score": 0.624396
+    },
+    "main_aligned": {
+     "train": 0.792943,
+     "val": 0.591586,
+     "score": 0.591586
+    }
+   }
+  ]
+ }
+}
