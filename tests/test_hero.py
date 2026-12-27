@@ -313,6 +313,21 @@ class EngineTests(unittest.TestCase):
         Engine(c2, cfg(stocks={"rsi_max": 101}, options={"enabled": False}), self.j).run(today=TODAY)
         self.assertEqual(c2.orders, [])
 
+    def test_paused_options_buy_nothing_but_what_is_held_still_leaves_by_the_rules(self):
+        # 12-27 (daily experiment 23): the main account's option sleeve stops buying; exits, stock and all else go on
+        held = {"symbol": "UP2261001C00010000", "asset_class": "us_option", "qty": "2", "avg_entry_price": "1",
+                "current_price": "1.9", "unrealized_plpc": "0.9"}
+        bought = {}
+        for on in (True, False):
+            with tempfile.TemporaryDirectory() as d:
+                c = FakeClient(self.closes, positions=[held])
+                Engine(c, cfg(stocks={"rsi_max": 101}, options={"enabled": on, **({} if on else {"paused_since": "2026-12-28"})}), Journal(Path(d))).run(today=TODAY)
+                bought[on] = [o["symbol"] for o in c.orders if o["type"] == "limit" and len(o["symbol"]) > 12]
+                self.assertIn(held["symbol"], c.closed)                                  # +90%: past the take-profit either way
+                self.assertTrue([o for o in c.orders if o["type"] == "market"])          # the stock half does not notice
+        self.assertTrue(bought[True])
+        self.assertEqual(bought[False], [])
+
     def test_a_sale_stuck_behind_a_pending_stop_cancel_holds_the_buys_and_retries(self):
         # 2026-10-08: SPY's and MSFT's stops were still "pending_cancel" at 9:30, so the sale and the trim
         # were skipped while the buys went out -- the account ended about $10k on margin
@@ -450,24 +465,35 @@ class Evolution(unittest.TestCase):
                           "allocation": 0.1}, "score": 0.27, "val": 0.27, "val_trades": 40, "opt_pnl": -11371}
         best = {"params": {"target_delta": 0.7, "dte": (60, 120), "take_profit": 0.4, "stop_loss": -0.6, "exit_dte": 7,
                            "allocation": 0.05}, "score": 1.54, "val": 1.9, "val_trades": 22, "opt_pnl": 15504}
-        new, report = evolve.evolve_options(c, {"current": cur, "best": best, "would_adopt": False})
-        self.assertEqual(new, c)                                       # keep: nothing changes
-        self.assertIn("options decision: keep", report)
-        self.assertIn("needs >= 20 validation trades", report)
-        self.assertIn("'dte': '[30, 60] -> [60, 120]'", report)
+        # since 12-27 the options half reports only: a verdict to switch changes nothing and is written down
+        self.assertFalse(evolve.AUTO_ADOPT_OPTIONS)
         new, report = evolve.evolve_options(c, {"current": cur, "best": best, "would_adopt": True})
-        self.assertIn("options decision: ADOPT", report)
-        self.assertEqual(new["generation"], c["generation"] + 1)
-        o = new["options"]
-        self.assertEqual((o["min_dte"], o["max_dte"], o["target_delta"], o["take_profit"], o["stop_loss"],
-                          o["exit_dte"], o["allocation"]), (60, 120, 0.7, 0.4, -0.6, 7, 0.05))
-        self.assertEqual((o["max_positions"], o["earnings_guard"], o["enabled"]), (3, True, True))  # untouched
-        self.assertEqual(c["options"]["min_dte"], 30)                   # the input config is not mutated
-        # a JSON round trip turns the dte tuple into a list: the same verdict, no spurious "changed"
-        same = {**best, "params": {**cur["params"], "dte": [30, 60]}}
-        _, report = evolve.evolve_options(c, {"current": cur, "best": same, "would_adopt": False})
-        self.assertIn("options decision: keep\n", report)
-        self.assertNotIn("->", report)
+        self.assertEqual(new, c)
+        self.assertIn("options decision: keep; report-only since 2026-12-27, the old rule would ADOPT", report)
+        _, report = evolve.evolve_options(c, {"current": cur, "best": best, "would_adopt": False,
+                                              "paused": {"since": "2026-12-28", "closed": 21, "total": 900.0, "without_best3": -40.0, "met": False}})
+        self.assertIn("the old rule would keep\n", report)
+        self.assertIn("- options entries paused since 2026-12-28: on paper 21 closed, +900, without the best three -40; the line to start again is not met", report)
+        # the rule as it ran until then
+        with unittest.mock.patch.object(evolve, "AUTO_ADOPT_OPTIONS", True):
+            new, report = evolve.evolve_options(c, {"current": cur, "best": best, "would_adopt": False})
+            self.assertEqual(new, c)                                       # keep: nothing changes
+            self.assertIn("options decision: keep", report)
+            self.assertIn("needs >= 20 validation trades", report)
+            self.assertIn("'dte': '[30, 60] -> [60, 120]'", report)
+            new, report = evolve.evolve_options(c, {"current": cur, "best": best, "would_adopt": True})
+            self.assertIn("options decision: ADOPT", report)
+            self.assertEqual(new["generation"], c["generation"] + 1)
+            o = new["options"]
+            self.assertEqual((o["min_dte"], o["max_dte"], o["target_delta"], o["take_profit"], o["stop_loss"],
+                              o["exit_dte"], o["allocation"]), (60, 120, 0.7, 0.4, -0.6, 7, 0.05))
+            self.assertEqual((o["max_positions"], o["earnings_guard"], o["enabled"]), (3, True, True))  # untouched
+            self.assertEqual(c["options"]["min_dte"], 30)                   # the input config is not mutated
+            # a JSON round trip turns the dte tuple into a list: the same verdict, no spurious "changed"
+            same = {**best, "params": {**cur["params"], "dte": [30, 60]}}
+            _, report = evolve.evolve_options(c, {"current": cur, "best": same, "would_adopt": False})
+            self.assertIn("options decision: keep\n", report)
+            self.assertNotIn("->", report)
 
     def test_briefing_accuracy_is_reported(self):
         with tempfile.TemporaryDirectory() as d:
@@ -7096,6 +7122,20 @@ class ResearchEvolveOptions(unittest.TestCase):
             self.assertTrue((Path(tmp) / "c.json.gz").exists())
             self.assertEqual(len(eo.Chains(Fake(), path=Path(tmp) / "c.json.gz").data), len(chains.data))
 
+
+    def test_the_paper_record_while_the_sleeve_is_paused(self):
+        from hero import research_evolve_options as eo
+        x = lambda day, pnl: {"in": day, "pnl": pnl}                                                      # noqa: E731
+        self.assertIsNone(eo.paused({"trades_list": [x("2027-01-04", 5.0)]}, None))
+        old = [x("2026-12-24", 9999.0)]                                                                   # bought before the stop: not counted
+        few = eo.paused({"trades_list": old + [x("2026-12-28", 100.0)] * 19}, "2026-12-28")
+        self.assertEqual((few["closed"], few["total"], few["without_best3"], few["met"]), (19, 1900.0, 1600.0, False))
+        self.assertTrue(eo.paused({"trades_list": [x("2026-12-28", 100.0)] * 20}, "2026-12-28")["met"])
+        lucky = eo.paused({"trades_list": [x("2026-12-28", 1000.0)] * 3 + [x("2027-02-01", -50.0)] * 20}, "2026-12-28")
+        self.assertEqual((lucky["total"], lucky["without_best3"], lucky["met"]), (2000.0, -1000.0, False))
+        self.assertIn("已平掉 23 笔，合计 +2,000 美元，去掉最好 3 笔 -1,000", eo.paused_line(lucky))
+        self.assertIn("还不够", eo.paused_line(lucky))
+        self.assertEqual(eo.paused({"trades_list": None}, "2026-12-28")["closed"], 0)
 
     def test_the_replay_decides_the_same_with_the_future_cut_off(self):
         """Run the replay again on data that ends on some day: everything it did before that day must come out the same.
