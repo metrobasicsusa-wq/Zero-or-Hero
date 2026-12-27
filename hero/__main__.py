@@ -148,7 +148,7 @@ def main() -> None:
             print(json.dumps(evolve.evaluate(closes, cfg["stocks"], cfg, n, macro_closes), indent=2))
         else:
             new, report = evolve.evolve(cfg, closes, journal.equity_curve(), date.today(), macro_closes)
-            if cfg["options"].get("enabled"):
+            if cfg["options"].get("enabled") or cfg["options"].get("paused_since"):   # paused: the search goes on as the paper record
                 # 11-02: the options sleeve searches its own six knobs on real option bars (research_evolve_options),
                 # under the same gate. The stock decision above is saved whatever happens here.
                 try:

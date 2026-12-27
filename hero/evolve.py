@@ -4,9 +4,10 @@ Each candidate is scored on a training window and a later validation window; the
 score is the worse of the two Sharpe ratios, so a parameter set has to work in
 both periods. Every decision is appended to journal/evolution.md.
 
-The options half replaces its live set when the best candidate beats it by a clear margin. The stock half
+The options half replaced its live set when the best candidate beat it by a clear margin. The stock half
 searched and switched the same way until 2026-12-12; since 12-13 it searches and reports only
-(AUTO_ADOPT_STOCKS below), and what the old rule would be holding is carried in cfg["evolve_shadow"].
+(AUTO_ADOPT_STOCKS below), and what the old rule would be holding is carried in cfg["evolve_shadow"]. Since 12-27 the
+options half reports only as well (AUTO_ADOPT_OPTIONS).
 """
 
 from __future__ import annotations
@@ -44,6 +45,10 @@ MIN_IMPROVEMENT = 0.15
 # pre-set lines failed on both universes, and the consequence written beforehand was: the stock half searches and
 # reports, it does not switch. False = that. True = the rule as it ran through 2026-12-12.
 AUTO_ADOPT_STOCKS = False
+# 12-26 (daily experiment 23, research/2026-12-27-option-sleeve.md; the reading was written before the prices were
+# fetched): the options half walked forward week by week on real option prices, on the live universe and on a second
+# one. On one of the two it did worse than simply holding a set, and the line needed both. False = search and report.
+AUTO_ADOPT_OPTIONS = False
 
 
 def evaluate(closes: dict, p: dict, cfg: dict, n: int, macro_closes: dict | None = None) -> dict:
@@ -147,7 +152,8 @@ def evolve_options(cfg: dict, rep: dict) -> tuple[dict, str]:
     from hero.research_evolve_options import MIN_VAL_TRADES
 
     cur, best = rep["current"], rep["best"]
-    adopt = bool(rep.get("would_adopt"))
+    would = bool(rep.get("would_adopt"))
+    adopt = would and AUTO_ADOPT_OPTIONS
     new = copy.deepcopy(cfg)
     if adopt:
         bp = best["params"]
@@ -162,8 +168,13 @@ def evolve_options(cfg: dict, rep: dict) -> tuple[dict, str]:
               f"options P&L {cur['opt_pnl']:+,.0f}); best {best['score']:.2f} (val {best['val']:.2f}, "
               f"{best['val_trades']} val trades, P&L {best['opt_pnl']:+,.0f}) {changed or ''}\n"
               f"- options decision: {'ADOPT' if adopt else 'keep'}"
-              + ("" if adopt or not changed else f" (needs >= {MIN_VAL_TRADES} validation trades and +{MIN_IMPROVEMENT:.2f})")
+              + ("" if would or not changed else f" (needs >= {MIN_VAL_TRADES} validation trades and +{MIN_IMPROVEMENT:.2f})")
+              + ("" if AUTO_ADOPT_OPTIONS else f"; report-only since 2026-12-27, the old rule would {'ADOPT' if would else 'keep'}")
               + "\n")
+    p = rep.get("paused")
+    if p:
+        report += (f"- options entries paused since {p['since']}: on paper {p['closed']} closed, {p['total']:+,.0f}, without the best three "
+                   f"{p['without_best3']:+,.0f}; the line to start again is {'MET' if p['met'] else 'not met'}\n")
     return new, report
 
 

@@ -34,6 +34,7 @@ from pathlib import Path
 
 from hero import backtest, robust
 from hero.indicators import sharpe
+from hero.session import is_session, prev_session
 from hero.strategies import momentum
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,6 +55,7 @@ ETFS = {"SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLI", "X
 TRAIN_FRACTION = 0.7
 MIN_IMPROVEMENT = 0.15
 MIN_VAL_TRADES = 20
+RESTORE_TRADES = 20                # the main account stopped buying options: see paused()
 GRID = {
     "target_delta": [0.3, 0.5, 0.7],
     "dte": [(30, 60), (45, 90), (60, 120)],
@@ -99,24 +101,22 @@ def bs_delta(s: float, k: float, t: float, sigma: float, call: bool, r: float = 
 
 
 # ---------------------------------------------------------------- calendar and earnings
-FRIDAY_HOLIDAYS = {"2024-03-29", "2025-04-18", "2025-07-04", "2026-04-03", "2026-07-03", "2026-12-25", "2027-01-01",
-                   "2027-03-26"}   # Fridays the market is shut: the expiry moves to Thursday
-
-
 def friday_expiries(sessions: list[str], earliest: date, latest: date) -> list[str]:
     """The weekly expiries between the two dates, nearest first: each Friday on or after `earliest`, or the session
-    before it when that Friday is a holiday (Good Friday, 2025-07-04). Past the last session in `sessions` (an entry
-    near the end of the sample, whose expiry is still in the future) the Fridays come from the calendar and the
-    holiday list. The caller tries them in turn: a sector ETF's near weekly often has no trades while its monthly
-    (the third Friday) does, and the live engine scans the whole window and takes whatever has quotes."""
+    before it when that Friday is a holiday (Good Friday, 2025-07-04) and that session is not before `earliest`. Past the
+    last session in `sessions` (an entry near the end of the sample, whose expiry is still in the future) the same comes
+    from hero.session's holiday rules. (Until 12-26 it came from a list kept here by hand, without Juneteenth: 2026-06-19
+    was, and 2027-06-18 would have been, asked for on a day the market is shut.) The caller tries them in turn: a sector
+    ETF's near weekly often has no trades while its monthly (the third Friday) does, and the live engine scans the whole
+    window and takes whatever has quotes."""
     out, last = [], sessions[-1] if sessions else ""
     d = earliest + timedelta(days=(4 - earliest.weekday()) % 7)
     while d <= latest:
         iso = d.isoformat()
         if iso > last:
-            pick = (d - timedelta(days=1)).isoformat() if iso in FRIDAY_HOLIDAYS else iso
-            if pick not in out:
-                out.append(pick)
+            pick = d if is_session(d) else prev_session(d)
+            if pick >= earliest and pick.isoformat() not in out:
+                out.append(pick.isoformat())
         elif iso in sessions:
             out.append(iso)
         else:
@@ -446,6 +446,18 @@ def decide(cur: dict, best: dict, qualified: bool, newest: str, days: list[str],
     return fresh and qualified and best["score"] >= cur["score"] + MIN_IMPROVEMENT, fresh
 
 
+def paused(cur: dict, since: str | None) -> dict | None:
+    """What the settings held would have done since the main account stopped buying options (daily experiment 23,
+    12-26): the replay's trades bought on or after `since` and closed. The line for starting again was written before
+    the answer was known: RESTORE_TRADES of them, their sum above zero, and still above zero without the best three."""
+    if not since:
+        return None
+    xs = sorted((x["pnl"] for x in cur.get("trades_list") or [] if x["in"] >= since), reverse=True)
+    total, rest = sum(xs), sum(xs[3:])
+    return {"since": since, "closed": len(xs), "total": round(total, 2), "without_best3": round(rest, 2),
+            "met": len(xs) >= RESTORE_TRADES and total > 0 and rest > 0}
+
+
 def run(client, cfg: dict, pace=None) -> dict:
     syms = list(cfg["universe"])
     adj_bars = client.daily_bars(syms, HISTORY_START, adjustment="all")
@@ -482,14 +494,21 @@ def run(client, cfg: dict, pace=None) -> dict:
     newest = chains.newest()
     adopt, fresh = decide(cur, best, bool(qual), newest, days, chains.failed, len(chains.data))
     return {"generated": date.today().isoformat(), "days": [days[start], days[n - 1]], "val_from": val_from,
-            "sessions": n - start, "current": cur, "best": best, "would_adopt": adopt,
+            "sessions": n - start, "current": cur, "best": best, "would_adopt": adopt, "paused": paused(cur, cfg["options"].get("paused_since")),
             "best_any": max(results[1:], key=lambda r: r["score"]),
             "top": sorted(results[1:], key=lambda r: -r["score"])[:15],
             "results": [{k: v for k, v in r.items() if k not in ("trades_list", "pnl")} for r in results],
             "chains_cached": len(chains.data), "chains_failed": chains.failed, "prices_to": newest, "prices_fresh": fresh}
 
 
+def paused_line(p: dict) -> str:
+    return (f"**主账户从 {p['since']} 起不开新的期权仓（每日实验 23），这一页只当演算。** 停单以来照现在的参数重放：已平掉 {p['closed']} 笔，"
+            f"合计 {p['total']:+,.0f} 美元，去掉最好 3 笔 {p['without_best3']:+,.0f}。恢复线：满 {RESTORE_TRADES} 笔、两个数都为正——"
+            + ("**够了，提出恢复。**" if p["met"] else "还不够。"))
+
+
 def markdown(rep: dict) -> str:
+    from hero.evolve import AUTO_ADOPT_OPTIONS
     cur, best = rep["current"], rep["best"]
     f = lambda r: (f"delta {r['params']['target_delta']}、{r['params']['dte'][0]}–{r['params']['dte'][1]} 天、止盈 {r['params']['take_profit']:+.0%}、"
                    f"止损 {r['params']['stop_loss']:+.0%}、剩 {r['params']['exit_dte']} 天平、仓位 {r['params']['allocation']:.0%}")
@@ -504,6 +523,7 @@ def markdown(rep: dict) -> str:
           "只研究，不改配置。", "",
           *([f"期权价格最新到 {rep['prices_to']}" + ("。" if rep["prices_fresh"] else "——**价格太旧或没取全，这一次什么都不换**。")
              + (f"有 {rep['chains_failed']} 条期权链没取到，下次再取。" if rep["chains_failed"] else ""), ""] if "prices_to" in rep else []),
+          *([paused_line(rep["paused"]), ""] if rep.get("paused") else []),
           "## 现在的参数 vs 最好的一组", "",
           "| | 参数 | 分数 | 训练夏普 | 验证夏普 | 只有正股：训练 / 验证 | 期权盈亏 $ | 验证期期权盈亏 $ | 笔数（验证期） | 胜率 |",
           "|---|---|---|---|---|---|---|---|---|---|"]
@@ -516,7 +536,8 @@ def markdown(rep: dict) -> str:
            f"差 {best['score'] - cur['score']:+.2f}；验证期 {best['val_trades']} 笔"
            + (f"；不限笔数的最高分是 {rep['best_any']['score']:.2f}（{f(rep['best_any'])}，验证期 {rep['best_any']['val_trades']} 笔）" if rep.get("best_any") and rep["best_any"] is not best else "")
            + f"）。这是 {len(rep['results']) - 1} 组里挑出来的，有选择偏差；验证期只有 {rep['val_from'][:7]} 起的一段行情。"
-           + (f"卖出那天合约已经 {STALE} 天以上没成交、价格是旧的：现在 {cur['stale']} 笔，最好 {best['stale']} 笔。" if "stale" in cur and "stale" in best else ""), "", "## 前 15 组", "",
+           + (f"卖出那天合约已经 {STALE} 天以上没成交、价格是旧的：现在 {cur['stale']} 笔，最好 {best['stale']} 笔。" if "stale" in cur and "stale" in best else "")
+           + ("" if AUTO_ADOPT_OPTIONS else "**12-27 起够格也只报、不自动换（每日实验 23）。**"), "", "## 前 15 组", "",
            "| 参数 | 分数 | 训练 | 验证 | 期权盈亏 $ | 笔数 | 胜率 |", "|---|---|---|---|---|---|---|"]
     for r in rep["top"]:
         md.append(f"| {f(r)} | {r['score']:.2f} | {r['train']:.2f} | {r['val']:.2f} | {r['opt_pnl']:+,.0f} | {r['trades']} | {r['win']:.0%} |" if r['win'] is not None
