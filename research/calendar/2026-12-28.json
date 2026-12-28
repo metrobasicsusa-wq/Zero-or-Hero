@@ -1,0 +1,129 @@
+{
+ "week": "2026-12-28",
+ "sessions": 4,
+ "days": [
+  {
+   "date": "2026-12-28",
+   "weekday": "周一",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [],
+   "fed": [],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {}
+  },
+  {
+   "date": "2026-12-29",
+   "weekday": "周二",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [],
+   "fed": [],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {}
+  },
+  {
+   "date": "2026-12-30",
+   "weekday": "周三",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [],
+   "fed": [
+    "14:00 FOMC 会议纪要（12-08–09 那次；推算：会后三周，官网还没列）"
+   ],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {}
+  },
+  {
+   "date": "2026-12-31",
+   "weekday": "周四",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [],
+   "fed": [],
+   "earnings": [],
+   "expiry": [
+    "季末指数期权到期（SPX、XSP 等，收盘时）",
+    "周五休市，这一周的周期权提前到这一天到期"
+   ],
+   "held_expiring": {
+    "多账本": [
+     "CRWV 55C",
+     "NBIS 115C"
+    ]
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "weekday": "周五",
+   "open": false,
+   "holiday": "元旦",
+   "close": null,
+   "early_close": null,
+   "data": [],
+   "fed": [],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {}
+  }
+ ],
+ "early_closes": [],
+ "hardcoded": [],
+ "earnings": {
+  "rows": [],
+  "not_in_calendar": [
+   "ANT",
+   "BRK.B",
+   "CBRS",
+   "JD",
+   "QXO",
+   "SPCX",
+   "TM"
+  ],
+  "fetched_at": "2026-12-25T09:00:32-05:00",
+  "age_days": 2,
+  "gap": null,
+  "names": 112
+ },
+ "next": {
+  "下一次 FOMC 利率决定": "2027-01-27",
+  "下一次 CPI": "2027-01-13",
+  "下一次非农": "2027-01-08",
+  "下一次 PCE": "2027-01-28",
+  "下一次 GDP": "2027-01-28",
+  "下一次零售销售": "2027-01-15",
+  "下一个休市或提前收盘": "2027-01-18",
+  "下一个月度期权到期": "2027-01-15"
+ },
+ "gaps": [],
+ "coverage": {
+  "data": [
+   "2026-11-01",
+   "2027-06-30"
+  ],
+  "fomc_to": "2027-11-17",
+  "fomc_next_listed": "2028-01-26"
+ },
+ "sources": {
+  "market": "https://www.nyse.com/markets/hours-calendars",
+  "options": "https://cdn.cboe.com/resources/options/Cboe2026OPTIONSCalendar.pdf",
+  "fed": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "cpi": "https://www.bls.gov/schedule/news_release/cpi.htm",
+  "jobs": "https://www.bls.gov/schedule/news_release/empsit.htm",
+  "pce": "https://www.bea.gov/news/schedule",
+  "gdp": "https://www.bea.gov/news/schedule",
+  "retail": "https://www.census.gov/retail/release_schedule.html"
+ },
+ "written": "2026-12-27T19:48-05:00"
+}

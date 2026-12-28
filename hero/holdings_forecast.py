@@ -5,6 +5,7 @@ written after each close for every underlying held, answered by the same kind of
     python -m hero.holdings_forecast write [YYYY-MM-DD]    # cards + prompt -> research/holdings-forecast/<day>.json, .prompt.txt
     python -m hero.holdings_forecast answers <day> <file>  # store the agent's JSON lines
     python -m hero.holdings_forecast score                 # outcomes for the cards that are due -> scores.md
+    python -m hero.holdings_forecast week                  # all of it for the last close, in one go (Sundays, since 12-27)
 
 Prices are Yahoo adjusted daily closes (the same basis as the back test: returns only). Option holdings add one
 question - the chance the underlying closes above the strike at expiry - with the market's own answer as the control
@@ -26,6 +27,7 @@ from hero import session, yahoo_days
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "research" / "holdings-forecast"
+MODEL = "claude-fable-5-2"
 SNAPSHOTS = {"main": ROOT / "journal" / "snapshot.json", "s500": ROOT / "journal-s500" / "snapshot.json"}
 OCC = re.compile(r"^([A-Z.]+)(\d{6})([CP])(\d{8})$")
 RATE = 0.04
@@ -173,6 +175,26 @@ def store_answers(day: str, path: Path, out: Path = DIR) -> int:
     return len(got)
 
 
+def week(out: Path = DIR, snaps: dict[str, Path] = SNAPSHOTS, fetcher=fetch, ask=None, day: str | None = None) -> dict:
+    """The weekly run: cards for the last close, one clean chat's answers, and the scores of what has come due. A day already
+    answered is not asked again (a second answer would be a choice between two)."""
+    if ask is None:
+        from hero.blackbox_portfolio import ask_cli
+        ask = lambda prompt: ask_cli(prompt, MODEL)                                         # noqa: E731
+    day = day or yahoo_days.last_due()
+    p = out / f"{day}.json"
+    if not (p.exists() and json.loads(p.read_text()).get("answers")):
+        rec = write(day, snaps, out, fetcher)
+        reply = out / f"{day}.reply.tmp"
+        reply.write_text(ask((out / f"{day}.prompt.txt").read_text()))
+        got, want = store_answers(day, reply, out), sum("line" in c for c in rec["cards"])
+        reply.unlink()
+        if got < want:
+            raise SystemExit(f"{day}: {got} of {want} cards answered")
+    score(out, fetcher)
+    return json.loads(p.read_text())
+
+
 def score(out: Path = DIR, fetcher=fetch) -> str:
     """Outcomes for every card that is due; Brier for the agent and the controls; option questions against the
     market's own probability."""
@@ -228,3 +250,9 @@ if __name__ == "__main__":
         print(store_answers(sys.argv[2], Path(sys.argv[3])))
     elif cmd == "score":
         print(score())
+    elif cmd == "week":
+        d = week()
+        for c in d["cards"]:
+            a = d["answers"].get(c["id"]) or {}
+            print(c["sym"], c.get("accounts"), {k: a.get(k) for k in ("p_up5", "p63_up", "p63_down", "p_above") if k in a})
+        print((DIR / "scores.md").read_text())

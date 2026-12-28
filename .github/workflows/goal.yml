@@ -33,11 +33,20 @@ jobs:
         env:
           DAY: ${{ inputs.day }}
         run: python -m hero.goal $DAY
+      # 12-27: two weekly pages nothing ever ran again after 11-30. The recount of every hand-kept scorecard beside the
+      # control it has to beat (and the ledgers that never trade), and next week's calendar. A failure here must not lose the goal book.
+      - name: Scoreboard and next week's calendar
+        continue-on-error: true
+        env:
+          DAY: ${{ inputs.day }}
+        run: |
+          python -m hero.scoreboard $DAY
+          python -m hero.calendar_week $DAY
       - name: Commit
         run: |
           git config user.name "zero-or-hero-bot"
           git config user.email "zero-or-hero-bot@users.noreply.github.com"
-          git add research/goal
+          git add research/goal research/scoreboard research/calendar
           git diff --cached --quiet && exit 0
           git commit -m "goal: $(TZ=America/New_York date +%F)"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done

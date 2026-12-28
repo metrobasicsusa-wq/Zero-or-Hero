@@ -131,6 +131,27 @@ class Tomorrow(unittest.TestCase):
         self.assertFalse(any("2026-11-05 的早上版" in u for u in r["unparsed"]))   # filled from the paragraph
 
 
+    def test_the_later_mornings_come_from_the_exchange_files_with_the_two_number_control(self):
+        """12-27: the table in tomorrow-scores.md stopped on 12-08; the recount scored 15 of 34 days and nobody noticed."""
+        with tempfile.TemporaryDirectory() as d:
+            ex = Path(d) / "exchange" / "claude"
+            ex.mkdir(parents=True)
+            say = lambda day, c: (ex / f"{day}.morning.json").write_text(json.dumps({"tomorrow_update": {"c_revised": c}}))
+            say("2026-11-04", {"big_move": "50% → 50%，没变", "p_up": "55% → 35%：低开"})
+            say("2026-11-05", {"big_move": "昨晚不写（底数 25%）→ 早上 40%：照每日档案（同类 82 天里 41%）", "p_up": "12-21 起不再写。"})
+            say("2026-11-06", "概率 70% → 72%：非农；p_up 54% → 55%：没变")
+            (ex / "2026-11-09.morning.json").write_text(json.dumps({"tomorrow_update": "没写"}))
+            m = sb.mornings(Path(d))
+        self.assertEqual(m, {"2026-11-04": {"mor_big": 0.5, "mor_up": 0.35}, "2026-11-05": {"mor_big": 0.4}, "2026-11-06": {"mor_big": 0.72, "mor_up": 0.55}})
+        r = sb.tomorrow("# 没有表", self.cards, TODAY, {k: m[k] for k in ("2026-11-04", "2026-11-05")}, {"2026-11-03": 20.0, "2026-11-04": 16.0, "2026-11-05": 90.0})
+        got = {s["label"]: s for s in r["ours"]}["大波动（早上版）"]
+        self.assertEqual((got["n"], got["brier"]), (2, round((0.25 + 0.36) / 2, 4)))
+        self.assertIn("昨天的 VIX 加早盘缺口", {b["name"] for b in got["baselines"]})
+        self.assertAlmostEqual(sb.vix_gap("2026-11-04", 0.0, {"2026-11-03": 20.0}), 0.3214, places=3)          # 1% is 0.99 of a 1.008% day
+        self.assertGreater(sb.vix_gap("2026-11-04", 0.009, {"2026-11-03": 20.0}), 0.45)                          # most of it already there
+        self.assertIsNone(sb.vix_gap("2026-11-03", 0.0, {"2026-11-03": 20.0}))                                    # the day's own VIX is not used
+
+
 FOLLOW = """# 跟单卡记分
 
 | 日期 | 结论 | 10:00 SPY 离开盘 | 「一定要跟」的单子 | 每 $1 | 例外触发了吗 |
@@ -164,6 +185,19 @@ class Follow(unittest.TestCase):
         self.assertNotIn("结论从严", text)
         self.assertNotIn("结论按线机械地记", text)
         self.assertEqual(len(r["discrepancies"]), 2)
+
+
+    def test_a_triggered_row_keeps_its_result_in_the_last_column(self):
+        """12-17 read "买 713 看涨" as a gain of 713."""
+        r = sb.follow("""| 日期 | 结论 | 10:00 SPY 离开盘 | 「一定要跟」的单子 | 每 $1 | 例外触发了吗 |
+|---|---|---|---|---|---|
+| 12-11 | 有条件地跟：没触发，$0 | +0.02% | 690 看涨 $0.80 → $0 | −1.00 | 没有 |
+| 12-14 | 有条件地跟：没触发，$0 | +0.02% | 690 看涨 $0.80 → $0 | −1.00 | 没有 |
+| 12-15 | 有条件地跟：没触发，$0 | +0.02% | 690 看涨 $0.80 → $0 | −1.00 | 没有 |
+| 12-16 | 有条件地跟：没触发，$0 | +0.12% | 690 看涨 $0.80 → $0 | −1.00 | 没有 |
+| 12-17 | 有条件地跟：**触发**，买 713 看涨 | +0.79%（710.44） | 713 看涨 $0.82 → 一张 $2.46、一张 $5.34 | +3.76 | 触发：+3.76 |
+""", TODAY.replace(month=12, day=27))
+        self.assertEqual((r["ours"]["concl"]["booked"], r["ours"]["per"]["booked"], r["discrepancies"]), (3.76, -0.24, []))
 
 
 PMDIR = """# 午盘的下午方向（pm_dir）记分
@@ -298,11 +332,30 @@ class Build(unittest.TestCase):
             self.assertIn("不够（", md)
             self.assertIn("没有能打分的", md)                             # the week of 11-23 is not over
             self.assertEqual([c["key"] for c in js["cards"]],
-                             ["against_gap", "spy_direction", "pm_dir", "tomorrow", "follow", "earnings", "sniper", "weekbook"])
+                             ["against_gap", "spy_direction", "pm_dir", "tomorrow", "follow", "earnings", "sniper", "weekbook", "quiet"])
             self.assertNotIn("lines", js["cards"][0])
             n_disc = sum(len(c["discrepancies"]) for c in rep["cards"])
             self.assertIn(f"（{n_disc} 处）", md)
             self.assertEqual(js["cards"][3]["n"], 0)                    # a tomorrow page without its tables scores nothing
+
+
+class Quiet(unittest.TestCase):
+    def test_a_ledger_that_never_trades_is_listed_with_the_reason_in_its_log(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "config").mkdir()
+            (root / "journal-s500").mkdir()
+            ids = [("pull-500", {}), ("pull-1000", {}), ("busy-500", {}), ("off-500", {"stop_entries": True}), ("pull-plan-500", {"plan_only": True})]
+            (root / "config" / "s500.json").write_text(json.dumps({"sleeves": {"list": [{"id": i, "kind": "x", **more} for i, more in ids]}}))
+            log = [("2026-10-01", "sleeve_plan", "pull-1000", "没有要买的"), ("2026-10-02", "sleeve_skip", "pull-1000", "价差超过中间价的 10%"),
+                   ("2026-10-05", "sleeve_skip", "pull-1000", "价差超过中间价的 10%"), ("2026-11-20", "sleeve_skip", "pull-500", "一张 $700，账本只剩 $500，买不起"),
+                   ("2026-11-19", "sleeve_fill", "busy-500", "成交"), ("2026-10-01", "sleeve_plan", "off-500", ""), ("2026-11-18", "sleeve_plan", "pull-plan-500", "没有要买的")]
+            (root / "journal-s500" / "trades.jsonl").write_text("\n".join(json.dumps({"ts": f"{day}T15:00:00+00:00", "kind": k, "sleeve": s, "why": w}) for day, k, s, w in log))
+            r = sb.quiet(root, date(2026, 11, 23))
+        self.assertEqual([(x["ledger"], x["last"], x["why"]) for x in r["rows"]],
+                         [("pull-500", None, {"买不起一张": 1}), ("pull-1000", None, {"买卖价差太宽": 2})])       # pull-500 is counted from its sister's first line
+        self.assertEqual({x["sessions"] for x in r["rows"]}, {37})
+        self.assertIn("| pull-500 | 是 | 37 | 从来没有 | 买不起一张 1 天 |", r["lines"])
 
 
 if __name__ == "__main__":

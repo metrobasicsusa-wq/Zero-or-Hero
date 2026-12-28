@@ -54,6 +54,24 @@ class TestHoldingsForecast(unittest.TestCase):
             text = hf.score(Path(d), fetcher=lambda s: fake[s])
             self.assertIn("5 天涨", text)
 
+    def test_the_weekly_run_asks_once_and_never_twice_for_the_same_close(self):
+        """12-27: the user asked for these cards on 11-30; one day was written and nothing ran it again for four weeks."""
+        spy, vix, x = series(400, 1), series(400, 2), series(400, 3)
+        fake, asked = {"SPY": spy, "^VIX": vix, "XYZ": x}, []
+        def ask(prompt):
+            asked.append(prompt)
+            return 'sure:\n{"id":"H01","p_up5":0.6,"p_big5":0.5,"p63_up":0.3,"p63_flat":0.4,"p63_down":0.3}\n'
+        with tempfile.TemporaryDirectory() as d:
+            snap = Path(d) / "s.json"
+            snap.write_text(json.dumps({"positions": [{"symbol": "XYZ", "asset_class": "us_equity"}]}))
+            run = lambda ask: hf.week(Path(d), {"main": snap}, lambda s: fake[s], ask, spy.d[300])
+            self.assertEqual(run(ask)["answers"]["H01"]["p_up5"], 0.6)
+            self.assertIn("5 天涨", (Path(d) / "scores.md").read_text())
+            run(ask)
+            self.assertEqual((len(asked), sorted(f.name for f in Path(d).glob("*.tmp"))), (1, []))
+            with self.assertRaises(SystemExit):                                               # a card without an answer is an error, not a gap
+                hf.week(Path(d), {"main": snap}, lambda s: fake[s], lambda prompt: "no idea", spy.d[310])
+
 
 if __name__ == "__main__":
     unittest.main()
