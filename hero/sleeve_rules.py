@@ -621,6 +621,11 @@ class Weekly:
             got = cached(run, ("news", start.isoformat()), fetch) or {}
             ranked = sorted(((abs(statistics.mean(v)), x, statistics.mean(v), len(v)) for x, v in got.items()
                              if len(v) >= 3 and statistics.mean(v) != 0), reverse=True)
+            if not ranked:                                       # 12-28: the log only said "nothing to buy"; say which kind of nothing
+                most = max(((len(v), x) for x, v in got.items()), default=(0, ""))
+                run.j.event("sleeve_skip", dry_run=True, sleeve=spec.get("id", ""), symbol=most[1] or None, reason="no_news",
+                            why=f"{spec.get('id', '')}：股票池里周末有新闻的 {len(got)} 只，最多的一只 {most[1] or '—'} {most[0]} 篇；"
+                                "没有一只够 3 篇而且情绪分不是 0，这周不挑")
             return [(x, "C" if m > 0 else "P", f"{x} 周末 {k} 篇新闻，情绪 {m:+.2f}") for _, x, m, k in ranked[:n]]
         return []
 

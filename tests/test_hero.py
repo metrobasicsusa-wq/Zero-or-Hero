@@ -1585,6 +1585,16 @@ class Earnings(unittest.TestCase):
         rows, ch = earnings.cross_check([], date(2026, 12, 28), days=2, get=dead, pause=0)
         self.assertEqual((rows, ch["days"]), ([], []))
         self.assertIn("ConnectionError: 403 Forbidden", ch["error"])
+        # 12-28: from 12-18 on every call ran into its 30-second timeout, sixteen of them in the 09:00 cycle
+        asked = []
+        earnings.cross_check([], date(2026, 12, 28), get=lambda *a, **k: asked.append(k["params"]["date"]) or dead(), pause=0)
+        self.assertEqual(asked, ["2026-12-28", "2026-12-29"])
+        class Row:
+            raise_for_status = lambda self: None
+            json = lambda self: {"data": {"rows": [{"symbol": "GE", "time": "time-pre-market", "epsForecast": ""}]}}
+        asked.clear()                                                                      # it answered once: the holes after that are just holes
+        _, ch = earnings.cross_check([], date(2026, 12, 28), days=9, get=lambda *a, **k: asked.append(k["params"]["date"]) or (Row() if len(asked) == 1 else dead()), pause=0)
+        self.assertEqual((len(asked), ch["days"], "error" in ch), (8, ["2026-12-28"], False))
 
     def engine(self, d, cal, positions=()):
         closes = {"SPY": series(0.001, seed=5), "UP1": series(0.002, seed=1)}
@@ -4699,6 +4709,21 @@ class SleeveRules(unittest.TestCase):
         self.assertIn("收盘前仍低于开盘", picks[0]["why"])
         s["open"] = [{"und": "AAA"}]
         self.assertEqual(sr.DipWeek().entries(r(15, 50), {}, s)[1][0]["und"], "BBB")               # AAA already held
+
+    def test_the_weekend_news_rule_says_which_kind_of_nothing_it_found(self):
+        """12-28: on the first Monday of its paper ledgers the log said only 没有要买的 -- no news, or no answer?"""
+        from hero import sleeve_rules as sr
+        def names(articles):
+            run, log = self.run_at(date(2026, 10, 19), 10, 0, self.broker()), []
+            run.j.event = lambda kind, **kw: log.append((kind, kw))
+            run.c.news_range = lambda syms, start, end: iter([{"headline": "AAA shares surge", "symbols": ["AAA"]}] * articles)
+            return sr.Weekly().names(run, {"id": "wk-news-plan-500", "mode": "news"}), log
+        got, log = names(2)
+        self.assertEqual((got, [(k, e["reason"], e["dry_run"]) for k, e in log]), ([], [("sleeve_skip", "no_news", True)]))
+        self.assertIn("股票池里周末有新闻的 1 只，最多的一只 AAA 2 篇", log[0][1]["why"])
+        self.assertIn("周末有新闻的 0 只，最多的一只 — 0 篇", names(0)[1][0][1]["why"])
+        got, log = names(3)
+        self.assertEqual(([(x, k) for x, k, _ in got], log), ([("AAA", "C")], []))
 
     def test_dipweek_exit_variants_and_the_spread_cap(self):
         # owner, 10-23 (docs/hero-plan.md): hold to the fifth close / all out at 2x, and skip quotes wider than the cap

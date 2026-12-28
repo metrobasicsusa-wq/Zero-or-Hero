@@ -40,6 +40,7 @@ BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
            "Accept": "application/json"}
 NASDAQ_TIME = {"time-pre-market": "pre-market", "time-after-hours": "post-market"}
 CHECK_DAYS = 21     # calendar days of Nasdaq cross-check
+GIVE_UP = 2   # Nasdaq calls that fail before any answered: it is not there (12-18 on, sixteen 30-second waits held the 09:00 cycle for ten minutes)
 CONFIRM_DAYS = 30   # calendar days of Yahoo confirmation
 MOVE_DAYS = 25      # a confirmed date further from ours than this is another quarter's
 
@@ -109,6 +110,8 @@ def cross_check(av: list[dict], today: date, days: int = CHECK_DAYS, get=request
         while d <= today + timedelta(days=days):
             if d.weekday() < 5:
                 nas[d.isoformat()] = fetch_nasdaq(d.isoformat(), get, errors)
+                if len(errors) >= GIVE_UP and not any(nas.values()):
+                    break
                 _time.sleep(pause)
             d += timedelta(days=1)
         rows, check = overlay(av, nas)
