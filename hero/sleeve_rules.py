@@ -386,6 +386,23 @@ def too_wide(run, spec, c: dict, ask: float) -> tuple[float, bool]:
     return bid, False
 
 
+def out_of_reach(run, spec, und: str, got, each: float) -> bool:
+    """True when the name has no contract to buy, or one contract costs more than the ledger holds. Written down since
+    12-27: both were passed over without a word, so pullback-500 / -1000 went two months without one order and the log read
+    as if nothing had come up (research/2026-12-27-seat.md)."""
+    sid = spec.get("id", spec.get("kind", ""))
+    if not got:
+        run.j.event("sleeve_skip", dry_run=True, sleeve=sid, symbol=und, reason="no_contract",
+                    why=f"{sid}：{und} 在要的到期和行权价里没有合约，或取不到卖价，换下一只")
+        return True
+    c, ask = got
+    if ask * 100 <= each:
+        return False
+    run.j.event("sleeve_skip", dry_run=True, sleeve=sid, symbol=c["symbol"], reason="over_budget", ask=ask,
+                why=f"{sid}：{c['symbol']} 一张 ${ask * 100:,.2f}，账本只剩 ${each:,.2f}，买不起，换下一只")
+    return True
+
+
 def realized_vol(run, sym: str = "SPY", n: int = 20) -> float | None:
     """Annualised standard deviation of the last n daily close-to-close moves, None without enough closes."""
     xs = (closes(run, [sym], 60).get(sym) or [])[-(n + 1):]
@@ -436,7 +453,7 @@ class Overnight:
         for r, und, spot, pos in sorted(found, reverse=True)[:8]:
             got = option_pick(run, und, "C", spot, spec.get("offset", 0.03), (run.today + timedelta(days=5)).isoformat(),
                               (run.today + timedelta(days=12)).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             bid, skip = too_wide(run, spec, c, ask)
@@ -506,7 +523,7 @@ class Pead:
                 continue
             got = option_pick(run, und, "C", spot, spec.get("offset", 0.03), (run.today + timedelta(days=5)).isoformat(),
                               (run.today + timedelta(days=12)).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             exp = c["expiration_date"]
@@ -664,7 +681,7 @@ class Gap:
             if len(picks) >= n:
                 break
             got = option_pick(run, und, "C", spot, 0.01, day, (run.today + timedelta(days=4)).isoformat())
-            if got and got[1] * 100 <= each:
+            if not out_of_reach(run, spec, und, got, each):
                 c, ask = got
                 picks.append({"sym": c["symbol"], "asset": "option", "und": und, "ask": ask, "trail": True, "expiry": c["expiration_date"],
                               "exit_day": day, "exit_at": "15:50",
@@ -714,7 +731,7 @@ class BreakGap:
             kind = "C" if g > 0 else "P"
             got = option_pick(run, und, kind, spot, spec.get("offset", 0.006), (run.today + timedelta(days=1)).isoformat(),
                               (run.today + timedelta(days=8)).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             exp = c["expiration_date"]
@@ -801,7 +818,7 @@ class DipWeek:
         for g, und, spot, failed in sorted(gaps)[:8]:
             got = option_pick(run, und, "C", spot, spec.get("offset", 0.03), (run.today + timedelta(days=5)).isoformat(),
                               (run.today + timedelta(days=12)).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             bid, skip = too_wide(run, spec, c, ask)
@@ -861,7 +878,7 @@ class Pullback:
         for dip, und, spot, mom in sorted(found)[:8]:
             got = option_pick(run, und, "C", spot, spec.get("offset", 0.0), (run.today + timedelta(days=spec.get("min_days", 8))).isoformat(),
                               (run.today + timedelta(days=spec.get("max_days", 12))).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             bid, skip = too_wide(run, spec, c, ask)
@@ -929,7 +946,7 @@ class Streak:
             lo, hi = spec.get("dte", (5, 12))
             got = option_pick(run, und, "C", spot, spec.get("offset", 0.0), (run.today + timedelta(days=lo)).isoformat(),
                               (run.today + timedelta(days=hi)).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             bid, skip = too_wide(run, spec, c, ask)
@@ -990,7 +1007,7 @@ class Bounce:
         each = budget(run, spec, s, 1)
         for u10, und, spot in sorted(found, reverse=True):
             got = option_pick(run, und, "C", spot, spec.get("offset", 0.006), day, (run.today + timedelta(days=7)).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             bid, skip = too_wide(run, spec, c, ask)
@@ -1029,7 +1046,7 @@ class OpenGap:
         for _, und, spot, g in sorted(gaps, reverse=True)[:8]:
             kind = "C" if g > 0 else "P"
             got = option_pick(run, und, kind, spot, spec.get("offset", 0.006), day, (run.today + timedelta(days=7)).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             exp, side = c["expiration_date"], "看涨" if kind == "C" else "看跌"
@@ -1179,7 +1196,7 @@ class Flush:
             if len(picks) >= n:
                 break
             got = option_pick(run, und, "C", spot, 0.01, day, (run.today + timedelta(days=4)).isoformat())
-            if got and got[1] * 100 <= each:
+            if not out_of_reach(run, spec, und, got, each):
                 c, ask = got
                 picks.append({"sym": c["symbol"], "asset": "option", "und": und, "ask": ask, "take": 2, "expiry": c["expiration_date"],
                               "exit_day": day, "exit_at": "15:50",
@@ -1578,7 +1595,7 @@ class Era:
                 continue
             got = option_pick(run, und, kind, spot, spec.get("offset", 0.0), (run.today + timedelta(days=lo)).isoformat(),
                               (run.today + timedelta(days=hi)).isoformat())
-            if not got or got[1] * 100 > each:
+            if out_of_reach(run, spec, und, got, each):
                 continue
             c, ask = got
             bid, skip = too_wide(run, spec, c, ask)

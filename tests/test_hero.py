@@ -4724,6 +4724,20 @@ class SleeveRules(unittest.TestCase):
         b.bars["SPY"] = [{"t": f"2026-09-{d:02d}T04:00:00Z", "c": 100.0 + (0.1 if d % 2 else 0.0)} for d in range(1, 29)]   # ~1% vol
         self.assertEqual(sr.Pullback().entries(r(15, 50), {"min_vol": 0.103}, fresh()), ("2026-10-16", []))   # calm: sits out, like dip-week
         self.assertEqual(sr.Pullback().entries(r(15, 50), {"max_spread": 0.10}, fresh()), ("2026-10-16", []))   # 0.40 / 0.50 is 22% wide
+        # 12-27: a contract the ledger cannot pay for, or none listed, used to be passed over without a word
+        log = []
+        def spy(cash, listed=True):
+            run = r(15, 50)
+            run.j.event = lambda kind, **kw: log.append((kind, kw))
+            if not listed:
+                run.c.option_contracts = lambda und, **kw: []
+            return sr.Pullback().entries(run, {"id": "pullback-500"}, {"slots": {}, "cash": cash, "open": []})
+        self.assertEqual((spy(50.0)[1][0]["und"], log), ("AAA", []))                               # exactly affordable: bought, nothing to explain
+        self.assertEqual(spy(49.0), ("2026-10-16", []))
+        self.assertEqual([(k, e["reason"], e["dry_run"]) for k, e in log], [("sleeve_skip", "over_budget", True)])   # dry_run: a line in the log, not a push
+        self.assertIn("一张 $50.00，账本只剩 $49.00，买不起，换下一只", log[0][1]["why"])
+        self.assertEqual(spy(500.0, listed=False), ("2026-10-16", []))
+        self.assertEqual((log[-1][1]["reason"], log[-1][1]["symbol"], len(log)), ("no_contract", "AAA", 2))
 
     def test_bottom_buys_the_first_index_etf_on_its_third_straight_down_close(self):
         # owner, 10-26 (「抄底 我需要个抄底时机 这也是一个 hero 方式」): research/2026-10-26-bottom.md, the one signal that beat the control
@@ -7684,12 +7698,12 @@ class HeroPlanConfig(unittest.TestCase):
         self.assertEqual(len(by), len(cfg["sleeves"]["list"]))
         near = [by[sid] for sid in ("spy0dte-near-500", "spy0dte-near-1000")]            # owner, 12-08: 「为赚钱，改成每天押净值 1%」
         self.assertTrue(all("fraction" not in s for s in near))
-        self.assertAlmostEqual(sum(s["equity_stake"] for s in near), 0.01)               # the two together: 1% of the account a day
+        self.assertAlmostEqual(sum(s["equity_stake"] for s in near), 0.008)              # the two together: 1% of the account a day (owner, 12-08), 0.8% since 12-27 (the ten o'clock one 0.3%)
         drive = [by[sid] for sid in ("spy0dte-500", "spy0dte-1000")]                     # owner, 12-09: 「改」 -- no longer all in
         self.assertTrue(all("fraction" not in s and s["equity_stake"] == 0.005 for s in drive))
         self.assertEqual([s["min_move"] for s in drive], [0.005, 0.005])                 # the trigger and the takes stay as they were
         self.assertEqual([s["take"] for s in drive], [3, 5])
-        self.assertAlmostEqual(sum(s.get("equity_stake", 0) for s in by.values() if not s.get("plan_only")), 0.02)  # the four real SPY ledgers
+        self.assertAlmostEqual(sum(s.get("equity_stake", 0) for s in by.values() if not s.get("plan_only")), 0.018)  # the four real SPY ledgers
         for sid in ("nvda0dte-500", "nvda0dte-1000", "tsla0dte-5x-500", "tsla0dte-5x-1000", "spydip-500", "spydip-1000", "pead-1000",
                     "qqq0dte-500", "qqq0dte-1000", "tsla0dte-500", "tsla0dte-1000"):
             self.assertTrue(by[sid].get("stop_entries"), sid)                             # not hero candidates (or too dear): no new entries
@@ -7725,9 +7739,24 @@ class HeroPlanConfig(unittest.TestCase):
         for sid in ("bottom-500", "bottom-1000", "bottom-2000", "green-2000"):            # these had plan ledgers of their kind already
             self.assertTrue(by[sid].get("stop_entries"), sid)
         self.assertTrue(all(by[sid].get("plan_only") for sid in ("bottom-plan-500", "bottom-plan-1000", "bottom-plan-2000", "green-plan-2000")))
-        for sid in ("wk-news-500", "wk-news-1000", "spy0dte-near-500", "spy0dte-near-1000",
-                    "pead-500", "pullback-500", "pullback-1000"):
-            self.assertFalse(by[sid].get("stop_entries"), sid)                           # still opening real tickets after 12-23
+        self.assertEqual(sorted(x for x, s in by.items() if not s.get("plan_only") and not s.get("stop_entries")),
+                         ["pead-500", "pullback-1000", "pullback-500", "spy0dte-near-1000", "spy0dte-near-500"])   # still opening real tickets after 12-27
+
+    def test_the_seat_check_of_12_27_stops_the_weekend_news_ledgers_and_shrinks_the_ten_o_clock_one(self):
+        """12-27, Sunday second pass (research/2026-12-27-seat.md, the line written in notes/experiments.md 待做 37 before the
+        numbers): wk-news loses on its long history at the spreads we actually paid, so it goes on on paper; near at 10:00
+        cannot be told apart from nothing, so at most 0.3% of the account a trade, with a paper twin at the old 0.5%."""
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
+        by = {s["id"]: s for s in cfg["sleeves"]["list"]}
+        rule = lambda s: {k: v for k, v in s.items() if k not in ("id", "name", "note", "variant", "stop_entries", "plan_only")}
+        for size in ("500", "1000"):
+            live, twin = by[f"wk-news-{size}"], by[f"wk-news-plan-{size}"]
+            self.assertTrue(live.get("stop_entries") and twin.get("plan_only") and not twin.get("stop_entries"), size)
+            self.assertEqual(rule(live), rule(twin), size)
+        near, twin = by["spy0dte-near-500"], by["spy0dte-near-plan-500"]
+        self.assertEqual((near["equity_stake"], twin["equity_stake"], by["spy0dte-near-1000"]["equity_stake"]), (0.003, 0.005, 0.005))
+        self.assertEqual({**rule(near), "equity_stake": 0}, {**rule(twin), "equity_stake": 0})
+        self.assertTrue(twin.get("plan_only"))
 
     def test_the_loss_line_of_12_16_stops_the_old_ledgers_and_keeps_a_twin(self):
         """Owner, 12-16 (「老账本加止损线」): a 做法 whose real orders have lost $1,000 in total opens no new real tickets

@@ -1,0 +1,202 @@
+{
+ "end": "2026-12-24",
+ "family_quotes": 51,
+ "rules": {
+  "wk-news": {
+   "n": 352,
+   "own_quotes": 21,
+   "paid_over_mid": 0.0638,
+   "cost_from": "自己",
+   "quotes": 21,
+   "c": 0.0568,
+   "c_other": 0.1119,
+   "study_cost": 0.1,
+   "study_mean": -0.0891,
+   "mean": -0.0064,
+   "trim": -0.0166,
+   "other": -0.1108,
+   "break_even": 0.0536,
+   "months": {
+    "rising": {
+     "n": 251,
+     "mean": -0.0069,
+     "trim": -0.0213
+    },
+    "falling": {
+     "n": 101,
+     "mean": -0.0052,
+     "trim": -0.0415
+    }
+   },
+   "verdict": "转只演算"
+  },
+  "pead（高开 10% 以上）": {
+   "n": 34,
+   "own_quotes": 0,
+   "paid_over_mid": null,
+   "cost_from": "同类",
+   "quotes": 51,
+   "c": 0.0311,
+   "c_other": 0.0674,
+   "study_cost": 0.1,
+   "study_mean": 0.7069,
+   "mean": 0.9604,
+   "trim": 0.3083,
+   "other": 0.8227,
+   "break_even": 0.352,
+   "months": {
+    "rising": {
+     "n": 27,
+     "mean": 0.6254,
+     "trim": 0.1101
+    },
+    "falling": {
+     "n": 7,
+     "mean": 2.2522,
+     "trim": -0.1991
+    }
+   },
+   "verdict": "留，大小不动"
+  },
+  "pullback 平值": {
+   "n": 227,
+   "own_quotes": 0,
+   "paid_over_mid": null,
+   "cost_from": "同类",
+   "quotes": 51,
+   "c": 0.0311,
+   "c_other": 0.0674,
+   "study_cost": 0.05,
+   "study_mean": 0.2065,
+   "mean": 0.253,
+   "trim": 0.1166,
+   "other": 0.165,
+   "break_even": 0.1429,
+   "months": {
+    "rising": {
+     "n": 204,
+     "mean": 0.3114,
+     "trim": 0.1603
+    },
+    "falling": {
+     "n": 23,
+     "mean": -0.2656,
+     "trim": -0.5408
+    }
+   },
+   "verdict": "留，大小不动"
+  },
+  "pullback 价外 3%": {
+   "n": 226,
+   "own_quotes": 0,
+   "paid_over_mid": null,
+   "cost_from": "同类",
+   "quotes": 51,
+   "c": 0.0311,
+   "c_other": 0.0674,
+   "study_cost": 0.05,
+   "study_mean": 0.3801,
+   "mean": 0.4333,
+   "trim": 0.155,
+   "other": 0.3327,
+   "break_even": 0.208,
+   "months": {
+    "rising": {
+     "n": 203,
+     "mean": 0.5195,
+     "trim": 0.2104
+    },
+    "falling": {
+     "n": 23,
+     "mean": -0.3274,
+     "trim": -0.6153
+    }
+   },
+   "verdict": "留，大小不动"
+  },
+  "near-500（10:00）": {
+   "n": 713,
+   "own_quotes": null,
+   "cost_from": "12-16 量的",
+   "mean": 0.0066,
+   "trim": -0.0346,
+   "other": -0.0334,
+   "months": {
+    "rising": {
+     "n": 496,
+     "mean": -0.0023,
+     "trim": -0.062
+    },
+    "falling": {
+     "n": 217,
+     "mean": 0.027,
+     "trim": -0.0271
+    }
+   },
+   "verdict": "说不清：留，每笔最多押净值 0.3%"
+  },
+  "near-1000（09:35，回放用 09:45）": {
+   "n": 714,
+   "own_quotes": null,
+   "cost_from": "12-16 量的",
+   "mean": 0.0488,
+   "trim": 0.0061,
+   "other": 0.0068,
+   "months": {
+    "rising": {
+     "n": 497,
+     "mean": 0.0472,
+     "trim": -0.0145
+    },
+    "falling": {
+     "n": 217,
+     "mean": 0.0523,
+     "trim": -0.0103
+    }
+   },
+   "verdict": "留，大小不动"
+  }
+ },
+ "live_since": {
+  "near-500": {
+   "n": 16,
+   "won": 5,
+   "pnl": 152
+  },
+  "near-1000": {
+   "n": 15,
+   "won": 3,
+   "pnl": -75
+  },
+  "wk-news": {
+   "n": 9,
+   "won": 1,
+   "pnl": -1231
+  },
+  "pead": {
+   "n": 0,
+   "won": 0,
+   "pnl": 0
+  },
+  "pullback": {
+   "n": 0,
+   "won": 0,
+   "pnl": 0
+  }
+ },
+ "live_from": "2026-12-10",
+ "quiet": {
+  "orders": 0,
+  "sessions": 43,
+  "turned_down": 20,
+  "on_days": 12,
+  "half_spread_median": 0.1048,
+  "half_spread_mean": 0.1485,
+  "half_spread_min": 0.0604,
+  "half_spread_max": 0.4207,
+  "history_at_that_median": {
+   "pullback 平值": 0.0805,
+   "pullback 价外 3%": 0.236
+  }
+ }
+}

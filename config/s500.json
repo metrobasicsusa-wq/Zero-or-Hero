@@ -143,8 +143,8 @@
       {"id": "nvda0dte-1000", "kind": "zdte", "half_take": true, "start": 1000, "name": "NVDA 末日单【变体：5 倍止盈（$500 版 3 倍）】",
        "und": "NVDA", "offset": 0.006, "take": 5, "variant": "10-22 用户（样本太慢）：$1,000 账本从 10-23 起是 $500 版的变体——5 倍止盈（$500 版 3 倍）；之前两个账本买同一只，不算两个样本", "stop_entries": true, "note": "10-23 用户「改」（docs/hero-plan.md）：不是 hero 候选（押一半 0/35 轮、押满 0–0.7%），停止进场、只由演算替身记录"
       },
-      {"id": "spy0dte-near-500", "kind": "zdte", "half_take": true, "start": 500, "name": "SPY 末日单，离现价 0.3%",
-       "und": "SPY", "offset": 0.003, "take": 3, "equity_stake": 0.005, "note": "10-23 用户「改」（docs/hero-plan.md）：押满——回测里押一半的末日单出不了 hero（SPY 0.3% 现行出场 0/58 轮），押满每轮 1–3%、一轮 2 笔（research/2026-10-23-hero-game.md）；11-16 晚加过「SPY 昨收低于 20 日均线才做」，11-17 用真实期权价并排查了 29 条线，这个条件在 SPY、QQQ、IWM 上都不成立（research/2026-11-16-zdte-detect.md），用户「照你的来」，11-17 收盘后改回每天做；12-08 用户「为赚钱，改成每天押净值 1%」：不再押满、不再按轮记 hero——两本合起来每天最多押账户净值的 1%（各 0.5%，equity_stake），只买整张，一张比这一份贵就不买；账本的现金只是累计结果，不再归零重开（research/2026-12-05-near-check.md、2026-12-06-near-timing.md、2026-12-07-near-fillcost.md、2026-12-08-near-sizing.md；docs/hero-plan.md 第八节）"
+      {"id": "spy0dte-near-500", "kind": "zdte", "half_take": true, "start": 500, "name": "SPY 末日单，离现价 0.3%；12-28 起每次最多押账户净值 0.3%",
+       "und": "SPY", "offset": 0.003, "take": 3, "equity_stake": 0.003, "note": "12-27 周日第二遍（notes/experiments.md 待做 37，research/2026-12-27-seat.md）：10:00 这一档的长历史按量到的成本平均 +0.7%，去掉最好 3 笔、或换一种量成本的办法就是负的，按事先写的线算「说不清」，每次从账户净值 0.5% 减到 0.3%；0.3% 约 $138，贵过它的日子买不起一张，所以另开 spy0dte-near-plan-500 按原来的 0.5% 接着演算。改回去：equity_stake 换回 0.005。以前的：10-23 用户「改」（docs/hero-plan.md）：押满——回测里押一半的末日单出不了 hero（SPY 0.3% 现行出场 0/58 轮），押满每轮 1–3%、一轮 2 笔（research/2026-10-23-hero-game.md）；11-16 晚加过「SPY 昨收低于 20 日均线才做」，11-17 用真实期权价并排查了 29 条线，这个条件在 SPY、QQQ、IWM 上都不成立（research/2026-11-16-zdte-detect.md），用户「照你的来」，11-17 收盘后改回每天做；12-08 用户「为赚钱，改成每天押净值 1%」：不再押满、不再按轮记 hero——两本合起来每天最多押账户净值的 1%（各 0.5%，equity_stake），只买整张，一张比这一份贵就不买；账本的现金只是累计结果，不再归零重开（research/2026-12-05-near-check.md、2026-12-06-near-timing.md、2026-12-07-near-fillcost.md、2026-12-08-near-sizing.md；docs/hero-plan.md 第八节）"
       },
       {"id": "spy0dte-near-1000", "kind": "zdte", "half_take": true, "start": 1000, "name": "SPY 末日单，离现价 0.3%【变体：09:35 进场（$500 版 10:00）】",
        "entry": "09:35", "und": "SPY", "offset": 0.003, "take": 3, "variant": "10-22 用户（样本太慢）：$1,000 账本从 10-23 起是 $500 版的变体——09:35 进场（$500 版 10:00）；之前两个账本买同一只，不算两个样本", "equity_stake": 0.005, "note": "10-23 用户「改」（docs/hero-plan.md）：押满——回测里押一半的末日单出不了 hero（SPY 0.3% 现行出场 0/58 轮），押满每轮 1–3%、一轮 2 笔（research/2026-10-23-hero-game.md）；11-16 晚加过「SPY 昨收低于 20 日均线才做」，11-17 用真实期权价并排查了 29 条线，这个条件在 SPY、QQQ、IWM 上都不成立（research/2026-11-16-zdte-detect.md），用户「照你的来」，11-17 收盘后改回每天做；12-08 用户「为赚钱，改成每天押净值 1%」：不再押满、不再按轮记 hero——两本合起来每天最多押账户净值的 1%（各 0.5%，equity_stake），只买整张，一张比这一份贵就不买；账本的现金只是累计结果，不再归零重开（research/2026-12-05-near-check.md、2026-12-06-near-timing.md、2026-12-07-near-fillcost.md、2026-12-08-near-sizing.md；docs/hero-plan.md 第八节）"
@@ -190,18 +190,18 @@
         "variant": "10-22 用户（样本太慢）：$1,000 账本从 10-23 起是 $500 版的变体——挑 3 只（$500 版 1 只）；之前两个账本买同一只，不算两个样本"
       },
       {
-        "id": "wk-news-500",
+        "id": "wk-news-500", "stop_entries": true,
         "kind": "weekly",
         "start": 500,
-        "name": "周内新闻挑股",
+        "name": "周内新闻挑股；12-28 起停开新仓，只演算（上线前的长历史按我们自己量到的买卖价差算不赚）",
         "mode": "news",
         "n": 3
       },
       {
-        "id": "wk-news-1000",
+        "id": "wk-news-1000", "stop_entries": true,
         "kind": "weekly",
         "start": 1000,
-        "name": "周内新闻挑股【变体：离现价 2%（$500 版 1%）】",
+        "name": "周内新闻挑股【变体：离现价 2%（$500 版 1%）】；12-28 起停开新仓，只演算（上线前的长历史按我们自己量到的买卖价差算不赚）",
         "mode": "news",
         "n": 3, "otm": 0.02,
         "variant": "10-22 用户（样本太慢）：$1,000 账本从 10-23 起是 $500 版的变体——离现价 2%（$500 版 1%）；之前两个账本买同一只，不算两个样本"
@@ -562,6 +562,9 @@
       {"id": "wk-momo-plan-1000", "kind": "weekly", "start": 1000, "name": "周内动量股只买看涨【变体：挑 3 只（$500 版 1 只）】（只演算，12-10 起）", "mode": "momentum", "n": 3, "plan_only": true, "note": "12-09 用户「都可以按你的建议改」：实盘 wk-momo-1000 停止进场，这里照同一条规则接着记"},
       {"id": "tqqq-plan-500", "kind": "letf", "start": 500, "name": "TQQQ 20 日均线上方持有（只演算，12-10 起）", "sym": "TQQQ", "ma": 20, "fraction": 1.0, "plan_only": true, "note": "12-09 用户「都可以按你的建议改」：实盘 tqqq-500 停止进场，这里照同一条规则接着记"},
       {"id": "tqqq-plan-1000", "kind": "letf", "start": 1000, "name": "TQQQ 20 日均线上方持有【变体：50 日均线（$500 版 20 日）】（只演算，12-10 起）", "sym": "TQQQ", "ma": 50, "fraction": 1.0, "plan_only": true, "note": "12-09 用户「都可以按你的建议改」：实盘 tqqq-1000 停止进场，这里照同一条规则接着记"},
+      {"id": "wk-news-plan-500", "kind": "weekly", "start": 500, "name": "周内新闻挑股（只演算，12-28 起）", "mode": "news", "n": 3, "plan_only": true, "note": "12-27：实盘 wk-news-500 停止进场（research/2026-12-27-seat.md），这里照同一条规则接着记"},
+      {"id": "wk-news-plan-1000", "kind": "weekly", "start": 1000, "name": "周内新闻挑股【变体：离现价 2%（$500 版 1%）】（只演算，12-28 起）", "mode": "news", "n": 3, "otm": 0.02, "plan_only": true, "note": "12-27：实盘 wk-news-1000 停止进场（research/2026-12-27-seat.md），这里照同一条规则接着记"},
+      {"id": "spy0dte-near-plan-500", "kind": "zdte", "half_take": true, "start": 500, "name": "SPY 末日单，离现价 0.3%：同 spy0dte-near-500，按原来的每次最多账户净值 0.5%（只演算，12-28 起）", "und": "SPY", "offset": 0.003, "take": 3, "equity_stake": 0.005, "plan_only": true, "note": "12-27：实盘那本减到 0.3% 以后，一张贵过约 $138 的日子买不起（12-10 到 12-23 的 10 天里有 4 天），这里按原来的大小天天记，两本并排（research/2026-12-27-seat.md）"},
       {"id": "fadelotto-plan", "kind": "fadelotto", "start": 10000,
        "name": "彩票样本：10:00–15:00 高开 / 低开 3%+ 还没回到开盘价，卖价 ≤ $1.00，每只每天第一次符合就记 1 张（只演算，攒样本）；其中高开 / 低开 5%+、卖价 ≤ $0.50 的在「成交」频道提醒", "gap": 0.03, "max_ask": 1.0,
        "scan_from": "10:00", "scan_until": "15:00", "watch": ["SPCX"], "every": true, "qty": 1, "alert": true, "alert_gap": 0.05, "alert_max_ask": 0.5, "zero_line": 0,
