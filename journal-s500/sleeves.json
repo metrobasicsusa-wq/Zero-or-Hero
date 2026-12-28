@@ -10945,28 +10945,6 @@
    "zeros": 0,
    "open": [
     {
-     "tid": "2026W49-4ac390",
-     "kind": "net",
-     "sym": "IREN261224C00019000",
-     "asset": "option",
-     "und": "IREN",
-     "qty": 1,
-     "cost": 0.73,
-     "paid": 73.0,
-     "opened": "2026-11-30 10:00",
-     "why": "撒网：暴跌后反弹、高波动；IREN 2026-12-24 到期、价外 20% 看涨 19，20 倍止盈；一半 $59.33 买不起一张，押上账本买 1 张",
-     "expiry": "2026-12-24",
-     "exit_day": "2026-12-24",
-     "exit_at": "15:30",
-     "trail": false,
-     "best_bid": 1.1,
-     "expiry_out": null,
-     "take_x": 20,
-     "take": 14.6,
-     "sell_cid": "sl-net-500-2026W49-4ac390-x0690",
-     "sell_why": "2026-12-24 15:30 到时卖出"
-    },
-    {
      "tid": "2026W50-1068f3",
      "kind": "net",
      "sym": "CRWV261231C00055000",
@@ -10985,7 +10963,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 43.2,
-     "take_cid": "sl-net-500-2026W50-1068f3-t8bc0"
+     "take_cid": "sl-net-500-2026W50-1068f3-tfc0e"
     }
    ],
    "closed": [
@@ -11044,6 +11022,34 @@
      "how": "券商已无持仓（到期作废）",
      "closed": "2026-12-21 09:30",
      "ret": -1.0
+    },
+    {
+     "tid": "2026W49-4ac390",
+     "kind": "net",
+     "sym": "IREN261224C00019000",
+     "asset": "option",
+     "und": "IREN",
+     "qty": 1,
+     "cost": 0.73,
+     "paid": 73.0,
+     "opened": "2026-11-30 10:00",
+     "why": "撒网：暴跌后反弹、高波动；IREN 2026-12-24 到期、价外 20% 看涨 19，20 倍止盈；一半 $59.33 买不起一张，押上账本买 1 张",
+     "expiry": "2026-12-24",
+     "exit_day": "2026-12-24",
+     "exit_at": "15:30",
+     "trail": false,
+     "best_bid": 1.1,
+     "expiry_out": null,
+     "take_x": 20,
+     "take": 14.6,
+     "sell_cid": "sl-net-500-2026W49-4ac390-x0690",
+     "sell_why": "2026-12-24 15:30 到时卖出",
+     "state": "closed",
+     "exit_price": 0.0,
+     "proceeds": 0.0,
+     "how": "券商已无持仓（到期作废）",
+     "closed": "2026-12-28 09:30",
+     "ret": -1.0
     }
    ],
    "slots": {
@@ -11086,7 +11092,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 110.0,
-     "take_cid": "sl-net-1000-2026W50-b99601-t8f4d"
+     "take_cid": "sl-net-1000-2026W50-b99601-taf85"
     },
     {
      "tid": "2026W50-2b9230",
@@ -11107,7 +11113,7 @@
      "expiry_out": null,
      "take_x": 20,
      "take": 43.2,
-     "take_cid": "sl-net-1000-2026W50-2b9230-t060a"
+     "take_cid": "sl-net-1000-2026W50-2b9230-ta8d8"
     }
    ],
    "closed": [
@@ -14426,12 +14432,6 @@
    "best": 500.0,
    "created": null,
    "pead_watch": {
-    "2026-12-15": [
-     "ORCL"
-    ],
-    "2026-12-17": [
-     "ACN"
-    ],
     "2026-12-18": [
      "MU",
      "NKE"
