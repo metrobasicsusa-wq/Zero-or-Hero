@@ -332,7 +332,7 @@ class Build(unittest.TestCase):
             self.assertIn("不够（", md)
             self.assertIn("没有能打分的", md)                             # the week of 11-23 is not over
             self.assertEqual([c["key"] for c in js["cards"]],
-                             ["against_gap", "spy_direction", "pm_dir", "tomorrow", "follow", "earnings", "sniper", "weekbook", "quiet"])
+                             ["against_gap", "spy_direction", "pm_dir", "tomorrow", "follow", "earnings", "sniper", "weekbook", "quiet", "sources"])
             self.assertNotIn("lines", js["cards"][0])
             n_disc = sum(len(c["discrepancies"]) for c in rep["cards"])
             self.assertIn(f"（{n_disc} 处）", md)
@@ -356,6 +356,25 @@ class Quiet(unittest.TestCase):
                          [("pull-500", None, {"买不起一张": 1}), ("pull-1000", None, {"买卖价差太宽": 2})])       # pull-500 is counted from its sister's first line
         self.assertEqual({x["sessions"] for x in r["rows"]}, {37})
         self.assertIn("| pull-500 | 是 | 37 | 从来没有 | 买不起一张 1 天 |", r["lines"])
+
+
+class Sources(unittest.TestCase):
+    def test_a_source_that_stopped_answering_is_called_out(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "data" / "earnings").mkdir(parents=True)
+            for day, nas in (("2026-12-17", 11), ("2026-12-18", 0), ("2026-12-24", 0)):
+                (root / "data" / "earnings" / f"{day}.json").write_text(json.dumps({"cross_check": {"nasdaq_days": nas, "yahoo": {"answered": 6}}}))
+            for folder in ("scout", "broker"):
+                (root / "research" / folder).mkdir(parents=True)
+                (root / "research" / folder / "2026-12-24.md").write_text("x")
+            (root / "data" / "broker").mkdir()
+            (root / "data" / "broker" / "auctions.json").write_text(json.dumps({"SPY": {"2026-12-23": {}, "2026-12-24": {}}}))
+            r = sb.sources(root, {"2026-12-24": {}}, date(2026, 12, 27))                       # Sunday after a holiday Friday: 12-24 was the last session
+            self.assertEqual({x["source"]: x["missed"] for x in r["rows"]},
+                             {"纳斯达克财报日历": 5, "雅虎财报确认": 0, "官方竞价价": 0, "每日档案": 0, "侦察页": 0, "券商页": 0})
+            self.assertEqual(r["discrepancies"], ["纳斯达克财报日历：最后一次有数据是 2026-12-17，断了 5 个交易日"])
+            self.assertIn("每日档案：从来没有数据", sb.sources(root, {}, date(2026, 12, 27))["discrepancies"])
 
 
 if __name__ == "__main__":

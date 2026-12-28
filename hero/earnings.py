@@ -6,8 +6,10 @@ the company had announced 11-05) or lack the time of day. Two free cross-checks 
     pre/after-market time win; a report Alpha Vantage places inside that window but Nasdaq lists on none of
     its days is kept and marked "disputed";
   - Yahoo's calendarEvents for our symbols reporting in the next 30 days: "confirmed" is True when Yahoo no
-    longer marks the date as an estimate (the company has announced it); a confirmed Yahoo date that differs
-    from ours is kept as "yahoo_date" for a person to check.
+    longer marks the date as an estimate (the company has announced it). A confirmed Yahoo date that differs from
+    ours replaces it, ours kept as "was" (12-27: until then it was only noted "for a person to check", nobody did, and
+    of the ten conflicts since October whose real date we know Yahoo had nine right and our calendar none; that evening
+    TSMC and Morgan Stanley stood at 1-21 here and at 1-14 on their own sites).
 Both are best effort: when either cannot be reached the calendar is Alpha Vantage's alone, as before.
 
 Only the experiments' own symbols are kept. Each fetch is also archived by date, so a later
@@ -39,6 +41,7 @@ BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
 NASDAQ_TIME = {"time-pre-market": "pre-market", "time-after-hours": "post-market"}
 CHECK_DAYS = 21     # calendar days of Nasdaq cross-check
 CONFIRM_DAYS = 30   # calendar days of Yahoo confirmation
+MOVE_DAYS = 25      # a confirmed date further from ours than this is another quarter's
 
 
 def fetch(key: str) -> list[dict]:
@@ -49,13 +52,15 @@ def fetch(key: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(r.text)))
 
 
-def fetch_nasdaq(day: str, get=requests.get) -> list[dict] | None:
-    """Nasdaq's calendar for one date in Alpha Vantage's row shape; None when it cannot be read."""
+def fetch_nasdaq(day: str, get=requests.get, errors: list | None = None) -> list[dict] | None:
+    """Nasdaq's calendar for one date in Alpha Vantage's row shape; None when it cannot be read (why goes into `errors`)."""
     try:
         r = get(NASDAQ, params={"date": day}, headers=BROWSER, timeout=30)
         r.raise_for_status()
         rows = ((r.json() or {}).get("data") or {}).get("rows") or []
-    except Exception:
+    except Exception as e:
+        if errors is not None:
+            errors.append(f"{day} {type(e).__name__}: {str(e)[:160]}")
         return None
     return [{"symbol": x["symbol"], "reportDate": day, "timeOfTheDay": NASDAQ_TIME.get(x.get("time") or "", ""),
              "estimate": (x.get("epsForecast") or "").replace("$", "").strip() or None, "fiscalDateEnding": None}
@@ -99,14 +104,17 @@ def overlay(av: list[dict], nas: dict[str, list[dict] | None]) -> tuple[list[dic
 def cross_check(av: list[dict], today: date, days: int = CHECK_DAYS, get=requests.get, pause: float = 0.3) -> tuple[list[dict], dict]:
     """Alpha Vantage's rows with Nasdaq's next `days` calendar days applied; never raises."""
     try:
-        nas = {}
+        nas, errors = {}, []
         d = today
         while d <= today + timedelta(days=days):
             if d.weekday() < 5:
-                nas[d.isoformat()] = fetch_nasdaq(d.isoformat(), get)
+                nas[d.isoformat()] = fetch_nasdaq(d.isoformat(), get, errors)
                 _time.sleep(pause)
             d += timedelta(days=1)
-        return overlay(av, nas)
+        rows, check = overlay(av, nas)
+        if not check.get("days"):      # it answered on no day at all from 12-18 on, and the file only said 0
+            check["error"] = "Nasdaq: " + (errors[-1] if errors else "answered with no rows on any day")
+        return rows, check
     except Exception as e:
         return av, {"error": str(e)[:200]}
 
@@ -168,7 +176,8 @@ def fill_missing(rows: list[dict], today: date, symbols, days: int = 4, lookup=N
 
 
 def confirm(data: dict, today: date, days: int = CONFIRM_DAYS, lookup=None) -> dict:
-    """Mark our reports in the next `days` as company-confirmed (or not) from Yahoo; returns a summary."""
+    """Mark our reports in the next `days` as company-confirmed (or not) from Yahoo, and take the date the company has
+    announced where ours differs (`was` keeps the old one); returns a summary."""
     lookup = lookup or yahoo_dates
     end = (today + timedelta(days=days)).isoformat()
     soon = sorted(s for s, rs in data["reports"].items() if any(today.isoformat() <= r["date"] <= end for r in rs))
@@ -181,13 +190,17 @@ def confirm(data: dict, today: date, days: int = CONFIRM_DAYS, lookup=None) -> d
         for r in data["reports"][sym]:
             if not (today.isoformat() <= r["date"] <= end):
                 continue
+            when = yahoo_time(y.get("ts"))
             if y["date"] == r["date"]:
                 r["confirmed"] = y["confirmed"]
+                if y["confirmed"] and when and r.get("time", "unknown") == "unknown":
+                    r["time"] = when
+            elif y["confirmed"] and y["date"] >= today.isoformat() and abs((date.fromisoformat(y["date"]) - date.fromisoformat(r["date"])).days) <= MOVE_DAYS:
+                conflicts.append([sym, r["date"], y["date"]])
+                r.update(was=r["date"], date=y["date"], time=when or r.get("time", "unknown"), confirmed=True)
             else:
                 r["confirmed"] = False
-                if y["confirmed"]:
-                    r["yahoo_date"] = y["date"]
-                    conflicts.append([sym, r["date"], y["date"]])
+        data["reports"][sym].sort(key=lambda r: r["date"])
     return {"asked": len(soon), "answered": len(got), "confirmed": sum(1 for v in got.values() if v["confirmed"]),
             "conflicts": conflicts}
 

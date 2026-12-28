@@ -1488,7 +1488,7 @@ class Earnings(unittest.TestCase):
         earnings.fetch = lambda key: calls.append(key) or self.ROWS
         nas = {"2026-10-06": [{"symbol": "UP1", "reportDate": "2026-10-06", "timeOfTheDay": "post-market", "estimate": None}]}
         try:
-          with mock.patch.object(earnings, "fetch_nasdaq", lambda day, get=None: nas.get(day, [])), \
+          with mock.patch.object(earnings, "fetch_nasdaq", lambda day, get=None, errors=None: nas.get(day, [])), \
                 mock.patch.object(earnings._time, "sleep", lambda s: None), \
                 mock.patch.object(earnings, "yahoo_dates", lambda syms, **k: {"UP1": {"date": "2026-10-06", "confirmed": True}}):
             with tempfile.TemporaryDirectory() as d:
@@ -1551,8 +1551,40 @@ class Earnings(unittest.TestCase):
         sm = earnings.confirm(data, date(2026, 10, 19), lookup=lambda syms: asked.extend(syms) or ys)
         self.assertEqual(asked, ["GE", "NOC"])                         # AAPL is beyond 30 days
         self.assertTrue(data["reports"]["GE"][0]["confirmed"])
-        self.assertEqual((data["reports"]["NOC"][0]["confirmed"], data["reports"]["NOC"][0]["yahoo_date"]), (False, "2026-10-20"))
+        # 12-27: the date the company announced replaces ours (it was right 9 times of 10, ours never); ours stays as "was"
+        self.assertEqual(data["reports"]["NOC"][0], {"date": "2026-10-20", "was": "2026-10-26", "time": "pre-market", "confirmed": True})
         self.assertEqual(sm["conflicts"], [["NOC", "2026-10-26", "2026-10-20"]])
+
+    def test_an_announced_date_moves_ours_and_the_option_guard_follows(self):
+        from zoneinfo import ZoneInfo
+        from hero.sleeves import Runner
+        ts = lambda d, h, m: int(datetime(2027, 1, d, h, m, tzinfo=ZoneInfo("America/New_York")).timestamp())
+        fresh = lambda: {"reports": {"TSM": [{"date": "2027-01-21", "time": "unknown"}, {"date": "2027-04-15", "time": "unknown"}],
+                                     "GS": [{"date": "2027-01-21", "time": "unknown"}], "JPM": [{"date": "2027-01-14", "time": "unknown"}],
+                                     "OLD": [{"date": "2027-01-20", "time": "unknown"}], "FAR": [{"date": "2027-01-04", "time": "unknown"}]}}
+        ys = {"TSM": {"date": "2027-01-14", "confirmed": True, "ts": ts(14, 1, 0)}, "GS": {"date": "2027-01-19", "confirmed": False, "ts": ts(19, 7, 30)},
+              "JPM": {"date": "2027-01-14", "confirmed": True, "ts": ts(14, 6, 45)}, "OLD": {"date": "2026-12-20", "confirmed": True}, "FAR": {"date": "2027-02-10", "confirmed": True}}
+        data = fresh()
+        sm = earnings.confirm(data, date(2026, 12, 28), lookup=lambda syms: ys)
+        r = data["reports"]
+        self.assertEqual(r["TSM"][0], {"date": "2027-01-14", "was": "2027-01-21", "time": "pre-market", "confirmed": True})
+        self.assertEqual(r["TSM"][1]["date"], "2027-04-15")                                                     # the next quarter is not touched
+        self.assertEqual(r["GS"][0], {"date": "2027-01-21", "time": "unknown", "confirmed": False})              # an estimate does not move ours
+        self.assertEqual(r["JPM"][0], {"date": "2027-01-14", "time": "pre-market", "confirmed": True})           # the same day: the hour is filled in
+        self.assertEqual((r["OLD"][0]["date"], r["FAR"][0]["date"]), ("2027-01-20", "2027-01-04"))               # last quarter's, or another one: no
+        self.assertEqual(sm["conflicts"], [["TSM", "2027-01-21", "2027-01-14"]])
+        run = Runner.__new__(Runner)                                                                             # a ticket out on 1-15 now holds the report
+        run.today, run._cal = date(2027, 1, 6), r
+        self.assertEqual(run.report_inside("TSM", "2027-01-15")["date"], "2027-01-14")
+        run._cal = fresh()["reports"]
+        self.assertIsNone(run.report_inside("TSM", "2027-01-15"))                                                # and did not see it before
+
+    def test_a_silent_nasdaq_says_why(self):
+        def dead(*a, **k):
+            raise ConnectionError("403 Forbidden")
+        rows, ch = earnings.cross_check([], date(2026, 12, 28), days=2, get=dead, pause=0)
+        self.assertEqual((rows, ch["days"]), ([], []))
+        self.assertIn("ConnectionError: 403 Forbidden", ch["error"])
 
     def engine(self, d, cal, positions=()):
         closes = {"SPY": series(0.001, seed=5), "UP1": series(0.002, seed=1)}
@@ -11069,6 +11101,6 @@ class Weekbook(unittest.TestCase):
 # Feature tests kept in their own files (built in parallel on 11-23) run with this suite, so the pre-push hook sees them.
 from tests.test_calendar_week import TestCalendarWeek  # noqa: E402,F401
 from tests.test_horizonbook import Inputs, QuarterBook, WeekBook, Run  # noqa: E402,F401
-from tests.test_scoreboard import AgainstGap, Tomorrow, Follow, PmDir, Network, Build, Quiet  # noqa: E402,F401
+from tests.test_scoreboard import AgainstGap, Tomorrow, Follow, PmDir, Network, Build, Quiet, Sources  # noqa: E402,F401
 from tests.test_broker_read import TestAuctions, TestActivities, TestHistoryLevelsQuotes, TestCorporateAndRun  # noqa: E402,F401
 from tests.test_session import TestSessionClock  # noqa: E402,F401

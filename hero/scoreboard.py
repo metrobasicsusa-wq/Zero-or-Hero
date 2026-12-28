@@ -1063,6 +1063,41 @@ def quiet(root: Path, today: date) -> dict:
             "rows": rows, "discrepancies": [], "unparsed": [], "lines": lines}
 
 
+# ---------- 9. sources that went quiet ----------
+def sources(root: Path, cards: dict[str, dict], today: date) -> dict:
+    """The last day each machine source really answered. 12-27: Nasdaq's report calendar had answered on no day since 12-17
+    and the option search had run seven weeks on old prices; both files were written every time, on time."""
+    from hero import session
+    due = session.prev_session(today) if today.weekday() < 5 else session.prev_session(today + timedelta(days=1))
+    last: dict[str, str | None] = {"纳斯达克财报日历": None, "雅虎财报确认": None}
+    for p in sorted((root / "data" / "earnings").glob("20??-??-??.json")):
+        cc = json.loads(p.read_text()).get("cross_check") or {}
+        if cc.get("nasdaq_days"):
+            last["纳斯达克财报日历"] = p.stem
+        if (cc.get("yahoo") or {}).get("answered"):
+            last["雅虎财报确认"] = p.stem
+    ap = root / "data" / "broker" / "auctions.json"
+    last["官方竞价价"] = max((max(v) for v in json.loads(ap.read_text()).values() if v), default=None) if ap.exists() else None
+    last["每日档案"] = max(cards) if cards else None
+    for name, folder in (("侦察页", "scout"), ("券商页", "broker")):
+        days = [p.stem for p in (root / "research" / folder).glob("20??-??-??.md")]
+        last[name] = max(days) if days else None
+    rows, disc = [], []
+    for name, day in last.items():
+        n = None
+        if day:
+            d, n = date.fromisoformat(day), 0
+            while (d := session.next_session(d)) <= due:
+                n += 1
+        rows.append({"source": name, "last": day, "missed": n})
+        if day is None or n:
+            disc.append(f"{name}：" + (f"最后一次有数据是 {day}，断了 {n} 个交易日" if day else "从来没有数据"))
+    lines = ["每个来源最后一次真的给出数据是哪一天。文件每天照写，不等于里面有东西。", "", "| 来源 | 最后一次有数据 | 断了几个交易日 |", "|---|---|---|"]
+    lines += [f"| {r['source']} | {r['last'] or '—'} | {'—' if r['missed'] is None else r['missed']} |" for r in rows]
+    return {"key": "sources", "title": "数据来源断了没有", "n": len(rows), "range": None, "ours": {}, "baselines": [], "headlines": [],
+            "rows": rows, "discrepancies": disc, "unparsed": [], "lines": lines}
+
+
 def load_vix() -> dict | None:
     from hero import weekbook
     try:
@@ -1088,7 +1123,7 @@ def build(root: Path = ROOT, today: date | None = None, fetch: Fetcher | None = 
                                 ("posts/follow/scorecard.md", lambda t: follow(t, today), "follow", "跟单卡（每 $1）")):
         t = text(rel)
         out.append(fn(t) if t is not None else empty(key, title, f"没有 {rel}"))
-    out += [earnings(root, cards, fetch, today), sniper(root, fetch, today), weekbook(root, cards), quiet(root, today)]
+    out += [earnings(root, cards, fetch, today), sniper(root, fetch, today), weekbook(root, cards), quiet(root, today), sources(root, cards, today)]
     return {"date": today.isoformat(), "daybook_last": max(cards) if cards else None, "cards": out}
 
 
