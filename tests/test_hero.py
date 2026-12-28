@@ -7786,6 +7786,36 @@ class HeroPlanConfig(unittest.TestCase):
 class WeekendStudies(unittest.TestCase):
     """Owner, 10-23 (「改，推完排上」): the three weekend studies' pure parts."""
 
+    def test_the_since_fetch_marks_the_same_days_as_the_study_and_keeps_the_path(self):
+        """12-27 (item 38): hero.research_since stores prices for the sessions after the pullback study ended. Its `first`
+        marks must be the study's own events, and a leg must carry its contract's closes, not a result."""
+        import random
+        from hero import research_pullback as rp, research_since as rs
+        rng, c = random.Random(1), [100.0]
+        for _ in range(500):
+            c.append(c[-1] * (1 + rng.gauss(0.002, 0.03)))
+        days, highs = [f"d{i:04d}" for i in range(len(c))], [x * 1.01 for x in c]
+        study = [e["day"] for e in rp.events(days, highs, c) if e["mom"] >= rs.CELL_MOM and not e["up_day"]]
+        mine = rs.cell_days(days, highs, c)
+        self.assertTrue(study and len(mine) > len(study))
+        self.assertEqual([e["day"] for e in mine if e["first"]], study)
+        cut = rs.cell_days(days[:300], highs[:300], c[:300])                              # what comes later changes no earlier day
+        self.assertEqual([(e["day"], e["mom"], e["from_high"], e["first"]) for e in cut],
+                         [(e["day"], e["mom"], e["from_high"], e["first"]) for e in mine if e["i"] < 300])
+
+        class Fake:
+            def option_contracts(self, und, **kw):
+                self.window = (kw["expiration_date_gte"], kw["expiration_date_lte"])
+                return [{"symbol": f"AAA{k}", "strike_price": str(k), "expiration_date": "2026-11-13"} for k in (95, 100, 104, 107)] if kw["status"] == "inactive" else []
+
+            def option_bars(self, syms, start, end, timeframe="1Day"):
+                return {s: [{"t": f"2026-11-{d:02d}T05:00:00Z", "c": x} for d, x in ((4, 2.0), (5, 3.0), (6, 4.5), (9, 2.5))] for s in syms}
+        f = Fake()
+        got = rs.legs(f, "AAA", "2026-11-04", 100.4, ["2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11"], {})
+        self.assertEqual(f.window, ("2026-11-12", "2026-11-16"))                           # 8 to 12 days out, as the live rule asks
+        self.assertEqual({k: v["option"] for k, v in got.items()}, {"atm": "AAA100", "otm3": "AAA104"})
+        self.assertEqual((got["atm"]["px"], got["atm"]["path"], got["atm"]["done"]), (2.0, [3.0, 4.5, 2.5, 2.5, 2.5], True))   # no trade: the last close
+
     def test_pullback_events(self):
         from hero import research_pullback as pb
         n = 120
