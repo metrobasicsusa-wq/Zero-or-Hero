@@ -3234,7 +3234,7 @@
     "best_bid": 0.31
    },
    "AMZN": {
-    "status": "open",
+    "status": "closed",
     "contract": "AMZN261228C00275000",
     "kind": "C",
     "strike": 275.0,
@@ -3244,7 +3244,11 @@
     "ask": 0.12,
     "spread": 0.087,
     "opened_at": "10:00",
-    "best_bid": 0.11
+    "best_bid": 0.39,
+    "exit": "take",
+    "exit_bid": 0.39,
+    "exit_at": "10:10",
+    "ret": 2
    },
    "SPY": {
     "status": "open",
