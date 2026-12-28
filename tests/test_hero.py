@@ -4150,6 +4150,31 @@ class Sleeves(unittest.TestCase):
         self.assertIn("押上账本", [e for e in log if e["kind"] == "sleeve_plan"][-1]["why"])
         self.assertEqual(b.orders, {})
 
+    def test_a_plan_ledger_sits_out_a_ticket_over_a_report_as_a_live_one_does(self):
+        """12-27: the real ledgers have not held an option over a report since 10-19, but their paper stand-ins had no such
+        gate, and a restore line reads the stand-in's record. The two kinds that study exactly that keep doing it."""
+        from datetime import datetime
+        from hero import sleeves
+        pk = {"sym": "AAA261113C00100000", "asset": "option", "und": "AAA", "ask": 0.5, "expiry": "2026-11-13", "exit_day": "2026-11-11", "exit_at": "15:50", "why": "x"}
+        rule = type("R", (), {"entries": lambda self, run, spec, s: ("2026-11-04", [pk])})()
+        def cycle(kind, report, live=False):
+            for f in ("plan.json", "trades.jsonl"):
+                (self.root / f).unlink(missing_ok=True)
+            b = SleeveBroker(lambda s: (0.45, 0.50))
+            spec = {"id": "x-500", "kind": kind, "start": 500, "fraction": 0.5}
+            book = sleeves.Book(self.root / "plan.json", [spec])
+            run = sleeves.Runner(b, Journal(self.root), self.cfg, [spec], book, {kind: rule}, datetime(2026, 11, 4, 15, 50), date(2026, 11, 4), sleep=lambda s: None)
+            run._cal = {"AAA": [{"date": report, "time": "post-market"}]}
+            run.enter() if live else run.plan()
+            log = [json.loads(l) for l in (self.root / "trades.jsonl").read_text().splitlines()]
+            return [e for e in log if e["kind"] == "sleeve_skip"], len(book.s("x-500")["open"])
+        skips, held = cycle("dipweek", "2026-11-10")                                       # after the close on 11-10: the ticket is still open on 11-11
+        self.assertEqual((held, [e["reason"] for e in skips], skips[0]["dry_run"]), (0, ["report"], True))
+        self.assertIn("x-500（演算）：AAA 2026-11-10盘后发财报，这张期权会拿过财报", skips[0]["why"])
+        self.assertEqual([e["why"].split("：", 1)[1] for e in cycle("dipweek", "2026-11-10", live=True)[0]], [skips[0]["why"].split("：", 1)[1]])   # the live words
+        self.assertEqual(cycle("dipweek", "2026-11-11"), ([], 1))                             # it is sold before that report's reaction
+        self.assertEqual([cycle(k, "2026-11-10") for k in sleeves.HOLDS_REPORTS], [([], 1), ([], 1)])
+
     def test_plan_only_logs_what_it_would_buy_and_sends_nothing(self):
         from datetime import datetime
         from hero import sleeve_rules, sleeves
@@ -4770,6 +4795,17 @@ class SleeveRules(unittest.TestCase):
         self.assertIn("一张 $50.00，账本只剩 $49.00，买不起，换下一只", log[0][1]["why"])
         self.assertEqual(spy(500.0, listed=False), ("2026-10-16", []))
         self.assertEqual((log[-1][1]["reason"], log[-1][1]["symbol"], len(log)), ("no_contract", "AAA", 2))
+        # 12-27 (item 38): a ledger sized by the account reaches as far as its stake, not its own cash
+        del b.option_contracts                                                                      # the empty list above
+        staked = {"id": "pullback-wide-plan-500", "equity_stake": 0.02}
+        def reach(equity, cash):
+            run = r(15, 50)
+            run.j.event = lambda kind, **kw: log.append((kind, kw))
+            run.stake = lambda spec: round(spec["equity_stake"] * equity, 2)
+            return sr.Pullback().entries(run, staked, {"slots": {}, "cash": cash, "open": []})[1]
+        self.assertEqual([p["und"] for p in reach(2500, -300.0)], ["AAA"])                          # 2% of $2,500 is exactly the $50 contract
+        self.assertEqual(reach(2400, 5000.0), [])
+        self.assertIn("一张 $50.00，这一笔最多押 $48.00（账户净值的 2.00%），买不起，换下一只", log[-1][1]["why"])
 
     def test_bottom_buys_the_first_index_etf_on_its_third_straight_down_close(self):
         # owner, 10-26 (「抄底 我需要个抄底时机 这也是一个 hero 方式」): research/2026-10-26-bottom.md, the one signal that beat the control
@@ -7790,6 +7826,18 @@ class HeroPlanConfig(unittest.TestCase):
         self.assertEqual({**rule(near), "equity_stake": 0}, {**rule(twin), "equity_stake": 0})
         self.assertTrue(twin.get("plan_only"))
 
+    def test_the_wider_gates_of_12_27_are_tried_on_paper_only(self):
+        """12-27, nightly experiment 24 (research/2026-12-27-two-gates.md, lines written before the prices were fetched): the
+        looser money gate (2% of the account) and spread cap (20%) go to paper ledgers; the real ones keep theirs."""
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
+        by = {s["id"]: s for s in cfg["sleeves"]["list"]}
+        rule = lambda s: {k: v for k, v in s.items() if k not in ("id", "name", "note", "variant", "plan_only", "fraction", "equity_stake", "max_spread")}
+        for live, wide in (("pullback-500", "pullback-wide-plan-500"), ("pullback-1000", "pullback-wide-plan-1000"), ("pead-500", "pead-wide-plan-500")):
+            self.assertEqual(rule(by[live]), rule(by[wide]), wide)                         # the same rule but for the gates
+            self.assertTrue(by[wide].get("plan_only") and by[wide]["equity_stake"] == 0.02 and "fraction" not in by[wide], wide)
+            self.assertNotIn("equity_stake", by[live])
+        self.assertEqual([by[x].get("max_spread") for x in ("pullback-500", "pullback-1000", "pullback-wide-plan-500", "pullback-wide-plan-1000")], [0.1, 0.1, 0.2, 0.2])
+
     def test_the_loss_line_of_12_16_stops_the_old_ledgers_and_keeps_a_twin(self):
         """Owner, 12-16 (「老账本加止损线」): a 做法 whose real orders have lost $1,000 in total opens no new real tickets
         (the line the test- ledgers have had since 12-08); a plan-only ledger goes on recording the same rule. On 12-16
@@ -7848,6 +7896,25 @@ class WeekendStudies(unittest.TestCase):
         self.assertEqual({k: v["option"] for k, v in got.items()}, {"atm": "AAA100", "otm3": "AAA104"})
         self.assertEqual((got["atm"]["px"], got["atm"]["path"], got["atm"]["done"]), (2.0, [3.0, 4.5, 2.5, 2.5, 2.5], True))   # no trade: the last close
         self.assertEqual(got["atm"]["traded"], [True, True, True, False, False])           # and which days those were
+
+    def test_the_report_drift_fetch_dates_the_reaction_and_only_looks_ahead_where_it_says(self):
+        """12-27 (item 40): hero.research_report_drift stores what a stock did around each release since 2022."""
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from hero import research_report_drift as rd
+        S = [f"2022-01-{x:02d}" for x in (3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 18, 19, 20, 21, 24, 25, 26, 27, 28, 31)]
+        at = lambda d, h, m: datetime(2022, 1, d, h, m, tzinfo=ZoneInfo("America/New_York"))
+        got = [rd.session_of(S, at(*x)) for x in ((19, 7, 0), (19, 9, 30), (19, 15, 59), (19, 16, 0), (17, 11, 0), (21, 17, 0), (31, 16, 0))]
+        self.assertEqual(got, [(11, "pre"), None, None, (12, "post"), (10, "pre"), (14, "post"), None])      # 1-17 is a holiday; the last has no session after it
+        bars = {d: {"o": 10.0 + i, "c": 10.5 + i, "v": 100} for i, d in enumerate(S)}
+        row = dict(zip(rd.COLS, rd.rows_of("AAA", [at(19, 7, 0), at(20, 7, 0)], S, bars)[0]))                # the filing a day later is the same report
+        self.assertEqual(len(rd.rows_of("AAA", [at(19, 7, 0), at(20, 7, 0)], S, bars)), 1)
+        self.assertEqual((row["day"], row["gap"], row["held"]), ("2022-01-19", round(21 / 20.5 - 1, 4), round(21.5 / 21 - 1, 4)))
+        self.assertEqual((row["night"], row["d1"], row["d3"], row["d5"]), tuple(round(x - 1, 4) for x in (22 / 21.5, 22.5 / 22, 24.5 / 22, 26.5 / 22)))
+        self.assertEqual(row["adv"], round(sum((10.5 + i) * 100 for i in range(1, 11)) / 10))                # the ten sessions before the reaction
+        later = {**bars, S[12]: {"o": 50.0, "c": 60.0, "v": 1}}                                               # what comes after changes no entry condition
+        self.assertEqual(rd.rows_of("AAA", [at(19, 7, 0)], S, later)[0][:6], rd.rows_of("AAA", [at(19, 7, 0)], S, bars)[0][:6])
+        self.assertEqual(rd.rows_of("AAA", [at(19, 7, 0)], S, {d: b for d, b in bars.items() if d != S[14]}), [])   # a missing price: no row
 
     def test_pullback_events(self):
         from hero import research_pullback as pb

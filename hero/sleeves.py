@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = {"enabled": False, "fraction": 0.5, "zero_line": 0.1, "target": 10_000.0, "buy_pad": 0.01,
             "fill_wait_s": 60, "chase_cap": 1.3, "cash_buffer": 1_000.0}
 LAST_CYCLE = "15:50"   # the day's last trading cycle (the engine only runs while the market is open)
+HOLDS_REPORTS = ("earnings", "era")   # plan-only kinds meant to sit through reports: the old call lottery, the era pair (held 15 and 42 sessions)
 
 
 def settings(cfg: dict) -> dict:
@@ -279,6 +280,14 @@ class Runner:
             if any(self.today < x and x.isoformat() <= until for x in reacts):
                 return r
         return None
+
+    def over_a_report(self, pk: dict) -> str | None:
+        """The words for an option pick that would still be held when its name reports; None when it would not."""
+        r = self.report_inside(pk.get("und"), pk.get("exit_day") or pk.get("expiry")) if pk["asset"] == "option" else None
+        if not r:
+            return None
+        when = "盘后" if "post" in (r.get("time") or "") else "盘前" if "pre" in (r.get("time") or "") else ""
+        return f"{pk.get('und')} {r['date']}{when}发财报，这张期权会拿过财报（隐含波动财报后掉得太快），财报前不拿期权，不买"
 
     # ---- broker helpers ----
     def broker_orders(self) -> list[dict] | None:
@@ -587,6 +596,10 @@ class Runner:
             each = (stake if stake is not None else spec.get("fraction", self.p["fraction"]) * s["cash"]) / len(picks)
             cap = lambda: stake if stake is not None else s["cash"]   # what one pick may use at most: the stake, or the ledger
             for pk in picks:
+                over = None if spec["kind"] in HOLDS_REPORTS else self.over_a_report(pk)
+                if over:                                    # 12-27: the real ledgers never hold an option over a report, their stand-ins did
+                    self.j.event("sleeve_skip", dry_run=True, sleeve=spec["id"], symbol=pk["sym"], reason="report", why=f"{spec['id']}（演算）：{over}")
+                    continue
                 if pk["asset"] == "stock":
                     notional = math.floor(each * float(pk.get("scale", 1)) * 100) / 100   # scale: a 3x fund takes a third
                     ask = float(pk.get("ask") or 0)
@@ -742,12 +755,9 @@ class Runner:
             for pk in picks:
                 if stake is not None:
                     pk = {**pk, "why": f"{pk['why']}；最多押账户净值的 {float(spec['equity_stake']):.2%}（${stake:,.2f}）"}
-                r = self.report_inside(pk.get("und"), pk.get("exit_day") or pk.get("expiry")) if pk["asset"] == "option" else None
-                if r:
-                    self.j.event("sleeve_skip", dry_run=False, sleeve=spec["id"], symbol=pk["sym"],
-                                 why=f"{spec['id']}：{pk.get('und')} {r['date']}"
-                                     f"{'盘后' if 'post' in r.get('time', '') else '盘前' if 'pre' in r.get('time', '') else ''}"
-                                     f"发财报，这张期权会拿过财报（隐含波动财报后掉得太快），财报前不拿期权，不买")
+                over = self.over_a_report(pk)
+                if over:
+                    self.j.event("sleeve_skip", dry_run=False, sleeve=spec["id"], symbol=pk["sym"], reason="report", why=f"{spec['id']}：{over}")
                     continue
                 intents.append((spec, pk, each, slot))
         if not intents:

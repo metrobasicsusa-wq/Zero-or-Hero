@@ -264,8 +264,9 @@ def unverified_skip(run, spec, und: str, r: dict) -> None:
 def budget(run, spec, s, n: int) -> float:
     """What one pick may cost in this sleeve: one contract the ledger can pay for. The runner sizes it with the
     sleeve's fraction and, when that cannot buy one, goes all in for one (hero.sleeves.units; owner, 10-22: before,
-    a contract above half the ledger was passed over here and small ledgers stopped trading)."""
-    return s["cash"]
+    a contract above half the ledger was passed over here and small ledgers stopped trading). A ledger sized by the
+    account (`equity_stake`) reaches as far as its stake, whatever its own cash says (12-27)."""
+    return run.stake(spec) if spec.get("equity_stake") else s["cash"]
 
 
 def trend20(xs: list[float]) -> int:
@@ -387,7 +388,7 @@ def too_wide(run, spec, c: dict, ask: float) -> tuple[float, bool]:
 
 
 def out_of_reach(run, spec, und: str, got, each: float) -> bool:
-    """True when the name has no contract to buy, or one contract costs more than the ledger holds. Written down since
+    """True when the name has no contract to buy, or one contract costs more than the ledger may spend. Written down since
     12-27: both were passed over without a word, so pullback-500 / -1000 went two months without one order and the log read
     as if nothing had come up (research/2026-12-27-seat.md)."""
     sid = spec.get("id", spec.get("kind", ""))
@@ -398,8 +399,9 @@ def out_of_reach(run, spec, und: str, got, each: float) -> bool:
     c, ask = got
     if ask * 100 <= each:
         return False
+    room = f"这一笔最多押 ${each:,.2f}（账户净值的 {float(spec['equity_stake']):.2%}）" if spec.get("equity_stake") else f"账本只剩 ${each:,.2f}"
     run.j.event("sleeve_skip", dry_run=True, sleeve=sid, symbol=c["symbol"], reason="over_budget", ask=ask,
-                why=f"{sid}：{c['symbol']} 一张 ${ask * 100:,.2f}，账本只剩 ${each:,.2f}，买不起，换下一只")
+                why=f"{sid}：{c['symbol']} 一张 ${ask * 100:,.2f}，{room}，买不起，换下一只")
     return True
 
 
