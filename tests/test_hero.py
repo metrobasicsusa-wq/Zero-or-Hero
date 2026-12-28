@@ -7847,6 +7847,7 @@ class WeekendStudies(unittest.TestCase):
         self.assertEqual(f.window, ("2026-11-12", "2026-11-16"))                           # 8 to 12 days out, as the live rule asks
         self.assertEqual({k: v["option"] for k, v in got.items()}, {"atm": "AAA100", "otm3": "AAA104"})
         self.assertEqual((got["atm"]["px"], got["atm"]["path"], got["atm"]["done"]), (2.0, [3.0, 4.5, 2.5, 2.5, 2.5], True))   # no trade: the last close
+        self.assertEqual(got["atm"]["traded"], [True, True, True, False, False])           # and which days those were
 
     def test_pullback_events(self):
         from hero import research_pullback as pb

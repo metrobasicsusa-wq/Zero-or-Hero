@@ -77,7 +77,8 @@ def legs(client, und: str, day: str, spot: float, sessions: list[str], stock: di
         if not marks.get(day):
             continue
         path, done = option_path(marks[day], marks, sessions, exp, k[0], stock)
-        out[name] = {"option": k[1], "expiry": exp, "strike": k[0], "px": marks[day], "path": [round(x, 4) for x in path], "done": done}
+        out[name] = {"option": k[1], "expiry": exp, "strike": k[0], "px": marks[day], "path": [round(x, 4) for x in path], "done": done,
+                     "traded": [d in marks for d in sessions[:len(path)]]}          # False: nobody traded it that day, `path` repeats the last close
     return out
 
 
