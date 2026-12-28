@@ -7826,6 +7826,15 @@ class HeroPlanConfig(unittest.TestCase):
         self.assertEqual({**rule(near), "equity_stake": 0}, {**rule(twin), "equity_stake": 0})
         self.assertTrue(twin.get("plan_only"))
 
+    def test_every_ledger_has_a_title_and_a_group_on_the_pages(self):
+        """12-27: five directions (bounce-hold, the era pair and the two new ones) showed up under 其他 by their bare ids."""
+        from hero import feature_pages as fp, goal
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
+        grouped = {d for _, ds in fp.GROUPS for d in ds}
+        ds = {fp.direction(s["id"]) for s in cfg["sleeves"]["list"]}
+        self.assertEqual(sorted(d for d in ds if d not in grouped or d not in fp.TITLE), [])
+        self.assertEqual(goal.title(goal.method("pullback-wide-plan-500")), "强势股回调（放宽两道门，只演算）")
+
     def test_the_wider_gates_of_12_27_are_tried_on_paper_only(self):
         """12-27, nightly experiment 24 (research/2026-12-27-two-gates.md, lines written before the prices were fetched): the
         looser money gate (2% of the account) and spread cap (20%) go to paper ledgers; the real ones keep theirs."""
