@@ -24,6 +24,7 @@ only to be compared with the recomputed one. Every difference goes to the top of
 Fewer than MIN_N rows is "不够". Only the earnings and sniper cards need the network; a failed fetch says "没取到".
 Record only: nothing here places an order or changes a rule.
 Run: python -m hero.scoreboard [YYYY-MM-DD]   (writes research/scoreboard/<day>.md and .json)
+     python -m hero.scoreboard sources       (only the last day each machine source really answered; nothing written)
 """
 
 from __future__ import annotations
@@ -1170,6 +1171,10 @@ def run(root: Path = ROOT, today: date | None = None, fetch: Fetcher | None = No
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["sources"]:                                 # the close routine, every session: offline, a second
+        c = sources(ROOT, load_cards(ROOT), datetime.now(db.ET).date())
+        print("\n".join(c["lines"] + [""] + (c["discrepancies"] or ["都有数据。"])))
+        return
     day = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else None
     print(run(today=day, vix=load_vix())["page"])
 
