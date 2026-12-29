@@ -1,7 +1,7 @@
 {
  "source": "alphavantage EARNINGS_CALENDAR horizon=3month",
- "fetched_at": "2026-12-28T09:00:33-05:00",
- "fetched_on": "2026-12-28",
+ "fetched_at": "2026-12-29T09:00:30-05:00",
+ "fetched_on": "2026-12-29",
  "horizon_days": 90,
  "symbols": [
   "AAPL",
@@ -271,10 +271,10 @@
   "DHR": [
    {
     "date": "2027-01-27",
-    "time": "unknown",
+    "time": "pre-market",
     "estimate": "2.49",
     "fiscal_end": "2026-12-31",
-    "confirmed": false
+    "confirmed": true
    }
   ],
   "GEV": [
@@ -351,10 +351,12 @@
   ],
   "GE": [
    {
-    "date": "2027-01-28",
-    "time": "unknown",
+    "date": "2027-01-21",
+    "time": "pre-market",
     "estimate": "2.03",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "was": "2027-01-28",
+    "confirmed": true
    }
   ],
   "INTC": [
@@ -362,23 +364,28 @@
     "date": "2027-01-28",
     "time": "unknown",
     "estimate": "0.15",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "confirmed": false
    }
   ],
   "ISRG": [
    {
-    "date": "2027-01-28",
-    "time": "unknown",
+    "date": "2027-01-21",
+    "time": "post-market",
     "estimate": "2.47",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "was": "2027-01-28",
+    "confirmed": true
    }
   ],
   "PG": [
    {
-    "date": "2027-01-28",
-    "time": "unknown",
+    "date": "2027-01-22",
+    "time": "pre-market",
     "estimate": "1.81",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "was": "2027-01-28",
+    "confirmed": true
    }
   ],
   "VLO": [
@@ -386,7 +393,8 @@
     "date": "2027-01-28",
     "time": "pre-market",
     "estimate": "19.32",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "confirmed": true
    }
   ],
   "CVX": [
@@ -828,14 +836,24 @@
   "time_filled": [],
   "disputed": [],
   "yahoo": {
-   "asked": 24,
-   "answered": 24,
-   "confirmed": 14,
+   "asked": 29,
+   "answered": 29,
+   "confirmed": 19,
    "conflicts": [
+    [
+     "GE",
+     "2027-01-28",
+     "2027-01-21"
+    ],
     [
      "GS",
      "2027-01-21",
      "2027-01-19"
+    ],
+    [
+     "ISRG",
+     "2027-01-28",
+     "2027-01-21"
     ],
     [
      "JNJ",
@@ -846,6 +864,11 @@
      "MS",
      "2027-01-21",
      "2027-01-14"
+    ],
+    [
+     "PG",
+     "2027-01-28",
+     "2027-01-22"
     ],
     [
      "TSM",
@@ -859,6 +882,6 @@
     ]
    ]
   },
-  "error": "Nasdaq: 2027-01-18 ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)"
+  "error": "Nasdaq: 2026-12-30 ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)"
  }
 }
