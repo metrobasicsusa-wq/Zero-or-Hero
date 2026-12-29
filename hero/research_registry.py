@@ -55,6 +55,7 @@ KEYS = {   # data_key -> what "the same batch of data" means
     "spy-index-1950on": "标普 500 指数日线，1950 年起",
     "s500-ledger-2026": "多账本账户的实盘成交和各做法上线前的长历史",
     "earnings-2026q4": "2026 年 10-20 起这一个财报季的反应和之后的正股日线",
+    "earnings-2022on": "2022-01 到 2026-09 的财报（SEC 8-K 定反应日，2,486 家）和之后几天的正股涨跌",
     "etf-1999-2017": "13 只 ETF（九个老行业基金加 SPY、QQQ、IWM、DIA）的日线，1999 到 2017 年",
     "transfer-breakout": "转来的「个股突破以后」，数据没查到",
 }

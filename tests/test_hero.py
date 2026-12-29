@@ -7833,7 +7833,7 @@ class HeroPlanConfig(unittest.TestCase):
             self.assertTrue(by[sid].get("stop_entries"), sid)
         self.assertTrue(all(by[sid].get("plan_only") for sid in ("bottom-plan-500", "bottom-plan-1000", "bottom-plan-2000", "green-plan-2000")))
         self.assertEqual(sorted(x for x, s in by.items() if not s.get("plan_only") and not s.get("stop_entries")),
-                         ["pead-500", "pullback-1000", "pullback-500", "spy0dte-near-1000", "spy0dte-near-500"])   # still opening real tickets after 12-27
+                         ["pullback-1000", "pullback-500", "spy0dte-near-1000", "spy0dte-near-500"])   # still opening real tickets after 12-28
 
     def test_the_seat_check_of_12_27_stops_the_weekend_news_ledgers_and_shrinks_the_ten_o_clock_one(self):
         """12-27, Sunday second pass (research/2026-12-27-seat.md, the line written in notes/experiments.md 待做 37 before the
@@ -7865,12 +7865,31 @@ class HeroPlanConfig(unittest.TestCase):
         looser money gate (2% of the account) and spread cap (20%) go to paper ledgers; the real ones keep theirs."""
         cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
         by = {s["id"]: s for s in cfg["sleeves"]["list"]}
-        rule = lambda s: {k: v for k, v in s.items() if k not in ("id", "name", "note", "variant", "plan_only", "fraction", "equity_stake", "max_spread")}
+        rule = lambda s: {k: v for k, v in s.items() if k not in ("id", "name", "note", "variant", "stop_entries", "plan_only", "fraction", "equity_stake", "max_spread")}
         for live, wide in (("pullback-500", "pullback-wide-plan-500"), ("pullback-1000", "pullback-wide-plan-1000"), ("pead-500", "pead-wide-plan-500")):
             self.assertEqual(rule(by[live]), rule(by[wide]), wide)                         # the same rule but for the gates
             self.assertTrue(by[wide].get("plan_only") and by[wide]["equity_stake"] == 0.02 and "fraction" not in by[wide], wide)
             self.assertNotIn("equity_stake", by[live])
         self.assertEqual([by[x].get("max_spread") for x in ("pullback-500", "pullback-1000", "pullback-wide-plan-500", "pullback-wide-plan-1000")], [0.1, 0.1, 0.2, 0.2])
+
+    def test_the_after_earnings_ledger_stops_on_12_28_and_goes_on_on_paper(self):
+        """12-28, nightly experiment 25 (research/2026-12-28-report-drift.md, the line pushed before the numbers): outside the
+        98 names its option history came from, a stock that opened 10%+ on a report and held does not go on rising."""
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
+        by = {s["id"]: s for s in cfg["sleeves"]["list"]}
+        self.assertTrue(by["pead-500"].get("stop_entries") and not by["pead-500"].get("plan_only"))
+        for sid, gap in (("pead-wide-plan-500", 0.1), ("pead-plan-1000", 0.05)):
+            self.assertEqual((by[sid]["kind"], by[sid]["gap"], by[sid].get("plan_only"), by[sid].get("stop_entries")), ("pead", gap, True, None), sid)
+
+    def test_the_drift_reading_of_12_28_counts_a_held_day_by_its_number(self):
+        """`held` in the stored file is close over open - 1, a number: read as a flag it takes twice the events (3,997 for
+        1,942). One made-up report each way, the index over the same three sessions taken off, the cost once."""
+        import contextlib
+        import io
+        import hero.research_report_drift_read as rd
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(rd.selftest(), 0)
+        self.assertIn("全部通过", said.getvalue())
 
     def test_the_loss_line_of_12_16_stops_the_old_ledgers_and_keeps_a_twin(self):
         """Owner, 12-16 (「老账本加止损线」): a 做法 whose real orders have lost $1,000 in total opens no new real tickets
