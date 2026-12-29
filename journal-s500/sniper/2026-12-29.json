@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-29",
+ "generated_at": "2026-12-29T09:03-05:00",
+ "preselected": false,
+ "sniper": {
+  "symbol": "IONQ",
+  "direction": "put",
+  "order": "first",
+  "confidence": 0.25,
+  "premarket_vs_normal": 1.4,
+  "catalyst": "反着做：标普昨晚宣布它 1 月 4 日开盘前进中盘 400 指数，接替 Equitable。盘前 $31.80（09:02），+7.5%，约平时的 1.4 倍，没破 20 日高点（$38.19）。跟着指数的基金周四收盘前得买，但这笔买盘谁都知道。写之前当场数的：2021 年 6 月以来进这个指数、消息第二天高开 5% 以上的 47 只，开盘到收盘平均 −0.3%、58% 收低；从那天开盘拿到进指数前最后一天收盘，平均 −1.1%、64% 收低。它自己的生意没有变化。减分：上周刚跌了 18%，反弹的力气说不准；历史上的幅度很小。来源：Benzinga、TipRanks 转述标普公告。",
+  "catalyst_type": "company news",
+  "wrong_if": "10:00 时 IONQ 在自己开盘价上方。最近的到期是周四 12-31，会拿过夜，再加一句：当天收盘在开盘价上方。"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "symbol": "IONQ",
+   "direction": "put",
+   "confidence": 0.25,
+   "order": "first",
+   "premarket_vs_normal": 1.4,
+   "why": "反着做：标普昨晚宣布它 1 月 4 日开盘前进中盘 400 指数，接替 Equitable。盘前 $31.80（09:02），+7.5%，约平时的 1.4 倍，没破 20 日高点（$38.19）。跟着指数的基金周四收盘前得买，但这笔买盘谁都知道。写之前当场数的：2021 年 6 月以来进这个指数、消息第二天高开 5% 以上的 47 只，开盘到收盘平均 −0.3%、58% 收低；从那天开盘拿到进指数前最后一天收盘，平均 −1.1%、64% 收低。它自己的生意没有变化。减分：上周刚跌了 18%，反弹的力气说不准；历史上的幅度很小。来源：Benzinga、TipRanks 转述标普公告。",
+   "catalyst_type": "company news",
+   "wrong_if": "10:00 时 IONQ 在自己开盘价上方。最近的到期是周四 12-31，会拿过夜，再加一句：当天收盘在开盘价上方。"
+  },
+  {
+   "rank": 2,
+   "symbol": "QBTS",
+   "direction": "put",
+   "confidence": 0.2,
+   "order": "second",
+   "premarket_vs_normal": 0.4,
+   "why": "IonQ 进指数，同组跟着涨，可指数基金一股都不会买它。盘前 $8.94（09:02），+2.5%，约平时的 0.4 倍，没破 20 日高点。五年里它高开 2% 到 4% 的 172 天，开盘到收盘平均 −1.0%、59% 收低。减分：$9 的股票，期权价差宽。",
+   "catalyst_type": "peer plan hits a group",
+   "wrong_if": "10:00 时 QBTS 在自己开盘价上方，而且 IONQ 也在它自己开盘价上方。"
+  },
+  {
+   "rank": 3,
+   "symbol": "COIN",
+   "direction": "put",
+   "confidence": 0.15,
+   "order": "first",
+   "premarket_vs_normal": 0.2,
+   "why": "BTIG 把目标价从 $240 调到 $170；圣诞节还被偷了公司自己的约 8,000 万美元，客户的钱没事。盘前 $97.30（09:02），−0.8%，约平时的 0.2 倍。减分：分析师的消息，五年里同样低开的 388 天一半涨一半跌。",
+   "catalyst_type": "analyst rating",
+   "wrong_if": "10:00 时 COIN 在自己开盘价上方。"
+  },
+  {
+   "rank": 4,
+   "symbol": "TSLA",
+   "direction": "put",
+   "confidence": 0.1,
+   "order": "first",
+   "premarket_vs_normal": 0.1,
+   "why": "美国公路安全管理局把车门把手的调查升级成工程分析，离召回近一步。盘前 $384.72（09:02），−0.3%，约平时的 0.1 倍：市场没当回事。减分：同样低开的 259 天开盘到收盘平均是涨的。",
+   "catalyst_type": "legal-regulatory",
+   "wrong_if": "10:00 时 TSLA 在自己开盘价上方。"
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "RGTI",
+   "direction": "put",
+   "gap": 0.037,
+   "reason": "其他",
+   "why_not": "和 QBTS 同一组、同一个理由，选了一只；它高开 2% 到 5% 的日子平均还是涨的。"
+  },
+  {
+   "symbol": "MP",
+   "direction": "put",
+   "gap": 0.012,
+   "reason": "消息太弱",
+   "why_not": "稀土同一个故事第五天，没有新消息；昨天的看跌还拿在演算账本里，不重复。"
+  },
+  {
+   "symbol": "USAR",
+   "direction": "put",
+   "gap": 0.041,
+   "reason": "其他",
+   "why_not": "和 MP 同一组，$7 的小票，价差大；没有它自己的新消息。"
+  },
+  {
+   "symbol": "NVDA",
+   "direction": "call",
+   "gap": 0.003,
+   "reason": "消息太弱",
+   "why_not": "Apollo 的子公司给 SpaceX 的算力租赁最多 $513 亿，是 12-23 那笔采购的融资安排，不是新需求，盘前没动。"
+  },
+  {
+   "symbol": "META",
+   "direction": "put",
+   "gap": -0.002,
+   "reason": "消息太弱",
+   "why_not": "沙特王国控股卖了几家公司的股份共 $20.7 亿，对它来说很小；主账户拿着它。"
+  },
+  {
+   "symbol": "XRX",
+   "direction": "call",
+   "gap": 0.175,
+   "reason": "跳空已吃掉",
+   "why_not": "$2 的股票，涨的理由是猜测（怕 AI 攻击、回到纸质记录）。"
+  },
+  {
+   "symbol": "CRML",
+   "direction": "call",
+   "gap": 0.061,
+   "reason": "其他",
+   "why_not": "$4 的稀土小票，跟着那一组。"
+  },
+  {
+   "symbol": "CRMX",
+   "direction": "call",
+   "gap": 0.133,
+   "reason": "其他",
+   "why_not": "$3 的小票，扫描没有新闻。"
+  }
+ ],
+ "claude_b_pick": null,
+ "notes": "08:35 没有写预选：盘前最大的一条自己的消息是 IonQ，但跳空已经超过 6%，当时方向没有依据；09:02 数了以往进这个指数的股票才定的方向，是反着缺口做。今天没有财报反应日的股票。claude-b 今天不选。扫描 233 只里离昨收 2% 以上的只有 7 只，都是杠杆 ETF 和小票。10 年期美债收益率 5.08% 到 5.10%，13:00 有七年期拍卖。只记录，不预测大盘。"
+}
