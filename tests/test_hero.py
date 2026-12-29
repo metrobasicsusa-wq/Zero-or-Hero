@@ -11222,6 +11222,6 @@ class Weekbook(unittest.TestCase):
 # Feature tests kept in their own files (built in parallel on 11-23) run with this suite, so the pre-push hook sees them.
 from tests.test_calendar_week import TestCalendarWeek  # noqa: E402,F401
 from tests.test_horizonbook import Inputs, QuarterBook, WeekBook, Run  # noqa: E402,F401
-from tests.test_scoreboard import AgainstGap, Tomorrow, Follow, PmDir, Network, Build, Quiet, Sources  # noqa: E402,F401
+from tests.test_scoreboard import AgainstGap, Tomorrow, Follow, PmDir, Network, Build, MainVs, Quiet, Sources  # noqa: E402,F401
 from tests.test_broker_read import TestAuctions, TestActivities, TestHistoryLevelsQuotes, TestCorporateAndRun  # noqa: E402,F401
 from tests.test_session import TestSessionClock  # noqa: E402,F401

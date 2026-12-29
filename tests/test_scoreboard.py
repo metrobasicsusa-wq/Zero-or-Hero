@@ -332,11 +332,37 @@ class Build(unittest.TestCase):
             self.assertIn("不够（", md)
             self.assertIn("没有能打分的", md)                             # the week of 11-23 is not over
             self.assertEqual([c["key"] for c in js["cards"]],
-                             ["against_gap", "spy_direction", "pm_dir", "tomorrow", "follow", "earnings", "sniper", "weekbook", "quiet", "sources"])
+                             ["against_gap", "spy_direction", "pm_dir", "tomorrow", "follow", "earnings", "sniper", "weekbook", "main_vs", "quiet", "sources"])
             self.assertNotIn("lines", js["cards"][0])
             n_disc = sum(len(c["discrepancies"]) for c in rep["cards"])
             self.assertIn(f"（{n_disc} 处）", md)
             self.assertEqual(js["cards"][3]["n"], 0)                    # a tomorrow page without its tables scores nothing
+
+
+class MainVs(unittest.TestCase):
+    def test_the_index_gets_the_share_the_account_carried_the_evening_before(self):
+        """12-28 (notes/experiments.md 待做 43). Half invested into a day SPY falls 2%: the index side loses 1%; the fund's
+        column opens on 12-28 and is never filled in backwards."""
+        rows = ["date,equity,cash,generation,benchmark,as_of", "2026-12-23,100000,50000,5,700.00,", "2026-12-24,99500,19900,5,686.00,",
+                "2026-12-28,99500,49750,5,686.00,", "2026-12-29,100495,49750,5,692.86,"]
+        funds = {"2026-12-24": (90, 90.0), "2026-12-28": (100, 100.0), "2026-12-29": (100, 104.0)}
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "journal").mkdir()
+            (root / "journal" / "equity.csv").write_text("\n".join(rows) + "\n")
+            r = sb.main_vs(root, sb.Fetcher(lambda sym, a, b: funds if sym == "MTUM" else {}), date(2026, 12, 29))
+            old = sb.main_vs(root, sb.Fetcher(lambda *a: funds), date(2026, 12, 26))
+            dry = sb.main_vs(root, sb.Fetcher(lambda *a: {}), date(2026, 12, 29))
+        by = {x["name"]: x for x in r["rows"]}
+        first = by["2026-12"]
+        self.assertAlmostEqual(first["main"], 100495 / 100000 - 1, places=6)
+        self.assertAlmostEqual(first["like"], (1 - 0.5 * 0.02) * 1.0 * (1 + 0.5 * 0.01) - 1, places=6)
+        self.assertIsNone(first["fund"])                                                 # it holds days from before the start
+        since = by["12-28 以来（动量基金从这天起算）"]
+        self.assertEqual((since["days"], round(since["main"], 4), round(since["like"], 4), round(since["fund"], 4)), (1, 0.01, 0.005, 0.02))
+        self.assertEqual([h["label"] for h in r["headlines"]], ["主账户（累计）", "主账户（12-28 起）"])
+        self.assertEqual([h["label"] for h in old["headlines"]], ["主账户（累计）"])
+        self.assertEqual(dry["unparsed"], ["MTUM 没取到：2026-12-29"])                      # a failed fetch is said, not hidden
 
 
 class Quiet(unittest.TestCase):

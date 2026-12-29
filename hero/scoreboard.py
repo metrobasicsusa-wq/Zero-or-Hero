@@ -20,8 +20,9 @@ only to be compared with the recomputed one. Every difference goes to the top of
              open (the daily bar's open over the prior close), against always down, always up and the day's SPY gap.
   sniper     journal-s500/sniper/ from SNIPER_FROM: did open-to-close (daily bars) go the pick's way; first vs second.
   weekbook   research/weekbook/ledger.json: the weekly reads written down beforehand against what the week did.
+  main_vs    journal/equity.csv: the main account against the same share of its money in SPY, and from 12-28 in MTUM.
 
-Fewer than MIN_N rows is "不够". Only the earnings and sniper cards need the network; a failed fetch says "没取到".
+Fewer than MIN_N rows is "不够". Only the earnings and sniper cards and the momentum fund need the network; a failed fetch says "没取到".
 Record only: nothing here places an order or changes a rule.
 Run: python -m hero.scoreboard [YYYY-MM-DD]   (writes research/scoreboard/<day>.md and .json)
      python -m hero.scoreboard sources       (only the last day each machine source really answered; nothing written)
@@ -1006,8 +1007,70 @@ def weekbook(root: Path, cards: dict[str, dict]) -> dict:
             "rows": rows, "pending": pending, "discrepancies": [], "unparsed": unparsed, "lines": lines}
 
 
+# ---------- 8. the main account against the same money in an index ----------
+FUND, FUND_FROM = "MTUM", "2026-12-28"   # 12-28 (notes/experiments.md 待做 43): the rule is mostly market plus momentum, so set it beside a momentum fund, forward only
+
+
+def main_vs(root: Path, fetch: Fetcher, today: date) -> dict:
+    """The main account beside "each day the same share of the money in SPY" -- the share it really carried the evening
+    before, so what differs is which names, not how much -- and from FUND_FROM beside the same share in a momentum fund."""
+    p = root / "journal" / "equity.csv"
+    rows = [r for r in csv.DictReader(io.StringIO(p.read_text())) if r["date"] <= today.isoformat()] if p.exists() else []
+    title = "主账户对「同样仓位的 SPY」和动量基金"
+    if len(rows) < 2:
+        return empty("main_vs", title, "没有 journal/equity.csv 或不到两天")
+    fund = fetch.bars(FUND, date.fromisoformat(FUND_FROM), today) or {}
+    steps, prev = [], None
+    for r in rows:
+        eq, cash, px = float(r["equity"]), float(r["cash"]), float(r["benchmark"])
+        if prev:
+            d0, e0, c0, p0 = prev
+            share = (e0 - c0) / e0
+            f = fund[r["date"]][1] / fund[d0][1] - 1 if d0 >= FUND_FROM and d0 in fund and r["date"] in fund else None
+            steps.append({"day": r["date"], "from": d0, "main": eq / e0 - 1, "spy": px / p0 - 1, "like": share * (px / p0 - 1),
+                          "fund": None if f is None else share * f, "share": share})
+        prev = (r["date"], eq, cash, px)
+
+    def grow(xs) -> float:
+        out = 1.0
+        for x in xs:
+            out *= 1 + x
+        return out - 1
+
+    def cut(name: str, some: list[dict]) -> dict | None:
+        if not some:
+            return None
+        have = [s for s in some if s["from"] >= FUND_FROM]
+        whole = bool(have) and len(have) == len(some) and all(s["fund"] is not None for s in have)
+        return {"name": name, "days": len(some), "main": grow(s["main"] for s in some), "like": grow(s["like"] for s in some),
+                "spy": grow(s["spy"] for s in some), "fund": grow(s["fund"] for s in some) if whole else None,
+                "share": sum(s["share"] for s in some) / len(some)}
+
+    monday = (today - timedelta(days=today.weekday())).isoformat()
+    months = sorted({s["day"][:7] for s in steps})
+    table = [cut("这一周", [s for s in steps if s["day"] >= monday]), cut(f"{FUND_FROM[5:]} 以来（动量基金从这天起算）", [s for s in steps if s["from"] >= FUND_FROM]),
+             *[cut(m, [s for s in steps if s["day"][:7] == m]) for m in months], cut(f"{rows[0]['date'][5:]} 以来", steps)]
+    table = [c for c in table if c]
+    whole, fwd = table[-1], next((c for c in table if c["fund"] is not None and FUND_FROM[5:] in c["name"]), None)
+    lines = ["对照每天拿和主账户前一晚一样多的仓位，全放 SPY（或动量基金），其余是现金；只比「挑哪几个」，不比仓位高低。"
+             f"主账户和 SPY 用每天 15:50 那一刻的数（`journal/equity.csv`），动量基金（{FUND}，一年收 0.15%）用收盘价，都没算分红。", "",
+             f"| 哪一段 | 天数 | 平均仓位 | 主账户 | 同样仓位的 SPY | 差（个点） | 同样仓位的 {FUND} | SPY 自己 |", "|---|---|---|---|---|---|---|---|"]
+    lines += [f"| {c['name']} | {c['days']} | {c['share']:.0%} | {pct(c['main'])} | {pct(c['like'])} | {pct(c['main'] - c['like']).rstrip('%')} | "
+              f"{pct(c['fund']) if c['fund'] is not None else '—'} | {pct(c['spy'])} |" for c in table]
+    lines += ["", f"{FUND} 那一栏满 60 个交易日对一次（待做 43）：主账户落后它，就在摘要里问一句「为什么不直接拿基金」。"]
+    days = [s["day"] for s in steps]
+    heads = [headline("主账户（累计）", whole["days"], pct(whole["main"]), f"同样仓位的 SPY {pct(whole['like'])}", vs(whole["main"], whole["like"]), days)]
+    if fwd:
+        heads.append(headline(f"主账户（{FUND_FROM[5:]} 起）", fwd["days"], pct(fwd["main"]), f"同样仓位的 {FUND} {pct(fwd['fund'])}", vs(fwd["main"], fwd["fund"]),
+                              [s["day"] for s in steps if s["from"] >= FUND_FROM]))
+    late = [s["day"] for s in steps if s["from"] >= FUND_FROM and s["fund"] is None]
+    return {"key": "main_vs", "title": title, "n": len(steps), "range": span(days), "ours": {k: round(whole[k], 6) for k in ("main", "like", "spy")},
+            "baselines": [], "headlines": heads, "rows": [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in c.items()} for c in table],
+            "discrepancies": [], "unparsed": [f"{FUND} 没取到：{'、'.join(late)}"] if late else [], "lines": lines}
+
+
 # ---------- the page ----------
-# ---------- 8. ledgers that never trade ----------
+# ---------- 9. ledgers that never trade ----------
 QUIET = 20                          # sessions without a fill before a ledger is listed
 WHY = (("买不起一张", r"买不起|超过这笔可用|over_budget"), ("买卖价差太宽", r"价差超过"), ("没有合约或报价", r"no_contract|没有合约"), ("市场太静，门槛没开", r"实现波动.*低于"),
        ("条件没到", r"离开盘|均线"), ("挂了没成交", r"没成交|unfilled"), ("要发财报", r"发财报"))
@@ -1064,7 +1127,7 @@ def quiet(root: Path, today: date) -> dict:
             "rows": rows, "discrepancies": [], "unparsed": [], "lines": lines}
 
 
-# ---------- 9. sources that went quiet ----------
+# ---------- 10. sources that went quiet ----------
 def sources(root: Path, cards: dict[str, dict], today: date) -> dict:
     """The last day each machine source really answered. 12-27: Nasdaq's report calendar had answered on no day since 12-17
     and the option search had run seven weeks on old prices; both files were written every time, on time."""
@@ -1124,7 +1187,7 @@ def build(root: Path = ROOT, today: date | None = None, fetch: Fetcher | None = 
                                 ("posts/follow/scorecard.md", lambda t: follow(t, today), "follow", "跟单卡（每 $1）")):
         t = text(rel)
         out.append(fn(t) if t is not None else empty(key, title, f"没有 {rel}"))
-    out += [earnings(root, cards, fetch, today), sniper(root, fetch, today), weekbook(root, cards), quiet(root, today), sources(root, cards, today)]
+    out += [earnings(root, cards, fetch, today), sniper(root, fetch, today), weekbook(root, cards), main_vs(root, fetch, today), quiet(root, today), sources(root, cards, today)]
     return {"date": today.isoformat(), "daybook_last": max(cards) if cards else None, "cards": out}
 
 
