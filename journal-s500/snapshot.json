@@ -1,19 +1,35 @@
 {
   "account": {
-    "buying_power": "180604.92",
-    "cash": "45151.23",
-    "equity": "46023.23",
+    "buying_power": "179740.12",
+    "cash": "44935.03",
+    "equity": "46077.03",
     "last_equity": "45882.23",
-    "long_market_value": "872",
-    "portfolio_value": "46023.23"
+    "long_market_value": "1142",
+    "portfolio_value": "46077.03"
   },
   "benchmark": {
-    "close": 451.85,
-    "date": "2026-12-28",
-    "prev_close": 448.71,
+    "close": 449.43,
+    "date": "2026-12-29",
+    "prev_close": 451.85,
     "symbol": "SMH"
   },
   "open_orders": [
+    {
+      "asset_class": "us_option",
+      "filled_at": null,
+      "filled_avg_price": null,
+      "filled_qty": "0",
+      "limit_price": "0.81",
+      "protective_stop": false,
+      "qty": "4",
+      "side": "sell",
+      "status": "new",
+      "stop_price": null,
+      "submitted_at": "2026-12-29T14:40:50.541314414Z",
+      "symbol": "SPY261229C00741000",
+      "time_in_force": "day",
+      "type": "limit"
+    },
     {
       "asset_class": "us_option",
       "filled_at": null,
@@ -25,7 +41,7 @@
       "side": "sell",
       "status": "new",
       "stop_price": null,
-      "submitted_at": "2026-12-29T14:30:32.09448131Z",
+      "submitted_at": "2026-12-29T14:30:32.094481Z",
       "symbol": "CRWV261231C00055000",
       "time_in_force": "day",
       "type": "limit"
@@ -41,7 +57,7 @@
       "side": "sell",
       "status": "new",
       "stop_price": null,
-      "submitted_at": "2026-12-29T14:30:32.052315193Z",
+      "submitted_at": "2026-12-29T14:30:32.052315Z",
       "symbol": "NBIS261231C00115000",
       "time_in_force": "day",
       "type": "limit"
@@ -57,7 +73,7 @@
       "side": "sell",
       "status": "new",
       "stop_price": null,
-      "submitted_at": "2026-12-29T14:30:31.99498355Z",
+      "submitted_at": "2026-12-29T14:30:31.994984Z",
       "symbol": "CRWV261231C00055000",
       "time_in_force": "day",
       "type": "limit"
@@ -68,34 +84,50 @@
       "asset_class": "us_option",
       "avg_entry_price": "2.16",
       "cost_basis": "432",
-      "current_price": "4.35",
-      "fair_price": 4.515,
+      "current_price": "4.65",
+      "fair_price": 4.675,
       "lastday_price": "3.63",
       "mark_source": "intrinsic",
-      "market_value": "870",
+      "market_value": "930",
       "qty": "2",
       "side": "long",
       "symbol": "CRWV261231C00055000",
-      "unrealized_intraday_pl": "144",
-      "unrealized_pl": "438",
-      "unrealized_plpc": "1.01389"
+      "unrealized_intraday_pl": "204",
+      "unrealized_pl": "498",
+      "unrealized_plpc": "1.15278"
     },
     {
       "asset_class": "us_option",
       "avg_entry_price": "5.5",
       "cost_basis": "550",
-      "current_price": "0.02",
-      "fair_price": 0.02,
+      "current_price": "0.04",
+      "fair_price": 0.04,
       "lastday_price": "0.05",
       "mark_source": "broker",
-      "market_value": "2",
+      "market_value": "4",
       "qty": "1",
       "side": "long",
       "symbol": "NBIS261231C00115000",
-      "unrealized_intraday_pl": "-3",
-      "unrealized_pl": "-548",
-      "unrealized_plpc": "-0.99636"
+      "unrealized_intraday_pl": "-1",
+      "unrealized_pl": "-546",
+      "unrealized_plpc": "-0.99273"
+    },
+    {
+      "asset_class": "us_option",
+      "avg_entry_price": "0.27",
+      "cost_basis": "216",
+      "current_price": "0.26",
+      "fair_price": 0.215,
+      "lastday_price": "0.89",
+      "mark_source": "mid",
+      "market_value": "208",
+      "qty": "8",
+      "side": "long",
+      "symbol": "SPY261229C00741000",
+      "unrealized_intraday_pl": "-8",
+      "unrealized_pl": "-8",
+      "unrealized_plpc": "-0.03704"
     }
   ],
-  "ts": "2026-12-29T14:30:32+00:00"
+  "ts": "2026-12-29T14:40:52+00:00"
 }
