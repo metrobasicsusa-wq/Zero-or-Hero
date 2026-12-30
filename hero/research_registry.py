@@ -57,6 +57,7 @@ KEYS = {   # data_key -> what "the same batch of data" means
     "earnings-2026q4": "2026 年 10-20 起这一个财报季的反应和之后的正股日线",
     "earnings-2022on": "2022-01 到 2026-09 的财报（SEC 8-K 定反应日，2,486 家）和之后几天的正股涨跌",
     "etf-1999-2017": "13 只 ETF（九个老行业基金加 SPY、QQQ、IWM、DIA）的日线，1999 到 2017 年",
+    "french-industries-1926on": "Ken French 的 49 个行业组合日收益，1926 年起",
     "transfer-breakout": "转来的「个股突破以后」，数据没查到",
 }
 SIX = ("codex-dynamic-pools", "codex-l150-cash", "codex-l150-efgh", "codex-l150-ijkl", "codex-l150-mnop",
