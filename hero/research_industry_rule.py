@@ -86,11 +86,15 @@ LAGS, T_MIN, MIN_SPANS = 21, 2.0, 4
 N_RANDOM, SEED = 1000, 20261229
 TOP_HELD = 5
 TIMINGS = (("same", "当天收盘成交", 1), ("late", "晚一天成交", 2))
-VARIANTS = {"main": (GEN5, MKT, 1), "cost0": (GEN5, MKT, 0), "cost3": (GEN5, MKT, 3), "nogate": (GEN5, None, 1),
-            "top10": (dict(GEN5, top_n=10), MKT, 1)}
+# What the main account really pays per side, measured the same evening but after this page was first written
+# (research/2026-12-30-main-fillcost.md). Described only: the lines were written for backtest.COST and stay on it.
+MEASURED = 0.000149
+VARIANTS = {"main": (GEN5, MKT, 1), "cost0": (GEN5, MKT, 0), "measured": (GEN5, MKT, MEASURED / backtest.COST),
+            "cost3": (GEN5, MKT, 3), "nogate": (GEN5, None, 1), "top10": (dict(GEN5, top_n=10), MKT, 1)}
 WALKS = {"main": (GEN5, MKT), "nogate": (GEN5, None), "top10": (dict(GEN5, top_n=10), MKT)}
-WALK_OF = {"main": "main", "cost0": "main", "cost3": "main", "nogate": "nogate", "top10": "top10"}
-VARIANT_NAME = {"main": "线里用的（成本 0.05%、有闸、取前五）", "cost0": "不算成本", "cost3": "成本按 3 倍（0.15%）",
+WALK_OF = {"main": "main", "cost0": "main", "measured": "main", "cost3": "main", "nogate": "nogate", "top10": "top10"}
+VARIANT_NAME = {"main": "线里用的（成本 0.05%、有闸、取前五）", "cost0": "不算成本",
+                "measured": "成本按量到的 0.015%（事后加的）", "cost3": "成本按 3 倍（0.15%）",
                 "nogate": "不设闸（规则和对照都不设）", "top10": "取前十（每个 0.08）"}
 STANDS, GONE, NONE_, ODD = "挑这一层站得住", "以前有、现在没了", "没有", "原话没写到的一种"
 
@@ -756,6 +760,7 @@ CHOICES = [
     "不设闸 = 不把大盘告诉引擎当闸用（大盘照旧是候选）；对照拿的是这一版规则自己的仓位。成本 3 倍对规则和对照都乘 3。",
     "回归用收益落在那天的因子值；动量因子从 1926-11-03 才有，计入的日子里不缺。",
     "「不算成本」那一行和「两种成交时刻差在哪」那一张是多加的描述，不在原来的清单里，只用来看成本占了多少、两种时刻为什么不一样。",
+    "「成本按量到的 0.015%」那一行和开头的「补」是这一页写完以后加的：当晚量出主账户的真实成本，才知道 0.05% 估高了。线和判词没有动。",
 ]
 
 LIMITS = [
@@ -892,6 +897,14 @@ def report(rep: dict) -> str:
           NONE_: "去向（事先写的）：和实验 15（2018–2026 当时的名单，没跑赢 SPY）合起来算两次，写成一条建议——"
                  "主账户正股换成「大盘加同一道闸」试 60 个交易日——放进用户回来后的第一份摘要，由用户定。这里不自己换。",
           ODD: "去向：按没过算，和「以前有、现在没了」「没有」同样办——和实验 15 合起来写成一条建议，由用户定。这里不自己换。"}[verdict]
+    mv = V["measured"]
+    out.append(
+        f"**补（这一页写完之后量的）：真实成本只有假设的三分之一。**主账户买卖正股，每边真实多付 {MEASURED * 100:.3f}%，不是 0.05%"
+        f"（`research/2026-12-30-main-fillcost.md`）。照这个数重算，规则每年比对照{more(mv['same']['all']['ann_excess'])}（当天收盘成交，t {num(mv['same']['all']['t'])}）/ "
+        f"{more(mv['late']['all']['ann_excess'])}（晚一天成交，t {num(mv['late']['all']['t'])}），五段里正的有 {mv['read']['positive']} 段，最后一段每年{more(mv['read']['last_mean'])}；"
+        f"可是同样的颠簸换来的还是比对照少（最后一段夏普 {num(mv['read']['last_sharpe_rule'])} 对 {num(mv['read']['last_sharpe_ctrl'])}）。"
+        f"判词照写线时的 0.05%，不改；照量到的数，t 取差的是 {num(mv['read']['t'])}，也没到 {T_MIN:g}。但「成本全吃光」这句话只在 0.05% 下成立。")
+    out.append("")
     out.append(go)
     out.append("")
     guess = ("事先的预感是「全段多半过，最后一段多半过不了」："
