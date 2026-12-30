@@ -1,7 +1,7 @@
 {
  "source": "alphavantage EARNINGS_CALENDAR horizon=3month",
- "fetched_at": "2026-12-29T09:00:30-05:00",
- "fetched_on": "2026-12-29",
+ "fetched_at": "2026-12-30T09:00:30-05:00",
+ "fetched_on": "2026-12-30",
  "horizon_days": 90,
  "symbols": [
   "AAPL",
@@ -402,7 +402,8 @@
     "date": "2027-01-29",
     "time": "unknown",
     "estimate": "5.8",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "confirmed": false
    }
   ],
   "SOFI": [
@@ -410,7 +411,8 @@
     "date": "2027-01-29",
     "time": "unknown",
     "estimate": "0.2",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "confirmed": false
    }
   ],
   "VZ": [
@@ -418,7 +420,8 @@
     "date": "2027-01-29",
     "time": "unknown",
     "estimate": "1.15",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "confirmed": false
    }
   ],
   "XOM": [
@@ -426,7 +429,8 @@
     "date": "2027-01-29",
     "time": "unknown",
     "estimate": "4.19",
-    "fiscal_end": "2026-12-31"
+    "fiscal_end": "2026-12-31",
+    "confirmed": false
    }
   ],
   "DIS": [
@@ -836,8 +840,8 @@
   "time_filled": [],
   "disputed": [],
   "yahoo": {
-   "asked": 29,
-   "answered": 29,
+   "asked": 33,
+   "answered": 33,
    "confirmed": 19,
    "conflicts": [
     [
@@ -882,6 +886,6 @@
     ]
    ]
   },
-  "error": "Nasdaq: 2026-12-30 ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)"
+  "error": "Nasdaq: 2026-12-31 ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)"
  }
 }
