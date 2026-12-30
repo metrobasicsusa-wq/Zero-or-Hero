@@ -37593,7 +37593,7 @@
   },
   "tsla0dte-5x-plan-500": {
    "start": 500.0,
-   "cash": 213.0,
+   "cash": 283.0,
    "round": 17,
    "heroes": 0,
    "zeros": 16,
@@ -37618,25 +37618,6 @@
      "expiry_out": null,
      "take_x": 5,
      "take": 1.75
-    },
-    {
-     "tid": "20261230-c4e4fdr",
-     "kind": "zdte",
-     "sym": "TSLA261230P00382500",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 2,
-     "cost": 0.35,
-     "paid": 70.0,
-     "opened": "2026-12-30 10:00",
-     "why": "TSLA 开盘 $387.98、现在 $386.93，顺势买当天到期看跌 382.5（离现价 1.1%），5 倍止盈，15:30 平仓",
-     "best_bid": 0.82,
-     "sim": true,
-     "expiry": "2026-12-30",
-     "exit_day": "2026-12-30",
-     "exit_at": "15:30",
-     "trail": true,
-     "expiry_out": null
     }
    ],
    "closed": [
@@ -38975,6 +38956,31 @@
      "how": "2026-12-29 15:30 到时卖出",
      "closed": "2026-12-29 15:30",
      "ret": -0.817
+    },
+    {
+     "tid": "20261230-c4e4fdr",
+     "kind": "zdte",
+     "sym": "TSLA261230P00382500",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 2,
+     "cost": 0.35,
+     "paid": 70.0,
+     "opened": "2026-12-30 10:00",
+     "why": "TSLA 开盘 $387.98、现在 $386.93，顺势买当天到期看跌 382.5（离现价 1.1%），5 倍止盈，15:30 平仓",
+     "best_bid": 0.82,
+     "sim": true,
+     "expiry": "2026-12-30",
+     "exit_day": "2026-12-30",
+     "exit_at": "15:30",
+     "trail": true,
+     "expiry_out": null,
+     "state": "closed",
+     "exit_price": 0.35,
+     "proceeds": 70.0,
+     "how": "翻倍后从最高 $0.82 回撤 40%",
+     "closed": "2026-12-30 14:50",
+     "ret": 0.0
     }
    ],
    "slots": {
@@ -41362,7 +41368,7 @@
   },
   "tsla0dte-plan-500": {
    "start": 500.0,
-   "cash": 213.0,
+   "cash": 283.0,
    "round": 16,
    "heroes": 0,
    "zeros": 15,
@@ -41387,25 +41393,6 @@
      "expiry_out": null,
      "take_x": 3,
      "take": 1.05
-    },
-    {
-     "tid": "20261230-310fb6r",
-     "kind": "zdte",
-     "sym": "TSLA261230P00382500",
-     "asset": "option",
-     "und": "TSLA",
-     "qty": 2,
-     "cost": 0.35,
-     "paid": 70.0,
-     "opened": "2026-12-30 10:00",
-     "why": "TSLA 开盘 $387.98、现在 $386.93，顺势买当天到期看跌 382.5（离现价 1.1%），3 倍止盈，15:30 平仓",
-     "best_bid": 0.82,
-     "sim": true,
-     "expiry": "2026-12-30",
-     "exit_day": "2026-12-30",
-     "exit_at": "15:30",
-     "trail": true,
-     "expiry_out": null
     }
    ],
    "closed": [
@@ -42744,6 +42731,31 @@
      "how": "2026-12-29 15:30 到时卖出",
      "closed": "2026-12-29 15:30",
      "ret": -0.817
+    },
+    {
+     "tid": "20261230-310fb6r",
+     "kind": "zdte",
+     "sym": "TSLA261230P00382500",
+     "asset": "option",
+     "und": "TSLA",
+     "qty": 2,
+     "cost": 0.35,
+     "paid": 70.0,
+     "opened": "2026-12-30 10:00",
+     "why": "TSLA 开盘 $387.98、现在 $386.93，顺势买当天到期看跌 382.5（离现价 1.1%），3 倍止盈，15:30 平仓",
+     "best_bid": 0.82,
+     "sim": true,
+     "expiry": "2026-12-30",
+     "exit_day": "2026-12-30",
+     "exit_at": "15:30",
+     "trail": true,
+     "expiry_out": null,
+     "state": "closed",
+     "exit_price": 0.35,
+     "proceeds": 70.0,
+     "how": "翻倍后从最高 $0.82 回撤 40%",
+     "closed": "2026-12-30 14:50",
+     "ret": 0.0
     }
    ],
    "slots": {
