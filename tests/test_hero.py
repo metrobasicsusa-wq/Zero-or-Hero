@@ -51,7 +51,11 @@ class FakeClient:
         return {"id": f"order-{len(self.orders)}"}
     def cancel_order(self, oid):
         self.cancelled = getattr(self, "cancelled", []) + [oid]
-        return getattr(self, "cancel_result", "canceled")
+        slow = getattr(self, "slow_cancels", ())
+        return "pending_cancel" if oid in slow else getattr(self, "cancel_result", "canceled")
+    def cancel_orders(self, oids, wait_s=0):
+        self.batches = getattr(self, "batches", []) + [list(oids)]
+        return {oid: self.cancel_order(oid) for oid in oids}
 
     def stock_snapshots(self, symbols):
         return {s: v for s, v in getattr(self, "snaps", {}).items() if s in symbols}
@@ -349,6 +353,49 @@ class EngineTests(unittest.TestCase):
         self.assertIn("DOWN", c2.closed)
         self.assertTrue([o for o in c2.orders if o["type"] == "market" and o["side"] == "buy"])
         self.assertEqual(self.j.state()["last_rebalance"], TODAY.isoformat())
+
+    def test_all_stops_in_the_way_are_cancelled_in_one_go_before_the_first_sale(self):
+        # 2026-12-31: SPY opened under its 200-day line and five positions had to shrink. Their stops were
+        # cancelled one after another, 5 s each, none had cleared, and everything moved to the next round.
+        from hero import stops
+        names = ("DOWN", "OLD")
+        held = [{"symbol": s, "asset_class": "us_equity", "qty": "50", "avg_entry_price": "100",
+                 "current_price": "100", "market_value": "5000"} for s in names]
+        rest = [{"id": f"stop-{s}", "symbol": s, "qty": "50", "side": "sell", "type": "stop", "status": "new",
+                 "client_order_id": stops.PREFIX + s, "submitted_at": "2026-10-01T14:00:00Z"} for s in names]
+        conf = cfg(stocks={"rsi_max": 101}, options={"enabled": False})
+        conf["universe"].append("OLD")
+        closes = {**self.closes, "OLD": self.closes["DOWN"]}
+
+        def run(**attrs):
+            with tempfile.TemporaryDirectory() as d:
+                c = FakeClient(closes, positions=held, open_orders=rest)
+                for k, v in attrs.items():
+                    setattr(c, k, v)
+                j = Journal(Path(d))
+                Engine(c, conf, j).run(today=TODAY)
+                return c, j.state(), [json.loads(l) for l in (Path(d) / "trades.jsonl").read_text().splitlines()]
+
+        c, state, log = run()
+        self.assertEqual([sorted(b) for b in c.batches], [["stop-DOWN", "stop-OLD"]])  # one request for both
+        self.assertEqual(sorted(c.closed), ["DOWN", "OLD"])                            # sold in this same round
+        self.assertEqual(sorted(c.cancelled), ["stop-DOWN", "stop-OLD"])               # and cancelled only once
+        acks = [e for e in log if e["kind"] == "cancel_ack"]
+        self.assertEqual([(e["status"], "waited_s" in e) for e in acks], [("canceled", True)] * 2)
+        self.assertEqual(state["last_rebalance"], TODAY.isoformat())
+
+        c, state, log = run(slow_cancels=("stop-OLD",))  # one is still pending: that one waits, and so do the buys
+        self.assertEqual(c.closed, ["DOWN"])
+        self.assertFalse([o for o in c.orders if o["type"] == "market" and o["side"] == "buy"])
+        self.assertEqual([e["symbols"] for e in log if e["kind"] == "rebalance_deferred"], [["OLD"]])
+        self.assertNotIn("last_rebalance", state)
+
+        def broken(oids, wait_s=0):
+            raise AlpacaError("503")
+        c, state, log = run(cancel_orders=broken)  # no answer at all: nothing is sold on top of a live stop
+        self.assertEqual((c.closed, [o for o in c.orders if o["type"] == "market"]), ([], []))
+        self.assertTrue(all(e["status"].startswith("error") for e in log if e["kind"] == "cancel_ack"))
+        self.assertNotIn("last_rebalance", state)
 
     def test_macro_cut_is_applied_and_explained(self):
         flat = [100.0] * 400
@@ -947,6 +994,36 @@ class OrderSafety(unittest.TestCase):
             sess = Session()
             self.assertEqual(Alpaca(session=sess).cancel_order("o1"), "canceled")
             self.assertEqual(sess.gets, 3)
+
+            class Many:
+                """a clears on the second look, b fills first, c is refused, d never clears."""
+                headers = {}
+                def __init__(self):
+                    self.calls, self.looks = [], 0
+                def request(self, method, url, timeout, **kw):
+                    oid = url.rsplit("/", 1)[-1]
+                    self.calls.append((method, oid))
+                    if method == "DELETE":
+                        return Resp(422, {"message": "order is already filled"}) if oid == "c" else Resp(204)
+                    if oid == "orders":
+                        self.looks += 1
+                        if self.looks == 1:
+                            return Resp(200, [{"id": x} for x in ("a", "b", "d")])
+                        return Resp(200, [{"id": "d"}])
+                    return Resp(200, {"status": {"a": "canceled", "b": "filled"}[oid]})
+
+            sess, clock = Many(), iter(range(0, 1000, 10))
+            mono, alpaca.time.monotonic = alpaca.time.monotonic, lambda: next(clock)
+            try:
+                got = Alpaca(session=sess).cancel_orders(["a", "b", "c", "d"], wait_s=45)
+            finally:
+                alpaca.time.monotonic = mono
+            self.assertEqual({k: v for k, v in got.items() if k != "c"},
+                             {"a": "canceled", "b": "filled", "d": "pending_cancel"})
+            self.assertTrue(got["c"].startswith("error"))
+            self.assertEqual([m for m, _ in sess.calls[:4]], ["DELETE"] * 4)       # every request goes out first
+            self.assertEqual(sess.calls.count(("GET", "orders")), sess.looks)
+            self.assertLess(sess.looks, 7)                                          # and it stops at the deadline
         finally:
             alpaca.time.sleep = orig
 

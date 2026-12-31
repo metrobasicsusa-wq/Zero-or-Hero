@@ -18,6 +18,7 @@ from hero.journal import redact
 
 PAPER_URL = "https://paper-api.alpaca.markets"
 DATA_URL = "https://data.alpaca.markets"
+FINAL = ("canceled", "filled", "expired", "rejected", "replaced")  # order states that no longer change
 
 
 class AlpacaError(RuntimeError):
@@ -102,10 +103,39 @@ class Alpaca:
         status, deadline = "pending_cancel", time.monotonic() + wait_s
         while time.monotonic() < deadline:
             status = self._t("GET", f"/v2/orders/{order_id}").get("status", status)
-            if status in ("canceled", "filled", "expired", "rejected", "replaced"):
+            if status in FINAL:
                 break
             time.sleep(0.5)
         return status
+
+    def cancel_orders(self, order_ids: list[str], wait_s: float = 45.0, every_s: float = 3.0) -> dict[str, str]:
+        """Ask for every cancel first, then wait for all of them together. Returns {order id: state}.
+
+        Around the 9:30 open a cancel usually stays "pending_cancel" for longer than the 5 s cancel_order
+        gives it, and five stops cancelled one after another each used up their own 5 s (2026-12-31).
+        Each poll is one list request plus one per order that has left the list, so a long wait stays
+        well under the broker's request limit."""
+        state: dict[str, str] = {}
+        for oid in order_ids:
+            try:
+                self._t("DELETE", f"/v2/orders/{oid}", retry=False)
+                state[oid] = "pending_cancel"
+            except Exception as e:  # e.g. already filled: the caller must not sell on top of it
+                state[oid] = f"error: {str(e)[:300]}"
+        waiting = [i for i in state if state[i] == "pending_cancel"]
+        deadline = time.monotonic() + wait_s
+        while waiting:
+            try:
+                resting = {o["id"] for o in self.open_orders()}
+                for oid in [i for i in waiting if i not in resting]:
+                    state[oid] = self._t("GET", f"/v2/orders/{oid}").get("status", state[oid])
+            except Exception:
+                pass  # a failed poll is no answer: ask again until the deadline
+            waiting = [i for i in waiting if state[i] not in FINAL]
+            if not waiting or time.monotonic() >= deadline:
+                break
+            time.sleep(every_s)
+        return state
 
     def close_position(self, symbol: str) -> dict:
         return self._t("DELETE", f"/v2/positions/{symbol}", retry=False)

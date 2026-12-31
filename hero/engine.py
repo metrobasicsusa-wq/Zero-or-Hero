@@ -58,6 +58,7 @@ def with_today(bars: dict[str, list[dict]], snaps: dict, today: date) -> tuple[d
 
 
 EXIT_PREFIX = "hero-exit-"
+CANCEL_WAIT_S = 45.0  # at most this long per round for the stops that must go before a rebalance's orders
 
 
 def option_underlying(symbol: str) -> str:
@@ -158,6 +159,8 @@ class Engine:
                 self.stops.setdefault(o["symbol"], []).append(o)
         busy = {o["symbol"] for o in open_orders if not stoplib.is_protective_stop(o)}
         self.touched: set[str] = set()
+        self.cleared: dict[str, bool] = {}  # stops cancelled ahead by _cancel_together: did they all go?
+        self.cancel_waited = 0.0
         # Only manage what this strategy owns: stocks in its universe and options on them. Anything
         # else in the account (e.g. another experiment's positions) is left alone.
         # An experiment with its own account (owns_account) manages every position in it, so a name
@@ -901,6 +904,8 @@ class Engine:
     def _cancel_stops(self, sym: str, why: str) -> bool:
         """Cancel our resting stops on sym. Returns False if a stop had already filled, i.e. the
         position is (partly) gone and the caller must not sell it again this cycle."""
+        if sym in self.cleared:
+            return self.cleared[sym]
         self.touched.add(sym)
         clear = True
         for o in self.stops.pop(sym, []):
@@ -916,6 +921,37 @@ class Engine:
             if status != "canceled":
                 clear = False  # filled, still pending or failed: re-read the broker next cycle
         return clear
+
+    def _cancel_together(self, whys: dict[str, str]) -> None:
+        """Cancel the stops of several symbols in one go and wait for all of them, so the orders that need
+        those shares can still go out in this round. _cancel_stops then reports the outcome per symbol.
+
+        2026-12-31: five stops, 5 s each, none cleared, and an $58,505 cut went out ten minutes late. The
+        same had happened on 31 earlier days (30 of the 32 had sales to compare: $1,578 worse in all)."""
+        todo = [(sym, o) for sym in whys for o in self.stops.pop(sym, [])]
+        if not todo:
+            return
+        for sym, o in todo:
+            self.touched.add(sym)
+            self.cleared[sym] = True
+            self.j.event("cancel", symbol=sym, reason="protective_stop", why=whys[sym], dry_run=self.dry,
+                         order_key=execution_key(o["id"]), stop_price=o.get("stop_price"), qty=o.get("qty"))
+        if self.dry:
+            return
+        t0, err = time.monotonic(), "no answer"
+        try:
+            state = self.c.cancel_orders([o["id"] for _, o in todo],
+                                         wait_s=max(5.0, CANCEL_WAIT_S - self.cancel_waited))
+        except Exception as e:
+            state, err = {}, str(e)[:300]
+        waited = time.monotonic() - t0
+        self.cancel_waited += waited
+        for sym, o in todo:
+            status = state.get(o["id"], f"error: {err}")
+            self.j.event("cancel_ack", symbol=sym, order_key=execution_key(o["id"]), status=status,
+                         waited_s=round(waited, 1))
+            if status != "canceled":
+                self.cleared[sym] = False  # filled, still pending or failed: re-read the broker next cycle
 
     def _reconcile_stops(self, stocks: dict, busy: set, closes: dict) -> None:
         """Every held stock gets exactly one resting GTC stop for its full quantity.
@@ -1025,6 +1061,21 @@ class Engine:
     def _bought_today(self, sym: str, today: date) -> bool:
         return any(f["symbol"] == sym and f["side"] == "buy" for f in self.j.fills(today.isoformat()))
 
+    def _drift(self, sym: str, w: float, stocks: dict, busy: set, closes: dict,
+               equity: float) -> tuple[float, float, dict] | None:
+        """(value held, value wanted, order size) when sym is far enough from its target to trade."""
+        p = self.cfg["stocks"]
+        if sym in busy or sym not in closes:
+            return None
+        have = float(stocks[sym]["market_value"]) if sym in stocks else 0.0
+        want = w * equity
+        if have and abs(have - want) / want <= p["rebalance_drift"]:
+            return None
+        if p.get("fractional"):  # dollar amount; broker fills fractional shares
+            return (have, want, {"notional": f"{abs(want - have):.2f}"}) if abs(want - have) >= 1 else None
+        qty = math.floor(abs(want - have) / closes[sym][-1])
+        return (have, want, {"qty": str(qty)}) if qty >= 1 else None
+
     def _rebalance(self, stocks: dict, busy: set, closes: dict, equity: float, halted: bool) -> bool | None:
         """Sells and trims first, then buys. If a sale could not go out because a protective stop's
         cancel was still pending, nothing is bought this cycle (the buys would run on borrowed money)
@@ -1057,9 +1108,15 @@ class Engine:
                      macro_applied=macro_cut, why=macro.summary(gauges)
                      + ("" if p.get("macro_scale", 1.0) < 1.0 else "（目前只记录，不影响仓位）"))
 
+        moves = {sym: self._drift(sym, w, stocks, busy, closes, equity) for sym, w in targets.items()}
+        sell_why = "卖出前先撤销保护性止损单，释放被占用的股份"
+        trim_why = "减仓前先撤销保护性止损单，减仓后按新股数重挂"
+        self._cancel_together({**{sym: sell_why for sym in stocks if sym not in targets and sym not in busy},
+                               **{sym: trim_why for sym, m in moves.items() if m and m[1] < m[0]}})
+
         for sym in stocks:
             if sym not in targets and sym not in busy:
-                if not self._cancel_stops(sym, "卖出前先撤销保护性止损单，释放被占用的股份"):
+                if not self._cancel_stops(sym, sell_why):
                     deferred.append(sym)
                     continue
                 self._close(sym, "dropped_from_targets", {k: score.get(sym, {}).get(k) for k in
@@ -1068,23 +1125,10 @@ class Engine:
 
         buys = []
         for sym, w in targets.items():
-            if sym in busy or sym not in closes:
+            if not moves[sym]:
                 continue
-            price = closes[sym][-1]
-            have = float(stocks[sym]["market_value"]) if sym in stocks else 0.0
-            want = w * equity
-            if have and abs(have - want) / want <= p["rebalance_drift"]:
-                continue
-            if p.get("fractional"):
-                size = {"notional": f"{abs(want - have):.2f}"}  # dollar amount; broker fills fractional shares
-                if abs(want - have) < 1:
-                    continue
-            else:
-                qty = math.floor(abs(want - have) / price)
-                if qty < 1:
-                    continue
-                size = {"qty": str(qty)}
-            ref = {"reference_price": price, "reference": "IEX daily bar, latest trade at fetch time (may lag)",
+            have, want, size = moves[sym]
+            ref = {"reference_price": closes[sym][-1], "reference": "IEX daily bar, latest trade at fetch time (may lag)",
                    "target_weight": w, **{k: score[sym].get(k) for k in ("momentum", "above_trend", "rsi", "rank")}}
             now = f"当前 {have / equity:.1%}" if have else "新建仓"
             why = (f"{momentum.why_selected(sym, score[sym], p)}；目标仓位 {w:.0%}（{now}"
@@ -1094,7 +1138,7 @@ class Engine:
             if macro_cut:
                 why += f"；{macro.summary(gauges)}，总仓位再乘 {p['macro_scale']:.0%}"
             if want < have:
-                if not self._cancel_stops(sym, "减仓前先撤销保护性止损单，减仓后按新股数重挂"):
+                if not self._cancel_stops(sym, trim_why):
                     deferred.append(sym)
                     continue
                 self._order("trim", ref, why, symbol=sym, **size, side="sell", type="market", time_in_force="day")
@@ -1109,6 +1153,9 @@ class Engine:
             return None
         breaker, cautious = getattr(self, "breaker", None), getattr(self, "cautious", {})
         waiting = False
+        add_why = ("加仓前先撤销保护性止损单（同一只股票有卖出止损单时，券商会把买单当成对敲拒掉），"
+                   "下一轮按新股数重挂")
+        self._cancel_together({sym: add_why for sym, *_ in buys if not (breaker or sym in cautious)})
         for sym, size, ref, why in buys:
             if breaker or sym in cautious:
                 self.j.event("buy_blocked", symbol=sym, dry_run=self.dry,
@@ -1116,9 +1163,7 @@ class Engine:
                 continue
             # The broker rejects a buy while our sell stop rests on the same stock ("potential wash
             # trade", AAPL 2026-10-19). Cancel it first; the next cycle re-places it for the new quantity.
-            if self.stops.get(sym) and not self._cancel_stops(
-                    sym, "加仓前先撤销保护性止损单（同一只股票有卖出止损单时，券商会把买单当成对敲拒掉），"
-                         "下一轮按新股数重挂"):
+            if not self.cleared.get(sym, True):
                 self.j.event("buy_deferred", symbol=sym, dry_run=self.dry,
                              why=f"本该加仓（{why}），但止损单还没撤销完，这次不买，下一轮整套调仓重来")
                 waiting = True
