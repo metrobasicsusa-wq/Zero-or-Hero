@@ -341,11 +341,13 @@ class Build(unittest.TestCase):
 
 class MainVs(unittest.TestCase):
     def test_the_index_gets_the_share_the_account_carried_the_evening_before(self):
-        """12-28 (notes/experiments.md 待做 43). Half invested into a day SPY falls 2%: the index side loses 1%; the fund's
-        column opens on 12-28 and is never filled in backwards."""
+        """12-28 (notes/experiments.md 待做 43, 47). Half invested into a day SPY falls 2%: the index side loses 1%; each fund's
+        column opens on its own date (MTUM 12-28, SSO 12-30) and is never filled in backwards."""
         rows = ["date,equity,cash,generation,benchmark,as_of", "2026-12-23,100000,50000,5,700.00,", "2026-12-24,99500,19900,5,686.00,",
-                "2026-12-28,99500,49750,5,686.00,", "2026-12-29,100495,49750,5,692.86,"]
+                "2026-12-28,99500,49750,5,686.00,", "2026-12-29,100495,49750,5,692.86,", "2026-12-30,100495,50247.5,5,692.86,",
+                "2026-12-31,101499.95,50247.5,5,699.7886,"]
         funds = {"2026-12-24": (90, 90.0), "2026-12-28": (100, 100.0), "2026-12-29": (100, 104.0)}
+        double = {"2026-12-29": (50, 50.0), "2026-12-30": (50, 50.0), "2026-12-31": (50, 51.0)}
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "journal").mkdir()
@@ -353,16 +355,21 @@ class MainVs(unittest.TestCase):
             r = sb.main_vs(root, sb.Fetcher(lambda sym, a, b: funds if sym == "MTUM" else {}), date(2026, 12, 29))
             old = sb.main_vs(root, sb.Fetcher(lambda *a: funds), date(2026, 12, 26))
             dry = sb.main_vs(root, sb.Fetcher(lambda *a: {}), date(2026, 12, 29))
+            later = sb.main_vs(root, sb.Fetcher(lambda sym, a, b: double if sym == "SSO" else {}), date(2026, 12, 31))
         by = {x["name"]: x for x in r["rows"]}
         first = by["2026-12"]
         self.assertAlmostEqual(first["main"], 100495 / 100000 - 1, places=6)
         self.assertAlmostEqual(first["like"], (1 - 0.5 * 0.02) * 1.0 * (1 + 0.5 * 0.01) - 1, places=6)
-        self.assertIsNone(first["fund"])                                                 # it holds days from before the start
+        self.assertIsNone(first["MTUM"])                                                 # it holds days from before the start
         since = by["12-28 以来（动量基金从这天起算）"]
-        self.assertEqual((since["days"], round(since["main"], 4), round(since["like"], 4), round(since["fund"], 4)), (1, 0.01, 0.005, 0.02))
-        self.assertEqual([h["label"] for h in r["headlines"]], ["主账户（累计）", "主账户（12-28 起）"])
+        self.assertEqual((since["days"], round(since["main"], 4), round(since["like"], 4), round(since["MTUM"], 4)), (1, 0.01, 0.005, 0.02))
+        self.assertEqual([h["label"] for h in r["headlines"]], ["主账户（累计）", "主账户（12-28 起，对 MTUM）"])
         self.assertEqual([h["label"] for h in old["headlines"]], ["主账户（累计）"])
         self.assertEqual(dry["unparsed"], ["MTUM 没取到：2026-12-29"])                      # a failed fetch is said, not hidden
+        two = {x["name"]: x for x in later["rows"]}["12-30 以来（两倍标普基金从这天起算）"]      # the fund rose 2%, half the money was in it
+        self.assertEqual((two["days"], round(two["main"], 4), round(two["like"], 4), round(two["SSO"], 4), two["MTUM"]), (1, 0.01, 0.005, 0.01, None))
+        self.assertEqual([h["label"] for h in later["headlines"]], ["主账户（累计）", "主账户（12-30 起，对 SSO）"])
+        self.assertIn("倍，SSO 那一栏约 2 倍", "\n".join(later["lines"]))
 
 
 class Quiet(unittest.TestCase):

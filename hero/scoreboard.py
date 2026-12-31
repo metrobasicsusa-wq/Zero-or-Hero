@@ -20,9 +20,9 @@ only to be compared with the recomputed one. Every difference goes to the top of
              open (the daily bar's open over the prior close), against always down, always up and the day's SPY gap.
   sniper     journal-s500/sniper/ from SNIPER_FROM: did open-to-close (daily bars) go the pick's way; first vs second.
   weekbook   research/weekbook/ledger.json: the weekly reads written down beforehand against what the week did.
-  main_vs    journal/equity.csv: the main account against the same share of its money in SPY, and from 12-28 in MTUM.
+  main_vs    journal/equity.csv: the main account against the same share of its money in SPY, from 12-28 in MTUM and from 12-30 in SSO.
 
-Fewer than MIN_N rows is "不够". Only the earnings and sniper cards and the momentum fund need the network; a failed fetch says "没取到".
+Fewer than MIN_N rows is "不够". Only the earnings and sniper cards and the two funds beside the main account need the network; a failed fetch says "没取到".
 Record only: nothing here places an order or changes a rule.
 Run: python -m hero.scoreboard [YYYY-MM-DD]   (writes research/scoreboard/<day>.md and .json)
      python -m hero.scoreboard sources       (only the last day each machine source really answered; nothing written)
@@ -35,6 +35,7 @@ import io
 import json
 import math
 import re
+import statistics
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -1008,27 +1009,32 @@ def weekbook(root: Path, cards: dict[str, dict]) -> dict:
 
 
 # ---------- 8. the main account against the same money in an index ----------
-FUND, FUND_FROM = "MTUM", "2026-12-28"   # 12-28 (notes/experiments.md 待做 43): the rule is mostly market plus momentum, so set it beside a momentum fund, forward only
+# Set beside the main account from a date on, never filled in backwards: (fund, first evening it is held, what it is, what to say when it is ahead at 60 sessions).
+FUNDS = (("MTUM", "2026-12-28", "动量基金", "为什么不直接拿基金"),               # 12-28 (notes/experiments.md 待做 43): the rule is mostly market plus momentum
+         ("SSO", "2026-12-30", "两倍标普基金", "这段时间挑股票不如放大大盘"))    # 12-30 (待做 47): the picks swing about twice as much as SPY, so this is the comparison at equal risk
 
 
 def main_vs(root: Path, fetch: Fetcher, today: date) -> dict:
     """The main account beside "each day the same share of the money in SPY" -- the share it really carried the evening
-    before, so what differs is which names, not how much -- and from FUND_FROM beside the same share in a momentum fund."""
+    before, so what differs is which names, not how much -- and, each from its own date, beside the same share in FUNDS."""
     p = root / "journal" / "equity.csv"
     rows = [r for r in csv.DictReader(io.StringIO(p.read_text())) if r["date"] <= today.isoformat()] if p.exists() else []
-    title = "主账户对「同样仓位的 SPY」和动量基金"
+    title = "主账户对「同样仓位的 SPY」、动量基金和两倍标普"
     if len(rows) < 2:
         return empty("main_vs", title, "没有 journal/equity.csv 或不到两天")
-    fund = fetch.bars(FUND, date.fromisoformat(FUND_FROM), today) or {}
+    bars = {f: fetch.bars(f, date.fromisoformat(t0), today) or {} for f, t0, *_ in FUNDS}
+
+    def held(f: str, t0: str, a: str, b: str, share: float) -> float | None:
+        return share * (bars[f][b][1] / bars[f][a][1] - 1) if a >= t0 and a in bars[f] and b in bars[f] else None
+
     steps, prev = [], None
     for r in rows:
         eq, cash, px = float(r["equity"]), float(r["cash"]), float(r["benchmark"])
         if prev:
             d0, e0, c0, p0 = prev
             share = (e0 - c0) / e0
-            f = fund[r["date"]][1] / fund[d0][1] - 1 if d0 >= FUND_FROM and d0 in fund and r["date"] in fund else None
             steps.append({"day": r["date"], "from": d0, "main": eq / e0 - 1, "spy": px / p0 - 1, "like": share * (px / p0 - 1),
-                          "fund": None if f is None else share * f, "share": share})
+                          "share": share, **{f: held(f, t0, d0, r["date"], share) for f, t0, *_ in FUNDS}})
         prev = (r["date"], eq, cash, px)
 
     def grow(xs) -> float:
@@ -1040,33 +1046,39 @@ def main_vs(root: Path, fetch: Fetcher, today: date) -> dict:
     def cut(name: str, some: list[dict]) -> dict | None:
         if not some:
             return None
-        have = [s for s in some if s["from"] >= FUND_FROM]
-        whole = bool(have) and len(have) == len(some) and all(s["fund"] is not None for s in have)
         return {"name": name, "days": len(some), "main": grow(s["main"] for s in some), "like": grow(s["like"] for s in some),
-                "spy": grow(s["spy"] for s in some), "fund": grow(s["fund"] for s in some) if whole else None,
-                "share": sum(s["share"] for s in some) / len(some)}
+                "spy": grow(s["spy"] for s in some), "share": sum(s["share"] for s in some) / len(some),
+                **{f: grow(s[f] for s in some) if all(s[f] is not None for s in some) else None for f, *_ in FUNDS}}
 
     monday = (today - timedelta(days=today.weekday())).isoformat()
     months = sorted({s["day"][:7] for s in steps})
-    table = [cut("这一周", [s for s in steps if s["day"] >= monday]), cut(f"{FUND_FROM[5:]} 以来（动量基金从这天起算）", [s for s in steps if s["from"] >= FUND_FROM]),
+    table = [cut("这一周", [s for s in steps if s["day"] >= monday]), *[cut(f"{t0[5:]} 以来（{what}从这天起算）", [s for s in steps if s["from"] >= t0]) for _, t0, what, _ in FUNDS],
              *[cut(m, [s for s in steps if s["day"][:7] == m]) for m in months], cut(f"{rows[0]['date'][5:]} 以来", steps)]
     table = [c for c in table if c]
-    whole, fwd = table[-1], next((c for c in table if c["fund"] is not None and FUND_FROM[5:] in c["name"]), None)
-    lines = ["对照每天拿和主账户前一晚一样多的仓位，全放 SPY（或动量基金），其余是现金；只比「挑哪几个」，不比仓位高低。"
-             f"主账户和 SPY 用每天 15:50 那一刻的数（`journal/equity.csv`），动量基金（{FUND}，一年收 0.15%）用收盘价，都没算分红。", "",
-             f"| 哪一段 | 天数 | 平均仓位 | 主账户 | 同样仓位的 SPY | 差（个点） | 同样仓位的 {FUND} | SPY 自己 |", "|---|---|---|---|---|---|---|---|"]
+    whole = table[-1]
+    lines = ["对照每天拿和主账户前一晚一样多的仓位，全放 SPY（或下面两只基金），其余是现金；只比「挑哪几个」，不比仓位高低。"
+             f"主账户和 SPY 用每天 15:50 那一刻的数（`journal/equity.csv`），两只基金用收盘价，都没算分红。"
+             "MTUM 是照动量选股的现成基金（一年收 0.15%）；SSO 是两倍标普（一年收 0.89%），回测里主账户的规则就差不多有这么颠。", "",
+             f"| 哪一段 | 天数 | 平均仓位 | 主账户 | 同样仓位的 SPY | 差（个点） | " + "".join(f"同样仓位的 {f} | " for f, *_ in FUNDS) + "SPY 自己 |", "|---|---|---|---|---|---|---|" + "---|" * len(FUNDS)]
     lines += [f"| {c['name']} | {c['days']} | {c['share']:.0%} | {pct(c['main'])} | {pct(c['like'])} | {pct(c['main'] - c['like']).rstrip('%')} | "
-              f"{pct(c['fund']) if c['fund'] is not None else '—'} | {pct(c['spy'])} |" for c in table]
-    lines += ["", f"{FUND} 那一栏满 60 个交易日对一次（待做 43）：主账户落后它，就在摘要里问一句「为什么不直接拿基金」。"]
+              + "".join(f"{pct(c[f]) if c[f] is not None else '—'} | " for f, *_ in FUNDS) + f"{pct(c['spy'])} |" for c in table]
+    lines += ["", "两只基金各自满 60 个交易日对一次（待做 43、47）：主账户落后，就在摘要里说一句——" + "；".join(f"{f}「{say}」" for f, _, _, say in FUNDS) + "。"]
+    calm = statistics.stdev(s["like"] for s in steps) if len(steps) > 2 else 0.0
+    if calm:
+        lines.append(f"上线以来主账户每天的颠簸是同样仓位 SPY 的 {statistics.stdev(s['main'] for s in steps) / calm:.2f} 倍，SSO 那一栏约 2 倍：不到 2 倍的时候，大盘涨 SSO 占便宜，大盘跌它吃亏。")
     days = [s["day"] for s in steps]
     heads = [headline("主账户（累计）", whole["days"], pct(whole["main"]), f"同样仓位的 SPY {pct(whole['like'])}", vs(whole["main"], whole["like"]), days)]
-    if fwd:
-        heads.append(headline(f"主账户（{FUND_FROM[5:]} 起）", fwd["days"], pct(fwd["main"]), f"同样仓位的 {FUND} {pct(fwd['fund'])}", vs(fwd["main"], fwd["fund"]),
-                              [s["day"] for s in steps if s["from"] >= FUND_FROM]))
-    late = [s["day"] for s in steps if s["from"] >= FUND_FROM and s["fund"] is None]
+    missing = []
+    for f, t0, *_ in FUNDS:
+        since = [s for s in steps if s["from"] >= t0]
+        fwd, late = cut(f, since), [s["day"] for s in since if s[f] is None]
+        if fwd and fwd[f] is not None:
+            heads.append(headline(f"主账户（{t0[5:]} 起，对 {f}）", fwd["days"], pct(fwd["main"]), f"同样仓位的 {f} {pct(fwd[f])}", vs(fwd["main"], fwd[f]), [s["day"] for s in since]))
+        if late:
+            missing.append(f"{f} 没取到：{'、'.join(late)}")
     return {"key": "main_vs", "title": title, "n": len(steps), "range": span(days), "ours": {k: round(whole[k], 6) for k in ("main", "like", "spy")},
             "baselines": [], "headlines": heads, "rows": [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in c.items()} for c in table],
-            "discrepancies": [], "unparsed": [f"{FUND} 没取到：{'、'.join(late)}"] if late else [], "lines": lines}
+            "discrepancies": [], "unparsed": missing, "lines": lines}
 
 
 # ---------- the page ----------
