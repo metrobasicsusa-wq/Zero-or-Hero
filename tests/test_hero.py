@@ -7910,7 +7910,7 @@ class HeroPlanConfig(unittest.TestCase):
             self.assertTrue(by[sid].get("stop_entries"), sid)
         self.assertTrue(all(by[sid].get("plan_only") for sid in ("bottom-plan-500", "bottom-plan-1000", "bottom-plan-2000", "green-plan-2000")))
         self.assertEqual(sorted(x for x, s in by.items() if not s.get("plan_only") and not s.get("stop_entries")),
-                         ["pullback-1000", "pullback-500", "spy0dte-near-1000", "spy0dte-near-500"])   # still opening real tickets after 12-28
+                         ["spy0dte-near-1000", "spy0dte-near-500"])                       # still opening real tickets after 12-31
 
     def test_the_seat_check_of_12_27_stops_the_weekend_news_ledgers_and_shrinks_the_ten_o_clock_one(self):
         """12-27, Sunday second pass (research/2026-12-27-seat.md, the line written in notes/experiments.md 待做 37 before the
@@ -7957,6 +7957,18 @@ class HeroPlanConfig(unittest.TestCase):
         self.assertTrue(by["pead-500"].get("stop_entries") and not by["pead-500"].get("plan_only"))
         for sid, gap in (("pead-wide-plan-500", 0.1), ("pead-plan-1000", 0.05)):
             self.assertEqual((by[sid]["kind"], by[sid]["gap"], by[sid].get("plan_only"), by[sid].get("stop_entries")), ("pead", gap, True, None), sid)
+
+    def test_the_pullback_ledgers_stop_on_12_31_and_go_on_on_paper(self):
+        """12-31, nightly experiment 29 (research/2026-12-31-pullback-shares.md; the line of to-do 41 was pushed before the
+        numbers): on the index members of the time a strong stock's small pullback is worth nothing after costs."""
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text())
+        by = {s["id"]: s for s in cfg["sleeves"]["list"]}
+        for size, offset in (("500", 0.0), ("1000", 0.03)):
+            live = by[f"pullback-{size}"]
+            self.assertTrue(live.get("stop_entries") and not live.get("plan_only"), size)
+            for sid in (f"pullback-wide-plan-{size}", f"pullback-plan-{size}"):                # the same rule goes on without orders
+                self.assertEqual((by[sid]["kind"], by[sid]["offset"], by[sid]["mom"], by[sid]["hold"], by[sid].get("plan_only"), by[sid].get("stop_entries")),
+                                 ("pullback", offset, 0.2, 5, True, None), sid)
 
     def test_the_drift_reading_of_12_28_counts_a_held_day_by_its_number(self):
         """`held` in the stored file is close over open - 1, a number: read as a flag it takes twice the events (3,997 for
