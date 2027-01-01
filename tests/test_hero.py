@@ -4496,7 +4496,8 @@ class Sleeves(unittest.TestCase):
         self.assertEqual(sorted((t["qty"], t["trail"], t.get("take")) for t in book.s("spy0dte-500")["open"]),
                          [(11, False, 0.30), (11, True, None)])                    # the runner has no take, as live
         b.quotes = lambda sym: (0.25, 0.26)                                              # runner armed (2x), take not reached
-        self.plan_cycle(b, 11, 0, spec)
+        book, _ = self.plan_cycle(b, 11, 0, spec)
+        self.assertEqual([t["bid"] for t in book.s("spy0dte-500")["open"]], [0.25, 0.25])   # 2027-01-01: the last bid seen stays on the ticket (hero.frozen)
         b.quotes = lambda sym: (0.14, 0.15)                                              # 44% off the best: the runner goes
         book, log = self.plan_cycle(b, 11, 10, spec)
         s = book.s("spy0dte-500")
