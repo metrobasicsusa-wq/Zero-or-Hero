@@ -49,6 +49,8 @@ MIN_N = 20
 FLAT = db.FLAT                     # a gap within ±0.1% is not judged (the daybook's "against" question)
 BIG = db.BIG                       # "big move": 1% or more, close against the prior close
 GAP_RULE = (0.68, 0.30)            # the tomorrow card's gap rule: p_up after a gap up, after a gap down
+LEFT = 0.6                         # the move still to come after the open, as a share of what yesterday's VIX implies for a day:
+                                   # best of 0.50 to 0.80 on 2016-2021 (Brier 0.1115, 0.8 gave 0.1217), then 2022-2026: 0.1594 against 0.1668
 EARN_FROM = "2026-11-14"           # after 11-13 only the names we care about get a judgment (CLAUDE.md); 11-13's own calls were still for every report
 SNIPER_FROM = "2026-11-03"         # wrong_if is required from this day (journal-s500/sniper/README.md)
 PRICE_TOL = 0.06                   # dollars: a recorded SPY price this far from the daily bar is a difference
@@ -498,7 +500,8 @@ def tomorrow(text: str, cards: dict[str, dict], today: date, morning: dict | Non
             continue
         y = {"big": abs(c["c"] / c["pc"] - 1) >= BIG, "up": c["c"] > c["pc"], "oc": c["c"] > c["o"]}
         rows.append({"day": day, **{k: v[0] for k, v in fc[day].items()}, "y_big": y["big"], "y_up": y["up"], "y_oc": y["oc"],
-                     "gap": c["gap"], "move": round(c["c"] / c["pc"] - 1, 5), "vix_gap": vix_gap(day, c["o"] / c["pc"] - 1, vix)})
+                     "gap": c["gap"], "move": round(c["c"] / c["pc"] - 1, 5), "vix_gap": vix_gap(day, c["o"] / c["pc"] - 1, vix),
+                     "vix_left": vix_gap(day, c["o"] / c["pc"] - 1, vix, LEFT)})
         r = rec.get(day, {})
         mv = c["c"] / c["pc"] - 1
         if r.get("move") is not None and abs(r["move"] - mv) > MOVE_TOL:
@@ -528,6 +531,7 @@ def tomorrow(text: str, cards: dict[str, dict], today: date, morning: dict | Non
             out.insert(0, ("一律 25%", flat(rs, yk, 0.25)))
             if vix and all(x.get("vix_gap") is not None for x in rs):
                 out.append(("昨天的 VIX 加早盘缺口", brier([(x["vix_gap"], x[yk]) for x in rs])))
+                out.append((f"同上，开盘以后只算剩下的波动（{LEFT}）", brier([(x["vix_left"], x[yk]) for x in rs])))
         else:
             out.insert(0, ("一律 55%", flat(rs, yk, 0.55)))
         if q == "up":
@@ -603,13 +607,14 @@ def tomorrow(text: str, cards: dict[str, dict], today: date, morning: dict | Non
             "ours": scores, "baselines": [], "headlines": heads, "rows": rows, "discrepancies": disc, "unparsed": unparsed, "lines": lines}
 
 
-def vix_gap(day: str, gap: float, vix: dict | None) -> float | None:
+def vix_gap(day: str, gap: float, vix: dict | None, scale: float = 0.8) -> float | None:
     """The chance the close ends 1% or more from the prior close, from two numbers anyone has at the open: yesterday's VIX
-    (the day's move taken as 0.8 of what it implies, as on 12-26) and the gap that is already there."""
+    (the day's move taken as 0.8 of what it implies, as on 12-26) and the gap that is already there. 0.8 is a whole day's move,
+    so with the gap already in it counts the night twice; LEFT is what the hours after the open usually still bring."""
     before = [d for d in (vix or {}) if d < day]
     if not before:
         return None
-    s = vix[max(before)] / 100 / math.sqrt(252) * 0.8
+    s = vix[max(before)] / 100 / math.sqrt(252) * scale
     cdf = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))                                          # noqa: E731
     return round(1 - (cdf((BIG - gap) / s) - cdf((-BIG - gap) / s)), 4)
 

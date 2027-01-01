@@ -150,6 +150,10 @@ class Tomorrow(unittest.TestCase):
         self.assertAlmostEqual(sb.vix_gap("2026-11-04", 0.0, {"2026-11-03": 20.0}), 0.3214, places=3)          # 1% is 0.99 of a 1.008% day
         self.assertGreater(sb.vix_gap("2026-11-04", 0.009, {"2026-11-03": 20.0}), 0.45)                          # most of it already there
         self.assertIsNone(sb.vix_gap("2026-11-03", 0.0, {"2026-11-03": 20.0}))                                    # the day's own VIX is not used
+        # with the gap already in, only the hours after the open are left: the corrected control sits beside the old one and is lower
+        self.assertIn(f"同上，开盘以后只算剩下的波动（{sb.LEFT}）", {b["name"] for b in got["baselines"]})
+        self.assertAlmostEqual(sb.vix_gap("2026-11-04", 0.0, {"2026-11-03": 20.0}, sb.LEFT), 0.1859, places=3)
+        self.assertAlmostEqual(r["rows"][0]["vix_left"], sb.vix_gap("2026-11-04", r["rows"][0]["gap"], {"2026-11-03": 20.0}, sb.LEFT), places=3)
 
 
 FOLLOW = """# 跟单卡记分
