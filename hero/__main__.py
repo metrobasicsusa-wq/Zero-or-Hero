@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
-from hero import backtest, dashboard, earnings, evolve, macro, market, patrol, review, universe
+from hero import backtest, dashboard, earnings, evolve, fresh, macro, market, patrol, review, universe
 from hero.alpaca import Alpaca, AlpacaError
 from hero.engine import Engine
 from hero.journal import Journal
@@ -140,14 +140,21 @@ def main() -> None:
     else:
         start = (date.today() - timedelta(days=EVOLVE_HISTORY_DAYS)).isoformat()
         macro_syms = [s for s in macro.SYMBOLS.values() if s not in cfg["universe"]]
-        _, aligned = backtest.align(client.daily_bars(cfg["universe"] + macro_syms, start), cfg["regime_symbol"])
+        bars = client.daily_bars(cfg["universe"] + macro_syms, start)
+        _, aligned = backtest.align(bars, cfg["regime_symbol"])
         closes = {s: xs for s, xs in aligned.items() if s in cfg["universe"]}
         macro_closes = {s: aligned[s] for s in macro.SYMBOLS.values() if s in aligned} or None
         if args.cmd == "backtest":
             n = min(len(xs) for xs in closes.values())
             print(json.dumps(evolve.evaluate(closes, cfg["stocks"], cfg, n, macro_closes), indent=2))
         else:
-            new, report = evolve.evolve(cfg, closes, journal.equity_curve(), date.today(), macro_closes)
+            # align() carries a name's last price forward, so the day that counts is the oldest "newest day" in the pool
+            newest = min((bars[s][-1]["t"][:10] if bars.get(s) else "" for s in cfg["universe"]), default="")
+            now = datetime.now(ZoneInfo("America/New_York"))
+            old = not fresh.usable(newest, now)
+            new, report = evolve.evolve(cfg, closes, journal.equity_curve(), date.today(), macro_closes, old_data=old)
+            report += (f"- data to {newest or 'nowhere (a name came back empty)'}"
+                       + (f", {fresh.behind(newest, now)} sessions behind: nothing is switched, live or shadow\n" if old else "\n"))
             if cfg["options"].get("enabled") or cfg["options"].get("paused_since"):   # paused: the search goes on as the paper record
                 # 11-02: the options sleeve searches its own six knobs on real option bars (research_evolve_options),
                 # under the same gate. The stock decision above is saved whatever happens here.
@@ -156,7 +163,7 @@ def main() -> None:
                     from hero.research_event_turn import Pace
                     from hero.research_ideas import save as save_research
                     rep = reo.run(client, new, pace=Pace(client))
-                    new, opt_report = evolve.evolve_options(new, rep)
+                    new, opt_report = evolve.evolve_options(new, rep, old_data=old)
                     save_research("evolve-options", rep, reo.markdown(rep))
                 except Exception as e:
                     opt_report = f"- options: search failed ({type(e).__name__}: {str(e)[:160]}); options unchanged\n"

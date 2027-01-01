@@ -11,7 +11,9 @@ change first applied to the close of 12-31 (the 15:50 cycle):
         ledgers that used to bet everything, the real orders walked again at the old size (hero.research_near_allin)
 
 Tickets still open are valued at the contract's last trade up to 15:50 on 12-31 (research.yml, study=self_update, fetches
-those once). Changes with nothing to add up yet are listed as such. Record only; no rule follows from this page.
+those once). Some paper ledgers are looser than the real one they stand for (no 10% cap on the spread, more underlyings);
+a ticket the real rule would have passed over is left out and counted. Changes with nothing to add up yet are listed as
+such. Record only; no rule follows from this page.
 
 Run: python -m hero.research_self_update            fetch the marks, compute, write research/2027-01-01-self-update.{json,md}
      python -m hero.research_self_update --check    recompute from what is stored and compare, write nothing
@@ -24,6 +26,7 @@ import sys
 from pathlib import Path
 
 from hero import research_near_allin as na
+from hero.frozen import passed_over
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "2027-01-01-self-update"
@@ -49,12 +52,14 @@ NOTHING = ["12-13 主账户正股不再自动换参数：原规则到现在一�
            "12-31 主账户撤止损单改成一起撤、回调两本停真单：1-04 才生效。"]
 
 
-def entries(book: dict, day: str) -> dict:
-    """What a ledger did with entries opened from `day` on: closed result, and the tickets still open."""
-    shut = [t for t in book.get("closed", []) if day <= t["opened"][:10] <= TO]
-    left = [t for t in book.get("open", []) if day <= t["opened"][:10] <= TO]
+def entries(book: dict, day: str, real: dict | None = None) -> dict:
+    """What a ledger did with entries opened from `day` on: closed result, and the tickets still open. With `real`, the
+    settings of the ledger it stands for: without the tickets those would have passed over."""
+    some = {k: [t for t in book.get(k, []) if day <= t["opened"][:10] <= TO] for k in ("closed", "open")}
+    out = sorted({f"{t['opened'][5:10]} {why}" for ts in some.values() for t in ts if (why := passed_over(t, real or {}))})
+    shut, left = ([t for t in some[k] if not passed_over(t, real or {})] for k in ("closed", "open"))
     ids = lambda ts: {str(t["tid"]).rstrip("rs") for t in ts}                                          # noqa: E731
-    return {"n": len(ids(shut) | ids(left)), "closed": round(sum(t["proceeds"] - t["paid"] for t in shut), 2),
+    return {"n": len(ids(shut) | ids(left)), "out": out, "closed": round(sum(t["proceeds"] - t["paid"] for t in shut), 2),
             "open": [{"sym": t["sym"], "qty": t["qty"], "paid": t["paid"], "stock": t.get("asset") == "stock"} for t in left]}
 
 
@@ -93,7 +98,8 @@ def spy_books(real: dict, plan: dict) -> dict:
 def gather() -> dict:
     real = json.loads((ROOT / "journal-s500" / "sleeves.json").read_text())["sleeves"]
     plan = json.loads((ROOT / "journal-s500" / "sleeves_plan.json").read_text())["sleeves"]
-    stops = [{"from": d, "what": what, "who": who, "pairs": {r: {"twin": t, "old": entries(plan.get(t, {}), d), "new": entries(real.get(r, {}), d)}
+    spec = {s["id"]: s for s in json.loads((ROOT / "config" / "s500.json").read_text())["sleeves"]["list"]}
+    stops = [{"from": d, "what": what, "who": who, "pairs": {r: {"twin": t, "old": entries(plan.get(t, {}), d, spec[r]), "new": entries(real.get(r, {}), d)}
                                                               for r, t in pairs.items()}} for d, what, who, pairs in STOPS]
     return {"stops": stops, "spy": spy_books(real, plan)}
 
@@ -137,7 +143,8 @@ def compute(have: dict, marks: dict, closes: dict, near: dict) -> dict:
             o, left, k = o + v, left + w, k + p["old"]["n"]
             n += value(p["new"], marks)[0]
             missing += [t["sym"] for t in p["old"]["open"] if t["sym"] not in marks]
-        rows.append({"from": s["from"], "what": s["what"], "who": s["who"], "old": round(o, 2), "new": round(n, 2), "open": round(left, 2), "n": k, "missing": missing})
+        rows.append({"from": s["from"], "what": s["what"], "who": s["who"], "old": round(o, 2), "new": round(n, 2), "open": round(left, 2), "n": k, "missing": missing,
+                     "out": sorted({f"{r}：{x}" for r, p in s["pairs"].items() for x in p["old"]["out"]})})
     for r in rows:
         r["effect"] = round(r["new"] - r["old"], 2)
     return {"rows": rows, "spy": walked, "total": round(sum(r["effect"] for r in rows), 2), "stops_only": round(sum(r["effect"] for r in rows[2:]), 2),
@@ -151,10 +158,11 @@ def markdown(res: dict) -> str:
            "大部分改动其实都留了一本照原规则走的演算账本，所以 12 月能补算出来。", "",
            "## 结果", "",
            f"- 所有改动合起来，到 12-31：比「一条不改」{'多' if res['total'] > 0 else '少'} **${abs(res['total']):,.0f}**。",
-           f"- 只看停掉的那些账本：{'省了' if res['stops_only'] > 0 else '少赚了'} **${abs(res['stops_only']):,.0f}**。",
+           f"- 停真单（10:00 那两本以外的）：{'省了' if res['stops_only'] > 0 else '少赚了'} **${abs(res['stops_only']):,.0f}**。"
+           f"10:00 离开盘 0.5% 才做的那两本改小再停：{'多' if res['rows'][1]['effect'] > 0 else '少'} ${abs(res['rows'][1]['effect']):,.0f}。",
            f"- 每天那两本从押满改小（用户定的）：{'多' if res['rows'][0]['effect'] > 0 else '少'} ${abs(res['rows'][0]['effect']):,.0f}，都来自 12-30、12-31 两天；"
-           f"只算到 12-29，这一条是{'多' if res['rows'][0]['new_29'] > res['rows'][0]['old_29'] else '少'} ${abs(res['rows'][0]['new_29'] - res['rows'][0]['old_29']):,.0f}，"
-           f"所有改动合起来{'多' if res['without_last_two_days'] > 0 else '少'} ${abs(res['without_last_two_days']):,.0f}。", "",
+           f"这一条只算到 12-29 的话是{'多' if res['rows'][0]['new_29'] > res['rows'][0]['old_29'] else '少'} ${abs(res['rows'][0]['new_29'] - res['rows'][0]['old_29']):,.0f}，"
+           f"上面的合计就变成{'多' if res['without_last_two_days'] > 0 else '少'} ${abs(res['without_last_two_days']):,.0f}（别的几条仍算到 12-31）。", "",
            "## 一条一条", "",
            "「原规则」是照旧会怎样，「实际」是改了以后真单的结果，都从生效那天起算到 12-31 15:50。", "",
            "| 从哪天 | 改了什么 | 谁定的 | 原规则 | 其中还没卖的 | 实际 | 改动的作用 | 笔数 |", "|---|---|---|---|---|---|---|---|"]
@@ -164,6 +172,8 @@ def markdown(res: dict) -> str:
     out += ["", "## 哪里靠不住", "",
             "- 三周、几十笔，说明不了改得对不对；下个月的对照见 `hero/frozen.py`。",
             "- 演算账本按卖价买、按买价卖，从自己的 $500 / $1,000 起算，和真单当时剩下的钱不一样，所以张数会有出入。",
+            "- 有几本演算的门比真单松（不限价差、标的更多），真单会跳过的没算进来；跳过以后真单会不会改买下一只，不知道。没算的："
+            + ("；".join(x for r in res["rows"] for x in r.get("out", [])) or "没有") + "。",
             "- 押满那几本是拿真单的价重走一遍，没算张数多了会不会推动价格；一天接一天滚，差几块钱后面就是另一条路（`research/2027-01-01-near-allin.md`）。",
             "- 还没卖的按合约 12-31 15:50 之前最后一笔成交价估。" + (f"没取到价、按 0 算的：{'、'.join(miss)}。" if miss else ""), ""]
     return "\n".join(out)

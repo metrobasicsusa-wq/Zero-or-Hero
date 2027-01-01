@@ -11,6 +11,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from hero import fresh
 from hero.research_universe import ETFS, LOOKBACK_DV, MIN_PRICE, candidates, top_by_company
 
 HISTORY_DAYS = 400  # calendar days: enough for a year of trading history
@@ -20,21 +21,24 @@ VERSION = 2  # bump when the selection rule changes, so this month's pool is reb
 def build(client, size: int, now: datetime) -> dict:
     stocks = candidates(client)  # {symbol: company}: operating companies only, no funds
     start = (now - timedelta(days=HISTORY_DAYS)).date().isoformat()
-    ranked, seen = [], 0
+    ranked, seen, newest = [], 0, ""
     syms = list(stocks)
     for i in range(0, len(syms), 200):
         for sym, bars in client.daily_bars(syms[i:i + 200], start).items():
             seen += 1
+            newest = max(newest, bars[-1]["t"][:10] if bars else "")
             if len(bars) < 252 or float(bars[-1]["c"]) < MIN_PRICE:
                 continue
             recent = bars[-LOOKBACK_DV:]
             ranked.append((sum(float(b["c"]) * float(b.get("v") or 0) for b in recent) / len(recent), sym))
+    if not fresh.usable(newest, now):   # 2027-01-01: the caller keeps last month's list
+        raise RuntimeError(f"the daily bars end on {newest or 'no day'}, more than {fresh.MAX_BEHIND} sessions ago; keeping the previous universe")
     pool = top_by_company(ranked, stocks, size)
     return {"version": VERSION, "month": now.strftime("%Y-%m"), "built_at": now.isoformat(timespec="seconds"), "size": size,
             "method": f"top {size} operating companies (no ETFs/ETNs/funds, one share class each) by "
                       f"{LOOKBACK_DV}-day average dollar volume (IEX), price > ${MIN_PRICE}, >= 252 trading days "
                       f"of history; plus {len(ETFS)} broad and sector ETFs",
-            "candidates": len(stocks), "with_data": seen, "stocks": pool, "etfs": ETFS}
+            "candidates": len(stocks), "with_data": seen, "data_to": newest, "stocks": pool, "etfs": ETFS}
 
 
 def refresh(path: Path, client, size: int, now: datetime) -> str:

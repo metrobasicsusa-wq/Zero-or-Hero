@@ -5,7 +5,7 @@ import random
 import tempfile
 import unittest
 import unittest.mock
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from hero import alerts, backtest, dashboard, earnings, evolve, macro, market, patrol, review, stops
@@ -488,6 +488,11 @@ class Evolution(unittest.TestCase):
             self.assertNotIn("evolve_shadow", old)
             self.assertEqual(old["generation"], c["generation"] + 1)
             self.assertEqual({k: old["stocks"][k] for k in small}, sh["stocks"])
+            # 2027-01-01: prices that stopped more than three sessions ago move neither, whatever the scores say
+            stale, _ = evolve.evolve(c, closes, [], TODAY, old_data=True)
+            self.assertEqual((stale["stocks"], stale["evolve_shadow"]["stocks"]["top_n"], stale["evolve_shadow"]["path"]), (c["stocks"], 3, []))
+            with unittest.mock.patch.object(evolve, "AUTO_ADOPT_STOCKS", True):
+                self.assertEqual(evolve.evolve(c, closes, [], TODAY, old_data=True)[0]["stocks"], c["stocks"])
             # the week after: the shadow starts from its own set (already the best, so it keeps), the live set stays
             new2, report2 = evolve.evolve(new, closes, [], TODAY)
             self.assertEqual(new2["stocks"], c["stocks"])
@@ -2053,17 +2058,165 @@ class ResearchS500(unittest.TestCase):
         self.assertEqual((p["trend_sma"], p["top_n"], p["gross_exposure"]), (20, 2, 0.9))
 
 
+class FreshData(unittest.TestCase):
+    """2027-01-01 (claude-c, 12-31): nothing changes by itself on data that stopped more than three sessions ago."""
+    def test_sessions_behind(self):
+        from hero import fresh
+        at = lambda d, h=9, m=30: datetime(*map(int, d.split("-")), h, m)                             # noqa: E731
+        self.assertEqual(fresh.finished(at("2027-01-01")), date(2026, 12, 31))                       # a holiday
+        self.assertEqual(fresh.finished(at("2027-01-04", 15, 59)), date(2026, 12, 31))               # the day is not over
+        self.assertEqual(fresh.finished(at("2027-01-04", 16, 0)), date(2027, 1, 4))
+        self.assertEqual(fresh.finished(at("2026-12-24", 13, 0)), date(2026, 12, 24))                # early close
+        self.assertEqual(fresh.finished(datetime(2027, 1, 4, 20, 59, tzinfo=timezone.utc)), date(2026, 12, 31))   # 15:59 in New York
+        self.assertEqual([fresh.behind(d, at("2027-01-02", 11)) for d in ("2026-12-31", "2026-12-28", "2026-12-24")], [0, 3, 4])
+        self.assertEqual([fresh.usable(d, at("2027-01-02", 11)) for d in ("2026-12-31", "2026-12-28T05:00:00Z", "2026-12-24", "", None)],
+                         [True, True, False, False, False])
+        self.assertEqual(fresh.behind("2026-11-06", at("2026-12-26", 11)), 33)                       # the option prices found on 12-26
+        self.assertTrue(fresh.usable("2026-12-31", fresh.end_of("2027-01-02")))
+
+
+class FrozenRules(unittest.TestCase):
+    """2027-01-01 (claude-c, 12-31): a copy of the rules that does not move, and what it would have made."""
+    def test_every_change_since_the_copy_is_explained_and_has_its_stand_in(self):
+        from hero import frozen
+        root = Path(__file__).resolve().parent.parent
+        # before the open of DAY: run `python3 -m hero.frozen freeze` again. After it: say what changed in changes.json, and open
+        # the paper ledger that goes on with the frozen rule (a change in the trading code: `python3 -m hero.frozen declare ...`)
+        self.assertEqual(frozen.problems(root), [])
+
+    def test_the_rules_from_before_12_08_go_on_on_paper(self):
+        from hero import frozen, goal, notify
+        by = frozen.ledgers(json.loads((Path(__file__).resolve().parent.parent / "config" / "s500.json").read_text()))
+        self.assertEqual([x for pair in frozen.BEFORE.items() for x in pair if x not in by], [])
+        self.assertTrue(all(by[t].get("plan_only") and not by[t].get("stop_entries") for t in frozen.BEFORE.values()))
+        for size, entry in (("500", None), ("1000", "09:35")):                           # as the two ledgers were on 12-08: all in, by rounds
+            old, now = by[f"spy0dte-near-old-plan-{size}"], by[f"spy0dte-near-{size}"]
+            self.assertEqual((old["fraction"], old["start"], old.get("entry")), (1.0, int(size), entry))
+            same = lambda s: {k: v for k, v in frozen.rule(s).items() if k not in ("fraction", "equity_stake")}   # noqa: E731
+            self.assertEqual(same(old), same(now))
+            self.assertEqual(notify.direction(old["id"]), "spy0dte-near")
+        self.assertEqual([goal.method(x) for x in ("spy0dte-near-old-plan-500", "spy0dte-near-old-plan-1000")], list(goal.SAME_TRADES) * 2)
+
+    def repo(self, tmp):
+        root = Path(tmp)
+        for d in ("config", "hero", "journal", "journal-s500"):
+            (root / d).mkdir()
+        (root / "hero" / "engine.py").write_text("from hero import stops, journal\n")
+        (root / "hero" / "stops.py").write_text("X = 1\n")
+        (root / "hero" / "journal.py").write_text("Y = 1\n")
+        self.main = {"name": "Claude", "stocks": {"top_n": 5}, "evolve_shadow": {"path": []}}
+        self.multi = {"name": "x", "sleeves": {"fill_wait_s": 60, "list": [
+            {"id": "near-500", "name": "a", "equity_stake": 0.003}, {"id": "near-plan-500", "equity_stake": 0.005, "plan_only": True},
+            {"id": "dip-500", "stop_entries": True, "fraction": 0.5}, {"id": "dip-plan-500", "plan_only": True, "fraction": 0.5}]}}
+        self.save(root)
+        return root
+
+    def save(self, root):
+        (root / "config" / "strategy.json").write_text(json.dumps(self.main))
+        (root / "config" / "s500.json").write_text(json.dumps(self.multi))
+
+    def test_a_difference_needs_a_line_and_a_ledger_that_sends_orders_a_stand_in(self):
+        from hero import frozen
+        before, after = datetime(2027, 1, 3, 20, 0), datetime(2027, 1, 11, 18, 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.repo(tmp)
+            frozen.freeze(root, before)
+            self.assertEqual(sorted(frozen.read(root)["meta"]["code"]), ["hero/engine.py", "hero/stops.py"])     # what only writes records is not a rule
+            self.assertEqual(frozen.problems(root, after), [])
+            # words, the weekly shadow, a paper ledger and a new paper ledger are not rule changes
+            self.main["evolve_shadow"]["path"].append("moved")
+            led = self.multi["sleeves"]["list"]
+            led[0]["name"], led[3]["fraction"] = "b", 1.0
+            led.append({"id": "new-plan-500", "plan_only": True})
+            (root / "hero" / "journal.py").write_text("Y = 2\n")
+            self.save(root)
+            self.assertEqual(frozen.problems(root, after), [])
+            # a ledger that sends orders is changed, one that did not starts to, a main setting and a code file move
+            led[0]["equity_stake"] = 0.01
+            led[2].pop("stop_entries")
+            self.main["stocks"]["top_n"] = 4
+            (root / "hero" / "stops.py").write_text("X = 2\n")
+            self.save(root)
+            self.assertEqual([(d["account"], d["what"], d["kind"]) for d in frozen.differences(root)],
+                             [("main", "stocks", "rule"), ("multi", "dip-500", "new"), ("multi", "near-500", "real"), ("code", "hero/stops.py", "rule")])
+            self.assertEqual(len(frozen.problems(root, after)), 4)
+            self.assertTrue(all("freeze" in x for x in frozen.problems(root, before)))                           # before the open: just take it again
+            path = frozen.home(root) / "changes.json"
+            say = [{"from": "2027-01-11", "account": "multi", "what": "near-500", "stand_in": "near-plan-500", "why": "w"},
+                   {"from": "2027-01-11", "account": "multi", "what": "dip-500", "why": "w"},
+                   {"from": "2027-01-11", "account": "main", "what": "stocks", "stand_in": "research/old-main.json", "why": "w"}]
+            path.write_text(json.dumps(say))
+            self.assertIn("hero/stops.py", frozen.declare(root, "hero/stops.py", "只是改名", after))
+            got = frozen.problems(root, after)
+            self.assertEqual(len(got), 2)                                                # near-plan-500 bets 0.5%, not the frozen 0.3%; no file for the main account
+            self.assertIn("near-500 改了", got[0] + got[1])
+            led[1]["equity_stake"] = 0.003
+            self.save(root)
+            (root / "research").mkdir()
+            (root / "research" / "old-main.json").write_text("{}")
+            self.assertEqual(frozen.problems(root, after), [])
+            (root / "hero" / "stops.py").write_text("X = 3\n")                           # a second edit of the same file needs its own line
+            self.assertEqual(len(frozen.problems(root, after)), 1)
+            with self.assertRaises(SystemExit):
+                frozen.freeze(root, datetime(2027, 1, 4, 9, 30))                         # from the open on the copy stays as it is
+            meta = json.loads((frozen.home(root) / "meta.json").read_text())
+            (frozen.home(root) / "meta.json").write_text(json.dumps({**meta, "closed": True}))
+            self.assertEqual(frozen.problems(root, after), [])
+
+    def test_what_each_side_made(self):
+        from hero import frozen
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.repo(tmp)
+            frozen.freeze(root, datetime(2027, 1, 3, 20, 0))
+            self.assertEqual(frozen.lines(frozen.compare(root, "2027-01-03")), ["- 2027-01-04 起算，还没有数。"])
+            head = "date,equity,cash,generation,benchmark,as_of\n"
+            (root / "journal" / "equity.csv").write_text(head + "2026-12-31,90000,0,6,720.00,x\n2027-01-04,90900,0,6,727.20,x\n2027-01-08,90450,0,6,734.40,x\n")
+            (root / "journal-s500" / "equity.csv").write_text(head + "2026-12-31,48000,0,0,429.00,x\n2027-01-08,48300,0,0,430.00,x\n")
+            t = lambda day, paid, got=None, **kw: {"tid": f"{day}-1", "sym": "S1", "qty": 1, "asset": "option", "opened": f"{day} 10:00", "paid": paid,   # noqa: E731
+                                                   **({"proceeds": got} if got is not None else {}), **kw}
+            real = {"near-500": {"closed": [t("2027-01-04", 100, 400), t("2027-01-06", 100, 50)], "open": []},
+                    "spy0dte-near-500": {"closed": [t("2026-12-31", 100, 900), t("2027-01-05", 100, 250)], "open": []}}
+            plan = {"near-plan-500": {"closed": [t("2027-01-05", 10, 500), t("2027-01-06", 50, 20)], "open": []},
+                    "spy0dte-near-old-plan-500": {"closed": [t("2027-01-05", 500, 1250)], "open": []},
+                    "wk-trend-plan-500": {"closed": [], "open": [t("2027-01-04", 300, bid=1.2), t("2027-01-08", 90, sym="S2")]}}
+            (root / "journal-s500" / "sleeves.json").write_text(json.dumps({"sleeves": real}))
+            (root / "journal-s500" / "sleeves_plan.json").write_text(json.dumps({"sleeves": plan}))
+            res = frozen.compare(root, "2027-01-08")
+            self.assertEqual((res["actual"], res["frozen"]), ({"main": 450.0, "multi": 300.0},) * 2)              # nothing has changed: one and the same
+            self.assertAlmostEqual(res["spy"], 0.02)
+            self.assertEqual((res["before"]["near"], res["before"]["near_real"], res["before"]["stopped"], res["before"]["stopped_n"]), (750.0, 150.0, -180.0, 2))
+            self.assertEqual(res["before"]["multi"], 300 - 150 + 750 - 180)               # its bid of 1.20 against 300 paid; no bid yet: at cost
+            said = "\n".join(frozen.lines(res))
+            self.assertIn("到现在没有改过买卖规则", said)
+            self.assertIn("合计 +$750", said)
+            self.assertIn("同期标普：+2.00%，放在同样多的钱上是 +$2,760", said)
+            # from the day of a change the frozen side leaves the ledger's own entries and takes the stand-in's
+            (root / "research").mkdir()
+            (root / "research" / "old-main.json").write_text(json.dumps({"2027-01-07": -200, "2027-01-08": -250, "2027-01-11": 999}))
+            (frozen.home(root) / "changes.json").write_text(json.dumps([
+                {"from": "2027-01-06", "account": "multi", "what": "near-500", "stand_in": "near-plan-500", "why": "押多了一倍"},
+                {"from": "2027-01-07", "account": "main", "what": "stocks", "stand_in": "research/old-main.json", "why": "拿四只"}]))
+            res = frozen.compare(root, "2027-01-08")
+            self.assertEqual(res["frozen"], {"main": 450.0 - 250, "multi": 300.0 - (-50) + (-30)})
+            said = "\n".join(frozen.lines(res))
+            self.assertIn("自己更新的比它多 $230。", said)
+            self.assertIn("- 01-06 改了 near-500：押多了一倍；照旧规则到现在多 $20。", said)
+            self.assertIn("- 01-07 改了 stocks：拿四只；照旧规则到现在少 $250。", said)
+
+
 class DynamicUniverse(unittest.TestCase):
     class Broker:
         def assets(self):
             return [{"symbol": s, "tradable": True, "marginable": True, "shortable": True, "fractionable": True,
                      "exchange": "NASDAQ"} for s in ("BIG", "MID", "SMALL", "CHEAP", "NEW")]
 
+        last = date(2026, 10, 1)
+
         def daily_bars(self, symbols, start):
             spec = {"BIG": (300, 50, 1e7), "MID": (300, 50, 1e6), "SMALL": (300, 50, 1e4),
                     "CHEAP": (300, 5, 1e9), "NEW": (100, 50, 1e9)}  # (days, price, volume)
-            return {s: [{"t": f"d{i}", "c": spec[s][1], "v": spec[s][2]} for i in range(spec[s][0])]
-                    for s in symbols if s in spec}
+            return {s: [{"t": f"{self.last - timedelta(days=spec[s][0] - 1 - i)}T04:00:00Z", "c": spec[s][1], "v": spec[s][2]}
+                        for i in range(spec[s][0])] for s in symbols if s in spec}
 
     def test_build_ranks_by_dollar_volume_with_filters(self):
         from datetime import datetime
@@ -2077,6 +2230,12 @@ class DynamicUniverse(unittest.TestCase):
             self.assertEqual(universe.refresh(path, self.Broker(), 2, datetime(2026, 10, 20)), "fresh")
             self.assertTrue((Path(tmp) / "universe" / "2026-10.json").exists())
             self.assertIn("SPY", universe.symbols(universe.load(path)))
+            # 2027-01-01: bars that stopped more than three sessions ago do not make a new month's list
+            self.assertEqual(d["data_to"], "2026-10-01")
+            kept = path.read_text()
+            with self.assertRaisesRegex(RuntimeError, "end on 2026-10-01"):
+                universe.refresh(path, self.Broker(), 2, datetime(2026, 11, 2, 9, 0))
+            self.assertEqual(path.read_text(), kept)
 
     def test_held_name_outside_the_pool_is_sold_when_the_account_is_ours(self):
         closes = {"SPY": series(0.001, seed=5), "UP1": series(0.002, seed=1), "OLD": series(0.003, seed=9)}
@@ -10518,6 +10677,7 @@ class Goal(unittest.TestCase):
             self.assertEqual((v1[0]["result"], v2[0]["result"]), (250 * 2.0 + 250 * -0.5, 500 * -0.5))
             closed = lambda got: [{"closed": f"{t['day']} 15:30", "paid": 100.0, "proceeds": got} for t in self.steady()]   # noqa: E731
             (root / "journal-s500" / "sleeves.json").write_text(json.dumps({"sleeves": {"spy0dte-near-500": {"closed": closed(200.0), "open": []}}}))
+            (root / "journal-s500" / "equity.csv").write_text("date,equity,cash,generation,benchmark,as_of\n2026-10-30,50000,0,0,,x\n")
             with mock.patch.object(goal, "OUT", root / "research" / "goal"):
                 got = goal.run("2026-10-31", root=root)
             self.assertEqual((got["next"]["picks"], got["next"]["picks2"]), (["spy0dte-near"], []))
@@ -10641,7 +10801,8 @@ class Goal(unittest.TestCase):
                 self.assertIn("稳健性检查", md)
                 goal.run("2026-10-31", root=root)                                       # Saturday: next week's choice goes on record
                 led = json.loads((out / "ledger.json").read_text())
-                self.assertEqual(led["decisions"], [{"week": "2026-11-02", "decided": "2026-10-31", "picks": ["spy0dte-near"], "picks2": ["spy0dte-near"]}])
+                self.assertEqual(led["decisions"], [{"week": "2026-11-02", "decided": "2026-10-31", "data_to": "2026-10-28", "picks": ["spy0dte-near"], "picks2": ["spy0dte-near"]}])
+                self.assertIn("选的时候账本记录到 2026-10-28。", (out / "2026-10-31.md").read_text())
                 self.assertIn("已记进账本", (out / "2026-10-31.md").read_text())
                 goal.run("2026-11-01", root=root)                                       # Sunday: not recorded twice
                 self.assertEqual(len(json.loads((out / "ledger.json").read_text())["decisions"]), 1)
@@ -10654,6 +10815,12 @@ class Goal(unittest.TestCase):
                 (root / "journal-s500" / "sleeves.json").write_text(json.dumps(book))
                 later = goal.run("2026-11-03", root=root)
                 self.assertEqual((later["weeks"][-1]["week"], later["weeks"][-1]["picks"], later["weeks"][-1]["result"]), ("2026-11-02", ["gap"], 1000.0))
+                # 2027-01-01: the journals stopped on 10-28, seven sessions before this Saturday: last week's choice stays, and the page says so
+                goal.run("2026-11-07", root=root)
+                kept = json.loads((out / "ledger.json").read_text())["decisions"][-1]
+                self.assertEqual((kept["week"], kept["picks"], kept["picks2"]), ("2026-11-09", ["gap"], ["spy0dte-near"]))
+                self.assertIn("账本的记录只到 2026-10-28", kept["kept"])
+                self.assertIn("这周不换，照上一周记下的", (out / "2026-11-07.md").read_text())
 
 
 class ZdteFlip(unittest.TestCase):

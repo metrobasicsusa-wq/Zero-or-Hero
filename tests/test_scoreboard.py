@@ -336,7 +336,7 @@ class Build(unittest.TestCase):
             self.assertIn("不够（", md)
             self.assertIn("没有能打分的", md)                             # the week of 11-23 is not over
             self.assertEqual([c["key"] for c in js["cards"]],
-                             ["against_gap", "spy_direction", "pm_dir", "tomorrow", "follow", "earnings", "sniper", "weekbook", "main_vs", "quiet", "sources"])
+                             ["against_gap", "spy_direction", "pm_dir", "tomorrow", "follow", "earnings", "sniper", "weekbook", "main_vs", "frozen", "quiet", "sources"])
             self.assertNotIn("lines", js["cards"][0])
             n_disc = sum(len(c["discrepancies"]) for c in rep["cards"])
             self.assertIn(f"（{n_disc} 处）", md)

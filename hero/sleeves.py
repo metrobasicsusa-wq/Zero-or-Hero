@@ -682,6 +682,7 @@ class Runner:
                 self.plan_closed(sid, t, t["take"], f"{t['take_x']:g} 倍止盈（买价到了止盈价）")
                 continue
             t["best_bid"] = max(t.get("best_bid", 0.0), bid)
+            t["bid"] = bid                 # what it would fetch now: a record for the pages (2027-01-01), no rule reads it
             why = self.exit_reason(sid, t, bid)
             if not why and t.get("expiry") == self.today.isoformat() and self.hhmm >= LAST_CYCLE:
                 why = "到期日最后一轮（15:50 以后没有交易轮）卖出"   # one shot's 15:55 never comes: no cycle runs after 15:50

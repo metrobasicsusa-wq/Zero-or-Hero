@@ -75,7 +75,8 @@ def _changed(a: dict, b: dict) -> dict:
 
 
 def evolve(cfg: dict, closes: dict, live_curve: list[float], today: date,
-           macro_closes: dict | None = None) -> tuple[dict, str]:
+           macro_closes: dict | None = None, old_data: bool = False) -> tuple[dict, str]:
+    """`old_data`: the prices end too long ago (hero.fresh); the scores are still reported, nothing moves."""
     n = min(len(xs) for xs in closes.values())
     if n < WARMUP + 120:
         return cfg, f"not enough history ({n} days)"
@@ -90,7 +91,7 @@ def evolve(cfg: dict, closes: dict, live_curve: list[float], today: date,
     best_p, best = _top(cfg["stocks"], current, scored)
 
     would = best_p is not cfg["stocks"] and best["score"] >= current["score"] + MIN_IMPROVEMENT
-    adopt = would and AUTO_ADOPT_STOCKS
+    adopt = would and AUTO_ADOPT_STOCKS and not old_data
     new = copy.deepcopy(cfg)
     if adopt:
         new["stocks"] = best_p
@@ -109,11 +110,12 @@ def evolve(cfg: dict, closes: dict, live_curve: list[float], today: date,
         f"- decision: {'ADOPT' if adopt else 'keep'}\n"
     )
     if not AUTO_ADOPT_STOCKS:
-        report += _shadow(cfg, new, closes, n, macro_closes, scored, today)
+        report += _shadow(cfg, new, closes, n, macro_closes, scored, today, old_data)
     return new, report
 
 
-def _shadow(cfg: dict, new: dict, closes: dict, n: int, macro_closes: dict | None, scored: list, today: date) -> str:
+def _shadow(cfg: dict, new: dict, closes: dict, n: int, macro_closes: dict | None, scored: list, today: date,
+            old_data: bool = False) -> str:
     """Record only: the set the old rule (switch when the best beats the set held by MIN_IMPROVEMENT) would be
     holding. It starts as the live set and moves on its own from there; new["evolve_shadow"] carries it to next week
     with every move it made, so the two paths can be compared later. Nothing here touches new["stocks"]."""
@@ -124,7 +126,7 @@ def _shadow(cfg: dict, new: dict, closes: dict, n: int, macro_closes: dict | Non
     if held_res is None:
         held_res = evaluate(closes, held, cfg, n, macro_closes)
     top_p, top = _top(held, held_res, scored)
-    move = top_p is not held and top["score"] >= held_res["score"] + MIN_IMPROVEMENT
+    move = top_p is not held and top["score"] >= held_res["score"] + MIN_IMPROVEMENT and not old_data
     path = list(was.get("path") or [])
     if move:
         path.append([today.isoformat(), {k: top_p[k] for k in GRID}])
@@ -141,7 +143,7 @@ def _shadow(cfg: dict, new: dict, closes: dict, n: int, macro_closes: dict | Non
 OPTION_KEYS = ("target_delta", "take_profit", "stop_loss", "exit_dte", "allocation")
 
 
-def evolve_options(cfg: dict, rep: dict) -> tuple[dict, str]:
+def evolve_options(cfg: dict, rep: dict, old_data: bool = False) -> tuple[dict, str]:
     """Apply the options parameter search (hero.research_evolve_options.run) under the stock search's gate.
 
     rep["would_adopt"] is that module's verdict: the best set traded at least MIN_VAL_TRADES times in the
@@ -152,7 +154,7 @@ def evolve_options(cfg: dict, rep: dict) -> tuple[dict, str]:
     from hero.research_evolve_options import MIN_VAL_TRADES
 
     cur, best = rep["current"], rep["best"]
-    would = bool(rep.get("would_adopt"))
+    would = bool(rep.get("would_adopt")) and not old_data     # its own prices are checked in its module; this is the stock side
     adopt = would and AUTO_ADOPT_OPTIONS
     new = copy.deepcopy(cfg)
     if adopt:

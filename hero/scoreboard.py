@@ -1093,6 +1093,15 @@ WHY = (("买不起一张", r"买不起|超过这笔可用|over_budget"), ("买�
        ("条件没到", r"离开盘|均线"), ("挂了没成交", r"没成交|unfilled"), ("要发财报", r"发财报"))
 
 
+def still(root: Path, today: date) -> dict:
+    """The rules frozen before the open of 2027-01-04 beside the accounts that go on changing (hero.frozen)."""
+    from hero import frozen
+    c = empty("frozen", "冻结的一份和自己更新的一份", "没有冻结的那份（config/frozen）")
+    if not frozen.home(root).is_dir():
+        return c
+    return {**c, "unparsed": [], "lines": frozen.lines(frozen.compare(root, today.isoformat())), "discrepancies": frozen.problems(root)}
+
+
 def quiet(root: Path, today: date) -> dict:
     """Ledgers that may open tickets and have not for QUIET sessions, with what their own log says stopped them. 12-27: the
     two rules with the best histories had sent 2 orders in two months, and "没有要买的" read as if nothing had come up."""
@@ -1204,7 +1213,8 @@ def build(root: Path = ROOT, today: date | None = None, fetch: Fetcher | None = 
                                 ("posts/follow/scorecard.md", lambda t: follow(t, today), "follow", "跟单卡（每 $1）")):
         t = text(rel)
         out.append(fn(t) if t is not None else empty(key, title, f"没有 {rel}"))
-    out += [earnings(root, cards, fetch, today), sniper(root, fetch, today), weekbook(root, cards), main_vs(root, fetch, today), quiet(root, today), sources(root, cards, today)]
+    out += [earnings(root, cards, fetch, today), sniper(root, fetch, today), weekbook(root, cards), main_vs(root, fetch, today), still(root, today),
+            quiet(root, today), sources(root, cards, today)]
     return {"date": today.isoformat(), "daybook_last": max(cards) if cards else None, "cards": out}
 
 

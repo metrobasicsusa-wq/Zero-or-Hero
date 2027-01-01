@@ -35,7 +35,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from hero import robust
+from hero import fresh, robust
 from hero.feature_pages import TITLE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -123,6 +123,9 @@ def title(m: str) -> str:
     return f"{name}（{VARIANT.get(extra, extra)}）" if extra else name
 
 
+SAME_TRADES = ("spy0dte-near-old",)    # the same tickets as spy0dte-near at the old all-in size (2027-01-01): a comparison, not another method
+
+
 def load(root: Path = ROOT / "journal-s500", today: str | None = None) -> list[dict]:
     """Every closed trade of the multi-ledger account, real and plan: the method, the day it closed, cost and proceeds.
     With `today`, an option still listed open after its expiry day counts as closed at nothing on that day: the 15:30
@@ -134,6 +137,8 @@ def load(root: Path = ROOT / "journal-s500", today: str | None = None) -> list[d
         if not path.exists():
             continue
         for sid, s in json.loads(path.read_text()).get("sleeves", {}).items():
+            if method(sid) in SAME_TRADES:
+                continue
             for c in s.get("closed", []):
                 paid = float(c.get("paid") or 0)
                 if paid > 0 and c.get("closed"):
@@ -291,7 +296,7 @@ def names(ms: list[str]) -> str:
 
 
 def page(day: str, rows: list[dict], rows2: list[dict], table: list[dict], prior: dict[str, dict], spy: dict, main: dict, multi: dict,
-         nxt: tuple, checks: str, open_cost: dict[str, float]) -> str:
+         nxt: tuple, checks: str, open_cost: dict[str, float], data: str = "") -> str:
     wks, wks2 = weeks_of(rows), {w["week"]: w for w in weeks_of(rows2)}
     total, total2, n = sum(r["result"] for r in rows), sum(r["result"] for r in rows2), len(rows)
     live = [r for r in rows if r["picks"]]
@@ -323,7 +328,7 @@ def page(day: str, rows: list[dict], rows2: list[dict], table: list[dict], prior
     wk, ms, ms2, fixed, now1, now2 = nxt
     out += ["", "## 三、下一周", "",
             f"{wk[5:]} 起的一周，第一版：**{names(ms)}**；第二版：**{names(ms2)}**。"
-            + ("（已记进账本）" if fixed else "（暂定：这一周还没走完，周六用到周五为止的成交再定、再记）"), ""]
+            + ("（已记进账本）" if fixed else "（暂定：这一周还没走完，周六用到周五为止的成交再定、再记）"), ""] + ([data, ""] if data else [])
     gone1, gone2 = [m for m in ms if m not in now1], [m for m in ms2 if m not in now2]
     if fixed and (gone1 or gone2):
         out += ["记下的选择里，按现在手里的记录已经不够格的：" + "；".join(f"{v} {'、'.join(title(m) for m in ms_)}" for v, ms_ in (("第一版", gone1), ("第二版", gone2)) if ms_)
@@ -366,8 +371,13 @@ def run(today: str | None = None, write: bool = True, root: Path = ROOT) -> dict
     decided2 = {x["week"]: x["picks2"] for x in ledger["decisions"] if "picks2" in x}
     weekend = date.fromisoformat(today).weekday() >= 5
     nxt = (date.fromisoformat(monday(today)) + timedelta(days=7)).isoformat()
+    newest = max(multi, default=None)                    # the ledgers' journal writes a line every trading day
+    old = ("" if fresh.usable(newest, fresh.end_of(today)) else
+           f"账本的记录只到 {newest or '（没有记录）'}，超过 {fresh.MAX_BEHIND} 个交易日没更新：这周不换，照上一周记下的。")
     if weekend and nxt not in decided:
-        ledger["decisions"].append({"week": nxt, "decided": today, "picks": pick(trades, nxt), "picks2": pick(trades, nxt, prior)})
+        was = ledger["decisions"][-1] if ledger["decisions"] else {}
+        ledger["decisions"].append({"week": nxt, "decided": today, "picks": was.get("picks", []), "picks2": was.get("picks2", []), "kept": old} if old else
+                                   {"week": nxt, "decided": today, "data_to": newest, "picks": pick(trades, nxt), "picks2": pick(trades, nxt, prior)})
         decided[nxt], decided2[nxt] = ledger["decisions"][-1]["picks"], ledger["decisions"][-1]["picks2"]
     rows, rows2 = walk(trades, days, decided), walk(trades, days, decided2, prior)
     next1 = decided[nxt] if nxt in decided else pick(trades, nxt)
@@ -386,7 +396,8 @@ def run(today: str | None = None, write: bool = True, root: Path = ROOT) -> dict
                     open_cost[method(sid)] = open_cost.get(method(sid), 0.0) + float(c.get("paid") or 0)
     text = page(today, rows, rows2, needs(trades, (date.fromisoformat(today) + timedelta(days=1)).isoformat(), len(days)), prior,
                 {d: v[1] for d, v in main.items() if v[1]}, {d: v[0] for d, v in main.items()}, {d: v[0] for d, v in multi.items()},
-                (nxt, next1, next2, nxt in decided, pick(trades, nxt), pick(trades, nxt, prior)), checks, open_cost)
+                (nxt, next1, next2, nxt in decided, pick(trades, nxt), pick(trades, nxt, prior)), checks, open_cost,
+                old or f"选的时候账本记录到 {newest}。")
     brief = lambda rs: [{**w, "result": round(w["result"], 2), "every": round(w["every"], 2), "month": round(w["month"], 2)} for w in weeks_of(rs)]  # noqa: E731
     rep = {"day": today, "target_day": TARGET_DAY, "stake_day": STAKE_DAY, "month_stop": MONTH_STOP, "days": len(rows),
            "total": round(sum(r["result"] for r in rows), 2), "weeks": brief(rows),
