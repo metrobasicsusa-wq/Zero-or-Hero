@@ -1,0 +1,125 @@
+{
+ "week": "2027-01-04",
+ "sessions": 5,
+ "days": [
+  {
+   "date": "2027-01-04",
+   "weekday": "周一",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [],
+   "fed": [],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {}
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": "周二",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [],
+   "fed": [],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {}
+  },
+  {
+   "date": "2027-01-06",
+   "weekday": "周三",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [],
+   "fed": [],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {}
+  },
+  {
+   "date": "2027-01-07",
+   "weekday": "周四",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [],
+   "fed": [],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {}
+  },
+  {
+   "date": "2027-01-08",
+   "weekday": "周五",
+   "open": true,
+   "holiday": null,
+   "close": "16:00",
+   "early_close": null,
+   "data": [
+    "08:30 非农就业报告（Employment Situation）：2026 年 12 月"
+   ],
+   "fed": [],
+   "earnings": [],
+   "expiry": [],
+   "held_expiring": {
+    "多账本": [
+     "CRWV 57C"
+    ]
+   }
+  }
+ ],
+ "early_closes": [],
+ "hardcoded": [],
+ "earnings": {
+  "rows": [],
+  "not_in_calendar": [
+   "ANT",
+   "BRK.B",
+   "CBRS",
+   "JD",
+   "QXO",
+   "SPCX",
+   "TM"
+  ],
+  "fetched_at": "2027-01-01T09:00:40-05:00",
+  "age_days": 2,
+  "gap": "2027-01-01 那次没取全，79 家沿用 2026-12-31 的日期",
+  "names": 111
+ },
+ "next": {
+  "下一次 FOMC 利率决定": "2027-01-27",
+  "下一次 CPI": "2027-01-13",
+  "下一次非农": "2027-02-05",
+  "下一次 PCE": "2027-01-28",
+  "下一次 GDP": "2027-01-28",
+  "下一次零售销售": "2027-01-15",
+  "下一个休市或提前收盘": "2027-01-18",
+  "下一个月度期权到期": "2027-01-15"
+ },
+ "gaps": [],
+ "coverage": {
+  "data": [
+   "2026-11-01",
+   "2027-06-30"
+  ],
+  "fomc_to": "2027-11-17",
+  "fomc_next_listed": "2028-01-26"
+ },
+ "sources": {
+  "market": "https://www.nyse.com/markets/hours-calendars",
+  "options": "https://cdn.cboe.com/resources/options/Cboe2026OPTIONSCalendar.pdf",
+  "fed": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "cpi": "https://www.bls.gov/schedule/news_release/cpi.htm",
+  "jobs": "https://www.bls.gov/schedule/news_release/empsit.htm",
+  "pce": "https://www.bea.gov/news/schedule",
+  "gdp": "https://www.bea.gov/news/schedule",
+  "retail": "https://www.census.gov/retail/release_schedule.html"
+ },
+ "written": "2027-01-02T09:10-05:00"
+}
