@@ -16,6 +16,13 @@ from hero.alpaca import Alpaca
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "research/pit-lists"
 MONTHS = ("2026-10", "2026-11", "2026-12", "2027-01")
+# Names that left, written down from memory before looking, most of them never in the S&P 500: would any have been among the
+# 100 by the volume of its time without being on our list? (ticker, a day when it still held it)
+LEFT = (("SHPG", "2018-11-30"), ("JUNO", "2018-02-28"), ("AVXS", "2018-04-30"), ("TSRO", "2018-12-31"), ("CAVM", "2018-06-29"),
+        ("DVMT", "2018-11-30"), ("VMW", "2023-10-31"), ("LK", "2020-05-29"), ("GWPH", "2021-04-30"), ("SPLK", "2024-02-29"),
+        ("AMTD", "2020-09-30"), ("SGEN", "2023-11-30"), ("ALXN", "2021-06-30"), ("BBBY", "2023-03-31"), ("SIVB", "2023-02-28"),
+        ("SBNY", "2023-02-28"), ("DIDI", "2022-05-31"), ("SAVE", "2024-10-31"), ("CVET", "2022-09-30"), ("LVGO", "2020-09-30"),
+        ("RIDE", "2023-05-31"), ("SNDL", None), ("TLRY", None), ("YNDX", "2022-02-28"), ("HES", "2025-06-30"))
 
 
 def main() -> int:
@@ -47,6 +54,30 @@ def main() -> int:
         first[s] = [b[0]["t"][:10], b[-1]["t"][:10], len(b)] if b else None
     out["iex_bars"] = first
     print(first)
+    out["left"] = {}
+    for s, day in LEFT:
+        q = {"symbols": s, "timeframe": "1Day", "start": "2016-12-01", "feed": "sip", "adjustment": "raw", "limit": 10000}
+        try:
+            b = (client._d("/v2/stocks/bars", {**q, **({"asof": day} if day else {})}) or {}).get("bars", {}).get(s) or []
+        except Exception as e:
+            out["left"][s] = f"refused: {str(e)[:80]}"
+            continue
+        x = [(k["t"][:10], float(k["c"]), float(k["c"]) * float(k.get("v") or 0)) for k in b]
+        row = {"bars": [x[0][0], x[-1][0], len(x)] if x else None, "should_be_on": [], "on": [], "closest": None}
+        for m, v in doc["months"].items():
+            i = next((n for n, k in enumerate(x) if k[0] >= m + "-01"), None)
+            if i is None or i < 252 or x[i][0][:7] != m or x[i - 1][1] < ru.MIN_PRICE:
+                continue
+            mean, cut = sum(k[2] for k in x[i - ru.LOOKBACK_DV:i]) / ru.LOOKBACK_DV, v["top"][99][1]
+            if row["closest"] is None or mean / cut > row["closest"][1]:
+                row["closest"] = [m, round(mean / cut, 2)]
+            if mean > cut:
+                row["should_be_on"].append(m)
+            if any(sym[k[0]] == s for k in v["top"][:100]):
+                row["on"].append(m)
+        row["missed"] = sorted(set(row["should_be_on"]) - set(row["on"]))
+        out["left"][s] = row
+        print(s, row["bars"], "closest", row["closest"], "on", len(row["on"]), "missed", row["missed"], flush=True)
     (HERE / "iex.json").write_text(json.dumps(out, indent=1) + "\n")
     return 0
 
