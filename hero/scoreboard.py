@@ -192,7 +192,20 @@ def day_bar(fetch: Fetcher, sym: str, day: str) -> tuple[dict | None, str | None
 
 
 # ---------- 1. the briefing: against_gap and the SPY direction calls ----------
-def against_gap(rows: list[dict], cards: dict[str, dict]) -> dict:
+def load_official(root: Path, sym: str = "SPY") -> dict[str, tuple[float, float]]:
+    """The official auction open and close (data/broker/auctions.json), the price the records are meant to use (CLAUDE.md)."""
+    p = root / "data" / "broker" / "auctions.json"
+    if not p.exists():
+        return {}
+    days = json.loads(p.read_text()).get(sym) or {}
+    return {d: (v.get("open"), v.get("close")) for d, v in days.items() if isinstance(v, dict)}
+
+
+def near(rec: float, *prices) -> bool:
+    return any(x is not None and abs(rec - x) <= PRICE_TOL for x in prices)
+
+
+def against_gap(rows: list[dict], cards: dict[str, dict], official: dict | None = None) -> dict:
     out, disc, unparsed = [], [], []
     for r in rows:
         if r["kind"] != "against_gap":
@@ -205,7 +218,8 @@ def against_gap(rows: list[dict], cards: dict[str, dict]) -> dict:
             continue
         rec = r["result"].strip()
         m = re.search(r"开\s*(\d+(?:\.\d+)?)\s*收\s*(\d+(?:\.\d+)?)", r.get("source") or "")
-        if m and (abs(float(m.group(1)) - c["o"]) > PRICE_TOL or abs(float(m.group(2)) - c["c"]) > PRICE_TOL):
+        oo, oc_ = (official or {}).get(day, (None, None))
+        if m and not (near(float(m.group(1)), c["o"], oo) and near(float(m.group(2)), c["c"], oc_)):
             disc.append(f"{day}：记的开 {m.group(1)} 收 {m.group(2)}，日线是开 {c['o']} 收 {c['c']}")
         if abs(c["gap"]) <= FLAT:
             if rec in ("hit", "miss"):
@@ -250,9 +264,12 @@ def against_gap(rows: list[dict], cards: dict[str, dict]) -> dict:
 
 
 SPY_DIR = (re.compile(r"^SPY\s*(?:今天)?\s*收盘(上涨|下跌)$"), re.compile(r"^SPY\s*(?:今天)?\s*收盘(高于|低于)(?:昨收|上周五)"))
-SPY_RANGE = ((re.compile(r"^SPY\s*(?:今天)?\s*收盘涨跌幅在\s*±(\d+(?:\.\d+)?)%\s*以内"), lambda r, x: abs(r) <= x),
-             (re.compile(r"^SPY\s*(?:今天)?\s*收盘涨幅在\s*0%\s*到\s*\+(\d+(?:\.\d+)?)%"), lambda r, x: 0 <= r <= x),
-             (re.compile(r"^SPY\s*(?:今天)?\s*收盘对昨收的涨跌幅超过\s*±(\d+(?:\.\d+)?)%"), lambda r, x: abs(r) > x))
+# r = close against the prior close, w = the day's high less its low over the prior close
+SPY_RANGE = ((re.compile(r"^SPY\s*(?:今天)?\s*收盘涨跌幅?在\s*±(\d+(?:\.\d+)?)%\s*以内"), lambda r, w, x: abs(r) <= x),
+             (re.compile(r"^SPY\s*(?:今天)?\s*收盘涨幅在\s*0%\s*到\s*\+(\d+(?:\.\d+)?)%"), lambda r, w, x: 0 <= r <= x),
+             (re.compile(r"^SPY\s*(?:今天)?\s*收盘对昨收的涨跌幅超过\s*±(\d+(?:\.\d+)?)%"), lambda r, w, x: abs(r) > x),
+             (re.compile(r"^SPY\s*(?:今天)?\s*振幅\s*(?:≥|>=|不小于|至少)\s*(\d+(?:\.\d+)?)%"), lambda r, w, x: w >= x),
+             (re.compile(r"^SPY\s*(?:今天)?\s*振幅\s*(?:小于|<|低于|不到)\s*(\d+(?:\.\d+)?)%"), lambda r, w, x: w < x))
 
 
 def spy_direction(rows: list[dict], cards: dict[str, dict]) -> dict:
@@ -284,10 +301,12 @@ def spy_direction(rows: list[dict], cards: dict[str, dict]) -> dict:
             out.append({"day": day, "up": up, "move": round(move, 5), "gap": c["gap"], "hit": hit, "gap_hit": gap_hit,
                         "always_up": c["c"] > c["pc"], "recorded": rec})
         else:
-            hit = rng[1](move, rng[2])
-            checks.append({"day": day, "text": text, "move": round(move, 5), "hit": hit, "recorded": rec})
+            wide = (c["h"] - c["l"]) / c["pc"]
+            hit = rng[1](move, wide, rng[2])
+            checks.append({"day": day, "text": text, "move": round(move, 5), "range": round(wide, 5), "hit": hit, "recorded": rec})
         if rec in ("hit", "miss") and (rec == "hit") != hit:
-            disc.append(f"{day}「{text}」：日线 {c['pc']} → {c['c']}（{pct(move)}），重算是{'对' if hit else '错'}，记的是 {rec}")
+            what = f"高 {c['h']} 低 {c['l']}，对昨收 {pct(wide, sign=False)}" if up is None and "振幅" in text else f"{c['pc']} → {c['c']}（{pct(move)}）"
+            disc.append(f"{day}「{text}」：日线 {what}，重算是{'对' if hit else '错'}，记的是 {rec}")
     n = len(out)
     k, kg, ku = (sum(x[f] for x in out) for f in ("hit", "gap_hit", "always_up"))
     lines = ["简报里「SPY 收盘对昨收涨还是跌」的那几行（prediction 一类），按 SPY 日线卡重算，和「跟着缺口走」（高开猜涨、低开猜跌）比。",
@@ -1185,6 +1204,15 @@ def sources(root: Path, cards: dict[str, dict], today: date) -> dict:
         rows.append({"source": name, "last": day, "missed": n})
         if day is None or n:
             disc.append(f"{name}：" + (f"最后一次有数据是 {day}，断了 {n} 个交易日" if day else "从来没有数据"))
+    up = root / "data" / "universe.json"                            # rebuilt at the month's first trading run; that step may fail without a word
+    if up.exists():
+        pool, first = json.loads(up.read_text()), due.replace(day=1)
+        d, n = session.prev_session(first), 0
+        while pool["month"] < due.strftime("%Y-%m") and (d := session.next_session(d)) <= due:
+            n += 1
+        rows.append({"source": "每月股票名单", "last": pool["built_at"][:10], "missed": n})
+        if n:
+            disc.append(f"每月股票名单：还是 {pool['month']} 那份，这个月过了 {n} 个交易日没换")
     lines = ["每个来源最后一次真的给出数据是哪一天。文件每天照写，不等于里面有东西。", "", "| 来源 | 最后一次有数据 | 断了几个交易日 |", "|---|---|---|"]
     lines += [f"| {r['source']} | {r['last'] or '—'} | {'—' if r['missed'] is None else r['missed']} |" for r in rows]
     return {"key": "sources", "title": "数据来源断了没有", "n": len(rows), "range": None, "ours": {}, "baselines": [], "headlines": [],
@@ -1199,6 +1227,16 @@ def load_vix() -> dict | None:
         return None                                                 # that one control is left out, the page still comes
 
 
+def load_known(root: Path) -> list[dict]:
+    """Mismatches already looked at and left as they are, each with its reason, so that a new one is not buried under them."""
+    p = root / OUT / "known.json"
+    return json.loads(p.read_text())["items"] if p.exists() else []
+
+
+def why_known(key: str, text: str, known: list[dict]) -> str | None:
+    return next((k["why"] for k in known if k["card"] == key and text.startswith(k["starts"])), None)
+
+
 def build(root: Path = ROOT, today: date | None = None, fetch: Fetcher | None = None, vix: dict | None = None) -> dict:
     today = today or datetime.now(db.ET).date()
     fetch = fetch or Fetcher()
@@ -1210,7 +1248,7 @@ def build(root: Path = ROOT, today: date | None = None, fetch: Fetcher | None = 
         p = root / rel
         return p.read_text() if p.exists() else None
 
-    out = [against_gap(rows, cards), spy_direction(rows, cards)]
+    out = [against_gap(rows, cards, load_official(root)), spy_direction(rows, cards)]
     for rel, fn, key, title in (("exchange/claude/pm-dir-scores.md", lambda t: pm_dir(t, cards, today), "pm_dir", "午盘：12:00 到收盘的方向（pm_dir）"),
                                 ("exchange/claude/tomorrow-scores.md", lambda t: tomorrow(t, cards, today, mornings(root), vix), "tomorrow", "收盘：明天会怎样"),
                                 ("posts/follow/scorecard.md", lambda t: follow(t, today), "follow", "跟单卡（每 $1）")):
@@ -1218,17 +1256,20 @@ def build(root: Path = ROOT, today: date | None = None, fetch: Fetcher | None = 
         out.append(fn(t) if t is not None else empty(key, title, f"没有 {rel}"))
     out += [earnings(root, cards, fetch, today), sniper(root, fetch, today), weekbook(root, cards), main_vs(root, fetch, today), still(root, today),
             quiet(root, today), sources(root, cards, today)]
-    return {"date": today.isoformat(), "daybook_last": max(cards) if cards else None, "cards": out}
+    return {"date": today.isoformat(), "daybook_last": max(cards) if cards else None, "known": load_known(root), "cards": out}
 
 
 def page(rep: dict) -> str:
-    cs = rep["cards"]
-    disc = [(c["title"], d) for c in cs for d in c["discrepancies"]]
+    cs, known = rep["cards"], rep.get("known") or []
+    disc = [(c["title"], d) for c in cs for d in c["discrepancies"] if why_known(c["key"], d, known) is None]
+    seen = [(c["title"], d, w) for c in cs for d in c["discrepancies"] if (w := why_known(c["key"], d, known)) is not None]
     out = [f"# 记分卡总账：{rep['date']}", "",
            "模拟盘研究，只记录，不是投资建议，不据此下单、不改规则。每张记分卡都从原始记录重算：结果按价格（SPY 用每日档案的日线卡，"
            f"到 {rep['daybook_last']}；个股用 Yahoo 日线），汇总那几句只拿来对照，不抄。每一项和它该赢的对照并排；不到 {MIN_N} 次的写「不够」。", "",
            f"## 先看：记录和重算对不上的地方（{len(disc)} 处）", ""]
-    out += [f"- **{t}**：{d}" for t, d in disc] or ["- 没有。"]
+    out += [f"- **{t}**：{d}" for t, d in disc] or ["- 没有新的。" if seen else "- 没有。"]
+    if seen:
+        out += ["", f"以前看过、不改的 {len(seen)} 处（原因在 `research/scoreboard/known.json`）：", ""] + [f"- {d} —— {w}" for _, d, w in seen]
     out += ["", "## 一张表", "", "| 记分卡 | 次数 | 日期 | 我们 | 最好的对照 | 赢了吗 | 样本 |", "|---|---|---|---|---|---|---|"]
     for c in cs:
         for h in c["headlines"]:
@@ -1265,8 +1306,10 @@ def run(root: Path = ROOT, today: date | None = None, fetch: Fetcher | None = No
 
 def main() -> None:
     if sys.argv[1:2] == ["sources"]:                                 # the close routine, every session: offline, a second
-        c = sources(ROOT, load_cards(ROOT), datetime.now(db.ET).date())
-        print("\n".join(c["lines"] + [""] + (c["discrepancies"] or ["都有数据。"])))
+        c, known = sources(ROOT, load_cards(ROOT), datetime.now(db.ET).date()), load_known(ROOT)
+        new = [d for d in c["discrepancies"] if why_known("sources", d, known) is None]
+        old = [f"（看过的：{d} —— {w}）" for d in c["discrepancies"] if (w := why_known("sources", d, known)) is not None]
+        print("\n".join(c["lines"] + [""] + (new or ["没有新断的。" if old else "都有数据。"]) + old))
         return
     day = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else None
     print(run(today=day, vix=load_vix())["page"])

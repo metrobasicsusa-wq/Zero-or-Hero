@@ -72,6 +72,27 @@ class AgainstGap(unittest.TestCase):
         self.assertIn("±1%", text)
         self.assertEqual(len(r["discrepancies"]), 2)
 
+    def test_the_official_auction_price_settles_a_recorded_open(self):
+        rows = [csv_row("2026-11-19", "against_gap", "不会", "hit", "官方竞价价：开 101.70 收 102.00"),
+                csv_row("2026-11-17", "against_gap", "会", "hit", "官方竞价价：开 99.70 收 98.90")]      # neither price says 99.70
+        official = {"2026-11-19": (101.70, 102.0), "2026-11-17": (99.40, 98.90)}
+        self.assertEqual(len(sb.against_gap(rows, self.cards)["discrepancies"]), 2)
+        d = sb.against_gap(rows, self.cards, official)["discrepancies"]
+        self.assertEqual(len(d), 1)
+        self.assertIn("2026-11-17", d[0])
+
+    def test_the_range_lines_of_the_briefing(self):
+        c = {"2026-12-30": {**card("2026-12-30", 736.27, 735.0, 729.61), "h": 736.98, "l": 726.93}}       # 1.37% from low to high, -0.90% on the day
+        rows = [csv_row("2026-12-30", "prediction", "SPY 振幅小于 0.9%", "miss"),
+                csv_row("2026-12-30", "prediction", "SPY 振幅 ≥ 1.0%", "hit"),
+                csv_row("2026-12-30", "prediction", "SPY 振幅 ≥ 1.5%", "hit"),                          # wrong: 1.37%
+                csv_row("2026-12-30", "prediction", "SPY 收盘涨跌在 ±1.0% 以内", "hit")]
+        r = sb.spy_direction(rows, c)
+        self.assertEqual((r["n"], r["unparsed"]), (0, []))
+        self.assertEqual([x["hit"] for x in r["checks"]], [False, True, False, True])
+        self.assertEqual(len(r["discrepancies"]), 1)
+        self.assertIn("高 736.98 低 726.93", r["discrepancies"][0])
+
 
 TOMORROW = """# 「明天会怎样」的打分
 
@@ -342,6 +363,21 @@ class Build(unittest.TestCase):
             self.assertIn(f"（{n_disc} 处）", md)
             self.assertEqual(js["cards"][3]["n"], 0)                    # a tomorrow page without its tables scores nothing
 
+    def test_a_mismatch_already_looked_at_is_listed_apart_with_its_reason(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            fixture_root(root)
+            before = sb.run(root, TODAY, sb.Fetcher(fake_bars(BARS)))
+            n = sum(len(c["discrepancies"]) for c in before["cards"])
+            self.assertTrue(any(x.startswith("2026-11-17 MRVL") for c in before["cards"] for x in c["discrepancies"]))
+            write(root, "research/scoreboard/known.json", {"items": [{"card": "pm_dir", "starts": "2026-11-17：12:00", "why": "说明甲"}]})
+            md = sb.run(root, TODAY, sb.Fetcher(fake_bars(BARS)))["page"]
+            head = md[md.index("## 先看"):md.index("## 一张表")]
+            self.assertIn(f"（{n - 1} 处）", head)
+            self.assertIn("以前看过、不改的 1 处", head)
+            self.assertIn("—— 说明甲", head)
+            self.assertIn("**狙击", head)                               # the one nobody looked at still leads
+
 
 class MainVs(unittest.TestCase):
     def test_the_index_gets_the_share_the_account_carried_the_evening_before(self):
@@ -417,6 +453,16 @@ class Sources(unittest.TestCase):
             for body, missed in (({"reports": {}}, 4), ({"reports": {"AAPL": [{"date": "2027-01-28", "carried": "2026-12-17"}]}, "whole_on": "2026-12-17"}, 5)):
                 day.write_text(json.dumps({**body, "cross_check": {"yahoo": {"answered": 6}}}))
                 self.assertEqual({x["source"]: x["missed"] for x in sb.sources(root, {"2026-12-24": {}}, date(2026, 12, 27))["rows"]}["财报日历"], missed)
+
+    def test_a_monthly_list_that_was_not_rebuilt_is_called_out(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            write(root, "data/universe.json", {"month": "2026-12", "built_at": "2026-12-01T09:00:26-05:00"})
+            pick = lambda day: next(x for x in sb.sources(root, {}, day)["rows"] if x["source"] == "每月股票名单")["missed"]   # noqa: E731
+            self.assertEqual(pick(date(2026, 12, 31)), 0)
+            self.assertEqual(pick(date(2027, 1, 2)), 0)                  # the last finished session is still 12-31
+            self.assertEqual(pick(date(2027, 1, 6)), 2)                  # 01-04 and 01-05 went by on December's list
+            self.assertTrue(any("2026-12 那份" in x for x in sb.sources(root, {}, date(2027, 1, 6))["discrepancies"]))
 
 
 if __name__ == "__main__":
