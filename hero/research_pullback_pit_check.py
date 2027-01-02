@@ -118,29 +118,38 @@ def totals(rows: list[dict]) -> dict:
     return out
 
 
+def fetch(client, info: dict[str, dict], ids: list[str]) -> tuple[dict, dict]:
+    """(split-adjusted, with dividends): id -> bars between the id's first and last day. Two ids may share a ticker."""
+    groups: dict[str | None, list[str]] = {}
+    for k in ids:
+        groups.setdefault(info[k]["asof"], []).append(k)
+    out = ({}, {})
+    for day, members in sorted(groups.items(), key=lambda x: x[0] or ""):
+        for side, adjustment in zip(out, ("split", "all")):
+            got = bars(client, sorted({info[k]["symbol"] for k in members}), day, adjustment)
+            for k in members:
+                cut = [b for b in got.get(info[k]["symbol"], []) if info[k]["first"] <= b["t"][:10] <= info[k]["last"]]
+                if cut:
+                    side[k] = cut
+        print(day, len(members), "names", flush=True)
+    return out
+
+
 def main() -> int:
     saved = json.loads(LISTS.read_text())
-    lists, asof = read_lists(saved)
-    names = sorted({s for v in lists.values() for s in v})
+    info = saved["names"]
+    lists = {m: [x[0] for x in v["top"][:100]] for m, v in saved["months"].items()}
+    ids = sorted({k for v in lists.values() for k in v})
     client = Alpaca()
-    groups: dict[str | None, list[str]] = {}
-    for s in names:
-        groups.setdefault(asof.get(s), []).append(s)
-    split, total = {}, {}
-    for day, syms in sorted(groups.items(), key=lambda x: x[0] or ""):
-        split.update(bars(client, syms, day, "split"))
-        total.update(bars(client, syms, day, "all"))
+    split, total = fetch(client, info, ids)
     cal = [b["t"][:10] for b in bars(client, ["SPY"], None, "raw")["SPY"]]
     rows = count(lambda d: lists.get(d[:7], []), cal, split, total)
-    res = {"names": len(names), "no_bars": sorted(set(names) - set(split)), "calendar": [cal[0], cal[-1], len(cal)],
-           "totals": totals(rows), "trades": [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()} for r in rows]}
+    res = {"lists": saved.get("generated"), "names": len(ids), "no_bars": sorted(set(ids) - set(split)),
+           "calendar": [cal[0], cal[-1], len(cal)], "totals": totals(rows),
+           "trades": [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()} for r in rows]}
     OUT.write_text(json.dumps(res) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k != "trades"}, indent=1))
     return 0
-
-
-def read_lists(saved: dict) -> tuple[dict[str, list[str]], dict[str, str | None]]:
-    raise NotImplementedError("the shape of lists.json is not known yet")
 
 
 if __name__ == "__main__":
