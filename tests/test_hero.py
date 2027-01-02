@@ -1632,6 +1632,27 @@ class Earnings(unittest.TestCase):
             cal = read()
             self.assertEqual((cal["whole_on"], "tries" in cal, any("carried" in r for rs in cal["reports"].values() for r in rs)), ("2027-01-07", False, False))
 
+    def test_an_answer_that_misses_a_few_still_counts_as_the_days(self):
+        # 2027-01-02: 83 of 91 came, the eight of 02-09 and 02-10 did not
+        from unittest import mock
+        names = [f"S{i:02d}" for i in range(20)]
+        full = [{"symbol": s, "reportDate": f"2027-02-{1 + i:02d}", "timeOfTheDay": "", "estimate": "", "fiscalDateEnding": ""} for i, s in enumerate(names)]
+        answer = [full]
+        at = lambda day, minute=0: datetime(2027, 1, day, 9, minute)
+        with mock.patch.object(earnings, "fetch", lambda key: answer[0]), mock.patch.object(earnings, "cross_check", lambda rows, today: (rows, {})), \
+                mock.patch.object(earnings, "yahoo_dates", lambda syms, **k: {}), tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "earnings.json"
+            read = lambda: json.loads(path.read_text())
+            earnings.refresh(path, set(names), "k", at(4))
+            answer[0] = full[:16]                                                                                # four of twenty: a fifth
+            self.assertIn("4 kept from 2027-01-04", earnings.refresh(path, set(names), "k", at(5)))
+            cal = read()
+            self.assertEqual((cal["whole_on"], len(cal["reports"]), cal["reports"]["S19"][0]["carried"], cal["tries"]), ("2027-01-05", 20, "2027-01-04", 1))
+            self.assertTrue(earnings.refresh(path, set(names), "k", at(5, 10)).startswith("fetched"))           # asked again all the same
+            answer[0] = full[:15]                                                                                # five of twenty: too many
+            earnings.refresh(path, set(names), "k", at(6))
+            self.assertEqual(read()["whole_on"], "2027-01-05")
+
     def test_nasdaq_overlay_moves_fills_disputes_and_adds(self):
         av = [{"symbol": "AMZN", "reportDate": "2026-10-29", "timeOfTheDay": "", "estimate": "2.0"},
               {"symbol": "MAT", "reportDate": "2026-10-20", "timeOfTheDay": "", "estimate": "0.9"},       # stale

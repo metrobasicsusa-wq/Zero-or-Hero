@@ -16,7 +16,9 @@ An answer with holes does not empty the calendar (2027-01-01: Alpha Vantage sent
 from 84 reports to none while the log said "fetched"; on 11-30 eight of nineteen were gone for a day; on every other day at
 most one is). When three or more reports still ahead are missing, the last calendar's are kept, marked "carried", the
 answer is asked for again in the day's next two cycles, and "whole_on" stays at the last whole answer, which is the day
-the calendar's age is counted from.
+the calendar's age is counted from. When no more than a fifth of them is missing, the rest is today's all the same and the
+age counts from today (2027-01-02: 83 of 91 came and the eight of 02-09 and 02-10 did not; two such days in a row would
+have stopped every purchase of stock options over reports five weeks off whose dates were kept anyway).
 
 Only the experiments' own symbols are kept. Each fetch is also archived by date, so a later
 backtest can use what was known then rather than revised dates. A symbol with no row means
@@ -51,6 +53,7 @@ CONFIRM_DAYS = 30   # calendar days of Yahoo confirmation
 MOVE_DAYS = 25      # a confirmed date further from ours than this is another quarter's
 LOST = 3            # this many reports still ahead in the last calendar and not in today's answer: it is not whole
 TRIES = 3           # an answer that is not whole is asked for this often in one day
+MOSTLY = 0.2        # missing no more than this share of the reports ahead, the answer still counts as today's
 
 
 def fetch(key: str) -> list[dict]:
@@ -235,7 +238,7 @@ def build(rows: list[dict], symbols: set[str], fetched_at: datetime) -> dict:
 
 
 def keep_known(data: dict, last: dict | None, today: date) -> list[str]:
-    """Reports the last calendar had ahead and today's answer does not list, put back when the answer is not whole. Sets
+    """Reports the last calendar had ahead and today's answer does not list, put back when three or more are missing. Sets
     `whole_on`; returns the symbols. One or two missing are believed (a report moved or is over)."""
     day = today.isoformat()
     data["whole_on"] = data["fetched_on"]
@@ -244,11 +247,13 @@ def keep_known(data: dict, last: dict | None, today: date) -> list[str]:
     gone = {s: rs for s, rs in gone.items() if rs}
     if not data["reports"] and not gone:
         raise RuntimeError(f"the calendar lists none of our {len(data['symbols'])} symbols and there is no earlier one to keep")
-    if data["reports"] and sum(any(r["date"] > day for r in rs) for rs in gone.values()) < LOST:
+    listed, lost = len(data["reports"]), sum(any(r["date"] > day for r in rs) for rs in gone.values())
+    if listed and lost < LOST:
         return []
     for s, rs in gone.items():
         data["reports"][s] = [{**r, "carried": r.get("carried") or last["fetched_on"]} for r in rs]
-    data["whole_on"] = last.get("whole_on") or last["fetched_on"]
+    if lost > MOSTLY * (listed + lost):
+        data["whole_on"] = last.get("whole_on") or last["fetched_on"]
     return sorted(gone)
 
 
@@ -257,7 +262,7 @@ def refresh(path: Path, symbols: set[str], key: str, now: datetime) -> str:
     current = load(path)
     today = current and current["fetched_on"] == now.date().isoformat() and symbols <= set(current["symbols"])
     tries = (current.get("tries") or 1) if today else 0
-    if today and ((current.get("whole_on") or current["fetched_on"]) == current["fetched_on"] or tries >= TRIES):
+    if today and ("tries" not in current or tries >= TRIES):
         return "fresh"
     rows, check = cross_check(fetch(key), now.date())
     data = build(rows, symbols, now)
@@ -281,7 +286,7 @@ def refresh(path: Path, symbols: set[str], key: str, now: datetime) -> str:
     archive.parent.mkdir(exist_ok=True)
     archive.write_text(text)
     said = f"fetched {sum(len(v) for v in data['reports'].values())} reports for {len(symbols)} symbols"
-    return said + (f"; the answer was not whole: {len(kept)} kept from {data['whole_on']}" if kept else "")
+    return said + (f"; the answer was not whole: {len(kept)} kept from {min(r['carried'] for s in kept for r in data['reports'][s])}" if kept else "")
 
 
 def load(path: Path) -> dict | None:
