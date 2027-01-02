@@ -281,10 +281,29 @@ class Runner:
                 return r
         return None
 
+    def reports_unknown(self) -> set[str]:
+        """The pool's stocks when the calendar is too old to say whether they report; empty while it is good. The main
+        account has bought no option then since 10-02 ("unknown means no option"); here an old or empty calendar read as
+        "nobody reports" until 2027-01-01. Funds do not report and are never in it."""
+        if "_unknown" not in self.__dict__:
+            from hero import earnings
+            read = lambda name: json.loads((ROOT / "data" / name).read_text())
+            try:
+                cal = read("earnings.json")
+            except Exception:
+                cal = None
+            try:
+                self._unknown = set() if earnings.usable(cal, self.today) else set(read("universe.json")["stocks"])
+            except Exception:
+                self._unknown = set()
+        return self._unknown
+
     def over_a_report(self, pk: dict) -> str | None:
         """The words for an option pick that would still be held when its name reports; None when it would not."""
         r = self.report_inside(pk.get("und"), pk.get("exit_day") or pk.get("expiry")) if pk["asset"] == "option" else None
         if not r:
+            if pk["asset"] == "option" and pk.get("und") in self.reports_unknown():
+                return f"财报日历断了 3 天以上，不知道 {pk['und']} 这几天发不发财报，不买它的期权"
             return None
         when = "盘后" if "post" in (r.get("time") or "") else "盘前" if "pre" in (r.get("time") or "") else ""
         return f"{pk.get('und')} {r['date']}{when}发财报，这张期权会拿过财报（隐含波动财报后掉得太快），财报前不拿期权，不买"

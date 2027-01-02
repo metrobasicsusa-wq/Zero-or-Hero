@@ -4464,6 +4464,25 @@ class Sleeves(unittest.TestCase):
         self.assertEqual(cycle("dipweek", "2026-11-11"), ([], 1))                             # it is sold before that report's reaction
         self.assertEqual([cycle(k, "2026-11-10") for k in sleeves.HOLDS_REPORTS], [([], 1), ([], 1)])
 
+    def test_an_old_calendar_buys_no_option_on_a_stock_and_leaves_the_funds_alone(self):
+        # 2027-01-01: the calendar came back empty; the main account would have stopped after three days, these ledgers never
+        from unittest import mock
+        from hero import sleeves
+        (self.root / "data").mkdir()
+        (self.root / "data" / "universe.json").write_text(json.dumps({"stocks": ["AAA"], "etfs": ["SPY"]}))
+        def words(cal, und="AAA", asset="option"):
+            path = self.root / "data" / "earnings.json"
+            path.unlink(missing_ok=True) if cal is None else path.write_text(json.dumps({"fetched_on": "2026-11-04", "symbols": ["AAA", "SPY"], "reports": {}, **cal}))
+            run = sleeves.Runner.__new__(sleeves.Runner)
+            run.today = date(2026, 11, 4)
+            with mock.patch.object(sleeves, "ROOT", self.root):
+                return run.over_a_report({"asset": asset, "und": und, "expiry": "2026-11-13"})
+        self.assertIsNone(words({}))                                                            # whole today
+        self.assertIsNone(words({"whole_on": "2026-11-01"}))                                    # three days old
+        self.assertIn("不知道 AAA 这几天发不发财报", words({"whole_on": "2026-10-31"}))              # four
+        self.assertIn("不知道 AAA", words(None))                                                  # no file at all
+        self.assertEqual([words({"whole_on": "2026-10-31"}, und="SPY"), words({"whole_on": "2026-10-31"}, asset="stock")], [None, None])
+
     def test_plan_only_logs_what_it_would_buy_and_sends_nothing(self):
         from datetime import datetime
         from hero import sleeve_rules, sleeves
