@@ -126,3 +126,15 @@
 - options: the ADOPT above was decided on option prices that had stopped on 2026-11-06; with the search repaired the same rule gives the same set (0.23 -> 0.59)
 - options: no new positions from 2026-12-28 (`options.enabled` false, `paused_since`), the search reports only from now on (AUTO_ADOPT_OPTIONS False): daily experiment 23, research/2026-12-27-option-sleeve.md
 
+## 2027-01-02 — generation 6
+- live return since start: -9.31% over 64 days
+- current score 0.21 (train 1.17, val 0.21, val DD -7.1%)
+- best score 0.61 (train 0.88, val 0.61, val DD -6.0%) {'top_n': '5 -> 3', 'macro_scale': '1.0 -> 0.5', 'rank_buffer': '0 -> 4'}
+- decision: keep
+- stock search is report-only (since 2026-12-13); the old rule, tracked as a shadow since 2026-12-12 (1 switches): holding the live set; it would ADOPT {'top_n': '5 -> 3', 'macro_scale': '1.0 -> 0.5', 'rank_buffer': '0 -> 4'} (best 0.61)
+- data to 2026-12-31
+- options: current score 0.39 (val 0.39, 24 val trades, options P&L -979); best 0.39 (val 0.39, 24 val trades, P&L -979) 
+- options decision: keep; report-only since 2026-12-27, the old rule would keep
+- options entries paused since 2026-12-28: on paper 0 closed, +0, without the best three +0; the line to start again is not met
+- briefing accuracy (record only, 63 days): predictions 85/117 (73%), predictions unverifiable 7, bias vs SPY 21/32 (66%), bias after the open 12/25 (48%), against the gap 7/20 (35%)
+
