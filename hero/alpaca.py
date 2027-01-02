@@ -163,9 +163,14 @@ class Alpaca:
             params["page_token"] = token
 
     # --- market data ---
-    def daily_bars(self, symbols: list[str], start: str, adjustment: str = "all", feed: str = "iex") -> dict[str, list[dict]]:
+    def daily_bars(self, symbols: list[str], start: str, adjustment: str = "all", feed: str = "iex",
+                   end: str | None = None) -> dict[str, list[dict]]:
+        """Daily bars from `start`. feed "iex" is one exchange's trades, "sip" every exchange's; the free plan refuses "sip"
+        for the last 15 minutes, so it needs an `end`."""
         params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start,
                   "adjustment": adjustment, "feed": feed, "limit": 10000}
+        if end:
+            params["end"] = end
         out: dict[str, list[dict]] = {}
         while True:
             page = self._d("/v2/stocks/bars", params)

@@ -2254,8 +2254,10 @@ class DynamicUniverse(unittest.TestCase):
                      "exchange": "NASDAQ"} for s in ("BIG", "MID", "SMALL", "CHEAP", "NEW")]
 
         last = date(2026, 10, 1)
+        asked = ()
 
-        def daily_bars(self, symbols, start):
+        def daily_bars(self, symbols, start, adjustment="all", feed="iex", end=None):
+            self.asked = (feed, end)
             spec = {"BIG": (300, 50, 1e7), "MID": (300, 50, 1e6), "SMALL": (300, 50, 1e4),
                     "CHEAP": (300, 5, 1e9), "NEW": (100, 50, 1e9)}  # (days, price, volume)
             return {s: [{"t": f"{self.last - timedelta(days=spec[s][0] - 1 - i)}T04:00:00Z", "c": spec[s][1], "v": spec[s][2]}
@@ -2264,8 +2266,12 @@ class DynamicUniverse(unittest.TestCase):
     def test_build_ranks_by_dollar_volume_with_filters(self):
         from datetime import datetime
         from hero import universe
-        d = universe.build(self.Broker(), 2, datetime(2026, 10, 2, 9, 0))
+        broker = self.Broker()
+        d = universe.build(broker, 2, datetime(2026, 10, 2, 9, 0))
         self.assertEqual(d["stocks"], ["BIG", "MID"])  # CHEAP under $10, NEW under a year: excluded
+        # every exchange's volume, up to the session before: 10-02's own bar begins at 04:00 UTC (05:00 in winter)
+        self.assertEqual(broker.asked, ("sip", "2026-10-02T03:59:59Z"))
+        self.assertEqual(universe.before(datetime(2027, 1, 4, 14, 2, tzinfo=timezone.utc)), "2027-01-04T04:59:59Z")
         self.assertEqual(d["month"], "2026-10")
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "universe.json"
