@@ -50,6 +50,7 @@ KEYS = {   # data_key -> what "the same batch of data" means
     "main-options-2024on": "主账户期权规则在真实期权日线上的重放，2024 年起",
     "second-options-2024on": "同一个重放放到另外 20 只标的上（SPY、九只 ETF、十只股票；实验 23），2024-10-31 起",
     "sp500-then-2018on": "当时的标普 500 成分股，2018 年起（Codex 的 index 池，实验 15、18）",
+    "pit-top100-2018on": "每个月全市场成交额最大的 100 家，含后来退市的，2018 年起（research/pit-lists；实验 30）",
     "fixed50-2018on": "Codex 原来固定的 50 只，2018 年起",
     "today100-2016on": "今年选的 100 只，2016 年起",
     "spy-index-1950on": "标普 500 指数日线，1950 年起",
