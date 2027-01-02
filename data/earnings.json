@@ -1,15 +1,18 @@
 {
  "source": "alphavantage EARNINGS_CALENDAR horizon=3month",
- "fetched_at": "2027-01-01T09:00:40-05:00",
- "fetched_on": "2027-01-01",
+ "fetched_at": "2027-01-02T11:34:01-05:00",
+ "fetched_on": "2027-01-02",
  "horizon_days": 90,
  "symbols": [
   "AAPL",
   "ABBV",
   "ACN",
+  "ADBE",
   "ADI",
+  "ALAB",
   "AMAT",
   "AMD",
+  "AMGN",
   "AMZN",
   "ANET",
   "APH",
@@ -21,24 +24,25 @@
   "BAC",
   "BE",
   "BKNG",
-  "BSX",
   "C",
   "CAT",
+  "CEG",
   "COHR",
   "COIN",
   "COST",
+  "CRDO",
   "CRM",
   "CRWD",
   "CRWV",
   "CSCO",
-  "CVS",
   "CVX",
   "DELL",
   "DIA",
   "DIS",
-  "ETN",
   "GE",
   "GEV",
+  "GILD",
+  "GLW",
   "GOOGL",
   "GS",
   "HD",
@@ -47,12 +51,13 @@
   "INTC",
   "INTU",
   "IONQ",
-  "ISRG",
+  "IREN",
   "IWM",
   "JNJ",
   "JPM",
   "KLAC",
   "KO",
+  "LIN",
   "LITE",
   "LLY",
   "LRCX",
@@ -69,22 +74,17 @@
   "MSTR",
   "MU",
   "NBIS",
-  "NEE",
   "NET",
   "NFLX",
-  "NKE",
   "NOW",
-  "NU",
   "NVDA",
   "NXPI",
   "ORCL",
   "PANW",
   "PEP",
-  "PFE",
   "PG",
   "PLTR",
   "PM",
-  "PWR",
   "QCOM",
   "QQQ",
   "RKLB",
@@ -93,14 +93,11 @@
   "SMH",
   "SNDK",
   "SNOW",
-  "SNPS",
   "SOFI",
   "SOXL",
-  "SPOT",
   "SPY",
   "STX",
   "T",
-  "TJX",
   "TMO",
   "TQQQ",
   "TSLA",
@@ -129,14 +126,22 @@
   "XOM"
  ],
  "reports": {
+  "C": [
+   {
+    "date": "2027-01-14",
+    "time": "pre-market",
+    "estimate": "2.39",
+    "fiscal_end": "2026-12-31",
+    "confirmed": true
+   }
+  ],
   "JPM": [
    {
     "date": "2027-01-14",
     "time": "pre-market",
     "estimate": "5.91",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "WFC": [
@@ -145,8 +150,7 @@
     "time": "pre-market",
     "estimate": "1.85",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "BAC": [
@@ -155,8 +159,7 @@
     "time": "pre-market",
     "estimate": "1.12",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "JNJ": [
@@ -166,8 +169,7 @@
     "estimate": "2.65",
     "fiscal_end": "2026-12-31",
     "was": "2027-01-20",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "GS": [
@@ -177,8 +179,7 @@
     "estimate": "15.38",
     "fiscal_end": "2026-12-31",
     "was": "2027-01-21",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "MS": [
@@ -188,8 +189,7 @@
     "estimate": "2.91",
     "fiscal_end": "2026-12-31",
     "was": "2027-01-21",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "NFLX": [
@@ -198,8 +198,7 @@
     "time": "post-market",
     "estimate": "0.67",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "TSM": [
@@ -209,8 +208,7 @@
     "estimate": "5.17",
     "fiscal_end": "2026-12-31",
     "was": "2027-01-21",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "BA": [
@@ -219,18 +217,7 @@
     "time": "unknown",
     "estimate": "-0.47",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
-   }
-  ],
-  "NEE": [
-   {
-    "date": "2027-01-26",
-    "time": "unknown",
-    "estimate": "0.6",
-    "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "STX": [
@@ -239,8 +226,7 @@
     "time": "unknown",
     "estimate": "8.98",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "TXN": [
@@ -249,8 +235,7 @@
     "time": "unknown",
     "estimate": "2.61",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "UNH": [
@@ -260,8 +245,7 @@
     "estimate": "2.28",
     "fiscal_end": "2026-12-31",
     "was": "2027-01-26",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "APH": [
@@ -270,8 +254,7 @@
     "time": "pre-market",
     "estimate": "0.82",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "ASML": [
@@ -280,8 +263,7 @@
     "time": "pre-market",
     "estimate": "16.98",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "GEV": [
@@ -290,8 +272,25 @@
     "time": "pre-market",
     "estimate": "6.93",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
+   }
+  ],
+  "GLW": [
+   {
+    "date": "2027-01-27",
+    "time": "pre-market",
+    "estimate": "0.98",
+    "fiscal_end": "2026-12-31",
+    "confirmed": true
+   }
+  ],
+  "IBM": [
+   {
+    "date": "2027-01-27",
+    "time": "unknown",
+    "estimate": "4.63",
+    "fiscal_end": "2026-12-31",
+    "confirmed": false
    }
   ],
   "LRCX": [
@@ -300,8 +299,7 @@
     "time": "unknown",
     "estimate": "2.34",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "META": [
@@ -310,8 +308,7 @@
     "time": "unknown",
     "estimate": "8.12",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "MSFT": [
@@ -320,8 +317,7 @@
     "time": "unknown",
     "estimate": "4.86",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "NOW": [
@@ -330,8 +326,7 @@
     "time": "unknown",
     "estimate": "0.62",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "T": [
@@ -340,8 +335,7 @@
     "time": "pre-market",
     "estimate": "0.53",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "TSLA": [
@@ -350,8 +344,7 @@
     "time": "unknown",
     "estimate": "0.24",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "GE": [
@@ -361,8 +354,7 @@
     "estimate": "2.03",
     "fiscal_end": "2026-12-31",
     "was": "2027-01-28",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "INTC": [
@@ -371,19 +363,7 @@
     "time": "unknown",
     "estimate": "0.15",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
-   }
-  ],
-  "ISRG": [
-   {
-    "date": "2027-01-21",
-    "time": "post-market",
-    "estimate": "2.47",
-    "fiscal_end": "2026-12-31",
-    "was": "2027-01-28",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "PG": [
@@ -393,8 +373,7 @@
     "estimate": "1.81",
     "fiscal_end": "2026-12-31",
     "was": "2027-01-28",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "VLO": [
@@ -403,8 +382,7 @@
     "time": "pre-market",
     "estimate": "19.32",
     "fiscal_end": "2026-12-31",
-    "confirmed": true,
-    "carried": "2026-12-31"
+    "confirmed": true
    }
   ],
   "CVX": [
@@ -413,8 +391,7 @@
     "time": "unknown",
     "estimate": "5.8",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "SOFI": [
@@ -423,8 +400,7 @@
     "time": "unknown",
     "estimate": "0.2",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "VZ": [
@@ -433,8 +409,7 @@
     "time": "unknown",
     "estimate": "1.15",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "XOM": [
@@ -443,8 +418,7 @@
     "time": "unknown",
     "estimate": "4.19",
     "fiscal_end": "2026-12-31",
-    "confirmed": false,
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "DIS": [
@@ -453,7 +427,16 @@
     "time": "unknown",
     "estimate": "2.05",
     "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "confirmed": false
+   }
+  ],
+  "NXPI": [
+   {
+    "date": "2027-02-01",
+    "time": "unknown",
+    "estimate": "4.03",
+    "fiscal_end": "2026-12-31",
+    "confirmed": false
    }
   ],
   "PLTR": [
@@ -462,7 +445,7 @@
     "time": "unknown",
     "estimate": "0.41",
     "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "confirmed": false
    }
   ],
   "AMD": [
@@ -470,17 +453,15 @@
     "date": "2027-02-02",
     "time": "unknown",
     "estimate": "2.59",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
-  "ETN": [
+  "AMGN": [
    {
     "date": "2027-02-02",
     "time": "unknown",
-    "estimate": "4.17",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "estimate": "5.5",
+    "fiscal_end": "2026-12-31"
    }
   ],
   "LITE": [
@@ -488,8 +469,7 @@
     "date": "2027-02-02",
     "time": "unknown",
     "estimate": "4.86",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "MRK": [
@@ -497,8 +477,15 @@
     "date": "2027-02-02",
     "time": "unknown",
     "estimate": "1.77",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "PEP": [
+   {
+    "date": "2027-02-02",
+    "time": "unknown",
+    "estimate": "2.24",
+    "fiscal_end": "2026-12-31"
    }
   ],
   "SMCI": [
@@ -506,8 +493,7 @@
     "date": "2027-02-02",
     "time": "unknown",
     "estimate": "1.66",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "ABBV": [
@@ -515,8 +501,7 @@
     "date": "2027-02-03",
     "time": "unknown",
     "estimate": "3.9",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "ARM": [
@@ -524,17 +509,7 @@
     "date": "2027-02-03",
     "time": "unknown",
     "estimate": "0.29",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "BSX": [
-   {
-    "date": "2027-02-03",
-    "time": "unknown",
-    "estimate": "0.78",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "COHR": [
@@ -542,8 +517,7 @@
     "date": "2027-02-03",
     "time": "unknown",
     "estimate": "2.14",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "GOOGL": [
@@ -551,8 +525,7 @@
     "date": "2027-02-03",
     "time": "unknown",
     "estimate": "3.11",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "LLY": [
@@ -560,8 +533,7 @@
     "date": "2027-02-03",
     "time": "unknown",
     "estimate": "11.17",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "QCOM": [
@@ -569,8 +541,7 @@
     "date": "2027-02-03",
     "time": "unknown",
     "estimate": "1.33",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "UBER": [
@@ -578,8 +549,7 @@
     "date": "2027-02-03",
     "time": "unknown",
     "estimate": "0.94",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "AAPL": [
@@ -587,8 +557,7 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "2.94",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "AMZN": [
@@ -596,8 +565,7 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "2.47",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "BE": [
@@ -605,8 +573,7 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "0.96",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "CAT": [
@@ -614,8 +581,15 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "6.59",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "IREN": [
+   {
+    "date": "2027-02-04",
+    "time": "unknown",
+    "estimate": "-0.62",
+    "fiscal_end": "2026-12-31"
    }
   ],
   "KLAC": [
@@ -623,8 +597,15 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "1.44",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "LIN": [
+   {
+    "date": "2027-02-04",
+    "time": "unknown",
+    "estimate": "4.5",
+    "fiscal_end": "2026-12-31"
    }
   ],
   "MA": [
@@ -632,8 +613,15 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "5.09",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "MPWR": [
+   {
+    "date": "2027-02-04",
+    "time": "unknown",
+    "estimate": "7.37",
+    "fiscal_end": "2026-12-31"
    }
   ],
   "MSTR": [
@@ -641,8 +629,7 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "21.85",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "SNDK": [
@@ -650,8 +637,7 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "7.02",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "TMO": [
@@ -659,8 +645,7 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "7.12",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "V": [
@@ -668,8 +653,7 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "3.63",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
   "WDC": [
@@ -677,17 +661,175 @@
     "date": "2027-02-04",
     "time": "unknown",
     "estimate": "5.64",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "fiscal_end": "2026-12-31"
    }
   ],
-  "CVS": [
+  "PM": [
    {
-    "date": "2027-02-09",
+    "date": "2027-02-05",
     "time": "unknown",
-    "estimate": "1.03",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
+    "estimate": "1.79",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "AMAT": [
+   {
+    "date": "2027-02-11",
+    "time": "unknown",
+    "estimate": "4.37",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "ANET": [
+   {
+    "date": "2027-02-11",
+    "time": "unknown",
+    "estimate": "1.19",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "COIN": [
+   {
+    "date": "2027-02-11",
+    "time": "unknown",
+    "estimate": "-0.08",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "NBIS": [
+   {
+    "date": "2027-02-11",
+    "time": "unknown",
+    "estimate": "-0.67",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "MRNA": [
+   {
+    "date": "2027-02-12",
+    "time": "unknown",
+    "estimate": "-2.39",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "MDT": [
+   {
+    "date": "2027-02-16",
+    "time": "unknown",
+    "estimate": "1.41",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "PANW": [
+   {
+    "date": "2027-02-16",
+    "time": "unknown",
+    "estimate": "0.51",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "ADI": [
+   {
+    "date": "2027-02-17",
+    "time": "unknown",
+    "estimate": "3.83",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "BKNG": [
+   {
+    "date": "2027-02-17",
+    "time": "unknown",
+    "estimate": "2.19",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "WMT": [
+   {
+    "date": "2027-02-18",
+    "time": "unknown",
+    "estimate": "0.77",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "CEG": [
+   {
+    "date": "2027-02-23",
+    "time": "unknown",
+    "estimate": "2.61",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "HD": [
+   {
+    "date": "2027-02-23",
+    "time": "unknown",
+    "estimate": "2.76",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "CRM": [
+   {
+    "date": "2027-02-24",
+    "time": "unknown",
+    "estimate": "2.07",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "IONQ": [
+   {
+    "date": "2027-02-24",
+    "time": "unknown",
+    "estimate": "-0.88",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "NVDA": [
+   {
+    "date": "2027-02-24",
+    "time": "unknown",
+    "estimate": "2.87",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "SNOW": [
+   {
+    "date": "2027-02-24",
+    "time": "unknown",
+    "estimate": "-0.28",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "CRWV": [
+   {
+    "date": "2027-02-25",
+    "time": "unknown",
+    "estimate": "-0.97",
+    "fiscal_end": "2026-12-31"
+   }
+  ],
+  "DELL": [
+   {
+    "date": "2027-02-25",
+    "time": "unknown",
+    "estimate": "8.2",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "INTU": [
+   {
+    "date": "2027-02-25",
+    "time": "unknown",
+    "estimate": "3.19",
+    "fiscal_end": "2027-01-31"
+   }
+  ],
+  "RKLB": [
+   {
+    "date": "2027-02-25",
+    "time": "unknown",
+    "estimate": "-0.04",
+    "fiscal_end": "2026-12-31"
    }
   ],
   "HOOD": [
@@ -713,15 +855,6 @@
     "date": "2027-02-09",
     "time": "unknown",
     "estimate": "0.13",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "SPOT": [
-   {
-    "date": "2027-02-09",
-    "time": "unknown",
-    "estimate": "3.59",
     "fiscal_end": "2026-12-31",
     "carried": "2026-12-31"
    }
@@ -770,213 +903,70 @@
     "fiscal_end": "2026-12-31",
     "carried": "2026-12-31"
    }
-  ],
-  "AMAT": [
-   {
-    "date": "2027-02-11",
-    "time": "unknown",
-    "estimate": "4.37",
-    "fiscal_end": "2027-01-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "ANET": [
-   {
-    "date": "2027-02-11",
-    "time": "unknown",
-    "estimate": "1.19",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "COIN": [
-   {
-    "date": "2027-02-11",
-    "time": "unknown",
-    "estimate": "-0.08",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "NBIS": [
-   {
-    "date": "2027-02-11",
-    "time": "unknown",
-    "estimate": "-0.67",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "MRNA": [
-   {
-    "date": "2027-02-12",
-    "time": "unknown",
-    "estimate": "-2.39",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "MDT": [
-   {
-    "date": "2027-02-16",
-    "time": "unknown",
-    "estimate": "1.41",
-    "fiscal_end": "2027-01-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "PANW": [
-   {
-    "date": "2027-02-16",
-    "time": "unknown",
-    "estimate": "0.51",
-    "fiscal_end": "2027-01-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "ADI": [
-   {
-    "date": "2027-02-17",
-    "time": "unknown",
-    "estimate": "3.83",
-    "fiscal_end": "2027-01-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "BKNG": [
-   {
-    "date": "2027-02-17",
-    "time": "unknown",
-    "estimate": "2.19",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "WMT": [
-   {
-    "date": "2027-02-18",
-    "time": "unknown",
-    "estimate": "0.77",
-    "fiscal_end": "2027-01-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "HD": [
-   {
-    "date": "2027-02-23",
-    "time": "unknown",
-    "estimate": "2.76",
-    "fiscal_end": "2027-01-31",
-    "carried": "2026-12-31"
-   }
-  ],
-  "RKLB": [
-   {
-    "date": "2027-02-25",
-    "time": "unknown",
-    "estimate": "-0.05",
-    "fiscal_end": "2026-12-31",
-    "carried": "2026-12-31"
-   }
   ]
  },
+ "whole_on": "2026-12-31",
+ "tries": 1,
  "cross_check": {
   "nasdaq_days": 0,
   "moved": [],
   "time_filled": [],
   "disputed": [],
   "yahoo": {
-   "asked": 31,
-   "answered": 0,
-   "confirmed": 0,
-   "conflicts": []
+   "asked": 35,
+   "answered": 35,
+   "confirmed": 18,
+   "conflicts": [
+    [
+     "GE",
+     "2027-01-28",
+     "2027-01-21"
+    ],
+    [
+     "GS",
+     "2027-01-21",
+     "2027-01-19"
+    ],
+    [
+     "JNJ",
+     "2027-01-20",
+     "2027-01-26"
+    ],
+    [
+     "MS",
+     "2027-01-21",
+     "2027-01-14"
+    ],
+    [
+     "PG",
+     "2027-01-28",
+     "2027-01-22"
+    ],
+    [
+     "TSM",
+     "2027-01-21",
+     "2027-01-14"
+    ],
+    [
+     "UNH",
+     "2027-01-26",
+     "2027-01-15"
+    ]
+   ]
   },
-  "error": "Nasdaq: 2027-01-04 ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)",
+  "error": "Nasdaq: 2027-01-05 ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)",
   "not_whole": {
-   "listed": 0,
+   "listed": 83,
    "kept": [
-    "AAPL",
-    "ABBV",
-    "ADI",
-    "AMAT",
-    "AMD",
-    "AMZN",
-    "ANET",
-    "APH",
     "APP",
-    "ARM",
-    "ASML",
-    "BA",
-    "BAC",
-    "BE",
-    "BKNG",
-    "BSX",
-    "CAT",
-    "COHR",
-    "COIN",
     "CSCO",
-    "CVS",
-    "CVX",
-    "DIS",
-    "ETN",
-    "GE",
-    "GEV",
-    "GOOGL",
-    "GS",
-    "HD",
     "HOOD",
-    "INTC",
-    "ISRG",
-    "JNJ",
-    "JPM",
-    "KLAC",
     "KO",
-    "LITE",
-    "LLY",
-    "LRCX",
-    "MA",
     "MCD",
-    "MDT",
-    "META",
-    "MRK",
-    "MRNA",
-    "MS",
-    "MSFT",
-    "MSTR",
-    "NBIS",
-    "NEE",
     "NET",
-    "NFLX",
-    "NOW",
-    "PANW",
-    "PG",
-    "PLTR",
-    "QCOM",
-    "RKLB",
     "SHOP",
-    "SMCI",
-    "SNDK",
-    "SOFI",
-    "SPOT",
-    "STX",
-    "T",
-    "TMO",
-    "TSLA",
-    "TSM",
-    "TXN",
-    "UBER",
-    "UNH",
-    "V",
-    "VLO",
-    "VRT",
-    "VZ",
-    "WDC",
-    "WFC",
-    "WMT",
-    "XOM"
+    "VRT"
    ]
   }
- },
- "whole_on": "2026-12-31",
- "tries": 3
+ }
 }
