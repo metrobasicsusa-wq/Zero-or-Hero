@@ -1589,6 +1589,49 @@ class Earnings(unittest.TestCase):
         finally:
             earnings.fetch = orig
 
+    def test_an_answer_with_holes_keeps_what_was_known(self):
+        # 2027-01-01 09:00: Alpha Vantage sent its header and no rows, and the calendar the option guard reads went from 84 reports to none
+        from unittest import mock
+        from hero.sleeves import Runner
+        names = ["AAA", "BBB", "CCC", "DDD", "EEE"]
+        full = [{"symbol": s, "reportDate": f"2027-01-{14 + i}", "timeOfTheDay": "", "estimate": "", "fiscalDateEnding": ""} for i, s in enumerate(names)]
+        answer, calls = [full], []
+        at = lambda day, hour=9, minute=0: datetime(2027, 1, day, hour, minute)
+        with mock.patch.object(earnings, "fetch", lambda key: calls.append(1) or answer[0]), mock.patch.object(earnings, "cross_check", lambda rows, today: (rows, {})), \
+                mock.patch.object(earnings, "yahoo_dates", lambda syms, **k: {}), tempfile.TemporaryDirectory() as d:
+            path, mine = Path(d) / "earnings.json", set(names)
+            read = lambda: json.loads(path.read_text())
+            answer[0] = []
+            with self.assertRaises(RuntimeError):                                                                # nothing known before, nothing listed: no file, and no calendar blocks
+                earnings.refresh(path, mine, "k", at(4))
+            self.assertFalse(path.exists())
+            answer[0] = full
+            self.assertEqual(earnings.refresh(path, mine, "k", at(4, 9, 10)), "fetched 5 reports for 5 symbols")
+            self.assertEqual((read()["whole_on"], "tries" in read()), ("2027-01-04", False))
+            answer[0] = full[:4]                                                                                 # one is gone: it moved, or is over
+            earnings.refresh(path, mine, "k", at(5))
+            self.assertEqual((sorted(read()["reports"]), read()["whole_on"]), (names[:4], "2027-01-05"))
+            answer[0] = []
+            self.assertIn("the answer was not whole: 4 kept from 2027-01-05", earnings.refresh(path, mine, "k", at(6)))
+            cal = read()
+            self.assertEqual(cal["reports"]["AAA"][0]["carried"], "2027-01-05")
+            self.assertEqual((cal["fetched_on"], cal["whole_on"], cal["cross_check"]["not_whole"]), ("2027-01-06", "2027-01-05", {"listed": 0, "kept": names[:4]}))
+            run = Runner.__new__(Runner)
+            run.today, run._cal = date(2027, 1, 6), cal["reports"]
+            self.assertEqual(run.report_inside("AAA", "2027-01-15")["date"], "2027-01-14")                       # the guard still sees it
+            self.assertEqual([earnings.usable(cal, date(2027, 1, k)) for k in (8, 9)], [True, False])            # its age counts from the whole one
+            before = len(calls)                                                                                  # asked again twice that day, then left alone
+            self.assertEqual([earnings.refresh(path, mine, "k", at(6, 9, m))[:7] for m in (10, 20, 30, 40)], ["fetched", "fetched", "fresh", "fresh"])
+            self.assertEqual(len(calls) - before, 2)
+            answer[0] = [full[0]]                                                                                # the next day too, in part: the mark and the date stay
+            earnings.refresh(path, mine, "k", at(7))
+            cal = read()
+            self.assertEqual((cal["whole_on"], cal["tries"], "carried" in cal["reports"]["AAA"][0], cal["reports"]["BBB"][0]["carried"]), ("2027-01-05", 1, False, "2027-01-05"))
+            answer[0] = full
+            earnings.refresh(path, mine, "k", at(7, 9, 10))                                                      # and whole again
+            cal = read()
+            self.assertEqual((cal["whole_on"], "tries" in cal, any("carried" in r for rs in cal["reports"].values() for r in rs)), ("2027-01-07", False, False))
+
     def test_nasdaq_overlay_moves_fills_disputes_and_adds(self):
         av = [{"symbol": "AMZN", "reportDate": "2026-10-29", "timeOfTheDay": "", "estimate": "2.0"},
               {"symbol": "MAT", "reportDate": "2026-10-20", "timeOfTheDay": "", "estimate": "0.9"},       # stale

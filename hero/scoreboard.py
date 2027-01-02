@@ -1159,9 +1159,12 @@ def sources(root: Path, cards: dict[str, dict], today: date) -> dict:
     and the option search had run seven weeks on old prices; both files were written every time, on time."""
     from hero import session
     due = session.prev_session(today) if today.weekday() < 5 else session.prev_session(today + timedelta(days=1))
-    last: dict[str, str | None] = {"纳斯达克财报日历": None, "雅虎财报确认": None}
+    last: dict[str, str | None] = {"财报日历": None, "纳斯达克财报日历": None, "雅虎财报确认": None}
     for p in sorted((root / "data" / "earnings").glob("20??-??-??.json")):
-        cc = json.loads(p.read_text()).get("cross_check") or {}
+        cal = json.loads(p.read_text())
+        cc = cal.get("cross_check") or {}
+        if cal.get("reports"):                                      # 2027-01-01: written with no report in it
+            last["财报日历"] = cal.get("whole_on") or p.stem
         if cc.get("nasdaq_days"):
             last["纳斯达克财报日历"] = p.stem
         if (cc.get("yahoo") or {}).get("answered"):

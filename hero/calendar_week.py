@@ -299,7 +299,8 @@ def earnings(root: Path, mon: date, today: date) -> dict:
     listed = set(cal.get("symbols") or [])
     blind = sorted(s for s in why if s not in listed and s not in etfs)
     fetched = cal.get("fetched_on")
-    age = (today - date.fromisoformat(fetched)).days if fetched else None
+    whole = cal.get("whole_on") or fetched
+    age = (today - date.fromisoformat(whole)).days if whole else None
     gap = None
     if not fetched:
         gap = "没读到 data/earnings.json"
@@ -307,6 +308,8 @@ def earnings(root: Path, mon: date, today: date) -> dict:
         gap = f"data/earnings.json 只列 {fetched} 以后要发的，这一周在那之前"
     elif mon > date.fromisoformat(fetched) + timedelta(days=int(cal.get("horizon_days") or 0)):
         gap = f"这一周超出了 data/earnings.json 的范围（{fetched} 往后 {cal.get('horizon_days')} 天）"
+    if not gap and whole != fetched:
+        gap = f"{fetched} 那次没取全，{len(((cal.get('cross_check') or {}).get('not_whole') or {}).get('kept') or [])} 家沿用 {whole} 的日期"
     return {"rows": rows, "not_in_calendar": blind, "fetched_at": cal.get("fetched_at"), "age_days": age, "gap": gap, "names": len(why)}
 
 

@@ -12,6 +12,12 @@ the company had announced 11-05) or lack the time of day. Two free cross-checks 
     TSMC and Morgan Stanley stood at 1-21 here and at 1-14 on their own sites).
 Both are best effort: when either cannot be reached the calendar is Alpha Vantage's alone, as before.
 
+An answer with holes does not empty the calendar (2027-01-01: Alpha Vantage sent its header and no rows, and the file went
+from 84 reports to none while the log said "fetched"; on 11-30 eight of nineteen were gone for a day; on every other day at
+most one is). When three or more reports still ahead are missing, the last calendar's are kept, marked "carried", the
+answer is asked for again in the day's next two cycles, and "whole_on" stays at the last whole answer, which is the day
+the calendar's age is counted from.
+
 Only the experiments' own symbols are kept. Each fetch is also archived by date, so a later
 backtest can use what was known then rather than revised dates. A symbol with no row means
 "nothing within the horizon" (or an ETF), never "no earnings": callers treat a missing or stale
@@ -43,6 +49,8 @@ CHECK_DAYS = 21     # calendar days of Nasdaq cross-check
 GIVE_UP = 2   # Nasdaq calls that fail before any answered: it is not there (12-18 on, sixteen 30-second waits held the 09:00 cycle for ten minutes)
 CONFIRM_DAYS = 30   # calendar days of Yahoo confirmation
 MOVE_DAYS = 25      # a confirmed date further from ours than this is another quarter's
+LOST = 3            # this many reports still ahead in the last calendar and not in today's answer: it is not whole
+TRIES = 3           # an answer that is not whole is asked for this often in one day
 
 
 def fetch(key: str) -> list[dict]:
@@ -226,13 +234,37 @@ def build(rows: list[dict], symbols: set[str], fetched_at: datetime) -> dict:
             "horizon_days": HORIZON_DAYS, "symbols": sorted(symbols), "reports": out}
 
 
+def keep_known(data: dict, last: dict | None, today: date) -> list[str]:
+    """Reports the last calendar had ahead and today's answer does not list, put back when the answer is not whole. Sets
+    `whole_on`; returns the symbols. One or two missing are believed (a report moved or is over)."""
+    day = today.isoformat()
+    data["whole_on"] = data["fetched_on"]
+    gone = {s: [r for r in rs if r["date"] >= day] for s, rs in ((last or {}).get("reports") or {}).items()
+            if s in set(data["symbols"]) and s not in data["reports"]}
+    gone = {s: rs for s, rs in gone.items() if rs}
+    if not data["reports"] and not gone:
+        raise RuntimeError(f"the calendar lists none of our {len(data['symbols'])} symbols and there is no earlier one to keep")
+    if data["reports"] and sum(any(r["date"] > day for r in rs) for rs in gone.values()) < LOST:
+        return []
+    for s, rs in gone.items():
+        data["reports"][s] = [{**r, "carried": r.get("carried") or last["fetched_on"]} for r in rs]
+    data["whole_on"] = last.get("whole_on") or last["fetched_on"]
+    return sorted(gone)
+
+
 def refresh(path: Path, symbols: set[str], key: str, now: datetime) -> str:
     """Fetch unless today's (ET) calendar is already on disk with every symbol. Returns what happened."""
     current = load(path)
-    if current and current["fetched_on"] == now.date().isoformat() and symbols <= set(current["symbols"]):
+    today = current and current["fetched_on"] == now.date().isoformat() and symbols <= set(current["symbols"])
+    tries = (current.get("tries") or 1) if today else 0
+    if today and ((current.get("whole_on") or current["fetched_on"]) == current["fetched_on"] or tries >= TRIES):
         return "fresh"
     rows, check = cross_check(fetch(key), now.date())
     data = build(rows, symbols, now)
+    listed = len(data["reports"])
+    kept = keep_known(data, current, now.date())
+    if kept:
+        data["tries"] = tries + 1
     try:
         conf = confirm(data, now.date())
     except Exception as e:
@@ -240,14 +272,16 @@ def refresh(path: Path, symbols: set[str], key: str, now: datetime) -> str:
     mine = lambda xs: [x for x in xs if (x[0] if isinstance(x, list) else x) in symbols]
     data["cross_check"] = {"nasdaq_days": len(check.get("days", [])), "moved": mine(check.get("moved", [])),
                            "time_filled": mine(check.get("time_filled", [])), "disputed": mine(check.get("disputed", [])),
-                           "yahoo": conf, **({"error": check["error"]} if "error" in check else {})}
+                           "yahoo": conf, **({"error": check["error"]} if "error" in check else {}),
+                           **({"not_whole": {"listed": listed, "kept": kept}} if kept else {})}
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
     path.write_text(text)
     archive = path.parent / "earnings" / f"{data['fetched_on']}.json"
     archive.parent.mkdir(exist_ok=True)
     archive.write_text(text)
-    return f"fetched {sum(len(v) for v in data['reports'].values())} reports for {len(symbols)} symbols"
+    said = f"fetched {sum(len(v) for v in data['reports'].values())} reports for {len(symbols)} symbols"
+    return said + (f"; the answer was not whole: {len(kept)} kept from {data['whole_on']}" if kept else "")
 
 
 def load(path: Path) -> dict | None:
@@ -257,7 +291,7 @@ def load(path: Path) -> dict | None:
 def usable(data: dict | None, today: date) -> bool:
     if not data:
         return False
-    return (today - date.fromisoformat(data["fetched_on"])).days <= MAX_AGE_DAYS
+    return (today - date.fromisoformat(data.get("whole_on") or data["fetched_on"])).days <= MAX_AGE_DAYS
 
 
 def next_report(data: dict | None, symbol: str, today: date) -> dict | None:

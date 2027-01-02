@@ -401,7 +401,7 @@ class Sources(unittest.TestCase):
             root = Path(d)
             (root / "data" / "earnings").mkdir(parents=True)
             for day, nas in (("2026-12-17", 11), ("2026-12-18", 0), ("2026-12-24", 0)):
-                (root / "data" / "earnings" / f"{day}.json").write_text(json.dumps({"cross_check": {"nasdaq_days": nas, "yahoo": {"answered": 6}}}))
+                (root / "data" / "earnings" / f"{day}.json").write_text(json.dumps({"reports": {"AAPL": [{"date": "2027-01-28"}]}, "cross_check": {"nasdaq_days": nas, "yahoo": {"answered": 6}}}))
             for folder in ("scout", "broker"):
                 (root / "research" / folder).mkdir(parents=True)
                 (root / "research" / folder / "2026-12-24.md").write_text("x")
@@ -409,9 +409,14 @@ class Sources(unittest.TestCase):
             (root / "data" / "broker" / "auctions.json").write_text(json.dumps({"SPY": {"2026-12-23": {}, "2026-12-24": {}}}))
             r = sb.sources(root, {"2026-12-24": {}}, date(2026, 12, 27))                       # Sunday after a holiday Friday: 12-24 was the last session
             self.assertEqual({x["source"]: x["missed"] for x in r["rows"]},
-                             {"纳斯达克财报日历": 5, "雅虎财报确认": 0, "官方竞价价": 0, "每日档案": 0, "侦察页": 0, "券商页": 0})
+                             {"财报日历": 0, "纳斯达克财报日历": 5, "雅虎财报确认": 0, "官方竞价价": 0, "每日档案": 0, "侦察页": 0, "券商页": 0})
             self.assertEqual(r["discrepancies"], ["纳斯达克财报日历：最后一次有数据是 2026-12-17，断了 5 个交易日"])
             self.assertIn("每日档案：从来没有数据", sb.sources(root, {}, date(2026, 12, 27))["discrepancies"])
+            # 2027-01-01: the calendar came back empty and was written as if it were whole
+            day = root / "data" / "earnings" / "2026-12-24.json"
+            for body, missed in (({"reports": {}}, 4), ({"reports": {"AAPL": [{"date": "2027-01-28", "carried": "2026-12-17"}]}, "whole_on": "2026-12-17"}, 5)):
+                day.write_text(json.dumps({**body, "cross_check": {"yahoo": {"answered": 6}}}))
+                self.assertEqual({x["source"]: x["missed"] for x in sb.sources(root, {"2026-12-24": {}}, date(2026, 12, 27))["rows"]}["财报日历"], missed)
 
 
 if __name__ == "__main__":
