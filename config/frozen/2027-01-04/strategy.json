@@ -62,12 +62,25 @@
     "stocks": {
       "momentum_lookback": 126,
       "trend_sma": 200,
-      "top_n": 5,
+      "top_n": 3,
       "rsi_applies_to_holdings": true,
-      "macro_scale": 1.0,
-      "rank_buffer": 0,
+      "macro_scale": 0.5,
+      "rank_buffer": 4,
       "group_cap": 2
     },
-    "path": []
+    "path": [
+      [
+        "2027-01-02",
+        {
+          "momentum_lookback": 126,
+          "trend_sma": 200,
+          "top_n": 3,
+          "rsi_applies_to_holdings": true,
+          "macro_scale": 0.5,
+          "rank_buffer": 4,
+          "group_cap": 2
+        }
+      ]
+    ]
   }
 }
